@@ -133,6 +133,15 @@ const noSugarGeneral = generalPool.filter((p) => !hasSugar(p)).sort(byPctThenSug
 const top10OverseasCount = top10.filter((p) => p.origin === "overseas").length;
 const top10ZeroSugar = top10.filter((p) => p.sugar === 0).length;
 const excludedGainerMeal = ofType("gainer", "meal");
+// 2026-11-29 빙 '단백질 보충제 추천' 첫 화면 밖(상위는 목적별 TOP 5 목록 글) → 목적별 추천을 데이터로 계산해 첫 답·본문에 둔다.
+const wpiOnly = (p: ProductDetailProps) => /^(분리유청단백(\(WPI\))?|WPI)$/.test((p.proteinSource ?? "").trim());
+const pickWpi = top10.find(wpiOnly) ?? top10[0];
+const pickLowKcal = [...top10Eligible].filter((p) => p.proteinPerServing >= 20 && p.calories != null).sort((a, b) => kcal(a) - kcal(b) || pct(b) - pct(a))[0];
+const pickMaxProtein = [...top10Eligible].sort((a, b) => b.proteinPerServing - a.proteinPerServing || pct(b) - pct(a))[0];
+const pickPlant = [...ofType("plant")].sort(byPctThenSugar)[0];
+const pickWhey = [...ofType("whey")].filter(hasSugar).sort(byPctThenSugar)[0];
+const pickSenior = [...ofType("senior")].sort((a, b) => pct(b) - pct(a))[0];
+const pickLine = (p: ProductDetailProps) => `${label(p)}(1회 ${fmt(p.proteinPerServing)}g · 함량 ${pctText(p)} · ${kcalText(p)} · 당류 ${sugarText(p)})`;
 
 export const proteinPowderTop10Config: ComparePageConfig = {
   slug: "protein-powder-top10",
@@ -143,12 +152,13 @@ export const proteinPowderTop10Config: ComparePageConfig = {
   keywords: ["단백질 파우더 추천", "단백질 보충제 추천", "프로틴 파우더 추천", "단백질 함량 높은 보충제", "저당 단백질 파우더", "WPI 보충제 추천"],
   badge: "파우더 TOP 10",
   readingTime: "5분 읽기",
-  updatedAt: "2026-11-18",
+  updatedAt: "2026-11-29",
   methodologyNote: `ProteinLab 파우더 ${powder.length}종 성분표 기준 · 게이너·식사대용 제외 · 당류 표시 제품만 순위`,
   intro: `단백질 보충제(파우더)는 1회 제공량이 ${range(powder.map(serving), "g")}로 제품마다 달라서 1회 단백질 g만 보면 비교가 어렵습니다. 그래서 이 순위는 1회 제공량 중 단백질이 차지하는 비율(단백질 함량 %)을 먼저 보고, 같으면 당류가 낮은 순으로 정했습니다. 게이너·식사대용 ${excludedGainerMeal.length}종은 목적이 달라 따로 다룹니다.`,
   summary: [
     `1위는 ${label(top10[0])}(단백질 함량 ${pctText(top10[0])}, 1회 ${fmt(top10[0].proteinPerServing)}g, 당류 ${sugarText(top10[0])})입니다.`,
     `TOP 10의 단백질 함량은 ${range(top10.map(pct), "%")}이고, 10종 중 ${top10ZeroSugar}종은 당류 0g입니다. 해외 직구 제품은 ${top10OverseasCount}종입니다.`,
+    `목적별로는 유당이 신경 쓰이면 ${label(pickWpi)}, 열량을 줄이려면 ${label(pickLowKcal)}(${kcalText(pickLowKcal)}), 한 번에 많이 먹으려면 ${label(pickMaxProtein)}(1회 ${fmt(pickMaxProtein.proteinPerServing)}g), 우유 단백질을 피하려면 ${label(pickPlant)}입니다(아래 '목적별 추천').`,
     `당류가 성분표에 없는 제품 ${noSugarGeneral.length}종은 순위에서 빼고 아래에 따로 적었습니다(당류를 0g으로 보지 않음).`,
   ],
   comparisonTitle: "단백질 파우더 TOP 10 (함량 높은 순 · 같으면 당류 낮은 순)",
@@ -166,6 +176,17 @@ export const proteinPowderTop10Config: ComparePageConfig = {
     },
   ],
   sections: [
+    {
+      title: "목적별 단백질 보충제 추천",
+      items: [
+        { title: "유당이 신경 쓰이면: WPI 단독 제품", body: `${pickLine(pickWpi)}. 분리유청단백(WPI)은 유청을 한 번 더 걸러 유당·지방이 적고 단백질 비율이 높은 원료입니다. 유당이 아예 없다는 뜻은 아니니 유당불내증이 심하면 식물성 제품이나 성분표의 '유당' 표시를 먼저 확인하세요.` },
+        { title: "열량을 줄이려면(다이어트): 1회 단백질 20g 이상 중 열량 최저", body: `${pickLine(pickLowKcal)}. 단백질은 20g 넘게 채우면서 1회 열량이 가장 낮은 제품입니다.` },
+        { title: "한 번에 많이 먹으려면(운동 후): 1회 단백질 최대", body: `${pickLine(pickMaxProtein)}. 1회 제공량이 ${fmt(serving(pickMaxProtein))}g으로 커서 열량도 함께 높습니다. 한 끼 단백질 목표는 체중 1kg당 약 0.25g(ISSN 2017)이라 60kg이면 15g, 80kg이면 20g입니다.` },
+        { title: "우유 단백질을 피하려면: 식물성(완두·대두)", body: `${pickLine(pickPlant)}. 등록 식물성 파우더 ${ofType("plant").length}종 중 단백질 함량이 가장 높습니다.` },
+        { title: "무난한 일반 웨이(WPC 혼합)", body: pickWhey ? `${pickLine(pickWhey)}. 분리·농축 유청을 섞은 일반 웨이 ${ofType("whey").length}종 중 함량 1위입니다. 농축유청(WPC)이 들어가 WPI 단독보다 유당·지방이 조금 더 남아 있습니다.` : "등록된 일반 웨이 제품이 없습니다." },
+        { title: "50대 이상: 시니어용 단백질", body: pickSenior ? `${label(pickSenior)}(1회 ${fmt(pickSenior.proteinPerServing)}g · 함량 ${pctText(pickSenior)})이 시니어용 ${ofType("senior").length}종 중 단백질 함량이 가장 높습니다. 시니어용은 단백질 외 성분 비중이 커서 TOP 10(함량 ${range(top10.map(pct), "%")})과 따로 봅니다. 65세 이상 권장섭취량은 남자 60g·여자 50g입니다(2020 한국인 영양소 섭취기준). 시니어 제품 비교 가이드에서 정리했습니다.` : "시니어용 제품은 목적별 가이드에서 비교합니다." },
+      ],
+    },
     {
       title: "순위를 정한 기준",
       items: [
@@ -192,6 +213,8 @@ export const proteinPowderTop10Config: ComparePageConfig = {
   ],
   faq: [
     { question: "단백질 함량이 가장 높은 파우더는 무엇인가요?", answer: `당류가 표시된 제품 중에서는 ${label(top10[0])}(${pctText(top10[0])})입니다. 당류 표시가 없는 제품까지 포함하면 ${label(noSugarGeneral[0])}도 ${pctText(noSugarGeneral[0])}입니다.` },
+    { question: "다이어트용 단백질 보충제는 무엇이 좋나요?", answer: `1회 단백질 20g 이상인 제품 중 열량이 가장 낮은 것은 ${pickLine(pickLowKcal)}입니다. 열량은 1회 제공량에 따라 달라지니 타는 물·우유 열량도 함께 계산하세요.` },
+    { question: "유당불내증이면 어떤 단백질 보충제를 고르나요?", answer: `유당이 적은 WPI 단독 제품(예: ${label(pickWpi)})이나 우유 단백질이 없는 식물성 제품(예: ${label(pickPlant)})을 먼저 봅니다. WPI도 유당이 완전히 없지는 않으니 증상이 심하면 식물성을 고르세요.` },
     { question: "단백질 보충제와 단백질 파우더는 같은 건가요?", answer: `물이나 우유에 타 먹는 가루 형태의 단백질 보충제를 이 사이트에서는 '단백질 파우더'로 분류합니다(등록 ${powder.length}종). 병·팩에 담긴 완제품은 단백질 음료, 1회분 파우치·스틱은 단백질 쉐이크로 따로 비교합니다. 이 TOP 10은 파우더 중 게이너·식사대용을 뺀 제품의 순위입니다.` },
     { question: "단백질 함량(%)은 어떻게 계산했나요?", answer: "성분표의 1회 제공량(g)에 들어 있는 단백질(g)을 1회 제공량으로 나누고 100을 곱했습니다. 예를 들어 30g 중 27g이 단백질이면 90%입니다." },
     { question: "게이너와 식사대용 파우더는 왜 빠졌나요?", answer: `1회 제공량이 크고 탄수화물·열량 비중이 큰 제품이라 단백질 함량으로 줄을 세우면 목적과 맞지 않습니다. 게이너 ${ofType("gainer").length}종·식사대용 ${ofType("meal").length}종은 목적별 가이드에서 비교합니다.` },
