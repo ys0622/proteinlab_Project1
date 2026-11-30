@@ -133,6 +133,26 @@ const EXPIRING_SEED: VerifiedGoldboxOffer[] = [{
   verifiedAt: "2026-10-20T07:25:00+09:00",
   startsAt: "2026-10-20T07:00:00+09:00",
   expiresAt: "2026-10-21T07:00:00+09:00",
+}, {
+  // 2026-11-30 자동 점검(.goldbox-auto/2026-11-30-offers.json)이 웹 골드박스에서 확인한 특가. KV 읽기 한도가 차서
+  // 사이트가 KV 특가를 못 읽어 칸이 비었으므로 코드에도 넣었다(12/1 07:00에 끝나면 저절로 빠진다).
+  slug: "yonsei-protein-pro-plain-240",
+  offerName: "240mL × 16개 · 골드박스 특가 · 쿠팡 확인",
+  price: 0,
+  href: "/api/out/coupang?pageKey=9533680501&itemId=28457812051&vendorItemId=95408306903&category=soymilk&slug=yonsei-protein-pro-plain-240",
+  source: "coupang_web",
+  verifiedAt: "2026-11-30T07:40:00+09:00",
+  startsAt: "2026-11-30T07:40:00+09:00",
+  expiresAt: "2026-12-01T07:00:00+09:00",
+}, {
+  slug: "hymune-drinking-protein-balance-125",
+  offerName: "125mL × 24개 · 골드박스 특가 · 쿠팡 확인",
+  price: 0,
+  href: "/api/out/coupang?pageKey=7293623577&itemId=22492203760&vendorItemId=89608106994&category=drink&slug=hymune-drinking-protein-balance-125",
+  source: "coupang_web",
+  verifiedAt: "2026-11-30T07:40:00+09:00",
+  startsAt: "2026-11-30T07:40:00+09:00",
+  expiresAt: "2026-12-01T07:00:00+09:00",
 }];
 
 async function getKV(): Promise<OfferKV | null> {
@@ -174,14 +194,32 @@ function parseSuppressed(raw: string | null): string[] {
   } catch { return []; }
 }
 
+// KV 무료 읽기 한도를 아끼고, 한도가 차서 읽기가 실패해도 마지막으로 읽은 특가를 계속 보여 주려고
+// Worker 인스턴스마다 5분 메모리에 둔다(2026-11-30 읽기 429로 골드박스 칸이 비었던 일).
+const OFFERS_MEMORY_TTL_MS = 5 * 60 * 1000;
+let offersMemory: { at: number; raw: string | null; suppressedRaw: string | null } | undefined;
+
+async function readOffersRaw(kv: OfferKV): Promise<[string | null, string | null]> {
+  if (offersMemory && Date.now() - offersMemory.at < OFFERS_MEMORY_TTL_MS) {
+    return [offersMemory.raw, offersMemory.suppressedRaw];
+  }
+  const [raw, suppressedRaw] = await Promise.all([
+    kv.get(KEY).catch(() => undefined), kv.get(SUPPRESSED_KEY).catch(() => undefined),
+  ]);
+  if (raw === undefined && offersMemory) {
+    offersMemory = { ...offersMemory, at: Date.now() };
+    return [offersMemory.raw, offersMemory.suppressedRaw];
+  }
+  offersMemory = { at: Date.now(), raw: raw ?? null, suppressedRaw: suppressedRaw ?? null };
+  return [offersMemory.raw, offersMemory.suppressedRaw];
+}
+
 export async function getVerifiedGoldboxOffers(now = Date.now()): Promise<VerifiedGoldboxOffer[]> {
   const kv = await getKV();
   let saved: VerifiedGoldboxOffer[] = [];
   let suppressed: string[] = [];
   if (kv) {
-    const [raw, suppressedRaw] = await Promise.all([
-      kv.get(KEY).catch(() => null), kv.get(SUPPRESSED_KEY).catch(() => null),
-    ]);
+    const [raw, suppressedRaw] = await readOffersRaw(kv);
     if (raw) {
       try {
         const parsed = JSON.parse(raw) as unknown;
@@ -203,6 +241,7 @@ export async function saveVerifiedGoldboxOffer(offer: VerifiedGoldboxOffer): Pro
   const kv = await getKV();
   if (!kv) return false;
   const active = await getVerifiedGoldboxOffers();
+  offersMemory = undefined;
   const next = [...active.filter((item) => item.slug !== offer.slug), offer];
   const suppressedRaw = await kv.get(SUPPRESSED_KEY).catch(() => null);
   const suppressed = parseSuppressed(suppressedRaw);
@@ -217,6 +256,7 @@ export async function removeVerifiedGoldboxOffer(slug: string): Promise<boolean>
   const kv = await getKV();
   if (!kv) return false;
   const active = await getVerifiedGoldboxOffers();
+  offersMemory = undefined;
   const suppressedRaw = await kv.get(SUPPRESSED_KEY).catch(() => null);
   const suppressed = parseSuppressed(suppressedRaw);
   await Promise.all([

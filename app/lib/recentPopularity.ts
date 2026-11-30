@@ -16,8 +16,15 @@ type ViewCounts = Record<ProductType, Record<string, number>>;
 type PopularSnapshot = { views: ViewCounts; generatedAt: string; periodDays: 7 };
 
 const SNAPSHOT_KEY = "popular:views:7d:v1";
-const FRESH_MS = 30 * 60 * 1000;
-const MAX_STALE_MS = 60 * 60 * 1000;
+// 스냅샷 재계산은 view7d 키를 전부(1,000개 이상) 읽는다. 30분마다 하면 KV 무료 읽기 한도(하루 10만)의 대부분을 쓰고
+// 2026-11-30 한도가 찼다. 6시간마다 새로 만들고, 그사이 48시간까지는 예전 스냅샷을 보여 준다(7일 인기 순위라 충분하다).
+const FRESH_MS = 6 * 60 * 60 * 1000;
+const MAX_STALE_MS = 48 * 60 * 60 * 1000;
+// 스냅샷 읽기도 Worker 인스턴스마다 10분 메모리에 둔다. 재계산이 실패하면 30분 동안 다시 시도하지 않는다.
+const MEMORY_TTL_MS = 10 * 60 * 1000;
+const FAILURE_BACKOFF_MS = 30 * 60 * 1000;
+let memorySnapshot: { at: number; raw: string | null } | undefined;
+let lastRefreshFailureAt = 0;
 let backgroundRefresh: Promise<unknown> | undefined;
 
 function last7DayKeys(): Set<string> {
@@ -69,9 +76,10 @@ async function buildSnapshot(kv: KVNamespace): Promise<PopularSnapshot> {
 }
 
 function startRefresh(kv: KVNamespace, waitUntil: (promise: Promise<unknown>) => void) {
-  if (backgroundRefresh) return;
+  if (backgroundRefresh || Date.now() - lastRefreshFailureAt < FAILURE_BACKOFF_MS) return;
   backgroundRefresh = buildSnapshot(kv)
-    .catch((error) => { console.error("[popular] refresh", error); })
+    .then((snapshot) => { memorySnapshot = { at: Date.now(), raw: JSON.stringify(snapshot) }; })
+    .catch((error) => { lastRefreshFailureAt = Date.now(); console.error("[popular] refresh", error); })
     .finally(() => { backgroundRefresh = undefined; });
   waitUntil(backgroundRefresh);
 }
@@ -90,7 +98,13 @@ export async function getRecentPopularity(waitForColdStart = false): Promise<Pop
     const kv = (env as Record<string, KVNamespace>).GUIDES_STATIC_DRAFTS_KV;
     if (!kv) throw new Error("Popularity KV unavailable");
 
-    const cached = await kv.get(SNAPSHOT_KEY);
+    let cached: string | null;
+    if (memorySnapshot && Date.now() - memorySnapshot.at < MEMORY_TTL_MS) {
+      cached = memorySnapshot.raw;
+    } else {
+      cached = await kv.get(SNAPSHOT_KEY).catch(() => null);
+      memorySnapshot = { at: Date.now(), raw: cached };
+    }
     if (cached) {
       const snapshot = JSON.parse(cached) as PopularSnapshot;
       const age = Date.now() - Date.parse(snapshot.generatedAt);
@@ -103,7 +117,16 @@ export async function getRecentPopularity(waitForColdStart = false): Promise<Pop
       }
     }
 
-    if (waitForColdStart) return { ...await buildSnapshot(kv), available: true };
+    if (waitForColdStart && Date.now() - lastRefreshFailureAt >= FAILURE_BACKOFF_MS) {
+      try {
+        const snapshot = await buildSnapshot(kv);
+        memorySnapshot = { at: Date.now(), raw: JSON.stringify(snapshot) };
+        return { ...snapshot, available: true };
+      } catch (error) {
+        lastRefreshFailureAt = Date.now();
+        throw error;
+      }
+    }
     startRefresh(kv, (promise) => ctx.waitUntil(promise));
   } catch (error) {
     console.error("[popular]", error);
