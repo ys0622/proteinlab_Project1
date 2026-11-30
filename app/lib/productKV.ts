@@ -47,7 +47,24 @@ export function kvKeyNew(slug: string): string {
 }
 
 /** KV product-new:* 키 목록 조회 (slug 추출) */
+// KV list는 무료 요금제에서 하루 1,000회 한도다. 목록 페이지마다 부르다 2026-11-30 한도가 차서
+// kv.list가 예외를 던졌고 홈·/drinks 등이 500이 됐다. 결과(실패 포함)를 10분 메모리에 두고, 실패하면 빈 목록으로 간다.
+const NEW_SLUGS_TTL_MS = 10 * 60 * 1000;
+let newSlugsCache: { at: number; value: string[] } | undefined;
+
 export async function listNewProductSlugs(): Promise<string[]> {
+  if (newSlugsCache && Date.now() - newSlugsCache.at < NEW_SLUGS_TTL_MS) return newSlugsCache.value;
+  let value: string[] = [];
+  try {
+    value = await listNewProductSlugsFromKV();
+  } catch (error) {
+    console.error("[productKV] list failed", error);
+  }
+  newSlugsCache = { at: Date.now(), value };
+  return value;
+}
+
+async function listNewProductSlugsFromKV(): Promise<string[]> {
   const kv = await getProductKV();
   if (!kv || typeof kv.list !== "function") return [];
 
