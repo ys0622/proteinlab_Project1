@@ -108,7 +108,7 @@ export default function BrandLineupGlance({ brand, items, mainCategory }: { bran
         <AffiliateDisclosure className="mb-0" />
       </div>
       <p className="mt-1 text-xs leading-5 text-[var(--foreground-muted)]">
-        맛만 다른 제품을 한 라인으로 묶었습니다. 수치는 성분표 1회 제공량(1병·1개·1포) 기준 범위입니다.
+        맛만 다른 제품을 한 라인으로 묶었습니다. 수치는 성분표 1회 제공량(1병·1개·1포·1스쿱) 기준 범위입니다.
       </p>
       <ul className="mt-4 divide-y divide-[#edf1ee]">
         {shown.map((line) => {

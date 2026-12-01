@@ -964,6 +964,18 @@ h1, h2, h3, h4, h5, h6 {
   main .overflow-x-auto:has(> table) {
     box-shadow: inset -14px 0 12px -12px rgba(20, 32, 24, 0.16);
   }
+  /* 2026-12-01 mobile audit: wide tables squeezed the first column to one character per line
+     (brand comparison tables, kidney guide, product tables). Keep Korean words whole and give
+     each cell a minimum width; the wrapper already scrolls sideways. */
+  main .overflow-x-auto > table th,
+  main .overflow-x-auto > table td {
+    word-break: keep-all;
+    min-width: 3.75rem;
+  }
+  main .overflow-x-auto > table th:first-child,
+  main .overflow-x-auto > table td:first-child {
+    min-width: 8rem;
+  }
 }
 
 .guide-article-page section > .flex.flex-wrap.gap-3 a.rounded-lg,

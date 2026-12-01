@@ -29,12 +29,8 @@ export default function NutritionDetailSection({
           <h2 className="text-sm font-semibold" style={{ color: "#3d3d3d" }}>
             영양성분 상세 ({unitLabel} 기준)
           </h2>
-          <p className="mt-1 text-[11px] text-[#8a8a8a] sm:hidden">
-            표가 잘리면 좌우로 밀어서 확인하세요.
-          </p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="hidden text-xs text-[#999] sm:inline">좌우로 밀어서 전체 보기</span>
           {capacity ? (
             <span className="text-xs" style={{ color: "#999" }}>
               총 내용량 {capacity}
@@ -43,13 +39,20 @@ export default function NutritionDetailSection({
         </div>
       </div>
 
-      <div className="relative border-t border-[#e8e6e3]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 top-0 z-[1] w-8 bg-gradient-to-l from-[#FFFDF8] to-transparent sm:hidden"
-        />
+      {/* 모바일: 항목이 10개 넘으면 한 줄 표는 머리글이 세로로 쪼개지고 숫자가 겹친다(12/1 점검). 2열 목록으로 보인다. */}
+      <dl className="grid grid-cols-2 gap-px border-t border-[#e8e6e3] bg-[#f0eeeb] sm:hidden">
+        {rows.map(({ label, value }) => (
+          <div key={label} className="flex items-center justify-between gap-2 bg-white px-3 py-2">
+            <dt className="text-[12px] text-[#6b6b6b]">{label}</dt>
+            <dd className="whitespace-nowrap text-[13px] font-semibold text-[#3d3d3d]">{value}</dd>
+          </div>
+        ))}
+        {rows.length % 2 === 1 ? <div aria-hidden="true" className="bg-white" /> : null}
+      </dl>
+
+      <div className="relative hidden border-t border-[#e8e6e3] sm:block">
         <div className="overflow-x-auto">
-        <table className="w-full min-w-[400px] table-fixed border-collapse text-sm">
+        <table className="w-full min-w-[400px] border-collapse text-sm [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap">
           <thead>
             <tr>
               {rows.map(({ label }) => (

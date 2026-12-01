@@ -418,11 +418,21 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
     (item) => typeof item.proteinPerServing === "number" && (item.productType ?? "drink") === main.category,
   );
   const top = withProtein.length > 1 ? [...withProtein].sort((a, b) => (b.proteinPerServing ?? 0) - (a.proteinPerServing ?? 0))[0] : null;
+  // 1위가 여러 개면 한 제품만 "가장 많은 제품"으로 부르지 않는다(12/1: 다이마타이즈 3종이 모두 25g인데 한 제품만 1위로 적혀 있었음).
+  const topTies = top ? withProtein.filter((item) => item.proteinPerServing === top.proteinPerServing).length : 0;
   const zeroSugar = items.filter((item) => item.sugar === 0).length;
   const scope = servingItems.length < total ? `제품 ${total}종 중 1회 제공량 비교가 되는 ${servingItems.length}종은` : `제품 ${total}종은`;
   const sentences = [
     facts.length > 0 ? `${brandName} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandName} 제품 ${total}종을 한 번에 볼 수 있게 정리했습니다.`,
-    top ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}단백질이 가장 많은 제품은 ${formatProductLabel(top.brand, top.name)}(${top.proteinPerServing}g)${zeroSugar > 0 ? `이고, 당류 0g 제품은 ${zeroSugar}종` : ""}입니다.` : null,
+    top && topTies > 1
+      ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}${
+          topTies === withProtein.length
+            ? `${topTies}종 모두 1회 단백질 ${top.proteinPerServing}g으로 같습니다.`
+            : `${topTies}종이 1회 단백질 ${top.proteinPerServing}g으로 가장 많습니다.`
+        }${zeroSugar > 0 ? ` 당류 0g 제품은 ${zeroSugar}종입니다.` : ""}`
+      : top
+        ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}단백질이 가장 많은 제품은 ${formatProductLabel(top.brand, top.name)}(${top.proteinPerServing}g)${zeroSugar > 0 ? `이고, 당류 0g 제품은 ${zeroSugar}종` : ""}입니다.`
+        : null,
     "라인업 차이와 대표 비교 페이지를 먼저 보고 제품 상세로 이어서 확인하세요.",
   ];
   return sentences.filter(Boolean).join(" ");
@@ -467,6 +477,14 @@ export default async function BrandPage({ params }: PageProps) {
   const rankBySlug = new Map(profileGroups.flatMap((g) => g.rows.map((r) => [r.slug, `${r.proteinRank}위 / ${g.poolSize}종`] as const)));
 
   const brandMain = getBrandMainCategory(brand.brand, brand.items);
+  // 파우더 브랜드는 1스쿱 무게가 제품마다 달라 단백질 g만으로는 비교가 안 된다. 1회 제공량과 스쿱 중 단백질 비율을 같이 보인다(12/1 전략 B).
+  // 화면 변경이라 Scott 미리보기 승인 전까지 끈다(12/1 시안, 운영실 카드 powder-brand-cols-1202).
+  const POWDER_COLUMNS_APPROVED = false;
+  const hasPowder = POWDER_COLUMNS_APPROVED && brand.items.some((item) => item.productType === "powder" && typeof item.servingSizeG === "number");
+  const proteinShare = (item: ProductDetailProps) =>
+    item.productType === "powder" && typeof item.servingSizeG === "number" && item.servingSizeG > 0 && typeof item.proteinPerServing === "number"
+      ? `${Math.round((item.proteinPerServing / item.servingSizeG) * 100)}%`
+      : "-";
   const mainLineNames = getMainLineNames(brand.brand, brand.items, brandMain.category);
 
   const shakeItems = brand.items.filter((item) => item.productType === "shake");
@@ -685,15 +703,23 @@ export default async function BrandPage({ params }: PageProps) {
               {shakeItems.length >= 2 ? `${brand.brand} 쉐이크 성분 비교표` : "성분 비교표"}
             </h2>
             <p className="text-sm leading-6 text-[var(--foreground-muted)]">
-              {brand.brand} 제품 전체를 단백질·칼로리·당류 기준으로 한눈에 비교합니다.
+              {hasPowder
+                ? `${brand.brand} 제품 전체를 단백질·칼로리·당류와 1회 제공량(스쿱 무게) 중 단백질 비율로 비교합니다.`
+                : `${brand.brand} 제품 전체를 단백질·칼로리·당류 기준으로 한눈에 비교합니다.`}
             </p>
           </div>
           <div className="overflow-x-auto rounded-2xl border border-[#e8e6e3]">
-            <table className="min-w-full border-collapse text-left text-sm">
+            <table className="min-w-full border-collapse text-left text-sm [&_td:not(:first-child)]:whitespace-nowrap [&_th]:whitespace-nowrap">
               <thead className="bg-[#f7f4ee]">
                 <tr>
-                  <th className="px-4 py-3 font-semibold text-[var(--foreground)]">제품명</th>
+                  <th className="min-w-[9rem] px-4 py-3 font-semibold text-[var(--foreground)]">제품명</th>
                   <th className="px-3 py-3 text-right font-semibold text-[var(--foreground)]">단백질</th>
+                  {hasPowder ? (
+                    <>
+                      <th className="px-3 py-3 text-right font-semibold text-[var(--foreground)]">1회 제공량</th>
+                      <th className="px-3 py-3 text-right font-semibold text-[var(--foreground)]">스쿱 중 단백질</th>
+                    </>
+                  ) : null}
                   <th className="px-3 py-3 text-right font-semibold text-[var(--foreground)]">칼로리</th>
                   <th className="px-3 py-3 text-right font-semibold text-[var(--foreground)]">당류</th>
                   <th className="px-3 py-3 text-right font-semibold text-[var(--foreground)]">용량</th>
@@ -712,6 +738,14 @@ export default async function BrandPage({ params }: PageProps) {
                         </Link>
                       </td>
                       <td className="px-3 py-3 text-right font-bold text-[var(--accent)]">{p.proteinPerServing}g</td>
+                      {hasPowder ? (
+                        <>
+                          <td className="px-3 py-3 text-right text-[var(--foreground-muted)]">
+                            {p.productType === "powder" && typeof p.servingSizeG === "number" ? `${p.servingSizeG}g` : "-"}
+                          </td>
+                          <td className="px-3 py-3 text-right text-[var(--foreground-muted)]">{proteinShare(p)}</td>
+                        </>
+                      ) : null}
                       <td className="px-3 py-3 text-right text-[var(--foreground-muted)]">{p.calories != null ? `${p.calories}kcal` : "-"}</td>
                       <td className="px-3 py-3 text-right text-[var(--foreground-muted)]">{p.sugar != null ? `${p.sugar}g` : "-"}</td>
                       <td className="px-3 py-3 text-right text-[var(--foreground-muted)]">{p.capacity ?? "-"}</td>
