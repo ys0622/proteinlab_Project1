@@ -1,0 +1,104 @@
+/**
+ * Post-build patch: put a 5-minute edge cache (Workers Cache API, free plan) in front of the
+ * OpenNext handler in .open-next/worker.js.
+ *
+ * Why (2026-12-01): without an incremental cache store every request re-renders the page, and the
+ * free plan's per-request CPU limit started failing heavy pages with 503 / error 1102 (7 of 30 sampled
+ * requests: /yogurt, /powder, /products, /goldbox, /sitemap.xml, product and curation pages).
+ *
+ * What is cached: GET HTML/XML responses with status 200, no Set-Cookie, and a Cache-Control that
+ * the app already marks shareable (s-maxage or public). Pages that send no-store (e.g. /goldbox) are
+ * never cached. Admin sessions, RSC/prefetch requests, /api, /admin and /_next are bypassed.
+ * The cache key carries a per-build id, so every deploy starts with an empty cache.
+ * Undo: remove this script from the "deploy" script in package.json.
+ */
+
+import { readFileSync, writeFileSync } from "fs";
+import { resolve, dirname } from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const workerPath = resolve(__dirname, "../.open-next/worker.js");
+const MARK = "proteinlab edge cache (patched by scripts/patch-worker-cache.mjs)";
+
+let source = readFileSync(workerPath, "utf-8");
+if (source.includes(MARK)) {
+  console.log("patch-worker-cache: already applied, skipping");
+  process.exit(0);
+}
+
+const OPEN = "return runWithCloudflareRequestContext(request, env, ctx, async () => {";
+const CLOSE = "        });\n    },\n};";
+const closeCrlf = CLOSE.replace(/\n/g, "\r\n");
+const closeToken = source.includes(CLOSE) ? CLOSE : source.includes(closeCrlf) ? closeCrlf : null;
+if (!source.includes(OPEN) || !closeToken || source.split(OPEN).length !== 2) {
+  console.error("patch-worker-cache: injection points not found; worker.js layout changed. Aborting deploy.");
+  process.exit(1);
+}
+
+const buildId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+const helpers = `
+// --- ${MARK} ---
+const __PL_BUILD = "${buildId}";
+const __PL_TTL = 300;
+function __plCacheKey(request) {
+    if (request.method !== "GET") return null;
+    const url = new URL(request.url);
+    const p = url.pathname;
+    if (p.startsWith("/api/") || p.startsWith("/admin") || p.startsWith("/_next/") || p.startsWith("/cdn-cgi/") || p === "/robots.txt") return null;
+    if ((request.headers.get("cookie") || "").includes("proteinlab_session")) return null;
+    if (request.headers.get("rsc") || request.headers.get("next-router-prefetch") || request.headers.get("next-router-state-tree") || request.headers.get("next-action") || url.searchParams.has("_rsc")) return null;
+    for (const k of [...url.searchParams.keys()]) {
+        if (/^(utm_|gclid$|fbclid$|msclkid$)/.test(k)) url.searchParams.delete(k);
+    }
+    url.searchParams.sort();
+    url.searchParams.set("__plb", __PL_BUILD);
+    return new Request(url.toString(), { method: "GET" });
+}
+function __plCacheable(response) {
+    if (response.status !== 200 || response.headers.has("set-cookie")) return false;
+    const type = response.headers.get("content-type") || "";
+    if (!/text\\/html|xml/.test(type)) return false;
+    const cc = (response.headers.get("cache-control") || "").toLowerCase();
+    if (/no-store|private/.test(cc)) return false;
+    return /s-maxage|public/.test(cc);
+}
+async function __plWithEdgeCache(request, ctx, render) {
+    const key = __plCacheKey(request);
+    const cache = typeof caches !== "undefined" ? caches.default : null;
+    if (key && cache) {
+        try {
+            const hit = await cache.match(key);
+            if (hit) {
+                const headers = new Headers(hit.headers);
+                headers.set("cache-control", headers.get("x-pl-orig-cc") || "public, max-age=0, must-revalidate");
+                headers.delete("x-pl-orig-cc");
+                headers.set("x-pl-cache", "HIT");
+                return new Response(hit.body, { status: hit.status, headers });
+            }
+        } catch (e) {}
+    }
+    const response = await render();
+    if (!key || !cache || !(response instanceof Response) || !__plCacheable(response)) return response;
+    try {
+        const stored = response.clone();
+        const headers = new Headers(stored.headers);
+        headers.set("x-pl-orig-cc", response.headers.get("cache-control") || "");
+        headers.set("cache-control", "public, max-age=" + __PL_TTL);
+        ctx.waitUntil(cache.put(key, new Response(stored.body, { status: 200, headers })).catch(() => {}));
+    } catch (e) {}
+    const out = new Headers(response.headers);
+    out.set("x-pl-cache", "MISS");
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers: out });
+}
+// --- end edge cache helpers ---
+`;
+
+source = source.replace("export default {", `${helpers}\nexport default {`);
+source = source.replace(OPEN, "return __plWithEdgeCache(request, ctx, () => runWithCloudflareRequestContext(request, env, ctx, async () => {");
+const idx = source.lastIndexOf(closeToken);
+const eol = closeToken.includes("\r\n") ? "\r\n" : "\n";
+source = source.slice(0, idx) + `        }));${eol}    },${eol}};` + source.slice(idx + closeToken.length);
+
+writeFileSync(workerPath, source);
+console.log(`patch-worker-cache: edge cache injected (build ${buildId}, ttl 300s)`);

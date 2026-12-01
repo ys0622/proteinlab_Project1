@@ -127,7 +127,7 @@ export const proteinBarTop10Config: CategoryGuideConfig = {
   keywords: ["단백질 바 추천", "프로틴바 추천", "단백질바 추천", "다이어트 단백질 바", "편의점 단백질 바", "단백질 바 비교"],
   badge: "바 랭킹",
   readingTime: "6분 읽기",
-  updatedAt: "2026-09-30",
+  updatedAt: "2026-12-01",
   methodologyNote: `ProteinLab DB 바 ${barProducts.length}개 기준 · 단백질 함량 + 칼로리 + 당류 + 단백질 밀도 종합`,
   intro:
     `단백질 바 추천을 찾는다면 단백질 숫자만 보면 부족합니다. 어떤 제품은 운동 후 보충용에 가깝고, 어떤 제품은 다이어트 간식이나 편의점 단품 구매용으로 더 낫습니다. 그래서 이번 TOP 10은 ProteinLab DB 바 ${barProducts.length}개 중 단백질, 당류, 칼로리, 밀도를 함께 본 실제 구매용 리스트로 정리했습니다.`,
@@ -167,7 +167,7 @@ export const proteinBarTop10Config: CategoryGuideConfig = {
         },
         {
           title: "다이어트 간식",
-          body: "오늘단백, 프로틴방앗간처럼 160~175kcal 구간에서 당류를 낮춘 제품이 부담이 적습니다. 다만 바는 기본적으로 포만감용 간식이지 완전한 저칼로리 식품은 아닙니다.",
+          body: "프로틴방앗간 하루단백바(116~153kcal), 오늘단백(161~180kcal)처럼 열량을 200kcal 아래로 두고 당류를 낮춘 제품이 부담이 적습니다. 다만 바는 기본적으로 포만감용 간식이지 완전한 저칼로리 식품은 아닙니다.",
         },
         {
           title: "편의점 즉시 구매",
@@ -308,7 +308,7 @@ proteinBarTop10Config.keywords = [
 ];
 proteinBarTop10Config.badge = "바 랭킹";
 proteinBarTop10Config.readingTime = "6분 읽기";
-proteinBarTop10Config.updatedAt = "2026-09-30";
+proteinBarTop10Config.updatedAt = "2026-12-01";
 proteinBarTop10Config.methodologyNote =
   `ProteinLab DB 바 ${barProducts.length}개 기준 · 단백질 함량, 당류, 칼로리, 식이섬유, 브랜드 편중을 함께 반영`;
 proteinBarTop10Config.intro =

@@ -175,7 +175,7 @@ export const proteinDrinkTop10Config: CategoryGuideConfig = {
   updatedAt: "2026-10-03",
   methodologyNote: `ProteinLab DB 음료 ${drinkProducts.length}종 기준 · 단백질/당류/칼로리/밀도 종합 + 동일 브랜드 최대 2개 반영`,
   intro:
-    `ProteinLab DB 음료 ${drinkProducts.length}종 중 단백질 20g 이상, 당류 8g 이하, 205kcal 이하 조건을 통과한 제품을 종합 점수화한 단백질 음료 추천 순위는 ${topPickSentence(drinkTop10)}입니다. 테이크핏·더단백·이정후 프로틴·랩노쉬·뉴케어 등 브랜드별 2개까지만 반영했고, 1위만 보기보다 단백질 함량·당류·칼로리·단백질 밀도를 함께 보는 편이 정확합니다.`,
+    `ProteinLab DB 음료 ${drinkProducts.length}종 중 단백질 20g 이상, 당류 8g 이하, 205kcal 이하 조건을 통과한 제품을 종합 점수화한 단백질 음료 추천 순위는 ${topPickSentence(drinkTop10)}입니다. 한 브랜드는 2개까지만 반영했고, 1위만 보기보다 단백질 함량·당류·칼로리·단백질 밀도를 함께 보는 편이 정확합니다.`,
   summary: [
     `TOP 10은 단백질 ${top10Protein}g, 당류 ${top10Sugar}g, ${top10Kcal}kcal 구간에 있어 단백질 밀도와 칼로리 조합이 최종 판단 포인트입니다.`,
     "테이크핏 47g, 더단백 40g, 이정후 프로틴 33g, 랩노쉬 퍼펙트 27g, 뉴케어 올프로틴 25g처럼 단백질 구간이 넓어 1위보다 자신의 용도에 맞는 구간 선택이 더 중요합니다.",
@@ -234,7 +234,7 @@ export const proteinDrinkTop10Config: CategoryGuideConfig = {
         },
         {
           title: "당류 0g만 고집하지 않기",
-          body: "당류 0g는 분명한 장점이지만 맛과 지속성까지 같이 봐야 합니다. 2~4g 수준에서 맛과 지구력이 더 나은 제품도 충분히 상위 후보가 됩니다.",
+          body: "당류 0g는 분명한 장점이지만 맛과 지속성까지 같이 봐야 합니다. 이 순위는 당류 8g 이하를 통과 조건으로 두어, 0g가 아니어도 단백질·열량이 좋으면 상위에 들 수 있습니다.",
         },
       ],
     },

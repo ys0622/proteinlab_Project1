@@ -1,6 +1,7 @@
 import type { CompareMetricRow, ComparePageConfig, RelatedGuideLink } from "./productCompareShared";
 import { formatCalories100, formatDensity, getDrinkProduct, getMl } from "./productCompareShared";
 import { formatProductLabel } from "../../lib/productLabel";
+import { hasNoPurchasableCoupangLink } from "../../lib/purchaseLinks";
 import { getDrinkProducts } from "@/app/data/drinkProductsData";
 import { soymilkGuideConfigs } from "./soymilkGuideContent";
 
@@ -301,11 +302,14 @@ export const proteinDensityRankingConfig: ComparePageConfig = {
     commonRelated[1],
     commonRelated[0],
   ],
-  purchaseLinks: [
-    { label: "테이크핏 몬스터 박스 보기", slug: takefitMonster.slug },
-    { label: "뉴케어 올프로틴 41g 박스 보기", slug: newcare41.slug },
-    { label: "닥터유 40g 박스 보기", slug: dryou40.slug },
-  ],
+  // 12/1 감사: 버튼이 순위와 무관하게 고정돼 있었다. 순위 위에서부터 판매 링크가 있는 3개를 쓴다.
+  purchaseLinks: rankingRows
+    .filter((product) => !hasNoPurchasableCoupangLink(product.coupangUrl, product.slug))
+    .slice(0, 3)
+    .map((product) => ({
+      label: `${rankingRows.indexOf(product) + 1}위 ${formatProductLabel(product.brand, product.name)} 보기`,
+      slug: product.slug,
+    })),
 };
 proteinDensityRankingConfig.jsonLd = [articleJsonLd(proteinDensityRankingConfig), faqJsonLd(proteinDensityRankingConfig)];
 
