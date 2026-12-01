@@ -85,6 +85,8 @@ async function __plWithEdgeCache(request, ctx, render) {
         const headers = new Headers(stored.headers);
         headers.set("x-pl-orig-cc", response.headers.get("cache-control") || "");
         headers.set("cache-control", "public, max-age=" + __PL_TTL);
+        // Cloudflare does not store responses that Vary on anything but Accept-Encoding; RSC requests bypass this cache anyway.
+        headers.delete("vary");
         ctx.waitUntil(cache.put(key, new Response(stored.body, { status: 200, headers })).catch(() => {}));
     } catch (e) {}
     const out = new Headers(response.headers);
