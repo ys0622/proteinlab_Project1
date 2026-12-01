@@ -15,7 +15,8 @@ export type DiscoveryProduct = { product: ProductDetailProps; reason: DiscoveryR
 const addedDates = new Map(
   (newProductsRaw as { slug: string; addedAt: string }[]).map(({ slug, addedAt }) => [slug, addedAt]),
 );
-const RECENT_DAYS = 30;
+// 2026-12-01 Scott: NEW label for 14 days after addedAt (was 30).
+const RECENT_DAYS = 14;
 
 // 점수 구성(합계 100점 + 신제품 최대 6점). 조회수는 표본이 작아 로그로 완만하게 반영하고,
 // 쿠팡 판매순이 확인되면 가장 믿을 만한 신호로 본다. 영양 품질은 동점·소표본의 순서를 잡는다.
