@@ -9,7 +9,7 @@ import slugToImageData from "@/app/data/slugToImage.json";
 import slugToBarImageData from "@/app/data/slugToBarImage.json";
 import slugToShakeImageData from "@/app/data/slugToShakeImage.json";
 import slugToYogurtImageData from "@/app/data/slugToYogurtImage.json";
-import { getProductKV, kvKeyNew } from "@/app/lib/productKV";
+import { getProductKV, kvKeyNew, updateSlugIndex, KV_NEW_INDEX_KEY } from "@/app/lib/productKV";
 import { slugExistsInJson } from "@/app/lib/productData";
 import { getAllNewProductsFromKV } from "@/app/lib/productKV";
 
@@ -130,6 +130,7 @@ export async function POST(request: Request) {
     };
 
     await kv.put(kvKeyNew(slug), JSON.stringify(product));
+    await updateSlugIndex(kv, KV_NEW_INDEX_KEY, slug, true);
 
     return NextResponse.json({ ok: true, slug, storageMode: "kv" });
   } catch (e) {

@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { verifySessionToken } from "@/app/lib/session";
-import { getProductKV, kvKeyOverride, kvKeyNew } from "@/app/lib/productKV";
+import {
+  getProductKV,
+  kvKeyOverride,
+  kvKeyNew,
+  updateSlugIndex,
+  KV_OVERRIDE_INDEX_KEY,
+  KV_NEW_INDEX_KEY,
+} from "@/app/lib/productKV";
 import drinksData from "@/app/data/drinkProductsData.json";
 import barsData from "@/app/data/barProductsData.json";
 import yogurtsData from "@/app/data/yogurtProductsData.json";
@@ -94,6 +101,7 @@ export async function PUT(
   if (base) {
     const safeBody = { ...body, slug: base.product.slug, productType: base.product.productType, updatedAt };
     await kv.put(kvKeyOverride(slug), JSON.stringify(safeBody));
+    await updateSlugIndex(kv, KV_OVERRIDE_INDEX_KEY, slug, true);
     return NextResponse.json({ ok: true, savedAt: updatedAt, storageMode: "kv" });
   }
 
@@ -128,8 +136,10 @@ export async function DELETE(
   const base = findProductInJson(slug);
   if (base) {
     await kv.delete(kvKeyOverride(slug));
+    await updateSlugIndex(kv, KV_OVERRIDE_INDEX_KEY, slug, false);
   } else {
     await kv.delete(kvKeyNew(slug));
+    await updateSlugIndex(kv, KV_NEW_INDEX_KEY, slug, false);
   }
   return NextResponse.json({ ok: true });
 }

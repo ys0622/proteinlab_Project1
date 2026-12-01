@@ -2,9 +2,10 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { ProductDetailProps } from "@/app/data/products";
 import localOverrideData from "@/app/data/productOverrideLocal.json";
 import { normalizeCoupangUrl } from "./purchaseLinks";
+import { KV_OVERRIDE_INDEX_KEY } from "./productKV";
 
 interface KVStore {
-  get(key: string, type: "json"): Promise<Record<string, unknown> | null>;
+  get(key: string, type: "json"): Promise<Record<string, unknown> | unknown[] | null>;
 }
 
 function isStaticBuildPhase() {
@@ -49,7 +50,7 @@ async function getKvOverride(kv: KVStore, slug: string): Promise<Record<string, 
   const hit = kvOverrideCache.get(slug);
   if (hit && Date.now() - hit.at < KV_OVERRIDE_TTL_MS) return hit.value;
   try {
-    const value = await kv.get(`product-override:${slug}`, "json");
+    const value = (await kv.get(`product-override:${slug}`, "json")) as Record<string, unknown> | null;
     kvOverrideCache.set(slug, { at: Date.now(), value });
     return value;
   } catch {
@@ -57,13 +58,35 @@ async function getKvOverride(kv: KVStore, slug: string): Promise<Record<string, 
   }
 }
 
-export async function withProductOverride(base: ProductDetailProps): Promise<ProductDetailProps> {
+// override가 있는 slug 목록(product-index:override)을 인스턴스마다 10분에 한 번만 읽고, 목록에 있는 slug만
+// 제품별 키를 읽는다(2026-12-01, 목록 페이지 한 번에 약 580회 읽던 것). 목록 키가 아직 없으면 제품 상세 페이지
+// (direct)만 제품별 키를 읽고 목록 페이지는 productOverrideLocal.json만 쓴다.
+let overrideIndexCache: { at: number; value: Promise<Set<string> | null> } | undefined;
+
+function getOverrideIndex(kv: KVStore): Promise<Set<string> | null> {
+  if (overrideIndexCache && Date.now() - overrideIndexCache.at < KV_OVERRIDE_TTL_MS) return overrideIndexCache.value;
+  const previous = overrideIndexCache?.value ?? Promise.resolve(null);
+  const value = kv
+    .get(KV_OVERRIDE_INDEX_KEY, "json")
+    .then((raw) => (Array.isArray(raw) ? new Set(raw.filter((s): s is string => typeof s === "string")) : null))
+    .catch(() => previous);
+  overrideIndexCache = { at: Date.now(), value };
+  return value;
+}
+
+export async function withProductOverride(
+  base: ProductDetailProps,
+  options: { direct?: boolean } = {},
+): Promise<ProductDetailProps> {
   try {
     const kv = await getKV();
     let kvOverride: Record<string, unknown> | null = null;
 
     if (kv) {
-      kvOverride = await getKvOverride(kv, base.slug);
+      const index = await getOverrideIndex(kv);
+      if (index ? index.has(base.slug) : options.direct) {
+        kvOverride = await getKvOverride(kv, base.slug);
+      }
     }
     const localOverride = getLocalOverride(base.slug);
     const override =

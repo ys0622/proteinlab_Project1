@@ -35,13 +35,29 @@ interface KVLike {
   get(key: string): Promise<string | null>;
 }
 
+// 제품 상세 페이지마다 읽으므로 인스턴스마다 10분 메모리에 두고, 읽기가 실패하면 마지막 값을 쓴다(2026-12-01 KV 한도).
+const MEMORY_TTL_MS = 10 * 60 * 1000;
+let memory: { at: number; raw: string | null } | undefined;
+
+async function readRaw(kv: KVLike): Promise<string | null> {
+  if (memory && Date.now() - memory.at < MEMORY_TTL_MS) return memory.raw;
+  try {
+    const raw = await kv.get(KV_KEY);
+    memory = { at: Date.now(), raw };
+    return raw;
+  } catch {
+    memory = { at: Date.now(), raw: memory?.raw ?? null };
+    return memory.raw;
+  }
+}
+
 /** 지금 보여 줄 행사 목록. 없거나 기간 밖(지난달 값)이면 null — 칸을 숨긴다. */
 export async function getConvenienceDeals(): Promise<ConvenienceDeals | null> {
   try {
     const { env } = await getCloudflareContext({ async: true });
     const kv = (env as Record<string, unknown>).GUIDES_STATIC_DRAFTS_KV as KVLike | undefined;
     if (!kv || typeof kv.get !== "function") return null;
-    const raw = await kv.get(KV_KEY);
+    const raw = await readRaw(kv);
     if (!raw) return null;
     const data = JSON.parse(raw) as ConvenienceDeals;
     const now = Date.now();

@@ -39,20 +39,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    const totalKey = `view:${productType}:${slug}`;
     const dayKeyStr = `view7d:${productType}:${slug}:${dayKey()}`;
 
-    // 총 조회수 증가 (만료 없음)
-    const current = await kv.get(totalKey);
-    const next = (parseInt(current ?? "0", 10) || 0) + 1;
-    await kv.put(totalKey, String(next));
-
+    // 총 조회수 키(view:{type}:{slug})는 읽는 곳이 없어 2026-12-01 기록을 멈췄다. KV 무료 한도(쓰기 하루 1,000회)를
+    // 조회 1번에 2회씩 쓰면 골드박스·편의점 자동 기록이 쓸 몫이 모자란다.
     // 오늘 조회수 증가 (8일 후 자동 만료 — 7일 슬라이딩 윈도우용)
     const todayVal = await kv.get(dayKeyStr);
     const todayNext = (parseInt(todayVal ?? "0", 10) || 0) + 1;
     await kv.put(dayKeyStr, String(todayNext), { expirationTtl: 60 * 60 * 24 * 8 });
 
-    return NextResponse.json({ ok: true, views: next });
+    return NextResponse.json({ ok: true, views: todayNext });
   } catch (err) {
     console.error("[track/view]", err);
     return NextResponse.json({ ok: false }, { status: 500 });

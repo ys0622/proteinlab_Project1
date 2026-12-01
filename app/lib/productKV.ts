@@ -46,21 +46,52 @@ export function kvKeyNew(slug: string): string {
   return `${KV_KEY_NEW_PREFIX}${slug}`;
 }
 
+// override·신규 제품이 있는 slug 목록을 키 하나에 둔다(2026-12-01). Worker 인스턴스가 하루 1,000번 넘게 새로 떠서
+// 인스턴스마다 kv.list(하루 1,000회 한도)와 제품별 override 읽기(약 580회)를 하다 무료 한도가 이틀 연속 찼다.
+// admin 저장·삭제가 이 목록을 함께 고친다.
+export const KV_OVERRIDE_INDEX_KEY = "product-index:override";
+export const KV_NEW_INDEX_KEY = "product-index:new";
+
+function toSlugList(raw: unknown): string[] | null {
+  return Array.isArray(raw) ? raw.filter((s): s is string => typeof s === "string" && s.length > 0) : null;
+}
+
+export async function readSlugIndex(kv: KVStore, key: string): Promise<string[] | null> {
+  return toSlugList(await kv.get(key, "json"));
+}
+
+export async function updateSlugIndex(kv: KVStore, key: string, slug: string, add: boolean): Promise<void> {
+  const set = new Set((await readSlugIndex(kv, key)) ?? []);
+  if (add) set.add(slug);
+  else set.delete(slug);
+  await kv.put(key, JSON.stringify([...set].sort()));
+}
+
 /** KV product-new:* 키 목록 조회 (slug 추출) */
 // KV list는 무료 요금제에서 하루 1,000회 한도다. 목록 페이지마다 부르다 2026-11-30 한도가 차서
-// kv.list가 예외를 던졌고 홈·/drinks 등이 500이 됐다. 결과(실패 포함)를 10분 메모리에 두고, 실패하면 빈 목록으로 간다.
+// kv.list가 예외를 던졌고 홈·/drinks 등이 500이 됐다. 목록 키(product-index:new)가 있으면 그것만 읽고(10분 메모리),
+// 아직 없으면 kv.list로 찾되 결과(실패 포함)를 6시간 메모리에 둔다. 실패하면 빈 목록으로 간다.
 const NEW_SLUGS_TTL_MS = 10 * 60 * 1000;
-let newSlugsCache: { at: number; value: string[] } | undefined;
+const NEW_SLUGS_LIST_TTL_MS = 6 * 60 * 60 * 1000;
+let newSlugsCache: { at: number; ttl: number; value: string[] } | undefined;
 
 export async function listNewProductSlugs(): Promise<string[]> {
-  if (newSlugsCache && Date.now() - newSlugsCache.at < NEW_SLUGS_TTL_MS) return newSlugsCache.value;
-  let value: string[] = [];
+  if (newSlugsCache && Date.now() - newSlugsCache.at < newSlugsCache.ttl) return newSlugsCache.value;
+  let value: string[] = newSlugsCache?.value ?? [];
+  let ttl = NEW_SLUGS_LIST_TTL_MS;
   try {
-    value = await listNewProductSlugsFromKV();
+    const kv = await getProductKV();
+    const index = kv ? await readSlugIndex(kv, KV_NEW_INDEX_KEY) : null;
+    if (index) {
+      value = index;
+      ttl = NEW_SLUGS_TTL_MS;
+    } else {
+      value = await listNewProductSlugsFromKV();
+    }
   } catch (error) {
     console.error("[productKV] list failed", error);
   }
-  newSlugsCache = { at: Date.now(), value };
+  newSlugsCache = { at: Date.now(), ttl, value };
   return value;
 }
 
@@ -94,7 +125,20 @@ export async function getNewProductFromKV(slug: string): Promise<Record<string, 
 }
 
 /** KV에서 신규 제품 전체 조회 */
-export async function getAllNewProductsFromKV(): Promise<Record<string, unknown>[]> {
+// 목록 캐시(60초)가 끝날 때마다 신규 제품을 하나씩 다시 읽지 않도록 결과를 10분 메모리에 둔다.
+let newProductsCache: { at: number; value: Promise<Record<string, unknown>[]> } | undefined;
+
+export function getAllNewProductsFromKV(): Promise<Record<string, unknown>[]> {
+  if (newProductsCache && Date.now() - newProductsCache.at < NEW_SLUGS_TTL_MS) return newProductsCache.value;
+  const value = loadAllNewProductsFromKV().catch((error) => {
+    console.error("[productKV] new products failed", error);
+    return [] as Record<string, unknown>[];
+  });
+  newProductsCache = { at: Date.now(), value };
+  return value;
+}
+
+async function loadAllNewProductsFromKV(): Promise<Record<string, unknown>[]> {
   const slugs = await listNewProductSlugs();
   if (slugs.length === 0) return [];
 

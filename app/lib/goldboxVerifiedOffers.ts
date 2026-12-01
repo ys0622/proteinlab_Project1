@@ -153,6 +153,25 @@ const EXPIRING_SEED: VerifiedGoldboxOffer[] = [{
   verifiedAt: "2026-11-30T07:40:00+09:00",
   startsAt: "2026-11-30T07:40:00+09:00",
   expiresAt: "2026-12-01T07:00:00+09:00",
+}, {
+  // 12/1 07:40 자동 점검이 찾았지만 KV 읽기 한도(전날 소진, 09:00 초기화 전)로 기록하지 못한 2개.
+  slug: "ns-proteinblend-deepchoco-2000",
+  offerName: "2kg · 골드박스 특가 · 쿠팡 확인",
+  price: 0,
+  href: "/api/out/coupang?pageKey=9289492019&itemId=27510831332&vendorItemId=94475748513&category=powder&slug=ns-proteinblend-deepchoco-2000",
+  source: "coupang_web",
+  verifiedAt: "2026-12-01T07:40:00+09:00",
+  startsAt: "2026-12-01T07:40:00+09:00",
+  expiresAt: "2026-12-02T07:00:00+09:00",
+}, {
+  slug: "sellex-protein-original-190",
+  offerName: "190mL × 24개 · 골드박스 특가 · 쿠팡 확인",
+  price: 0,
+  href: "/api/out/coupang?pageKey=9334640009&itemId=19428960882&vendorItemId=82914630148&category=drink&slug=sellex-protein-original-190",
+  source: "coupang_web",
+  verifiedAt: "2026-12-01T07:40:00+09:00",
+  startsAt: "2026-12-01T07:40:00+09:00",
+  expiresAt: "2026-12-02T07:00:00+09:00",
 }];
 
 async function getKV(): Promise<OfferKV | null> {

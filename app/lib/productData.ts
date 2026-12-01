@@ -58,7 +58,7 @@ export async function getProductBySlugAsync(
     mockProducts.find((p) => p.slug === slug) ??
     null;
 
-  if (fromJson) return withProductOverride(fromJson);
+  if (fromJson) return withProductOverride(fromJson, { direct: true });
 
   const fromKV = await getAllNewProductsFromKV();
   const found = fromKV.find((p) => (p.slug as string) === slug);
