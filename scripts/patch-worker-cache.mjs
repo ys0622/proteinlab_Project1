@@ -1,5 +1,5 @@
 /**
- * Post-build patch: put a 5-minute edge cache (Workers Cache API, free plan) in front of the
+ * Post-build patch: put a 30-minute edge cache (Workers Cache API, free plan) in front of the
  * OpenNext handler in .open-next/worker.js.
  *
  * Why (2026-12-01): without an incremental cache store every request re-renders the page, and the
@@ -40,7 +40,7 @@ const buildId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2,
 const helpers = `
 // --- ${MARK} ---
 const __PL_BUILD = "${buildId}";
-const __PL_TTL = 300;
+const __PL_TTL = 1800;
 function __plCacheKey(request) {
     if (request.method !== "GET") return null;
     const url = new URL(request.url);
@@ -103,4 +103,4 @@ const eol = closeToken.includes("\r\n") ? "\r\n" : "\n";
 source = source.slice(0, idx) + `        }));${eol}    },${eol}};` + source.slice(idx + closeToken.length);
 
 writeFileSync(workerPath, source);
-console.log(`patch-worker-cache: edge cache injected (build ${buildId}, ttl 300s)`);
+console.log(`patch-worker-cache: edge cache injected (build ${buildId}, ttl 1800s)`);
