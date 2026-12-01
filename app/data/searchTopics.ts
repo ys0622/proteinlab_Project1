@@ -69,7 +69,7 @@ const searchTopics: SearchTopic[] = [
     description: "한 병 기준 단백질 20g 이상 제품을 중심으로 고단백 음료를 모았습니다.",
     intro: "운동 후 보충이나 고단백 중심 검색을 직접 받는 페이지입니다.",
     bullets: ["고단백 의도 키워드 대응", "운동 후/퍼포먼스 가이드와 연결 가능", "순위 페이지와 잘 맞음"],
-    primaryCta: { href: "/picks/high-protein-20", title: "20g 이상 음료 보기", description: "실제 제품 카드 중심으로 바로 이동합니다." },
+    primaryCta: { href: "/curation/high-protein-20", title: "20g 이상 음료 보기", description: "실제 제품 카드 중심으로 바로 이동합니다." },
     relatedLinks: [
       { href: "/topics/post-workout-protein-shake", title: "운동 후 단백질 쉐이크", description: "운동 직후 보충 목적이면 쉐이크도 함께 비교합니다." },
       { href: "/ranking", title: "퍼포먼스 순위", description: "고단백 제품의 상대 위치를 확인합니다." },
@@ -82,7 +82,7 @@ const searchTopics: SearchTopic[] = [
     description: "가볍게 마실 수 있는 워터형 단백질 음료를 비교하는 랜딩 페이지입니다.",
     intro: "깔끔한 음용감과 낮은 부담을 찾는 검색 의도를 직접 받습니다.",
     bullets: ["워터형 검색 전용 랜딩", "저당/가벼운 음료 탐색과 결합 가능", "운동 후 수분 보충 흐름과도 맞음"],
-    primaryCta: { href: "/picks/protein-water", title: "워터형 음료 보기", description: "워터형 제품만 모아서 비교합니다." },
+    primaryCta: { href: "/curation/protein-water", title: "워터형 음료 보기", description: "워터형 제품만 모아서 비교합니다." },
     relatedLinks: [
       { href: "/topics/low-sugar-protein-drink", title: "저당 음료", description: "당류 기준으로도 함께 비교합니다." },
       { href: "/guides/product-selection-comparison/protein-drink-guide", title: "단백질 음료 가이드", description: "워터형이 어떤 목적에 맞는지 봅니다." },
@@ -95,7 +95,7 @@ const searchTopics: SearchTopic[] = [
     description: "우유 기반 제품이 부담스러운 사람을 위한 락토프리 단백질 음료 비교 페이지입니다.",
     intro: "민감한 사용자가 검색하는 니즈가 분명해 전환 의도가 높은 랜딩입니다.",
     bullets: ["민감도 기반 검색어 대응", "음용 부담 관련 질문과 연결 가능", "제품 상세 체류 유도에 좋음"],
-    primaryCta: { href: "/picks/lactose-free", title: "락토프리 음료 보기", description: "락토프리 제품만 빠르게 확인합니다." },
+    primaryCta: { href: "/curation/lactose-free", title: "락토프리 음료 보기", description: "락토프리 제품만 빠르게 확인합니다." },
     relatedLinks: [
       { href: "/topics/protein-drink-recommend", title: "단백질 음료 전체 허브", description: "전체 제품군도 함께 살펴볼 수 있습니다." },
       { href: "/recommend", title: "맞춤 추천", description: "조건을 선택해 더 좁은 후보를 받습니다." },
@@ -108,7 +108,7 @@ const searchTopics: SearchTopic[] = [
     description: "식물성 단백질 원료 기반의 비건 단백질 음료를 비교합니다.",
     intro: "원료 기반 검색 의도가 분명해 식물성 단백질 탐색 허브로 활용할 수 있습니다.",
     bullets: ["식물성 단백질 검색 대응", "원료별 비교 콘텐츠로 확장 가능", "브랜드 허브와도 연결이 좋음"],
-    primaryCta: { href: "/picks/vegan", title: "비건 음료 보기", description: "식물성 원료 기반 제품을 모아 봅니다." },
+    primaryCta: { href: "/curation/vegan", title: "비건 음료 보기", description: "식물성 원료 기반 제품을 모아 봅니다." },
     relatedLinks: [
       { href: "/topics/protein-drink-recommend", title: "음료 전체 허브", description: "비건 외 제품과 차이도 같이 볼 수 있습니다." },
       { href: "/guides/product-selection-comparison/protein-drink-guide", title: "음료 선택 가이드", description: "원료 외에도 함께 볼 수치를 정리했습니다." },
@@ -212,7 +212,7 @@ const searchTopics: SearchTopic[] = [
     description: "단백질 함량이 높은 단백질 바를 한눈에 비교하는 검색형 랜딩입니다.",
     intro: "바 카테고리에서 가장 직접적인 검색어라 내부 링크 허브로도 활용도가 높습니다.",
     bullets: ["고단백 바 검색 대응", "식사대용/저당 바와 자연스럽게 연결", "상세 페이지 유입 확장에 유리"],
-    primaryCta: { href: "/picks/bar-high-protein-20", title: "20g 이상 단백질 바 보기", description: "고단백 바만 추린 페이지로 이동합니다." },
+    primaryCta: { href: "/curation/bar-high-protein-20", title: "20g 이상 단백질 바 보기", description: "고단백 바만 추린 페이지로 이동합니다." },
     relatedLinks: [
       { href: "/guides/product-selection-comparison/protein-bar-top10", title: "단백질바 추천 TOP 10", description: "총량과 밀도를 함께 보는 기준을 설명합니다." },
       { href: "/compare/barebells-vs-quest-proteinbar", title: "베어벨즈 vs 퀘스트", description: "두 브랜드의 쿠키 앤 크림 제품을 성분표로 비교합니다." },
@@ -226,7 +226,7 @@ const searchTopics: SearchTopic[] = [
     description: "당류가 낮은 단백질 바를 중심으로 다이어트 친화적인 제품을 비교합니다.",
     intro: "단백질 바는 간식형 검색이 많아서 저당 랜딩이 특히 중요합니다.",
     bullets: ["다이어트 바 검색 대응", "고단백 바와 교차 탐색 가능", "가이드와 추천 흐름 연결이 좋음"],
-    primaryCta: { href: "/picks/bar-low-sugar", title: "저당 단백질 바 보기", description: "저당 기준 제품만 모아 둔 페이지입니다." },
+    primaryCta: { href: "/curation/bar-low-sugar", title: "저당 단백질 바 보기", description: "저당 기준 제품만 모아 둔 페이지입니다." },
     relatedLinks: [
       { href: "/topics/high-protein-bar", title: "고단백 단백질 바", description: "함량 중심 제품군도 함께 볼 수 있습니다." },
       { href: "/brands/barebells", title: "베어벨즈 전 제품", description: "일반·소프트 라인의 당류와 칼로리 범위를 확인합니다." },
@@ -240,7 +240,7 @@ const searchTopics: SearchTopic[] = [
     description: "200kcal 미만 제품 중심으로 저칼로리 단백질 바를 비교합니다.",
     intro: "칼로리 기준 검색은 구매 전환 의도가 분명해서 별도 랜딩 가치가 큽니다.",
     bullets: ["저칼로리 검색 대응", "다이어트 바 니즈와 연결", "저당/고단백 페이지로 확장 가능"],
-    primaryCta: { href: "/picks/bar-low-calorie", title: "저칼로리 바 보기", description: "가벼운 바 위주로 정리된 페이지입니다." },
+    primaryCta: { href: "/curation/bar-low-calorie", title: "저칼로리 바 보기", description: "가벼운 바 위주로 정리된 페이지입니다." },
     relatedLinks: [
       { href: "/topics/low-sugar-protein-bar", title: "저당 단백질 바", description: "당류 기준과 함께 비교할 수 있습니다." },
       { href: "/bars", title: "단백질 바 전체 보기", description: "전체 후보군에서 추가 탐색이 가능합니다." },

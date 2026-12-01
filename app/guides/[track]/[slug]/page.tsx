@@ -447,7 +447,7 @@ export default async function GuideSlugPage({
               />
               <p className="mt-3 text-xs text-[var(--foreground-muted)]">출처: 한국영양학회 2020 한국인 영양소 섭취기준(일반 성인), ISSN Position Stand 2017(운동인)</p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <CtaButton href="/picks/high-protein-20">고단백 20g+ 제품 바로 보기 →</CtaButton>
+                <CtaButton href="/curation/high-protein-20">고단백 20g+ 제품 바로 보기 →</CtaButton>
                 <CtaButton href="/recommend">내 목적에 맞는 제품 찾기 →</CtaButton>
               </div>
             </section>

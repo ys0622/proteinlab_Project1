@@ -79,7 +79,7 @@ const faqItems = [
 
 const relatedLinks = [
   {
-    href: "/picks/light-protein-under-20",
+    href: "/curation/light-protein-under-20",
     title: "20g 미만 저함량 음료 전체 보기",
     body: "단백질 20g 미만 저함량 제품을 한 번에 비교합니다.",
   },

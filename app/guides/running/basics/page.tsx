@@ -225,7 +225,7 @@ export default function RunningBasicsPage() {
                 레이스 주간 영양 전략 보기
               </Link>
               <Link
-                href="/picks/high-protein-20"
+                href="/curation/high-protein-20"
                 className="inline-flex items-center justify-center rounded-lg border border-[#e8e6e3] px-5 py-3 text-sm font-semibold text-[#374151] transition-colors hover:bg-[var(--accent-light)] hover:text-[var(--accent)]"
               >
                 러너 추천 제품 보기

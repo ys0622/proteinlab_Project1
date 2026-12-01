@@ -93,7 +93,7 @@ export const guideTracks: GuideTrack[] = [
         searchIntent: "다이어트 단백질 음료 기준",
         futureFocus: ["저당 단백질 음료", "저칼로리 기준", "단백질 밀도 비교"],
         internalLinkTargets: [
-          { label: "다이어트용 Picks", href: "/picks/diet-a" },
+          { label: "다이어트용 Picks", href: "/curation/diet-a" },
           { label: "단백질 음료 선택 가이드", href: "/guides/product-selection-comparison/protein-drink-guide" },
         ],
       },
@@ -104,7 +104,7 @@ export const guideTracks: GuideTrack[] = [
         searchIntent: "저당 단백질 음료 추천",
         futureFocus: ["당류 컷", "저당 RTD", "워터형 음료 비교"],
         internalLinkTargets: [
-          { label: "zero sugar picks", href: "/picks/zero-sugar" },
+          { label: "zero sugar picks", href: "/curation/zero-sugar" },
           { label: "단백질 음료 선택 가이드", href: "/guides/product-selection-comparison/protein-drink-guide" },
         ],
       },
@@ -292,7 +292,7 @@ export const guideTracks: GuideTrack[] = [
         futureFocus: ["목적별 추천", "큐레이션 구조", "제품 허브 연결"],
         internalLinkTargets: [
           { label: "추천", href: "/recommend" },
-          { label: "Picks", href: "/picks/zero-sugar" },
+          { label: "Picks", href: "/curation/zero-sugar" },
         ],
       },
       {

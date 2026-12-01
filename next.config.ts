@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import compareRetired from "./app/data/compareRetired.json";
+import picksRetired from "./app/data/picksRetired.json";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -90,6 +91,12 @@ const nextConfig: NextConfig = {
       // 2026-11-15 Scott 승인(thin-pages-1114, docs/strategy-2026-11-14.md 8장): 네이버 90일 클릭 0 맛별·라인업 비교 42개 → 브랜드 페이지. 판정 12/12.
       ...Object.entries(compareRetired as Record<string, string>).map(([slug, destination]) => ({
         source: `/compare/${slug}`,
+        destination,
+        statusCode: 301 as const,
+      })),
+      // 2026-12-01 Scott approved (picks-dup-1201, docs/consolidation-candidates-2026-12-01.md): /picks/* duplicated /curation/* with the same product lists.
+      ...Object.entries(picksRetired as Record<string, string>).map(([slug, destination]) => ({
+        source: `/picks/${slug}`,
         destination,
         statusCode: 301 as const,
       })),

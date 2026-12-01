@@ -5,6 +5,7 @@ import { compareCanonicalOverrides, compareNoindexSlugs } from "./data/compareCa
 import { getAllCurations } from "./lib/curationSystem";
 import { getBrandSummary } from "./lib/brandHubs";
 import { getAllPickSlugs } from "./data/picksConfig";
+import picksRetired from "./data/picksRetired.json";
 import { getAllCompareGuideConfigs } from "./guides/product-selection-comparison/compareGuideContent";
 import {
   dietProteinShakeConfig,
@@ -418,7 +419,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const compareRoutes = getAllCompareLandings()
     .filter((landing) => !(landing.slug in compareCanonicalOverrides) && !compareNoindexSlugs.has(landing.slug))
     .map((landing) => `/compare/${landing.slug}`);
-  const pickRoutes = getAllPickSlugs().map((slug) => `/picks/${slug}`);
+  const pickRoutes = getAllPickSlugs()
+    .filter((slug) => !(slug in picksRetired))
+    .map((slug) => `/picks/${slug}`);
 
   const allRoutes = Array.from(
     new Set([

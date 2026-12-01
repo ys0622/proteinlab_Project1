@@ -272,7 +272,7 @@ export default function HighProtein50gComparisonPage() {
                 <h3 className="text-sm font-semibold text-[#314f68]">50g을 한 번에 먹어도 될까</h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">제품 비교 전에 섭취량 자체가 내 상황에 맞는지 먼저 확인합니다.</p>
               </TrackedLink>
-              <TrackedLink href="/picks/high-protein" trackingLabel="고단백 Picks 보기" trackingSection="high_protein_50g_related" trackingPageType="guide" contentId={contentId} linkPosition="bottom_cta" ctaType="ranking" className="rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] p-4 transition-colors hover:bg-white">
+              <TrackedLink href="/curation/high-protein" trackingLabel="고단백 Picks 보기" trackingSection="high_protein_50g_related" trackingPageType="guide" contentId={contentId} linkPosition="bottom_cta" ctaType="ranking" className="rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] p-4 transition-colors hover:bg-white">
                 <h3 className="text-sm font-semibold text-[#314f68]">고단백 Picks</h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">30g 이상 제품을 빠르게 모아 보고 싶을 때 이어서 확인합니다.</p>
               </TrackedLink>

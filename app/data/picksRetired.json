@@ -1,0 +1,22 @@
+{
+  "zero-sugar": "/curation/zero-sugar",
+  "light-protein-under-20": "/curation/light-protein-under-20",
+  "high-protein-20": "/curation/high-protein-20",
+  "high-protein": "/curation/high-protein",
+  "protein-water": "/curation/protein-water",
+  "lactose-free": "/curation/lactose-free",
+  "value-a": "/curation/density-a",
+  "diet-a": "/curation/diet-a",
+  "fitness-a": "/curation/fitness-a",
+  "vegan": "/curation/vegan",
+  "bar-high-protein-20": "/curation/bar-high-protein-20",
+  "bar-high-protein-15": "/curation/bar-high-protein-15",
+  "bar-low-sugar": "/curation/bar-low-sugar",
+  "bar-low-calorie": "/curation/bar-low-calorie",
+  "bar-choco": "/curation/bar-choco",
+  "bar-nut": "/curation/bar-nut",
+  "bar-no-nut": "/curation/bar-no-nut",
+  "bar-large": "/curation/bar-large",
+  "bar-small": "/curation/bar-small",
+  "bar-high-density": "/curation/bar-high-density"
+}
