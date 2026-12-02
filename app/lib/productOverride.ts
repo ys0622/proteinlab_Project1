@@ -61,17 +61,20 @@ async function getKvOverride(kv: KVStore, slug: string): Promise<Record<string, 
 // override가 있는 slug 목록(product-index:override)을 인스턴스마다 10분에 한 번만 읽고, 목록에 있는 slug만
 // 제품별 키를 읽는다(2026-12-01, 목록 페이지 한 번에 약 580회 읽던 것). 목록 키가 아직 없으면 제품 상세 페이지
 // (direct)만 제품별 키를 읽고 목록 페이지는 productOverrideLocal.json만 쓴다.
-let overrideIndexCache: { at: number; value: Promise<Set<string> | null> } | undefined;
+// 읽은 값만 둔다. Promise를 요청 사이에 공유하면, 그 Promise를 만든 요청이 CPU 한도로 끊길 때 같은 인스턴스의
+// 다음 요청들이 "promise was created by a request that has since ended"로 500이 난다(2026-12-02 wrangler tail, /bars).
+let overrideIndexCache: { at: number; value: Set<string> | null } | undefined;
 
-function getOverrideIndex(kv: KVStore): Promise<Set<string> | null> {
+async function getOverrideIndex(kv: KVStore): Promise<Set<string> | null> {
   if (overrideIndexCache && Date.now() - overrideIndexCache.at < KV_OVERRIDE_TTL_MS) return overrideIndexCache.value;
-  const previous = overrideIndexCache?.value ?? Promise.resolve(null);
-  const value = kv
-    .get(KV_OVERRIDE_INDEX_KEY, "json")
-    .then((raw) => (Array.isArray(raw) ? new Set(raw.filter((s): s is string => typeof s === "string")) : null))
-    .catch(() => previous);
-  overrideIndexCache = { at: Date.now(), value };
-  return value;
+  try {
+    const raw = await kv.get(KV_OVERRIDE_INDEX_KEY, "json");
+    const value = Array.isArray(raw) ? new Set(raw.filter((s): s is string => typeof s === "string")) : null;
+    overrideIndexCache = { at: Date.now(), value };
+    return value;
+  } catch {
+    return overrideIndexCache?.value ?? null;
+  }
 }
 
 export async function withProductOverride(

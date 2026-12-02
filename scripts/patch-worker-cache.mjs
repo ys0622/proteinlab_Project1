@@ -1,6 +1,11 @@
 /**
- * Post-build patch: put a 30-minute edge cache (Workers Cache API, free plan) in front of the
- * OpenNext handler in .open-next/worker.js.
+ * Post-build patch: put an edge cache (Workers Cache API, free plan) in front of the OpenNext
+ * handler in .open-next/worker.js. TTL 6 hours; the six category lists (they render today's goldbox
+ * deals into the HTML) keep 30 minutes.
+ *
+ * 2026-12-02: 30 min -> 6 h. wrangler tail showed every 503 is "exceededCpu" on a cache MISS (6 of 60
+ * sampled requests, ~20% of renders), and a killed render can break the next requests in the same
+ * isolate. Fewer renders = fewer failures. Undo: set __PL_TTL back to 1800.
  *
  * Why (2026-12-01): without an incremental cache store every request re-renders the page, and the
  * free plan's per-request CPU limit started failing heavy pages with 503 / error 1102 (7 of 30 sampled
@@ -40,7 +45,13 @@ const buildId = `${Date.now().toString(36)}${Math.random().toString(36).slice(2,
 const helpers = `
 // --- ${MARK} ---
 const __PL_BUILD = "${buildId}";
-const __PL_TTL = 1800;
+const __PL_TTL = 21600;
+// Category lists render today's goldbox deals into the HTML, so they keep the short TTL.
+const __PL_SHORT_TTL = 1800;
+const __PL_SHORT_PATHS = new Set(["/drinks", "/bars", "/shake", "/yogurt", "/soymilk", "/powder"]);
+function __plTtl(request) {
+    return __PL_SHORT_PATHS.has(new URL(request.url).pathname) ? __PL_SHORT_TTL : __PL_TTL;
+}
 function __plCacheKey(request) {
     if (request.method !== "GET") return null;
     const url = new URL(request.url);
@@ -84,7 +95,7 @@ async function __plWithEdgeCache(request, ctx, render) {
         const stored = response.clone();
         const headers = new Headers(stored.headers);
         headers.set("x-pl-orig-cc", response.headers.get("cache-control") || "");
-        headers.set("cache-control", "public, max-age=" + __PL_TTL);
+        headers.set("cache-control", "public, max-age=" + __plTtl(request));
         // Cloudflare does not store responses that Vary on anything but Accept-Encoding; RSC requests bypass this cache anyway.
         headers.delete("vary");
         ctx.waitUntil(cache.put(key, new Response(stored.body, { status: 200, headers })).catch(() => {}));
@@ -103,4 +114,4 @@ const eol = closeToken.includes("\r\n") ? "\r\n" : "\n";
 source = source.slice(0, idx) + `        }));${eol}    },${eol}};` + source.slice(idx + closeToken.length);
 
 writeFileSync(workerPath, source);
-console.log(`patch-worker-cache: edge cache injected (build ${buildId}, ttl 1800s)`);
+console.log(`patch-worker-cache: edge cache injected (build ${buildId}, ttl 21600s, category lists 1800s)`);
