@@ -2629,5 +2629,42 @@
     },
     "coupangUrl": "https://www.coupang.com/vp/products/9788750068?itemId=29307849217&vendorItemId=3161234171",
     "productUrl": "#"
+  },
+  {
+    "slug": "dryou-pro-isolate-choco-1008",
+    "brand": "닥터유",
+    "name": "프로 단백질 파우더 아이솔레이트 (초코)",
+    "capacity": "1008g",
+    "variant": "통",
+    "tags": [
+      "아이솔레이트",
+      "국내"
+    ],
+    "flavor": "초코",
+    "productType": "powder",
+    "nutritionBasis": "per_serving",
+    "servingSizeG": 42,
+    "servingsPerContainer": 24,
+    "proteinSource": "분리유청단백(WPI)·카제인나트륨(식물성크림 원료)",
+    "powderType": "isolate",
+    "origin": "domestic",
+    "proteinPerServing": 30,
+    "calories": 158,
+    "sugar": 1,
+    "fat": 1.6,
+    "sodium": 340,
+    "density": "19.0g/100kcal",
+    "nutritionPerBottle": {
+      "caloriesKcal": 158,
+      "proteinG": 30,
+      "carbsG": 6,
+      "sugarsG": 1,
+      "fatG": 1.6,
+      "satFatG": 0.5,
+      "transFatG": 0,
+      "sodiumMg": 340
+    },
+    "productUrl": "#",
+    "sugarLabel": "1g 미만"
   }
 ]
