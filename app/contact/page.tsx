@@ -8,7 +8,8 @@ export const metadata = {
   alternates: { canonical: "https://proteinlab.kr/contact" },
 };
 
-const CONTACT_EMAIL = "ys0622@naver.com";
+// 2026-12-02: 개인 메일 노출을 막고 Cloudflare Email Routing(contact@ → 운영자 메일)으로 받는다.
+const CONTACT_EMAIL = "contact@proteinlab.kr";
 
 const contactTypes = [
   {
