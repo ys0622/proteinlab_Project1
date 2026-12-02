@@ -478,9 +478,8 @@ export default async function BrandPage({ params }: PageProps) {
 
   const brandMain = getBrandMainCategory(brand.brand, brand.items);
   // 파우더 브랜드는 1스쿱 무게가 제품마다 달라 단백질 g만으로는 비교가 안 된다. 1회 제공량과 스쿱 중 단백질 비율을 같이 보인다(12/1 전략 B).
-  // 화면 변경이라 Scott 미리보기 승인 전까지 끈다(12/1 시안, 운영실 카드 powder-brand-cols-1202).
-  const POWDER_COLUMNS_APPROVED = false;
-  const hasPowder = POWDER_COLUMNS_APPROVED && brand.items.some((item) => item.productType === "powder" && typeof item.servingSizeG === "number");
+  // 2026-12-02 Scott 승인(운영실 카드 powder-brand-cols-1202).
+  const hasPowder = brand.items.some((item) => item.productType === "powder" && typeof item.servingSizeG === "number");
   const proteinShare = (item: ProductDetailProps) =>
     item.productType === "powder" && typeof item.servingSizeG === "number" && item.servingSizeG > 0 && typeof item.proteinPerServing === "number"
       ? `${Math.round((item.proteinPerServing / item.servingSizeG) * 100)}%`
