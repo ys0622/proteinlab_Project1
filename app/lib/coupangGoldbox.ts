@@ -120,6 +120,8 @@ export interface GoldboxSnapshot {
   error?: "credentials" | "http" | "payload" | "empty" | "network" | "cache-miss";
   dailyBaselineCount?: number;
   suspiciousDrop?: boolean;
+  /** 실패 원인 상세(예: TimeoutError, HTTP 429). 2026-12-03 health가 'network'만 남겨 원인을 못 봐서 추가. */
+  errorDetail?: string;
 }
 
 export async function getLastGoldboxDiagnostic(): Promise<GoldboxSnapshot | null> {
@@ -148,8 +150,9 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}
     }
     return snapshot;
   };
-  const unavailable = (error: GoldboxSnapshot["error"]): GoldboxSnapshot => ({
+  const unavailable = (error: GoldboxSnapshot["error"], errorDetail?: string): GoldboxSnapshot => ({
     products: [], checkedAt: new Date().toISOString(), status: "unavailable", error,
+    ...(errorDetail ? { errorDetail } : {}),
   });
   const cached = kv ? await kv.get(GOLDBOX_CACHE_KEY).catch(() => null) : null;
   if (cached) {
@@ -185,9 +188,11 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}
         "Content-Type": "application/json;charset=UTF-8",
       },
       cache: "no-store",
-      signal: AbortSignal.timeout(3500),
+      // 3.5초는 Cloudflare 서버에서 쿠팡까지 가끔 모자랐다(2026-12-03 GitHub 점검 실패, 로컬 호출은 0.2초).
+      // 이 호출은 /api/goldbox/health·관리자 화면과 캐시가 빌 때만 일어나고 페이지 렌더는 캐시를 쓴다.
+      signal: AbortSignal.timeout(8000),
     });
-    if (!response.ok) return record(unavailable("http"));
+    if (!response.ok) return record(unavailable("http", `HTTP ${response.status}`));
 
     const payload = (await response.json()) as { rCode?: string; data?: unknown };
     if (payload.rCode !== "0" || !Array.isArray(payload.data)) return record(unavailable("payload"));
@@ -213,8 +218,9 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}
       ]).catch(() => undefined);
     }
     return record(snapshot);
-  } catch {
-    return record(unavailable("network"));
+  } catch (error) {
+    const detail = error instanceof Error ? `${error.name}: ${error.message}`.slice(0, 160) : String(error).slice(0, 160);
+    return record(unavailable("network", detail));
   }
 }
 

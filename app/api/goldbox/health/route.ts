@@ -28,5 +28,6 @@ export async function GET() {
     // API success does not prove that its listing mirrors the Coupang app.
     coverage: missingVerified.length > 0 ? "confirmed_gap" : "unverified",
     error: snapshot.error ?? null,
+    errorDetail: snapshot.errorDetail ?? null,
   }, { headers: { "Cache-Control": "no-store" } });
 }
