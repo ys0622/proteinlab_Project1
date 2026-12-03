@@ -2465,5 +2465,79 @@
     "manufacturer": "남양유업",
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%9B%EC%9E%88%EB%8A%94%EB%91%90%EC%9C%A0%20GT%20%ED%8E%B8%EC%95%88%ED%95%9C%20%EB%91%90%EC%9C%A0%20%EA%B3%A0%EB%8B%A8%EB%B0%B1%20%EC%A0%80%EB%8B%B9%20%EA%B2%80%EC%9D%80%EC%BD%A9%20190mL",
     "coupangUrl": "https://www.coupang.com/vp/products/9796801235?itemId=29334668599&vendorItemId=96248407325"
+  },
+  {
+    "slug": "bodylab-pure-soymilk-999-190",
+    "brand": "바디랩",
+    "name": "순수두유 99.9",
+    "capacity": "190mL",
+    "variant": "플레인",
+    "tags": [
+      "팩"
+    ],
+    "proteinPerServing": 6,
+    "calories": 65,
+    "sugar": 1,
+    "density": "3.2g/100ml",
+    "productUrl": "#",
+    "productType": "soymilk",
+    "gradeTags": [],
+    "flavor": "플레인",
+    "proteinSource": "대두",
+    "fat": 2.4,
+    "sodium": 100,
+    "calorieDensity": "34.2kcal/100ml",
+    "soymilkType": "두유",
+    "nutritionPerBottle": {
+      "caloriesKcal": 65,
+      "proteinG": 6,
+      "carbsG": 5,
+      "sugarsG": 1,
+      "fatG": 2.4,
+      "satFatG": 0.3,
+      "transFatG": 0,
+      "cholesterolMg": 0,
+      "sodiumMg": 100
+    },
+    "manufacturer": "한미사이언스(주)",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%B0%94%EB%94%94%EB%9E%A9%20%EC%88%9C%EC%88%98%EB%91%90%EC%9C%A0%2099.9%20190mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/7470310528?itemId=19491407304&vendorItemId=76477248084"
+  },
+  {
+    "slug": "bodylab-seoritae-kongmul-calcium-190",
+    "brand": "바디랩",
+    "name": "서리태 콩물두유 고칼슘",
+    "capacity": "190mL",
+    "variant": "서리태",
+    "tags": [
+      "팩"
+    ],
+    "proteinPerServing": 5,
+    "calories": 70,
+    "sugar": 0.7,
+    "density": "2.6g/100ml",
+    "productUrl": "#",
+    "productType": "soymilk",
+    "gradeTags": [],
+    "flavor": "서리태",
+    "proteinSource": "대두",
+    "fat": 3.5,
+    "sodium": 70,
+    "calorieDensity": "36.8kcal/100ml",
+    "soymilkType": "두유",
+    "nutritionPerBottle": {
+      "caloriesKcal": 70,
+      "proteinG": 5,
+      "carbsG": 4,
+      "sugarsG": 0.7,
+      "fatG": 3.5,
+      "satFatG": 0.4,
+      "transFatG": 0,
+      "cholesterolMg": 0,
+      "sodiumMg": 70
+    },
+    "manufacturer": "한미사이언스(주)",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%B0%94%EB%94%94%EB%9E%A9%20%EC%84%9C%EB%A6%AC%ED%83%9C%20%EC%BD%A9%EB%AC%BC%EB%91%90%EC%9C%A0%20%EA%B3%A0%EC%B9%BC%EC%8A%98%20190mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/9472776447?itemId=28196597998&vendorItemId=95150981193"
   }
 ]
