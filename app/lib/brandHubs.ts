@@ -130,6 +130,10 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   스타트프로틴: "startprotein",
   // 2026-12-03 닭가슴살 카테고리
   맛있닭: "masitdak",
+  굽네: "goobne",
+  동원: "dongwon",
+  푸라닭: "puradak",
+  더건강한: "thehealthy",
 };
 
 export function brandToSlug(brand: string) {

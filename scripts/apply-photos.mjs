@@ -34,6 +34,7 @@ const CATEGORIES = {
   yogurt: { data: "yogurtProductsData.json", imageMap: "slugToYogurtImage.json", imageDir: "public/protein-yogurt-image", box: { width: 732, height: 600 } },
   soymilk: { data: "soymilkProductsData.json", imageMap: "slugToSoymilkImage.json", imageDir: "public/soymilk-image", box: { width: 600, height: 732 } },
   powder: { data: "powderProductsData.json", imageMap: "slugToPowderImage.json", imageDir: "public/powder-image", box: { width: 600, height: 732 } },
+  chicken: { data: "chickenProductsData.json", imageMap: "slugToChickenImage.json", imageDir: "public/chicken-image", box: { width: 600, height: 732 } },
 };
 
 const dataDir = join(root, "app/data");
