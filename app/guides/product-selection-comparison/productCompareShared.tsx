@@ -76,6 +76,8 @@ export interface ComparePageConfig {
   promoteAffiliateCtas?: boolean;
   /** 비교표 아래에 붙이는 사진 카드 목록(파우더 가이드, 2026-11-03). 없으면 아무것도 그리지 않는다. */
   productCards?: GuideProductCardGroup[];
+  /** 첫 사진 카드 묶음을 비교표 앞(핵심 요약 바로 아래)에 둔다. 표가 길어 구매 진입이 늦은 가이드용(2026-12-03 시안). */
+  firstProductCardsBeforeTable?: boolean;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -302,6 +304,7 @@ export function ComparisonGuidePage({ config }: { config: ComparePageConfig }) {
   const columnSlugs = matchColumnSlugs(config.comparisonColumns ?? [], config.purchaseLinks);
   const compactPriorityMobile = config.slug === "selex-vs-takefit-vs-himune";
   const heroProducts = resolveGuideHeroProducts(config.purchaseLinks);
+  const earlyCards = config.firstProductCardsBeforeTable ? config.productCards?.[0] : undefined;
   // 첫 문장에 이미 수치가 있으면(예: '…단백질 20g…') 계산 답을 덧붙이지 않는다.
   const guideAnswer = introHasNumber(config.intro)
     ? ""
@@ -357,6 +360,7 @@ export function ComparisonGuidePage({ config }: { config: ComparePageConfig }) {
               <div className="mt-4"><PurchaseLinks links={config.purchaseLinks} linkPosition="hero" compactMobile={config.slug === "selex-vs-takefit-vs-himune"} /></div>
             </section>
           ) : null}
+          {earlyCards ? <GuideProductPhotoCards group={earlyCards} contentId={`guide:${config.slug}`} /> : null}
           <section className="rounded-[28px] border border-[#d9e4f0] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(32,46,68,0.05)]">
             <div className="flex items-center justify-between gap-4">
               <h2 className="text-xl font-bold text-[var(--foreground)]">{config.comparisonTitle}</h2>
@@ -419,7 +423,7 @@ export function ComparisonGuidePage({ config }: { config: ComparePageConfig }) {
             ) : null}
             <GuideBrowseMore slugs={config.purchaseLinks.map((link) => link.slug)} contentId={`guide:${config.slug}`} />
           </section>
-          {config.productCards?.map((group) => (
+          {config.productCards?.filter((group) => group !== earlyCards).map((group) => (
             <GuideProductPhotoCards key={group.title} group={group} contentId={`guide:${config.slug}`} />
           ))}
           {config.sections.map((section) => (

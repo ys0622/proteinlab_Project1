@@ -460,6 +460,8 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
     label: `${label(p)}${p.origin === "overseas" ? " (해외 직구)" : ""}`,
     values: [`${fmt(serving(p))}g`, `${fmt(p.proteinPerServing)}g`, pctText(p), kcalText(p), `${p.capacity ?? "-"} · ${servingsText(p)}`],
   })),
+  // 2026-12-03 시안(#28): 11/21~27 11세션·쿠팡 클릭 0. 6종 사진 카드가 70여 줄 표 뒤에 있어 표 앞으로 올린다.
+  firstProductCardsBeforeTable: true,
   productCards: [
     {
       title: "1회 단백질 많은 순 6종",
