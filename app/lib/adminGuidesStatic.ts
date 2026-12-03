@@ -1,3 +1,5 @@
+import categoryCounts from "@/app/data/productCategoryCounts.json";
+
 export interface AdminGuideArticle {
   slug: string;
   emoji: string;
@@ -101,7 +103,7 @@ const sections: AdminGuideSection[] = [
     accentBg: "#eaf0f6",
     previewHref: "/guides/product-selection-comparison",
     articles: [
-      article("protein-drink-top10", "단백질 음료 추천 TOP 10", "ProteinLab DB 음료 135종 기준으로 프로틴 음료와 저당 RTD 상위 후보를 정리합니다.", "/guides/product-selection-comparison/protein-drink-top10", { emoji: "🥤", tags: ["단백질 음료", "프로틴 음료", "랭킹"] }),
+      article("protein-drink-top10", "단백질 음료 추천 TOP 10", `ProteinLab DB 음료 ${categoryCounts.drink}종 기준으로 프로틴 음료와 저당 RTD 상위 후보를 정리합니다.`, "/guides/product-selection-comparison/protein-drink-top10", { emoji: "🥤", tags: ["단백질 음료", "프로틴 음료", "랭킹"] }),
       article("protein-drink-guide", "단백질 음료 선택 가이드", "단백질 음료를 볼 때 먼저 체크해야 할 숫자를 정리합니다.", "/guides/product-selection-comparison/protein-drink-guide", { emoji: "🥤", tags: ["음료", "선택"] }),
       article("protein-shake-guide", "단백질 쉐이크 추천 가이드", "간편 섭취형 단백질 쉐이크를 고를 때 먼저 볼 기준을 정리합니다.", "/guides/product-selection-comparison/protein-shake-guide", { emoji: "🥤", tags: ["쉐이크", "선택"] }),
         article("flymill-vs-danbaekhani", "플라이밀 vs 단백하니", "고단백과 저당, 칼로리 균형 기준으로 두 인기 쉐이크 브랜드를 직접 비교합니다.", "/guides/product-selection-comparison/flymill-vs-danbaekhani", { emoji: "⚖️", tags: ["쉐이크", "비교", "브랜드"] }),
@@ -114,7 +116,7 @@ const sections: AdminGuideSection[] = [
       article("protein-category-guide", "단백질 카테고리 선택 가이드", "RTD, 쉐이크, 바, 요거트 중 지금 내 상황에 맞는 시작 카테고리를 먼저 고르는 입문 허브입니다.", "/guides/product-selection-comparison/protein-category-guide", { emoji: "🧭", tags: ["카테고리", "입문", "허브"] }),
       article("low-calorie-protein-products-guide", "저칼로리 단백질 제품 추천", "저칼로리 기준으로 음료, 쉐이크, 요거트, 바 중 어떤 카테고리부터 보면 좋을지 정리합니다.", "/guides/product-selection-comparison/low-calorie-protein-products-guide", { emoji: "📉", tags: ["저칼로리", "카테고리", "다이어트"] }),
       article("low-sugar-protein-products-guide", "저당 단백질 제품 추천", "저당 기준으로 음료, 쉐이크, 요거트, 바 중 어떤 카테고리부터 보면 좋을지 정리합니다.", "/guides/product-selection-comparison/low-sugar-protein-products-guide", { emoji: "🍃", tags: ["저당", "카테고리", "다이어트"] }),
-      article("protein-shake-top7", "단백질 쉐이크 추천 TOP 7", "ProteinLab DB 쉐이크 112개 기준으로 프로틴 쉐이크와 식사대용 후보를 정리합니다.", "/guides/product-selection-comparison/protein-shake-top7", { emoji: "🥇", tags: ["쉐이크", "프로틴 쉐이크", "다이어트"] }),
+      article("protein-shake-top7", "단백질 쉐이크 추천 TOP 7", `ProteinLab DB 쉐이크 ${categoryCounts.shake}개 기준으로 프로틴 쉐이크와 식사대용 후보를 정리합니다.`, "/guides/product-selection-comparison/protein-shake-top7", { emoji: "🥇", tags: ["쉐이크", "프로틴 쉐이크", "다이어트"] }),
       article("labnosh-lineup", "랩노쉬 제품 종류 전체 정리", "슬림쉐이크 라인업과 52g 초고함량 출시 준비 이슈까지 함께 정리합니다.", "/guides/product-selection-comparison/labnosh-lineup", { emoji: "🎒", tags: ["랩노쉬", "52g", "쉐이크"] }),
       article("diet-protein-shake", "다이어트 단백질 쉐이크 추천", "저칼로리·저당·단백질 20g 이상 기준으로 다이어트용 쉐이크를 고릅니다.", "/guides/product-selection-comparison/diet-protein-shake", { emoji: "🍽️", tags: ["다이어트", "쉐이크", "식사대용"] }),
       article("protein-shake-calorie-ranking", "단백질 쉐이크 칼로리 순위", "파우치형 쉐이크를 칼로리 낮은 순으로 정리한 데이터 랭킹입니다.", "/guides/product-selection-comparison/protein-shake-calorie-ranking", { emoji: "📉", tags: ["칼로리", "쉐이크", "랭킹"] }),
@@ -122,11 +124,11 @@ const sections: AdminGuideSection[] = [
       article("takefit-breadmeal-protein-shake", "테이크핏 브레드밀 4종 비교", "브레드밀 네 가지 맛을 단백질·당류·칼로리 기준으로 비교합니다.", "/guides/product-selection-comparison/takefit-breadmeal-protein-shake", { emoji: "🍞", tags: ["테이크핏", "쉐이크", "브랜드"] }),
       article("protein-shake-flavor-guide", "단백질 쉐이크 맛 추천", "초코·곡물·과일·디저트 계열로 맛 취향과 성분을 함께 비교합니다.", "/guides/product-selection-comparison/protein-shake-flavor-guide", { emoji: "🍫", tags: ["맛", "쉐이크", "추천"] }),
       article("protein-shake-nutrition-label-guide", "단백질 쉐이크 성분표 보는 법", "단백질·당류·칼로리·식이섬유를 어떤 순서로 확인할지 설명합니다.", "/guides/product-selection-comparison/protein-shake-nutrition-label-guide", { emoji: "📋", tags: ["성분", "쉐이크", "기초"] }),
-      article("protein-bar-top10", "단백질바 추천 TOP 10 (2026)", "ProteinLab DB 바 100개를 저당·고단백·다이어트 기준으로 비교합니다.", "/guides/product-selection-comparison/protein-bar-top10", { emoji: "🍫", tags: ["단백질 바", "프로틴바", "랭킹"] }),
+      article("protein-bar-top10", "단백질바 추천 TOP 10 (2026)", `ProteinLab DB 바 ${categoryCounts.bar}개를 저당·고단백·다이어트 기준으로 비교합니다.`, "/guides/product-selection-comparison/protein-bar-top10", { emoji: "🍫", tags: ["단백질 바", "프로틴바", "랭킹"] }),
       article("convenience-protein-bar", "편의점 단백질 바 추천", "CU, GS25, 세븐일레븐 등 오프라인에서 바로 살 수 있는 단백질 바만 따로 정리합니다.", "/guides/product-selection-comparison/convenience-protein-bar", { emoji: "🏪", tags: ["편의점", "단백질 바", "구매"] }),
       article("diet-protein-bar", "다이어트 단백질바 추천", "200kcal·당류 5g 이하·단백질 15g 이상 조건을 통과한 제품을 비교합니다.", "/guides/product-selection-comparison/diet-protein-bar", { emoji: "🥗", tags: ["다이어트", "단백질 바", "저당"] }),
-      article("protein-yogurt-top5", "단백질 요거트 추천 TOP 5", "ProteinLab DB 요거트 57개 기준으로 프로틴 요거트와 단백질 요거트 후보를 정리합니다.", "/guides/product-selection-comparison/protein-yogurt-top5", { emoji: "🥣", tags: ["요거트", "프로틴 요거트", "랭킹"] }),
-      article("protein-powder-top10", "단백질 파우더 추천 TOP 10 (2026)", "ProteinLab DB 파우더 38종 중 게이너·식사대용을 빼고 단백질 함량(%)·당류로 고른 10종입니다.", "/guides/product-selection-comparison/protein-powder-top10", { emoji: "🥛", tags: ["단백질 파우더", "보충제", "랭킹"] }),
+      article("protein-yogurt-top5", "단백질 요거트 추천 TOP 5", `ProteinLab DB 요거트 ${categoryCounts.yogurt}개 기준으로 프로틴 요거트와 단백질 요거트 후보를 정리합니다.`, "/guides/product-selection-comparison/protein-yogurt-top5", { emoji: "🥣", tags: ["요거트", "프로틴 요거트", "랭킹"] }),
+      article("protein-powder-top10", "단백질 파우더 추천 TOP 10 (2026)", `ProteinLab DB 파우더 ${categoryCounts.powder}종 중 게이너·식사대용을 빼고 단백질 함량(%)·당류로 고른 10종입니다.`, "/guides/product-selection-comparison/protein-powder-top10", { emoji: "🥛", tags: ["단백질 파우더", "보충제", "랭킹"] }),
       article("wpi-wpc-isp-powder-guide", "WPI·WPC·분리대두 파우더 차이", "원료 유형별 평균 단백질 함량과 당류를 데이터로 비교합니다.", "/guides/product-selection-comparison/wpi-wpc-isp-powder-guide", { emoji: "🧪", tags: ["단백질 파우더", "원료"] }),
       article("protein-powder-by-purpose", "목적별 단백질 파우더", "운동용·시니어·식사대용·게이너의 1회 제공량·열량·당류를 비교합니다.", "/guides/product-selection-comparison/protein-powder-by-purpose", { emoji: "🎯", tags: ["단백질 파우더", "게이너", "시니어"] }),
       article("protein-powder-scoop-guide", "단백질 보충제 1스쿱 단백질 비교", "게이너를 뺀 파우더의 1회 제공량·1회 단백질·열량·한 통 회분을 비교합니다.", "/guides/product-selection-comparison/protein-powder-scoop-guide", { emoji: "🥄", tags: ["단백질 파우더", "1회 제공량"] }),

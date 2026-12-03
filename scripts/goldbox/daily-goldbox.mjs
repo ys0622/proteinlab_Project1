@@ -312,9 +312,20 @@ if (write) {
   else if (!offers.length) kvResult = "일치 제품 없음 — KV 미변경";
   else {
     try {
-      const keep = readKvOffers().filter((o) => o && Date.parse(o.expiresAt) > now.getTime() && !offers.some((n) => n.slug === o.slug));
+      // 무료 플랜 KV 읽기 한도(하루 10만, 09:00 KST에 초기화)가 차면 읽기만 429가 나고 쓰기는 된다(2026-12-03).
+      // 지난 특가는 07:00에 끝나므로, 읽기가 한도로 막히면 기존 목록 없이 오늘 특가만 쓴다.
+      let existing;
+      let readNote = "";
+      try {
+        existing = readKvOffers();
+      } catch (e) {
+        if (!/429|Too Many Requests/i.test(e.message)) throw e;
+        existing = [];
+        readNote = ", 기존 목록 읽기 한도 초과로 오늘 것만";
+      }
+      const keep = existing.filter((o) => o && Date.parse(o.expiresAt) > now.getTime() && !offers.some((n) => n.slug === o.slug));
       writeKvOffers([...keep, ...offers]);
-      kvResult = `기록 ${offers.length}건(기존 유지 ${keep.length}건)`;
+      kvResult = `기록 ${offers.length}건(기존 유지 ${keep.length}건${readNote})`;
     } catch (e) {
       kvResult = "실패 — " + e.message;
       process.exitCode = 1;
