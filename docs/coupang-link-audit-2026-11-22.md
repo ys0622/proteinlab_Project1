@@ -291,3 +291,10 @@
 | flymill-proteinshake-pistachio-45 | 플라이밀 단백질 쉐이크 피스타치오 45g | https://link.coupang.com/a/iUg5LcUfo4 | https://link.coupang.com/a/fg0OwfAlq0 |
 | fromit-proteinshake-blueberry-greek-yogurt-45 | 프롬잇 단백질 쉐이크 블루베리그릭요거트 45g | https://link.coupang.com/a/iUg57vgKRg | https://link.coupang.com/a/fg0SpJPi1c |
 | yoplait-protein-blueberry-100 | 요플레 프로틴 블루베리 떠먹는 요구르트 100g | https://link.coupang.com/a/iUg6tLmtgW | https://www.coupang.com/vp/products/1583671851?itemId=2707120147&vendorItemId=70697395078 |
+
+## 2026-12-03 재검색 (구매 버튼 없는 15개)
+파트너스 검색 API 10회(순차, 4.5초 간격). 새로 붙일 판매분 없음.
+- 랩노쉬 프로틴 드링크 쿠키앤크림·라떼(예전 라인): 검색에 나온 '퍼펙트 쿠키앤크림'(9468118165)·'맥스 라떼'(9717673931)는 이미 별도 제품(labnosh-protein-perfect-cookie-cream-350, labnosh-protein-max-latte-400)으로 링크돼 있다. 같은 제품이 아니라 붙이지 않음.
+- 켈로그 프로틴바K 카라멜넛, 마이프로틴 6레이어, 오늘단백 3종, 마이밀 퓨로틴 고구마, 셀렉스 웨이프로핏 아메리카노, 서울우유 프로틴 에너지 커피, 랩노쉬 슬림쉐이크 딸기바나나, 요플레 프로틴 플레인: 검색에 없음.
+- 세븐일레븐 이정후 2종(단종 확인 중)·닥터유 PRO 아이솔레이트(12/3 별도 확인)는 검색하지 않음.
+- 이 제품들의 페이지는 같은 브랜드 우선 대체 후보 3개(구매 버튼)를 이미 보여준다(app/product/[slug]/page.tsx discontinuedAlternatives).
