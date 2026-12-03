@@ -121,7 +121,9 @@ ${lines.join("\n")}
 - 파우더 통 제품이다(등록 용량 ${it.capacity}은 통 전체 중량). nutrition_per_unit은 표에 적힌 1회 제공량(1스쿱) 기준으로 읽고, basis에 1회 제공량 g을 적는다(예: "1회 제공량 30g"). 1회 제공량 기준 표가 없고 100g 기준만 있으면 100g 값 그대로 넣고 basis를 "100g"으로 적는다.
 - JSON에 "powder":{"serving_g":null,"servings_per_container":null,"protein_source":"원재료명에서 단백질 원료(예: 분리유청단백질(WPI), 농축유청단백(WPC), 분리대두단백(ISP), 완두단백 등)를 많이 들어간 순서대로"} 를 추가한다.` : ""}`;
   const agy = findAgy();
-  const out = execFileSync(agy, ["--model", "gemini-3.8-flash-high", "--mode", "plan", "--print-timeout", "800s", "-p", prompt], { encoding: "utf-8", cwd: root, maxBuffer: 16 * 1024 * 1024, timeout: 900_000 });
+  // gemini-3.8-flash-high was retired by 2026-12-03 (`agy models` lists the current ids). Override with INTAKE_AGY_MODEL.
+  const model = process.env.INTAKE_AGY_MODEL || "gemini-4-neon-medium";
+  const out = execFileSync(agy, ["--model", model, "--mode", "plan", "--print-timeout", "800s", "-p", prompt], { encoding: "utf-8", cwd: root, maxBuffer: 16 * 1024 * 1024, timeout: 900_000 });
   const json = out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1);
   save(outPath, JSON.parse(json));
 }
