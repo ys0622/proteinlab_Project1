@@ -24,17 +24,19 @@ const CATEGORY_LABEL: Record<string, string> = {
   shake: "쉐이크",
   soymilk: "두유",
   powder: "파우더",
+  chicken: "닭가슴살",
 };
 
-const CATEGORY_ORDER = ["drinks", "bars", "yogurt", "shake", "soymilk", "powder"];
+const CATEGORY_ORDER = ["drinks", "bars", "yogurt", "shake", "soymilk", "powder", "chicken"];
 
-const PRODUCT_CARD_TYPE: Record<string, "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder"> = {
+const PRODUCT_CARD_TYPE: Record<string, "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken"> = {
   drinks: "drink",
   bars: "bar",
   yogurt: "yogurt",
   shake: "shake",
   soymilk: "soymilk",
   powder: "powder",
+  chicken: "chicken",
 };
 
 const START_LINKS = [

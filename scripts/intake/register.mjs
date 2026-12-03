@@ -75,6 +75,15 @@ const CATEGORY_CONFIG = {
     imageBox: { width: 600, height: 732 },
     feedRoute: "/powder",
   },
+  chicken: {
+    data: "chickenProductsData.json",
+    imageMap: "slugToChickenImage.json",
+    specMap: "slugToChickenSpec.json",
+    imageDir: "public/chicken-image",
+    specDir: "public/chicken-spec",
+    imageBox: { width: 600, height: 732 },
+    feedRoute: "/chicken",
+  },
 };
 
 const dataDir = resolve(root, "app/data");
@@ -135,8 +144,14 @@ function validateCategoryFields(item, where, errors) {
     requireFields(item, ["variant", "tags", "flavor", "servingSizeG", "servingsPerContainer", "proteinSource", "powderType", "origin"], where, errors);
     if (!['whey', 'isolate', 'plant', 'blend', 'senior', 'gainer', 'meal'].includes(item.powderType)) errors.push(`${where}: powderType 값이 올바르지 않음`);
     if (!['domestic', 'overseas'].includes(item.origin)) errors.push(`${where}: origin 값이 올바르지 않음`);
+  } else if (item.category === "chicken") {
+    requireFields(item, ["chickenType", "storage", "flavor", "variant", "tags"], where, errors);
+    if (!["whole", "steak", "sausage", "cube", "ball", "crispy", "smoked", "steamed", "slice"].includes(item.chickenType)) errors.push(`${where}: chickenType 값이 올바르지 않음`);
+    if (!["frozen", "chilled", "ambient"].includes(item.storage)) errors.push(`${where}: storage 값이 올바르지 않음`);
+    if (present(item.chickenContentPct) && (typeof item.chickenContentPct !== "number" || item.chickenContentPct < 0 || item.chickenContentPct > 100)) errors.push(`${where}: chickenContentPct는 0~100 숫자여야 함`);
+    if (present(item.setOnly) && typeof item.setOnly !== "boolean") errors.push(`${where}: setOnly는 boolean이어야 함`);
   }
-  if (["drink", "yogurt", "soymilk", "powder"].includes(item.category) && present(item.tags)) {
+  if (["drink", "yogurt", "soymilk", "powder", "chicken"].includes(item.category) && present(item.tags)) {
     if (!Array.isArray(item.tags) || !item.tags.length || item.tags.some((tag) => typeof tag !== "string" || !tag)) {
       errors.push(`${where}: 'tags'는 하나 이상의 문자열 배열이어야 함`);
     }
@@ -162,7 +177,7 @@ function nutritionObject(n) {
 }
 
 function naverUrl(item) {
-  const withCapacity = ["drink", "yogurt", "soymilk"].includes(item.category) && !item.name.toLowerCase().includes(item.capacity.toLowerCase());
+  const withCapacity = ["drink", "yogurt", "soymilk", "chicken"].includes(item.category) && !item.name.toLowerCase().includes(item.capacity.toLowerCase());
   const query = `${item.brand} ${item.name}${withCapacity ? ` ${item.capacity}` : ""}`;
   return item.naverUrl ?? `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(query)}`;
 }
@@ -199,6 +214,36 @@ function buildEntry(item, n, coupangUrl, capacityValue) {
       coupangUrl,
       productUrl: "#",
     };
+  }
+
+  if (item.category === "chicken") {
+    const proteinPer100g = round1((n.protein_g / capacityValue) * 100);
+    const entry = {
+      ...common,
+      variant: item.variant,
+      tags: item.tags,
+      flavor: item.flavor,
+      productType: "chicken",
+      nutritionBasis: "per_pack",
+      chickenType: item.chickenType,
+      storage: item.storage,
+      proteinPerServing: n.protein_g,
+      proteinPer100g,
+      calories: n.kcal,
+      sugar: n.sugar_g,
+      fat: n.fat_g,
+      sodium: n.sodium_mg,
+      density: `${proteinPer100g.toFixed(1)}g/100g`,
+      nutritionPerBottle,
+      coupangUrl,
+      naverUrl: naverUrl(item),
+      productUrl: "#",
+    };
+    addOptional(entry, "manufacturer", item.manufacturer);
+    addOptional(entry, "chickenContentPct", item.chickenContentPct);
+    addOptional(entry, "setOnly", item.setOnly);
+    addOptional(entry, "officialUrl", item.officialUrl);
+    return entry;
   }
 
   if (item.category === "bar") {
@@ -410,6 +455,7 @@ for (const item of items) {
 
   let capacityValue = null;
   if (["drink", "soymilk"].includes(item.category)) capacityValue = capacityNumber(item.capacity, "mL", where, errors);
+  if (item.category === "chicken") capacityValue = capacityNumber(item.capacity, "g", where, errors);
   if (item.category === "yogurt") {
     const capacityMatch = typeof item.capacity === "string" && item.capacity.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*(g|mL)$/i);
     if (!capacityMatch) {
@@ -443,6 +489,9 @@ for (const item of items) {
   if (typeof nutrition.protein_g === "number" && !(nutrition.protein_g > 0)) errors.push(`${where}: protein_g는 0보다 커야 함`);
   if (item.category === "soymilk" && typeof nutrition.protein_g === "number" && nutrition.protein_g < 5) {
     errors.push(`${where}: 두유 등록 기준은 1팩 단백질 5g 이상임`);
+  }
+  if (item.category === "chicken" && typeof nutrition.protein_g === "number" && nutrition.protein_g < 15) {
+    errors.push(`${where}: 닭가슴살 등록 기준은 1팩 단백질 15g 이상임`);
   }
   for (const key of ["sugar_g", "fat_g", "sodium_mg", "carbs_g", "sat_fat_g", "trans_fat_g", "cholesterol_mg", "fiber_g"]) {
     if (typeof nutrition[key] === "number" && nutrition[key] < 0) errors.push(`${where}: ${key}는 0 이상이어야 함`);

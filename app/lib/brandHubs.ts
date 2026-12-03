@@ -128,6 +128,8 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   오늘의바디: "oneul-body",
   베네틴: "benetin",
   스타트프로틴: "startprotein",
+  // 2026-12-03 닭가슴살 카테고리
+  맛있닭: "masitdak",
 };
 
 export function brandToSlug(brand: string) {

@@ -13,6 +13,7 @@ const CATEGORY_LABEL: Record<GoldboxCategory, string> = {
   shake: "쉐이크",
   soymilk: "두유",
   powder: "파우더",
+  chicken: "닭가슴살",
 };
 
 type Props = {

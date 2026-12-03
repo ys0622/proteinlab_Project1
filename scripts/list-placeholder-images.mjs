@@ -9,6 +9,7 @@ const categories = [
   ["쉐이크", "shakeProductsData.json", "slugToShakeImage.json", "shake-image"],
   ["두유", "soymilkProductsData.json", "slugToSoymilkImage.json", "soymilk-image"],
   ["파우더", "powderProductsData.json", "slugToPowderImage.json", "powder-image"],
+  ["닭가슴살", "chickenProductsData.json", "slugToChickenImage.json", "chicken-image"],
 ];
 
 const readJson = (filename) => JSON.parse(fs.readFileSync(path.join(root, "app", "data", filename), "utf8"));

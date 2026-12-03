@@ -48,7 +48,7 @@ const __PL_BUILD = "${buildId}";
 const __PL_TTL = 21600;
 // Category lists render today's goldbox deals into the HTML, so they keep the short TTL.
 const __PL_SHORT_TTL = 1800;
-const __PL_SHORT_PATHS = new Set(["/drinks", "/bars", "/shake", "/yogurt", "/soymilk", "/powder"]);
+const __PL_SHORT_PATHS = new Set(["/drinks", "/bars", "/shake", "/yogurt", "/soymilk", "/powder", "/chicken"]);
 function __plTtl(request) {
     return __PL_SHORT_PATHS.has(new URL(request.url).pathname) ? __PL_SHORT_TTL : __PL_TTL;
 }

@@ -5,6 +5,7 @@ import yogurts from "@/app/data/yogurtProductsData.json";
 import shakes from "@/app/data/shakeProductsData.json";
 import soymilks from "@/app/data/soymilkProductsData.json";
 import powders from "@/app/data/powderProductsData.json";
+import chickens from "@/app/data/chickenProductsData.json";
 
 // 검색·찜 화면용. 예전에는 전체 제품 데이터를 /products.json 한 파일로 공개했는데,
 // 다른 사이트가 그 파일을 통째로 가져다 썼다(2026-11-01 확인, docs/competitor-proteinfact-2026-11-01.md).
@@ -21,6 +22,7 @@ const CATEGORY_SOURCES: Array<[string, string, RawProduct[]]> = [
   ["shake", "shake", shakes as RawProduct[]],
   ["soymilk", "soymilk", soymilks as RawProduct[]],
   ["powder", "powder", powders as RawProduct[]],
+  ["chicken", "chicken", chickens as RawProduct[]],
 ];
 
 const PRODUCTS = CATEGORY_SOURCES.flatMap(([category, productType, list]) =>
@@ -49,6 +51,11 @@ const PRODUCTS = CATEGORY_SOURCES.flatMap(([category, productType, list]) =>
       proteinSource: (p.proteinSource as string | undefined) ?? null,
       powderType: (p.powderType as string | undefined) ?? null,
       origin: (p.origin as string | undefined) ?? null,
+      proteinPer100g: (p.proteinPer100g as number | undefined) ?? null,
+      sodium: (p.sodium as number | undefined) ?? null,
+      chickenType: (p.chickenType as string | undefined) ?? null,
+      storage: (p.storage as string | undefined) ?? null,
+      setOnly: (p.setOnly as boolean | undefined) ?? false,
     })),
 );
 

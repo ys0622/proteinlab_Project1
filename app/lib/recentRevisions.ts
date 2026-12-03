@@ -3,6 +3,10 @@
 // 제목·설명은 app/data/feedPageMeta.json에서 가져온다.
 export const RECENT_REVISIONS: { date: string; paths: string[] }[] = [
   {
+    date: "2026-12-03",
+    paths: ["/chicken", "/products", "/methodology", "/grade-criteria"],
+  },
+  {
     // 단백질 파우더 1스쿱 가이드와 파우더 비교 랜딩 6개(브랜드 1:1 3개, 브랜드 종류별 3개)
     date: "2026-11-04",
     paths: [

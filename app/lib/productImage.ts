@@ -10,6 +10,8 @@ import slugToDrinkSpec from "../data/slugToDrinkSpec.json";
 import slugToShakeSpec from "../data/slugToShakeSpec.json";
 import slugToYogurtSpec from "../data/slugToYogurtSpec.json";
 import slugToPowderSpec from "../data/slugToPowderSpec.json";
+import slugToChickenImage from "../data/slugToChickenImage.json";
+import slugToChickenSpec from "../data/slugToChickenSpec.json";
 
 const drinkImageMap: Record<string, string> = slugToImage;
 const barImageMap: Record<string, string> = slugToBarImage;
@@ -23,6 +25,8 @@ const drinkSpecImageMap: Record<string, string> = slugToDrinkSpec;
 const shakeSpecImageMap: Record<string, string> = slugToShakeSpec;
 const yogurtSpecImageMap: Record<string, string> = slugToYogurtSpec;
 const powderSpecImageMap: Record<string, string> = slugToPowderSpec;
+const chickenImageMap: Record<string, string> = slugToChickenImage;
+const chickenSpecImageMap: Record<string, string> = slugToChickenSpec;
 
 const DRINK_IMAGE_BASE = "/rtd-drink-image";
 const DRINK_SPEC_IMAGE_BASE = "/rtd-drink-spec";
@@ -36,9 +40,11 @@ const SOYMILK_IMAGE_BASE = "/soymilk-image";
 const SOYMILK_SPEC_IMAGE_BASE = "/soymilk-spec";
 const POWDER_IMAGE_BASE = "/powder-image";
 const POWDER_SPEC_IMAGE_BASE = "/powder-spec";
+const CHICKEN_IMAGE_BASE = "/chicken-image";
+const CHICKEN_SPEC_IMAGE_BASE = "/chicken-spec";
 
 export function getProductImageFilename(slug: string): string | null {
-  return drinkImageMap[slug] ?? barImageMap[slug] ?? shakeImageMap[slug] ?? yogurtImageMap[slug] ?? soymilkImageMap[slug] ?? powderImageMap[slug] ?? null;
+  return drinkImageMap[slug] ?? barImageMap[slug] ?? shakeImageMap[slug] ?? yogurtImageMap[slug] ?? soymilkImageMap[slug] ?? powderImageMap[slug] ?? chickenImageMap[slug] ?? null;
 }
 
 /** 제품 상세/카드에서 쓸 이미지 URL. 없으면 null */
@@ -61,11 +67,14 @@ export function getProductImageUrl(slug: string): string | null {
   if (powderImageMap[slug]) {
     return `${POWDER_IMAGE_BASE}/${encodeURIComponent(powderImageMap[slug])}`;
   }
+  if (chickenImageMap[slug]) {
+    return `${CHICKEN_IMAGE_BASE}/${encodeURIComponent(chickenImageMap[slug])}`;
+  }
   return null;
 }
 
 export function isPlaceholderImage(slug: string): boolean {
-  return [drinkImageMap, barImageMap, shakeImageMap, yogurtImageMap, soymilkImageMap, powderImageMap]
+  return [drinkImageMap, barImageMap, shakeImageMap, yogurtImageMap, soymilkImageMap, powderImageMap, chickenImageMap]
     .some((map) => map[slug] === "no-image.webp");
 }
 
@@ -105,9 +114,15 @@ export function getPowderSpecImageUrl(slug: string): string | null {
   return `${POWDER_SPEC_IMAGE_BASE}/${encodeURIComponent(filename)}`;
 }
 
+export function getChickenSpecImageUrl(slug: string): string | null {
+  const filename = chickenSpecImageMap[slug];
+  if (!filename) return null;
+  return `${CHICKEN_SPEC_IMAGE_BASE}/${encodeURIComponent(filename)}`;
+}
+
 export function getProductSpecImageUrl(
   slug: string,
-  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder",
+  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken",
 ): string | null {
   if (productType === "drink") return getDrinkSpecImageUrl(slug);
   if (productType === "bar") return getBarSpecImageUrl(slug);
@@ -115,5 +130,6 @@ export function getProductSpecImageUrl(
   if (productType === "shake") return getShakeSpecImageUrl(slug);
   if (productType === "soymilk") return getSoymilkSpecImageUrl(slug);
   if (productType === "powder") return getPowderSpecImageUrl(slug);
+  if (productType === "chicken") return getChickenSpecImageUrl(slug);
   return null;
 }

@@ -264,6 +264,42 @@ export function filterPowderProducts(
   });
 }
 
+export const CHICKEN_TYPE_LABELS = {
+  whole: "통살",
+  steak: "스테이크",
+  sausage: "소시지",
+  cube: "큐브",
+  ball: "볼",
+  crispy: "크리스피",
+  smoked: "훈제",
+  steamed: "스팀",
+  slice: "슬라이스",
+} as const;
+
+export const CHICKEN_STORAGE_LABELS = {
+  frozen: "냉동",
+  chilled: "냉장",
+  ambient: "실온",
+} as const;
+
+export interface ChickenFilters {
+  chickenType: string[];
+  storage: string[];
+}
+
+export const defaultChickenFilters: ChickenFilters = { chickenType: [], storage: [] };
+
+export function filterChickenProducts(products: ProductDetailProps[], filters: ChickenFilters): ProductDetailProps[] {
+  return products.filter((product) => {
+    if (product.productType !== "chicken") return false;
+    const typeLabel = product.chickenType ? CHICKEN_TYPE_LABELS[product.chickenType] : "";
+    const storageLabel = product.storage ? CHICKEN_STORAGE_LABELS[product.storage] : "";
+    if (filters.chickenType.length && !filters.chickenType.includes(typeLabel)) return false;
+    if (filters.storage.length && !filters.storage.includes(storageLabel)) return false;
+    return true;
+  });
+}
+
 export interface DrinkFilters {
   brand: string[];
   protein: string[];

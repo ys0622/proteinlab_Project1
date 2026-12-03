@@ -11,6 +11,9 @@ export const sortOptions = [
   { value: "recent_desc", label: "최근 등록순" },
   { value: "density", label: "단백질 밀도순" },
   { value: "protein_percentage", label: "단백질 함량 %순" },
+  { value: "protein_per_100g", label: "100g당 단백질 높은 순" },
+  { value: "sodium_asc", label: "나트륨 낮은 순" },
+  { value: "sodium_per_protein_asc", label: "단백질 1g당 나트륨 낮은 순" },
 ] as const;
 
 export type SortOptionValue = (typeof sortOptions)[number]["value"];
@@ -23,6 +26,7 @@ interface SortBarProps {
   onSortChange: (sort: SortOptionValue) => void;
   className?: string;
   showProteinPercentage?: boolean;
+  showChickenOptions?: boolean;
 }
 
 export default function SortBar({
@@ -30,15 +34,18 @@ export default function SortBar({
   onSortChange,
   className = "",
   showProteinPercentage = false,
+  showChickenOptions = false,
 }: SortBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const menuPanelRef = useRef<HTMLDivElement | null>(null);
   const menuId = useId();
 
-  const visibleOptions = showProteinPercentage
-    ? sortOptions
-    : sortOptions.filter((option) => option.value !== "protein_percentage");
+  const visibleOptions = sortOptions.filter((option) => {
+    if (option.value === "protein_percentage") return showProteinPercentage;
+    if (["protein_per_100g", "sodium_asc", "sodium_per_protein_asc"].includes(option.value)) return showChickenOptions;
+    return true;
+  });
   const selectedOption =
     sortOptions.find((option) => option.value === sort) ?? sortOptions[0];
 

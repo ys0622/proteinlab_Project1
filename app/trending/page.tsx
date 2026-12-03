@@ -5,12 +5,13 @@ import Footer from "../components/Footer";
 import CommercialAdSection from "../components/CommercialAdSection";
 import ProductCard from "../components/ProductCard";
 import type { ProductDetailProps } from "../data/products";
-import { getCategoryHref, getCategoryLabel, type CatalogProductCategory as ProductCategory } from "../lib/categories";
+import { getCategoryHref, getCategoryLabel, type CatalogProductCategory } from "../lib/categories";
 import { getProductsByCategoryAsync } from "../lib/productData";
 import { selectHomeDiscovery } from "../lib/homeDiscovery";
 import { getRecentPopularity } from "../lib/recentPopularity";
 
 export const revalidate = 300; // 5분마다 재생성 (조회수 실시간 반영)
+type ProductCategory = Exclude<CatalogProductCategory, "chicken">;
 
 const canonical = "https://proteinlab.kr/trending";
 const title = "최근 7일 인기 단백질 제품 순위";

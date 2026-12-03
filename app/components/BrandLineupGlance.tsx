@@ -14,6 +14,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   yogurt: "요거트",
   soymilk: "두유",
   powder: "파우더",
+  chicken: "닭가슴살",
 };
 
 export interface BrandLine {

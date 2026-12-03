@@ -9,8 +9,8 @@ const SITE_URL = "https://proteinlab.kr";
 
 // AI 검색·어시스턴트가 사이트 구조와 데이터 출처를 파악하도록 돕는 안내 파일(llmstxt.org 형식).
 export async function GET() {
-  const counts = await getCategoryProductCountsAsync();
-  const total = counts.drink + counts.bar + counts.yogurt + counts.shake + counts.soymilk + counts.powder;
+  const counts = await getCategoryProductCountsAsync() as Awaited<ReturnType<typeof getCategoryProductCountsAsync>> & { chicken: number };
+  const total = counts.drink + counts.bar + counts.yogurt + counts.shake + counts.soymilk + counts.powder + counts.chicken;
 
   // 사이트맵과 같은 기준: 비교 페이지는 대표 주소 하나만, 브랜드는 제품 3개 이상만
   const seen = new Set<string>();
@@ -27,7 +27,7 @@ export async function GET() {
 
   const body = `# ProteinLab
 
-> 국내에서 판매되는 단백질 음료, 단백질 바, 단백질 요거트, 단백질 쉐이크, 두유, 단백질 파우더의 성분을 제조사 표기 기준으로 비교하는 서비스입니다. 등록 제품 ${total}종(음료 ${counts.drink}, 바 ${counts.bar}, 요거트 ${counts.yogurt}, 쉐이크 ${counts.shake}, 두유 ${counts.soymilk}, 파우더 ${counts.powder}).
+> 국내에서 판매되는 단백질 음료, 단백질 바, 단백질 요거트, 단백질 쉐이크, 두유, 단백질 파우더, 닭가슴살의 성분을 제조사 표기 기준으로 비교하는 서비스입니다. 등록 제품 ${total}종(음료 ${counts.drink}, 바 ${counts.bar}, 요거트 ${counts.yogurt}, 쉐이크 ${counts.shake}, 두유 ${counts.soymilk}, 파우더 ${counts.powder}, 닭가슴살 ${counts.chicken}).
 
 ## 데이터 기준
 - 수치(단백질, 열량, 당류 등)는 제품 성분표의 제조사 표기를 1회 제공량(1병·1개) 기준으로 옮긴 값입니다. 요거트 대용량 통(250g 초과)은 용기 전체 수치라 1회분 비교에서 제외합니다.
@@ -41,11 +41,12 @@ export async function GET() {
 - 단백질 요거트: 단백질 강화·그릭 요거트, 1개 단백질 5g 이상.
 - 두유: 250mL 이하 소포장, 대두 기반, 1팩 단백질 g 표기 5g 이상. 고단백 11g 이상(1일 기준치 55g의 20%)·단백질 강화 8~10g·일반 5~7g.
 - 단백질 파우더: 스쿱으로 덜어 먹는 통·봉지 보충제, 1회 제공량 단백질 10g 이상.
+- 닭가슴살: 닭가슴살이 원재료 첫 번째인 가공 제품, 1팩 단백질 15g 이상. 식사류·생 원육·1kg 이상 대용량은 제외.
 - 등급(A~D)은 음료·바·요거트·쉐이크에서 같은 카테고리 안 상대 순위로 매기고, 두유는 단백질 구간, 파우더는 1회 제공량 기준 순위로 비교합니다.
 
 ## 주요 페이지
 - [전체 제품 목록](${SITE_URL}/products): 등록된 모든 제품을 카테고리별로 모았습니다.
-- [단백질 음료](${SITE_URL}/drinks), [단백질 바](${SITE_URL}/bars), [단백질 요거트](${SITE_URL}/yogurt), [단백질 쉐이크](${SITE_URL}/shake), [두유](${SITE_URL}/soymilk), [단백질 파우더](${SITE_URL}/powder): 카테고리별 비교와 필터
+- [단백질 음료](${SITE_URL}/drinks), [단백질 바](${SITE_URL}/bars), [단백질 요거트](${SITE_URL}/yogurt), [단백질 쉐이크](${SITE_URL}/shake), [두유](${SITE_URL}/soymilk), [단백질 파우더](${SITE_URL}/powder), [닭가슴살](${SITE_URL}/chicken): 카테고리별 비교와 필터
 - [단백질 파우더 추천 TOP 10](${SITE_URL}/guides/product-selection-comparison/protein-powder-top10): 등록 파우더 ${counts.powder}종 중 게이너·식사대용 제외, 단백질 함량(1회 제공량 대비 %) 높은 순·같으면 당류 낮은 순, 1위 원데이뉴트리션 WPI 90%(27g/30g, 당류 0g), TOP 10 함량 77.8~90%, 해외 직구 5종, 당류 미표시 제품은 순위 제외
 - [WPI·WPC·분리대두 단백질 파우더 차이](${SITE_URL}/guides/product-selection-comparison/wpi-wpc-isp-powder-guide): 유형별 평균 단백질 함량 아이솔레이트 79.1%(14종)·웨이 72.7%(11종)·식물성 74.2%(3종)·혼합 65.8%(14종), 평균 당류(표시 제품) 0.4·2·0.5·1.5g
 - [목적별 단백질 파우더 — 시니어·식사대용·게이너·운동용](${SITE_URL}/guides/product-selection-comparison/protein-powder-by-purpose): 1회 제공량 운동용 12.5~55g·시니어 30~40g·식사대용 35~45g·게이너 120~300g, 게이너 1회 417.7~1178kcal(1,000kcal 초과 3종), 시니어 7종 중 6종은 당류 미표시

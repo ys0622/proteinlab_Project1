@@ -14,9 +14,10 @@ import {
   getCategoryHref,
   getCategoryLabel,
   type CatalogProductCategory,
+  type FullCatalogProductCategory,
 } from "@/app/lib/categories";
 
-type ProductType = CatalogProductCategory;
+type ProductType = Exclude<CatalogProductCategory, "chicken">;
 type Step = 0 | 1 | 2 | 3 | "loading" | "result";
 
 interface QuizAnswers {
@@ -601,7 +602,8 @@ export default function RecommendClient({ categoryCounts }: RecommendClientProps
     setError(null);
   }
 
-  function handleCategoryChange(nextCategory: import("@/app/lib/categories").CatalogProductCategory) {
+  function handleCategoryChange(nextCategory: FullCatalogProductCategory) {
+    if (nextCategory === "chicken") return;
     setCategory(nextCategory);
     setStep(0);
     setAnswers({ purpose: "", priority: "", conditions: [] });
@@ -666,6 +668,7 @@ export default function RecommendClient({ categoryCounts }: RecommendClientProps
             activeCategory={category}
             counts={categoryCounts}
             onSelect={handleCategoryChange}
+            hiddenCategories={["chicken"]}
             stickyMobile
             className="mb-4"
           />

@@ -1,8 +1,14 @@
-import type { CatalogProductCategory } from "../lib/categories";
+import type { FullCatalogProductCategory } from "../lib/categories";
+import chickenProducts from "../data/chickenProductsData.json";
 
 type FaqItem = { question: string; answer: string };
 
-const FAQ_MAP: Record<CatalogProductCategory, FaqItem[]> = {
+const chickenProteinValues = chickenProducts.map((product) => product.proteinPerServing).filter((value) => Number.isFinite(value));
+const chickenProteinRange = chickenProteinValues.length
+  ? `${Math.min(...chickenProteinValues)}~${Math.max(...chickenProteinValues)}g`
+  : "등록 제품 성분표 범위";
+
+const FAQ_MAP: Record<FullCatalogProductCategory, FaqItem[]> = {
   drink: [
     {
       question: "단백질 음료 고를 때 가장 중요한 기준은?",
@@ -112,13 +118,27 @@ const FAQ_MAP: Record<CatalogProductCategory, FaqItem[]> = {
       answer: "네. 필터에서 국내 또는 해외 직구를 선택해 유통 구분별로 제품을 좁힐 수 있습니다.",
     },
   ],
+  chicken: [
+    {
+      question: "닭가슴살 1팩 단백질은 보통 몇 g인가요?",
+      answer: `현재 등록된 닭가슴살 ${chickenProducts.length}종의 성분표 기준 1팩 단백질 범위는 ${chickenProteinRange}입니다. 제품마다 팩 용량이 달라 100g당 단백질도 함께 비교하세요.`,
+    },
+    {
+      question: "닭가슴살은 나트륨을 왜 봐야 하나요?",
+      answer: "양념과 가공 방식에 따라 나트륨 차이가 커질 수 있습니다. 1팩 나트륨뿐 아니라 단백질 1g을 섭취할 때 함께 먹게 되는 나트륨(mg)을 보면 용량과 단백질량이 다른 제품도 같은 기준으로 비교할 수 있습니다.",
+    },
+    {
+      question: "냉동·냉장·실온 닭가슴살은 무엇이 다른가요?",
+      answer: "보관 조건과 휴대 편의가 다릅니다. 냉동은 장기 보관에, 냉장은 바로 먹는 편의에, 실온 제품은 휴대에 유리할 수 있습니다. 실제 보관법과 소비기한은 각 제품 포장 표시를 따르세요.",
+    },
+  ],
 };
 
-export function getCategoryFaqs(category: CatalogProductCategory): FaqItem[] {
+export function getCategoryFaqs(category: FullCatalogProductCategory): FaqItem[] {
   return FAQ_MAP[category] ?? [];
 }
 
-export default function CategoryFaqSection({ category }: { category: CatalogProductCategory }) {
+export default function CategoryFaqSection({ category }: { category: FullCatalogProductCategory }) {
   const faqs = getCategoryFaqs(category);
   if (faqs.length === 0) return null;
 

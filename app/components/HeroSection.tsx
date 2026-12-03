@@ -40,6 +40,12 @@ const PAGE_META: Record<string, { h1: string; sub: string; title: string; desc: 
     title: "단백질 파우더 비교 | ProteinLab",
     desc: "단백질 파우더 성분 비교",
   },
+  "/chicken": {
+    h1: "닭가슴살 추천 비교",
+    sub: "닭가슴살 {count}종 · 1팩 단백질·100g당 단백질·나트륨 기준 직접 비교",
+    title: "닭가슴살 비교 | ProteinLab",
+    desc: "닭가슴살 성분 비교",
+  },
 };
 
 interface HeroSectionProps {

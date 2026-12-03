@@ -8,6 +8,7 @@ import shakeSpec from "../data/slugToShakeSpec.json";
 import yogurtSpec from "../data/slugToYogurtSpec.json";
 import soymilkSpec from "../data/slugToSoymilkSpec.json";
 import powderSpec from "../data/slugToPowderSpec.json";
+import chickenSpec from "../data/slugToChickenSpec.json";
 import { BAR_MIN_PROTEIN_G } from "../lib/categories";
 
 // 2026-10-26: 데이터를 어떻게 모으고 계산·표시하는지 한 곳에 적은 방법론 페이지(신뢰 신호, docs/google-index-recovery-2026-10-26.md).
@@ -15,7 +16,7 @@ import { BAR_MIN_PROTEIN_G } from "../lib/categories";
 export const metadata = {
   title: "ProteinLab 데이터 방법론 | 성분표 수집·계산·표시 기준",
   description:
-    "ProteinLab이 단백질 음료·바·쉐이크·요거트·두유·파우더를 어떤 기준으로 등록하고, 성분 수치를 어떻게 모으고, 단백질 밀도 같은 비교 지표를 어떻게 계산하며, 구매 링크와 특가를 어떤 기준으로 붙이는지 정리했습니다.",
+    "ProteinLab이 단백질 음료·바·쉐이크·요거트·두유·파우더·닭가슴살을 어떤 기준으로 등록하고 비교하는지 정리했습니다.",
   alternates: { canonical: "https://proteinlab.kr/methodology" },
 };
 
@@ -28,6 +29,7 @@ const specMaps: Record<string, Record<string, string>> = {
   yogurt: yogurtSpec,
   soymilk: soymilkSpec,
   powder: powderSpec,
+  chicken: chickenSpec,
 };
 
 const categoryLabels: Record<string, string> = {
@@ -37,6 +39,7 @@ const categoryLabels: Record<string, string> = {
   yogurt: "단백질 요거트",
   soymilk: "두유",
   powder: "단백질 파우더",
+  chicken: "닭가슴살",
 };
 
 // '단백질 밀도'는 카드·정렬·등급에 쓰는 값 그대로 카테고리마다 기준이 다르다(2026-11-04 Scott: 카테고리별로 적기).
@@ -44,6 +47,7 @@ const formulaRows = [
   { name: "단백질 밀도 · 음료·두유", formula: "단백질(g) ÷ 용량(mL) × 100", note: "100mL를 마실 때 단백질이 몇 g인지. 190mL와 350mL처럼 용량이 다른 병을 같은 양으로 맞춰 본다." },
   { name: "단백질 밀도 · 요거트", formula: "단백질(g) ÷ 중량(g) × 100", note: "100g을 먹을 때 단백질이 몇 g인지. 드링킹 요거트는 100mL 기준으로 계산한다." },
   { name: "단백질 밀도 · 바·쉐이크·파우더", formula: "단백질(g) ÷ 열량(kcal) × 100", note: "100kcal를 먹을 때 단백질이 몇 g인지. 크기와 1회 제공량이 제각각인 제품을 같은 열량으로 맞춰 본다." },
+  { name: "닭가슴살 · 100g당 단백질", formula: "1팩 단백질(g) ÷ 팩 중량(g) × 100", note: "팩 크기가 다른 닭가슴살을 같은 100g 기준으로 맞춰 본다. 단백질 1g당 나트륨도 함께 표시한다." },
   { name: "열량 밀도", formula: "열량(kcal) ÷ 용량(mL) × 100", note: "음료·두유를 같은 양 마실 때 열량 차이를 본다." },
 ];
 
@@ -62,6 +66,7 @@ const registrationRules = [
   { label: "단백질 요거트", body: "단백질을 강화했거나 그릭 요거트로, 1개(1컵·1병) 단백질 5g 이상. 대용량은 100g당 수치를 함께 봅니다." },
   { label: "두유", body: "250mL 이하 소포장, 대두 기반, 1팩 단백질 g 표기 5g 이상(아래 구간 참고)." },
   { label: "단백질 파우더", body: "통·봉지에 담아 스쿱으로 덜어 먹는 단백질 보충제 중 1회 제공량 단백질 10g 이상. 수치는 라벨의 1회 제공량 기준입니다." },
+  { label: "닭가슴살", body: "닭가슴살이 원재료 첫 번째인 가공 제품(통살·스테이크·소시지·큐브·볼·크리스피·훈제·스팀), 1팩 단백질 15g 이상. 도시락·볶음밥 같은 식사류, 생 원육, 1kg 이상 대용량은 제외. 여러 맛 혼합 세트는 맛별로 등록." },
 ];
 
 const soymilkRules = [
@@ -91,7 +96,7 @@ const correctionLog = [
 ];
 
 export default async function MethodologyPage() {
-  const categories = ["drink", "bar", "shake", "yogurt", "soymilk", "powder"] as const;
+  const categories = ["drink", "bar", "shake", "yogurt", "soymilk", "powder", "chicken"] as const;
   const lists = await Promise.all(categories.map((category) => getProductsByCategoryAsync(category)));
   const coverage = categories.map((category, index) => {
     const products = lists[index];

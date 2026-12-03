@@ -19,6 +19,7 @@ const SITE_SECTIONS = [
       { label: "단백질 요거트", href: "/yogurt" },
       { label: "고단백 두유", href: "/soymilk" },
       { label: "단백질 파우더", href: "/powder" },
+      { label: "닭가슴살", href: "/chicken" },
       { label: "전체 제품", href: "/products" },
     ],
   },

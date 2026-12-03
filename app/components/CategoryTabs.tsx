@@ -4,32 +4,32 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CATEGORY_META,
-  ALL_CATEGORY_IDS,
+  FULL_CATEGORY_IDS,
   getCategoryHref,
-  type CatalogProductCategory,
+  type FullCatalogProductCategory,
 } from "../lib/categories";
 import productCategoryCounts from "../data/productCategoryCounts.json";
 
 interface CategoryTabsProps {
-  activeCategory: CatalogProductCategory;
-  counts?: Partial<Record<CatalogProductCategory, number>>;
-  onSelect?: (category: CatalogProductCategory) => void;
+  activeCategory: FullCatalogProductCategory;
+  counts?: Partial<Record<FullCatalogProductCategory, number>>;
+  onSelect?: (category: FullCatalogProductCategory) => void;
   stickyMobile?: boolean;
   className?: string;
   ariaLabel?: string;
-  hiddenCategories?: readonly CatalogProductCategory[];
+  hiddenCategories?: readonly FullCatalogProductCategory[];
 }
 
 function CategoryInfoPanel({
   counts,
   hiddenCategories = [],
 }: {
-  counts?: Partial<Record<CatalogProductCategory, number>>;
-  hiddenCategories?: readonly CatalogProductCategory[];
+  counts?: Partial<Record<FullCatalogProductCategory, number>>;
+  hiddenCategories?: readonly FullCatalogProductCategory[];
 }) {
   return (
     <div className="space-y-2.5">
-      {ALL_CATEGORY_IDS.filter((category) => !hiddenCategories.includes(category)).map((category) => {
+      {FULL_CATEGORY_IDS.filter((category) => !hiddenCategories.includes(category)).map((category) => {
         const meta = CATEGORY_META[category];
         const count = counts?.[category] ?? productCategoryCounts[category];
 
@@ -131,7 +131,7 @@ export default function CategoryTabs({
             className="min-w-0 flex-1 overflow-x-auto overflow-y-visible pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:overflow-visible"
           >
             <div className="flex min-w-max items-center gap-2">
-              {ALL_CATEGORY_IDS.filter((category) => !hiddenCategories.includes(category)).map((category) => {
+              {FULL_CATEGORY_IDS.filter((category) => !hiddenCategories.includes(category)).map((category) => {
                 const meta = CATEGORY_META[category];
                 const active = activeCategory === category;
                 const commonClassName =

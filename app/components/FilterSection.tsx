@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { BarFilters, DrinkFilters, PowderFilters, ShakeFilters, SoymilkFilters, YogurtFilters } from "../lib/productFilters";
+import type { BarFilters, ChickenFilters, DrinkFilters, PowderFilters, ShakeFilters, SoymilkFilters, YogurtFilters } from "../lib/productFilters";
 
 const drinkProteinOptions = ["초고단백(40g 이상)", "고단백(20g 이상)", "일반단백(20g 미만)"];
 const drinkSourceOptions = ["식물성", "혼합"];
@@ -24,6 +24,8 @@ const shakeFiberOptions = ["식이섬유 높음(5g 이상)", "식이섬유 보�
 const shakeTasteOptions = ["초콜릿/디저트", "커피", "곡물/미숫가루", "말차/차", "과일", "고소/견과", "기타"];
 const powderTypeOptions = ["웨이", "아이솔레이트(WPI)", "식물성", "혼합", "시니어", "게이너", "식사대용"];
 const powderOriginOptions = ["국내", "해외 직구"];
+const chickenTypeOptions = ["통살", "스테이크", "소시지", "큐브", "볼", "크리스피", "훈제", "스팀", "슬라이스"];
+const chickenStorageOptions = ["냉동", "냉장", "실온"];
 
 const labelMinWidth = "5rem";
 const chipBase =
@@ -123,6 +125,11 @@ type FilterSectionProps =
       productType: "powder";
       filters: PowderFilters;
       onFilterToggle: (key: keyof PowderFilters, value: string) => void;
+    } & SharedProps)
+  | ({
+      productType: "chicken";
+      filters: ChickenFilters;
+      onFilterToggle: (key: keyof ChickenFilters, value: string) => void;
     } & SharedProps);
 
 export default function FilterSection(props: FilterSectionProps) {
@@ -411,6 +418,19 @@ export default function FilterSection(props: FilterSectionProps) {
               selected={filters.origin.includes(origin)}
               onClick={() => onFilterToggle("origin", origin)}
             />
+          ))}
+        </FilterRow>
+      </div>
+    ) : productType === "chicken" ? (
+      <div className="flex flex-col" style={{ gap: "4px" }}>
+        <FilterRow title="형태">
+          {chickenTypeOptions.map((type) => (
+            <FilterChip key={type} label={type} selected={filters.chickenType.includes(type)} onClick={() => onFilterToggle("chickenType", type)} />
+          ))}
+        </FilterRow>
+        <FilterRow title="보관">
+          {chickenStorageOptions.map((storage) => (
+            <FilterChip key={storage} label={storage} selected={filters.storage.includes(storage)} onClick={() => onFilterToggle("storage", storage)} />
           ))}
         </FilterRow>
       </div>

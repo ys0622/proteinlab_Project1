@@ -97,18 +97,24 @@ function toCarouselProduct(p: ProductDetailProps): CarouselProduct {
     gradeTags: p.gradeTags ?? [],
     productType: (p.productType as CarouselProduct["productType"]) ?? undefined,
     yogurtType: p.yogurtType,
+    proteinPer100g: p.proteinPer100g,
+    sodium: p.sodium,
+    chickenType: p.chickenType,
+    storage: p.storage,
+    setOnly: p.setOnly,
     awards: p.awards,
   };
 }
 
 export default async function Home() {
-  const [drinks, bars, yogurts, shakes, soymilks, powders, popularRes, bestSnapshot] = await Promise.all([
+  const [drinks, bars, yogurts, shakes, soymilks, powders, chickens, popularRes, bestSnapshot] = await Promise.all([
     getProductsByCategoryAsync("drink"),
     getProductsByCategoryAsync("bar"),
     getProductsByCategoryAsync("yogurt"),
     getProductsByCategoryAsync("shake"),
     getProductsByCategoryAsync("soymilk"),
     getProductsByCategoryAsync("powder"),
+    getProductsByCategoryAsync("chicken"),
     // Worker 자기 호출 대신 공유 KV 스냅샷을 직접 읽는다.
     getRecentPopularity(),
     getCoupangCategoryBest(),
@@ -117,9 +123,9 @@ export default async function Home() {
   // views: { drink: {slug: count}, bar: {...}, ... }
   const { views, available } = popularRes;
 
-  const categoryCounts = getCategoryProductCounts({ drink: drinks, bar: bars, yogurt: yogurts, shake: shakes, soymilk: soymilks, powder: powders });
+  const categoryCounts = getCategoryProductCounts({ drink: drinks, bar: bars, yogurt: yogurts, shake: shakes, soymilk: soymilks, powder: powders, chicken: chickens } as Parameters<typeof getCategoryProductCounts>[0]) as ReturnType<typeof getCategoryProductCounts> & { chicken: number };
 
-  const coupangRanks = matchCoupangCategoryBest([...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders], bestSnapshot);
+  const coupangRanks = matchCoupangCategoryBest([...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders, ...chickens], bestSnapshot);
   const topDrinks = selectHomeDiscovery(drinks, views.drink ?? {}, coupangRanks);
   const topBars = selectHomeDiscovery(bars, views.bar ?? {}, coupangRanks);
   const topYogurts = selectHomeDiscovery(yogurts, views.yogurt ?? {}, coupangRanks);
@@ -128,7 +134,7 @@ export default async function Home() {
   const topPowders = selectHomeDiscovery(powders, views.powder ?? {}, coupangRanks);
 
   const productBySlug = new Map(
-    [...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders].map((p) => [p.slug ?? "", p] as const),
+    [...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders, ...chickens].map((p) => [p.slug ?? "", p] as const),
   );
   const newlyAdded = [...(newProductsRaw as { slug: string; addedAt: string }[])]
     .sort((a, b) => b.addedAt.localeCompare(a.addedAt))
@@ -231,7 +237,7 @@ export default async function Home() {
 
       {/* ─── 2. 카테고리 (센터 정렬 아이콘 카드) ─── */}
       <section className="mx-auto max-w-[1180px] px-2.5 pt-2 md:px-5 md:pt-4">
-        <div className="grid grid-cols-6 gap-1 md:gap-3">
+        <div className="grid grid-cols-4 gap-1 md:grid-cols-7 md:gap-3">
           {([
             { label: "단백질 음료", icon: "drink", href: "/drinks", countKey: "drink" as const },
             { label: "단백질 바", icon: "bar", href: "/bars", countKey: "bar" as const },
@@ -239,6 +245,7 @@ export default async function Home() {
             { label: "단백질 쉐이크", icon: "shake", href: "/shake", countKey: "shake" as const },
             { label: "두유", icon: "soymilk", href: "/soymilk", countKey: "soymilk" as const },
             { label: "단백질 파우더", icon: "powder", href: "/powder", countKey: "powder" as const },
+            { label: "닭가슴살", icon: "chicken", href: "/chicken", countKey: "chicken" as const },
           ] as const).map((cat) => (
             <HomeTrackedLink
               key={cat.href}

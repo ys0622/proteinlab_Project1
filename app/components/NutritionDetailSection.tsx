@@ -6,6 +6,7 @@ interface NutritionDetailSectionProps {
   unit?: "bottle" | "piece" | "cup" | "pack" | "serving";
   /** unit="serving"(파우더)일 때 1회 제공량 g */
   servingSizeG?: number;
+  unitLabelOverride?: string;
 }
 
 export default function NutritionDetailSection({
@@ -13,8 +14,9 @@ export default function NutritionDetailSection({
   capacity,
   unit = "bottle",
   servingSizeG,
+  unitLabelOverride,
 }: NutritionDetailSectionProps) {
-  const unitLabel =
+  const unitLabel = unitLabelOverride ??
     unit === "serving"
       ? `1회 제공량${servingSizeG ? `(${servingSizeG}g)` : ""}`
       : unit === "piece" ? "1개" : unit === "cup" ? "1컵" : unit === "pack" ? "1팩" : "1병";

@@ -246,6 +246,13 @@ export function getProductTrafficLinks(
       },
     ]);
   }
+  if (rawCategory === "chicken") {
+    return dedupeLinks([
+      ...(BRAND_PRODUCT_LINKS[product.brand] ?? []),
+      { href: "/chicken", title: "닭가슴살 더 보기", description: "1팩 단백질·100g당 단백질·나트륨으로 닭가슴살을 비교합니다." },
+      { href: `/brands/${brandToSlug(product.brand)}`, title: `${product.brand} 브랜드 허브`, description: "같은 브랜드의 등록 제품을 확인합니다." },
+    ]);
+  }
   const category = rawCategory as ProductCategory;
   const common: TrafficLinkItem[] = [
     {

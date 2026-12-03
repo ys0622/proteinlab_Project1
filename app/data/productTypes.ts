@@ -19,11 +19,17 @@ export interface ProductCardProps {
   gradeTags?: string[];
   slug?: string;
   priority?: boolean;
-  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder";
+  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
   yogurtType?: string;
   servingSizeG?: number;
   powderType?: "whey" | "isolate" | "plant" | "blend" | "senior" | "gainer" | "meal";
   origin?: "domestic" | "overseas";
+  sodium?: number;
+  proteinPer100g?: number;
+  chickenType?: "whole" | "steak" | "sausage" | "cube" | "ball" | "crispy" | "smoked" | "steamed" | "slice";
+  storage?: "frozen" | "chilled" | "ambient";
+  chickenContentPct?: number;
+  setOnly?: boolean;
   purchaseLinkCategory?: CoupangLinkCategory | null;
   maxVisibleBadges?: number;
   fixedTitleLines?: 1 | 2;
@@ -72,7 +78,7 @@ export interface ProductDetailFields {
   slug: string;
   /** First registration in ProteinLab; not necessarily the market launch date. */
   createdAt?: string;
-  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder";
+  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
   nutritionBasis?: "per_unit" | "per_pack" | "per_serving" | "unknown";
   needsServingCheck?: boolean;
   servingCheckNote?: string;
@@ -93,7 +99,6 @@ export interface ProductDetailFields {
   _temp?: boolean;
   storageType?: string;
   lactoseFree?: boolean;
-  proteinPer100g?: number;
   gradeDescriptions?: [string, string, string];
   nutritionDetail?: NutritionDetailRow[];
   nutritionPerBottle?: NutritionPerBottle;

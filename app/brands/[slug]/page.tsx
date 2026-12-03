@@ -9,7 +9,7 @@ import GuideBuySection from "../../components/GuideBuySection";
 import BrandLineupGlance, { getBrandLines } from "../../components/BrandLineupGlance";
 import BrandAlternatives from "../../components/BrandAlternatives";
 import { getAllProducts } from "../../data/products";
-import { getCategoryLabel, type CatalogProductCategory, type ProductCategory } from "../../lib/categories";
+import { getCategoryLabel, type FullCatalogProductCategory, type ProductCategory } from "../../lib/categories";
 import { brandToSlug, getBrandSummary, slugToBrand } from "../../lib/brandHubs";
 import { formatProductLabel } from "../../lib/productLabel";
 import { isComparableServing } from "../../lib/servingScope";
@@ -264,13 +264,14 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-const BRAND_TITLE_CATEGORY_LABEL: Record<CatalogProductCategory, string> = {
+const BRAND_TITLE_CATEGORY_LABEL: Record<FullCatalogProductCategory, string> = {
   drink: "단백질 음료",
   shake: "단백질 쉐이크",
   bar: "단백질바",
   yogurt: "단백질 요거트",
   soymilk: "두유",
   powder: "단백질 파우더",
+  chicken: "닭가슴살",
 };
 
 // 요거트 400~907g 통·1회분 미확인 제품은 용기 전체 수치라 "1회 기준" 범위에서 뺀다(커클랜드 907g 90.7g이 1회 최고로 나오던 문제, 2026-11-04).
@@ -290,15 +291,15 @@ function getMainLineNames(brand: string, items: ProductDetailProps[], category: 
     .filter((_, i, all) => i < 2 || all.slice(0, i + 1).join("·").length <= 24);
 }
 
-const BRAND_MAIN_CATEGORY_OVERRIDE: Record<string, CatalogProductCategory> = {
+const BRAND_MAIN_CATEGORY_OVERRIDE: Record<string, FullCatalogProductCategory> = {
   비에스엔: "powder",
   마이프로틴: "powder",
 };
 
 function getBrandMainCategory(brand: string, items: { productType?: string }[]) {
-  const counts = new Map<CatalogProductCategory, number>();
+  const counts = new Map<FullCatalogProductCategory, number>();
   for (const item of items) {
-    const category = (item.productType ?? "drink") as CatalogProductCategory;
+    const category = (item.productType ?? "drink") as FullCatalogProductCategory;
     counts.set(category, (counts.get(category) ?? 0) + 1);
   }
   // 파우더가 주력인데 바 개수가 같거나 많아 제목이 '단백질바 성분표'로 잡히던 브랜드(2026-11-28: 빙 '신타6 성분표'·
