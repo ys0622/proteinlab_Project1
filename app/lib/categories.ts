@@ -1,8 +1,8 @@
 export type ProductCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk";
 /** 랭킹·추천 등 기존 화면이 지원하는 카탈로그 카테고리. */
 export type CatalogProductCategory = ProductCategory | "powder";
-/** 전체 제품 카탈로그. chicken은 랭킹·추천 후보에 넣지 않고 목록·검색·상세에서만 지원한다. */
-export type FullCatalogProductCategory = CatalogProductCategory | "chicken";
+/** 전체 제품 카탈로그. chicken·snack은 랭킹·추천 후보에 넣지 않고 목록·검색·상세에서만 지원한다. */
+export type FullCatalogProductCategory = CatalogProductCategory | "chicken" | "snack";
 
 export interface CategoryMeta {
   label: string;
@@ -71,18 +71,26 @@ export const CATEGORY_META: Record<FullCatalogProductCategory, CategoryMeta> = {
     href: "/chicken",
     icon: "/category-icons/chicken-v2.jpg",
   },
+  snack: {
+    label: "단백질 과자·시리얼",
+    description: "단백질 칩·퍼프·쿠키·그래놀라를 1봉 단백질·100g당 단백질·당류로 비교",
+    criteria: "1봉 단백질 5g 이상 · 시리얼 100g당 15g 이상",
+    order: 8,
+    href: "/snack",
+    icon: "/category-icons/snack-v2.jpg",
+  },
 };
 
 export const FULL_CATEGORY_IDS = (Object.keys(CATEGORY_META) as FullCatalogProductCategory[]).sort(
   (a, b) => CATEGORY_META[a].order - CATEGORY_META[b].order,
 );
 
-// 기존 랭킹·추천 타입은 chicken을 지원하지 않는다. 런타임 전체 목록은 FULL_CATEGORY_IDS를 사용한다.
+// 기존 랭킹·추천 타입은 chicken·snack을 지원하지 않는다. 런타임에는 전체 카탈로그가 들어 있다.
 export const ALL_CATEGORY_IDS = FULL_CATEGORY_IDS as CatalogProductCategory[];
 
 /** 기존 랭킹·트렌딩 등 ProductCategory 기반 화면은 파우더를 지원하지 않으므로 기존 5개만 유지한다. 추천은 CatalogProductCategory를 사용한다. */
 export const ORDERED_CATEGORY_IDS: ProductCategory[] = FULL_CATEGORY_IDS.filter(
-  (category): category is ProductCategory => category !== "powder" && category !== "chicken",
+  (category): category is ProductCategory => category !== "powder" && category !== "chicken" && category !== "snack",
 );
 
 /** 단백질 바 등록 기준(2026-11-06). 이보다 적은 기존 제품은 지우지 않고 '단백질 보조 간식'으로 표시한다. */

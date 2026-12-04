@@ -16,6 +16,7 @@ const shakes = readJson("app/data/shakeProductsData.json");
 const soymilks = readJson("app/data/soymilkProductsData.json");
 const powders = readJson("app/data/powderProductsData.json");
 const chickens = readJson("app/data/chickenProductsData.json");
+const snacks = readJson("app/data/snackProductsData.json");
 
 // barProductsData.ts 와 JSON 제품 수 불일치 경고 (TS는 JSON을 import하므로 동일해야 함)
 // 향후 TS가 별도 배열을 가질 경우를 대비해 경고 로직만 유지
@@ -34,7 +35,7 @@ function mapProducts(list, category) {
     category,
     productType:
       p.productType ??
-      ({ drinks: "drink", bars: "bar", yogurt: "yogurt", shake: "shake", soymilk: "soymilk", powder: "powder", chicken: "chicken" }[category]),
+      ({ drinks: "drink", bars: "bar", yogurt: "yogurt", shake: "shake", soymilk: "soymilk", powder: "powder", chicken: "chicken", snack: "snack" }[category]),
     capacity: p.capacity ?? "",
     variant: p.variant ?? "",
     tags: Array.isArray(p.tags) ? p.tags : [],
@@ -60,6 +61,7 @@ const products = [
   ...mapProducts(soymilks, "soymilk"),
   ...mapProducts(powders, "powder"),
   ...mapProducts(chickens, "chicken"),
+  ...mapProducts(snacks, "snack"),
 ];
 
 const output = {
@@ -73,6 +75,7 @@ const output = {
     soymilk: soymilks.length,
     powder: powders.length,
     chicken: chickens.length,
+    snack: snacks.length,
   },
   products,
 };
@@ -92,6 +95,7 @@ writeFileSync(
       soymilk: soymilks.length,
       powder: powders.length,
       chicken: chickens.length,
+      snack: snacks.length,
     },
     null,
     2,
@@ -101,5 +105,5 @@ writeFileSync(
 
 console.log("✅ products.json 생성 완료");
 console.log(
-  `   음료: ${drinks.length}개 / 바: ${bars.length}개 / 요거트: ${yogurts.length}개 / 쉐이크: ${shakes.length}개 / 두유: ${soymilks.length}개 / 파우더: ${powders.length}개 / 닭가슴살: ${chickens.length}개 / 합계: ${products.length}개`
+  `   음료: ${drinks.length}개 / 바: ${bars.length}개 / 요거트: ${yogurts.length}개 / 쉐이크: ${shakes.length}개 / 두유: ${soymilks.length}개 / 파우더: ${powders.length}개 / 닭가슴살: ${chickens.length}개 / 과자·시리얼: ${snacks.length}개 / 합계: ${products.length}개`
 );

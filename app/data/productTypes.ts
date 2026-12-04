@@ -19,7 +19,7 @@ export interface ProductCardProps {
   gradeTags?: string[];
   slug?: string;
   priority?: boolean;
-  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
+  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
   yogurtType?: string;
   servingSizeG?: number;
   powderType?: "whey" | "isolate" | "plant" | "blend" | "senior" | "gainer" | "meal";
@@ -30,6 +30,8 @@ export interface ProductCardProps {
   storage?: "frozen" | "chilled" | "ambient";
   chickenContentPct?: number;
   setOnly?: boolean;
+  snackType?: "chip" | "puff" | "cookie" | "cereal";
+  nutritionBasis?: "per_unit" | "per_pack" | "per_serving" | "per_100g" | "unknown";
   purchaseLinkCategory?: CoupangLinkCategory | null;
   maxVisibleBadges?: number;
   fixedTitleLines?: 1 | 2;
@@ -78,8 +80,8 @@ export interface ProductDetailFields {
   slug: string;
   /** First registration in ProteinLab; not necessarily the market launch date. */
   createdAt?: string;
-  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
-  nutritionBasis?: "per_unit" | "per_pack" | "per_serving" | "unknown";
+  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
+  nutritionBasis?: "per_unit" | "per_pack" | "per_serving" | "per_100g" | "unknown";
   needsServingCheck?: boolean;
   servingCheckNote?: string;
   manufacturer?: string;

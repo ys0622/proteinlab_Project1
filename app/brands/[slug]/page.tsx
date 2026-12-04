@@ -9,7 +9,7 @@ import GuideBuySection from "../../components/GuideBuySection";
 import BrandLineupGlance, { getBrandLines } from "../../components/BrandLineupGlance";
 import BrandAlternatives from "../../components/BrandAlternatives";
 import { getAllProducts } from "../../data/products";
-import { getCategoryLabel, type FullCatalogProductCategory, type ProductCategory } from "../../lib/categories";
+import { getCategoryLabel, type FullCatalogProductCategory } from "../../lib/categories";
 import { brandToSlug, getBrandSummary, slugToBrand } from "../../lib/brandHubs";
 import { formatProductLabel } from "../../lib/productLabel";
 import { isComparableServing } from "../../lib/servingScope";
@@ -272,6 +272,7 @@ const BRAND_TITLE_CATEGORY_LABEL: Record<FullCatalogProductCategory, string> = {
   soymilk: "두유",
   powder: "단백질 파우더",
   chicken: "닭가슴살",
+  snack: "단백질 과자·시리얼",
 };
 
 // 요거트 400~907g 통·1회분 미확인 제품은 용기 전체 수치라 "1회 기준" 범위에서 뺀다(커클랜드 907g 90.7g이 1회 최고로 나오던 문제, 2026-11-04).
@@ -585,7 +586,7 @@ export default async function BrandPage({ params }: PageProps) {
           <h2 className="text-base font-semibold text-[var(--foreground)]">브랜드 요약</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
             카테고리:{" "}
-            {brand.categories.map((category) => getCategoryLabel(category as ProductCategory)).join(", ")} / 총
+            {brand.categories.map((category) => getCategoryLabel(category as FullCatalogProductCategory)).join(", ")} / 총
             제품 수: {brand.total}개
           </p>
           <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">

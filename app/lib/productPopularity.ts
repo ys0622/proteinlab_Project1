@@ -21,6 +21,7 @@ const popularitySeeds = {
   soymilk: [],
   powder: [],
   chicken: [],
+  snack: [],
 } as const;
 
 export interface PopularProductItem {
@@ -32,7 +33,7 @@ export interface PopularProductItem {
 
 export function getPopularityScore(
   product: ProductDetailProps,
-  productType: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken",
+  productType: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack",
 ): number | null {
   const haystack = `${product.brand} ${product.name}`.toLowerCase();
   const seed = popularitySeeds[productType].find((entry) =>
@@ -44,7 +45,7 @@ export function getPopularityScore(
 
 export function getPopularProducts(
   products: ProductDetailProps[],
-  productType: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken",
+  productType: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack",
   limit = 5,
 ): PopularProductItem[] {
   const scored = products.map((product, index) => ({

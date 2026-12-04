@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { BarFilters, ChickenFilters, DrinkFilters, PowderFilters, ShakeFilters, SoymilkFilters, YogurtFilters } from "../lib/productFilters";
+import type { BarFilters, ChickenFilters, DrinkFilters, PowderFilters, ShakeFilters, SnackFilters, SoymilkFilters, YogurtFilters } from "../lib/productFilters";
 
 const drinkProteinOptions = ["초고단백(40g 이상)", "고단백(20g 이상)", "일반단백(20g 미만)"];
 const drinkSourceOptions = ["식물성", "혼합"];
@@ -26,6 +26,7 @@ const powderTypeOptions = ["웨이", "아이솔레이트(WPI)", "식물성", "�
 const powderOriginOptions = ["국내", "해외 직구"];
 const chickenTypeOptions = ["통살", "스테이크", "소시지", "큐브", "볼", "크리스피", "훈제", "스팀", "슬라이스"];
 const chickenStorageOptions = ["냉동", "냉장", "실온"];
+const snackTypeOptions = ["칩·크래커", "퍼프·볼", "쿠키·웨하스", "시리얼·그래놀라"];
 
 const labelMinWidth = "5rem";
 const chipBase =
@@ -130,6 +131,11 @@ type FilterSectionProps =
       productType: "chicken";
       filters: ChickenFilters;
       onFilterToggle: (key: keyof ChickenFilters, value: string) => void;
+    } & SharedProps)
+  | ({
+      productType: "snack";
+      filters: SnackFilters;
+      onFilterToggle: (key: keyof SnackFilters, value: string) => void;
     } & SharedProps);
 
 export default function FilterSection(props: FilterSectionProps) {
@@ -431,6 +437,14 @@ export default function FilterSection(props: FilterSectionProps) {
         <FilterRow title="보관">
           {chickenStorageOptions.map((storage) => (
             <FilterChip key={storage} label={storage} selected={filters.storage.includes(storage)} onClick={() => onFilterToggle("storage", storage)} />
+          ))}
+        </FilterRow>
+      </div>
+    ) : productType === "snack" ? (
+      <div className="flex flex-col" style={{ gap: "4px" }}>
+        <FilterRow title="종류">
+          {snackTypeOptions.map((type) => (
+            <FilterChip key={type} label={type} selected={filters.snackType.includes(type)} onClick={() => onFilterToggle("snackType", type)} />
           ))}
         </FilterRow>
       </div>

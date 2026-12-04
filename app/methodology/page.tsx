@@ -9,6 +9,7 @@ import yogurtSpec from "../data/slugToYogurtSpec.json";
 import soymilkSpec from "../data/slugToSoymilkSpec.json";
 import powderSpec from "../data/slugToPowderSpec.json";
 import chickenSpec from "../data/slugToChickenSpec.json";
+import snackSpec from "../data/slugToSnackSpec.json";
 import { BAR_MIN_PROTEIN_G } from "../lib/categories";
 
 // 2026-10-26: 데이터를 어떻게 모으고 계산·표시하는지 한 곳에 적은 방법론 페이지(신뢰 신호, docs/google-index-recovery-2026-10-26.md).
@@ -16,7 +17,7 @@ import { BAR_MIN_PROTEIN_G } from "../lib/categories";
 export const metadata = {
   title: "ProteinLab 데이터 방법론 | 성분표 수집·계산·표시 기준",
   description:
-    "ProteinLab이 단백질 음료·바·쉐이크·요거트·두유·파우더·닭가슴살을 어떤 기준으로 등록하고 비교하는지 정리했습니다.",
+    "ProteinLab이 단백질 음료·바·쉐이크·요거트·두유·파우더·닭가슴살·단백질 과자와 시리얼을 어떤 기준으로 등록하고 비교하는지 정리했습니다.",
   alternates: { canonical: "https://proteinlab.kr/methodology" },
 };
 
@@ -30,6 +31,7 @@ const specMaps: Record<string, Record<string, string>> = {
   soymilk: soymilkSpec,
   powder: powderSpec,
   chicken: chickenSpec,
+  snack: snackSpec,
 };
 
 const categoryLabels: Record<string, string> = {
@@ -40,6 +42,7 @@ const categoryLabels: Record<string, string> = {
   soymilk: "두유",
   powder: "단백질 파우더",
   chicken: "닭가슴살",
+  snack: "단백질 과자·시리얼",
 };
 
 // '단백질 밀도'는 카드·정렬·등급에 쓰는 값 그대로 카테고리마다 기준이 다르다(2026-11-04 Scott: 카테고리별로 적기).
@@ -48,11 +51,13 @@ const formulaRows = [
   { name: "단백질 밀도 · 요거트", formula: "단백질(g) ÷ 중량(g) × 100", note: "100g을 먹을 때 단백질이 몇 g인지. 드링킹 요거트는 100mL 기준으로 계산한다." },
   { name: "단백질 밀도 · 바·쉐이크·파우더", formula: "단백질(g) ÷ 열량(kcal) × 100", note: "100kcal를 먹을 때 단백질이 몇 g인지. 크기와 1회 제공량이 제각각인 제품을 같은 열량으로 맞춰 본다." },
   { name: "닭가슴살 · 100g당 단백질", formula: "1팩 단백질(g) ÷ 팩 중량(g) × 100", note: "팩 크기가 다른 닭가슴살을 같은 100g 기준으로 맞춰 본다. 단백질 1g당 나트륨도 함께 표시한다." },
+  { name: "단백질 과자·시리얼 · 100g당 단백질", formula: "1봉 단백질(g) ÷ 봉 중량(g) × 100", note: "칩·퍼프·쿠키는 1봉 값과 100g당 값을 함께 본다. 시리얼·그래놀라는 라벨이 100g당만 표기되어 포장 전체로 환산하지 않는다." },
   { name: "열량 밀도", formula: "열량(kcal) ÷ 용량(mL) × 100", note: "음료·두유를 같은 양 마실 때 열량 차이를 본다." },
 ];
 
 const displayRules = [
   "수치는 1회 섭취 단위(1병·1개·1팩·1컵) 기준이 원칙입니다. 라벨에 100g·100mL당만 적힌 대용량 제품은 용량에 맞춰 곱한 값으로 바꾸고 상세 표에 기준을 적습니다.",
+  "단, 시리얼·그래놀라는 라벨의 100g당 값을 그대로 비교하고 포장 전체 단백질로 환산하지 않습니다. 포장 용량은 별도로 표시합니다.",
   "라벨에 '1g 미만'처럼 숫자 하나로 적히지 않은 값은 그 표기를 그대로 보여 줍니다. 정렬·필터에는 상한값(1g)을 씁니다. '0g'으로 바꿔 적지 않습니다.",
   "확인하지 못한 칸(원재료, 제조사, 나트륨 등)은 추정해서 채우지 않고 비워 둡니다.",
   "같은 성분표 이미지가 서로 다른 제품에 붙어 있거나 맛·용량이 맞지 않으면 성분표 연결을 내리고 새 자료를 받을 때까지 비워 둡니다.",
@@ -67,6 +72,7 @@ const registrationRules = [
   { label: "두유", body: "250mL 이하 소포장, 대두 기반, 1팩 단백질 g 표기 5g 이상(아래 구간 참고)." },
   { label: "단백질 파우더", body: "통·봉지에 담아 스쿱으로 덜어 먹는 단백질 보충제 중 1회 제공량 단백질 10g 이상. 수치는 라벨의 1회 제공량 기준입니다." },
   { label: "닭가슴살", body: "닭가슴살이 원재료 첫 번째인 가공 제품(통살·스테이크·소시지·큐브·볼·크리스피·훈제·스팀), 1팩 단백질 15g 이상. 도시락·볶음밥 같은 식사류, 생 원육, 1kg 이상 대용량은 제외. 여러 맛 혼합 세트는 맛별로 등록." },
+  { label: "단백질 과자·시리얼", body: "단백질을 내세운 칩·퍼프·쿠키·웨하스는 1봉(1개) 단백질 5g 이상, 시리얼·그래놀라는 100g당 단백질 15g 이상(우유를 붓기 전). 단백질을 내세우지 않은 일반 과자와 냉동 쿠키는 제외. 여러 맛 혼합 세트는 맛별로 등록." },
 ];
 
 const soymilkRules = [
@@ -96,7 +102,7 @@ const correctionLog = [
 ];
 
 export default async function MethodologyPage() {
-  const categories = ["drink", "bar", "shake", "yogurt", "soymilk", "powder", "chicken"] as const;
+  const categories = ["drink", "bar", "shake", "yogurt", "soymilk", "powder", "chicken", "snack"] as const;
   const lists = await Promise.all(categories.map((category) => getProductsByCategoryAsync(category)));
   const coverage = categories.map((category, index) => {
     const products = lists[index];

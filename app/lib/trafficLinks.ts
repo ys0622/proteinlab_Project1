@@ -253,6 +253,13 @@ export function getProductTrafficLinks(
       { href: `/brands/${brandToSlug(product.brand)}`, title: `${product.brand} 브랜드 허브`, description: "같은 브랜드의 등록 제품을 확인합니다." },
     ]);
   }
+  if (rawCategory === "snack") {
+    return dedupeLinks([
+      ...(BRAND_PRODUCT_LINKS[product.brand] ?? []),
+      { href: "/snack", title: "단백질 과자·시리얼 더 보기", description: "1봉 단백질·100g당 단백질·당류·열량으로 제품을 비교합니다." },
+      { href: `/brands/${brandToSlug(product.brand)}`, title: `${product.brand} 브랜드 허브`, description: "같은 브랜드의 등록 제품을 확인합니다." },
+    ]);
+  }
   const category = rawCategory as ProductCategory;
   const common: TrafficLinkItem[] = [
     {

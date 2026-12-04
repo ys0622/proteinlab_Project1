@@ -86,13 +86,13 @@ export function generateStaticParams() {
     }));
 }
 
-function getProductKindLabel(productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken") {
+function getProductKindLabel(productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack") {
   return getCategoryLabel(productType ?? "drink");
 }
 
 function getMetricLine(product: ProductDetailProps) {
   const parts = [
-    `단백질 ${product.proteinPerServing}g`,
+    `${product.productType === "snack" && product.nutritionBasis === "per_100g" ? "100g당 " : ""}단백질 ${product.proteinPerServing}g`,
     product.calories != null ? `${product.calories}kcal` : null,
     product.sugar != null ? `당류 ${formatSugar(product)}` : null,
     product.density ? product.density : null,
@@ -102,7 +102,7 @@ function getMetricLine(product: ProductDetailProps) {
 }
 
 function getProductFaqs(product: ProductDetailProps) {
-  const categoryHref = getCategoryHref((product.productType ?? "drink") as "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken");
+  const categoryHref = getCategoryHref((product.productType ?? "drink") as "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack");
   const categoryLabel = getProductKindLabel(product.productType);
 
   const baseFaqs = [
@@ -120,7 +120,7 @@ function getProductFaqs(product: ProductDetailProps) {
     },
   ];
 
-  if ((product.proteinPerServing ?? 0) >= 40) {
+  if ((product.proteinPerServing ?? 0) >= 40 && !(product.productType === "snack" && product.nutritionBasis === "per_100g")) {
     baseFaqs.push({
       question: `${formatProductLabel(product.brand, product.name)}, 단백질 ${product.proteinPerServing}g을 한 번에 먹어도 되나요?`,
       answer: `신장 기능이 정상인 성인이라면 일시적으로 섭취하는 것 자체가 즉시 위험하지는 않지만, 소화 부담(더부룩함·가스)이 흔하게 나타날 수 있습니다. 평소 운동을 자주 하지 않거나 식사에서 단백질을 충분히 섭취하고 있다면 20~30g대 제품이 더 부담 없을 수 있습니다. 자세한 기준은 고단백 음료 부담·부작용 가이드(/guides/intake-strategy-health/high-protein-side-effects)에서 확인할 수 있습니다.`,
@@ -200,7 +200,7 @@ function buildProductDescription(product: ProductDetailProps): string {
   if (override) return override.description;
 
   const metrics = [
-    `단백질 ${product.proteinPerServing}g`,
+    `${product.productType === "snack" && product.nutritionBasis === "per_100g" ? "100g당 " : ""}단백질 ${product.proteinPerServing}g`,
     product.calories != null ? `${product.calories}kcal` : null,
     product.sugar != null ? `당류 ${formatSugar(product)}` : null,
   ].filter(Boolean);
@@ -217,6 +217,8 @@ function buildProductDescription(product: ProductDetailProps): string {
               ? "1회 제공량(1스쿱) 기준으로 비슷한 단백질 파우더와 한눈에 비교하세요."
               : product.productType === "chicken"
                 ? "1팩 단백질·100g당 단백질·단백질 1g당 나트륨 기준으로 다른 닭가슴살과 비교하세요."
+                : product.productType === "snack"
+                  ? "1봉 단백질·100g당 단백질·당류·열량 기준으로 다른 단백질 과자·시리얼과 비교하세요."
               : "당류·단백질 기준으로 비슷한 요거트와 한눈에 비교하세요.";
   if (SPEC_SEARCH_TITLE_SLUGS.has(product.slug)) {
     return `${formatProductLabel(product.brand, product.name)} 성분표 원본으로 확인한 영양성분 — ${metrics.join(" · ")}. ${tail}`;
@@ -233,6 +235,11 @@ function buildProductTitle(product: ProductDetailProps): string {
     const metrics = [`단백질 ${product.proteinPerServing}g`, product.sodium != null ? `나트륨 ${product.sodium}mg` : null, product.calories != null ? `${product.calories}kcal` : null].filter(Boolean).join(" · ");
     return `${labelWithSearchAlias(formatProductLabel(product.brand, product.name), product.brand)} ${metrics} — 닭가슴살 성분 비교`;
   }
+  if (product.productType === "snack") {
+    const protein = `${product.nutritionBasis === "per_100g" ? "100g당 " : ""}단백질 ${product.proteinPerServing}g`;
+    const metrics = [protein, product.sugar != null ? `당류 ${formatSugar(product)}` : null, product.calories != null ? `${product.calories}kcal` : null].filter(Boolean).join(" · ");
+    return `${labelWithSearchAlias(formatProductLabel(product.brand, product.name), product.brand)} ${metrics} — 단백질 과자·시리얼 성분 비교`;
+  }
   const protein = `단백질 ${product.proteinPerServing}g`;
   // 네이버 자동완성에 "○○ 칼로리"가 많아(닥터유 단백질바·커클랜드 프로틴바·그릭요거트, 2026-10-20) 칼로리도 같이 넣는다.
   const metrics = [
@@ -244,12 +251,15 @@ function buildProductTitle(product: ProductDetailProps): string {
   return `${labelWithSearchAlias(formatProductLabel(product.brand, product.name), product.brand)} ${metrics} — ${suffix}`;
 }
 
-function getCategoryDetailHref(category: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken"): string {
+function getCategoryDetailHref(category: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack"): string {
   if (category === "drink") return "/drinks";
   return getCategoryHref(category);
 }
 
 function buildRecommendedFor(product: ProductDetailProps): string[] {
+  if (product.productType === "snack" && product.nutritionBasis === "per_100g") {
+    return ["우유를 붓기 전 100g당 영양성분으로 시리얼·그래놀라를 비교하려는 분"];
+  }
   const recs: string[] = [];
   if ((product.proteinPerServing ?? 0) >= 20) recs.push("운동 후 단백질 보충이 필요한 분");
   if ((product.sugar ?? 10) <= 2) recs.push("당류가 낮은 단백질 제품을 찾는 분");
@@ -362,7 +372,7 @@ function getShakeGuideLink(product: ProductDetailProps) {
 
 function buildProductInternalLinks(product: ProductDetailProps) {
   const relevantLanding = findRelevantCompareLanding(product);
-  const category = (product.productType ?? "drink") as "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
+  const category = (product.productType ?? "drink") as "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
   const categoryHref = getCategoryDetailHref(category);
   const categoryLabel = getProductKindLabel(product.productType);
   if (category === "powder") {
@@ -417,6 +427,13 @@ function buildProductInternalLinks(product: ProductDetailProps) {
       { href: categoryHref, title: "닭가슴살 전체 보기", description: "1팩 단백질·100g당 단백질·나트륨 기준으로 닭가슴살을 비교합니다." },
       { href: "/guides/product-selection-comparison/chicken-breast-top10", title: "닭가슴살 추천 TOP 10", description: "100g당 단백질이 높고 단백질 1g당 나트륨이 낮은 순으로 고른 10종입니다." },
       { href: "/methodology", title: "닭가슴살 등록·비교 기준", description: "등록 범위와 수치 계산 방법을 확인합니다." },
+      { href: `/brands/${brandToSlug(product.brand)}`, title: `${product.brand} 브랜드 보기`, description: "같은 브랜드의 등록 제품을 확인합니다." },
+    ];
+  }
+  if (category === "snack") {
+    return [
+      { href: categoryHref, title: "단백질 과자·시리얼 전체 보기", description: "1봉 단백질·100g당 단백질·당류·열량으로 제품을 비교합니다." },
+      { href: "/methodology", title: "단백질 과자·시리얼 등록·비교 기준", description: "종류별 등록 범위와 비교 단위를 확인합니다." },
       { href: `/brands/${brandToSlug(product.brand)}`, title: `${product.brand} 브랜드 보기`, description: "같은 브랜드의 등록 제품을 확인합니다." },
     ];
   }
@@ -623,6 +640,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const isShake = product.productType === "shake";
   const isPowder = product.productType === "powder";
   const isChicken = product.productType === "chicken";
+  const isSnack = product.productType === "snack";
   const isSnackBar = isProteinSnackBar(product);
   const editorial = product.slug ? PRODUCT_EDITORIAL[product.slug] : undefined;
   const editorialCompare = (editorial?.compareSlugs ?? [])
@@ -630,7 +648,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     .filter((item): item is NonNullable<typeof item> => Boolean(item?.slug));
   const productImageUrl = getProductImageUrl(product.slug);
   const productSpecImageUrl = getProductSpecImageUrl(product.slug, product.productType);
-  const category = (product.productType ?? "drink") as "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
+  const category = (product.productType ?? "drink") as "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
   const faqItems = getProductFaqs(product);
   const hasCapacityInName = Boolean(product.capacity && product.name.includes(product.capacity));
   const metaParts = [
@@ -673,7 +691,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             name: formatProductLabel(item.brand, item.name),
             imageUrl: getProductImageUrl(item.slug) ?? null,
             href,
-            facts: [`단백질 ${item.proteinPerServing}g`, item.sugar != null ? `당류 ${formatSugar(item)}` : null].filter((x): x is string => Boolean(x)),
+            facts: [`${item.productType === "snack" && item.nutritionBasis === "per_100g" ? "100g당 " : ""}단백질 ${item.proteinPerServing}g`, item.sugar != null ? `당류 ${formatSugar(item)}` : null].filter((x): x is string => Boolean(x)),
             reason: item.brand === product.brand ? "같은 브랜드" : "단백질·당류가 비슷한 다른 브랜드",
           }))
       : [];
@@ -681,7 +699,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const quickFacts =
     !product.needsServingCheck && isComparableServing(product)
       ? [
-          product.proteinPerServing != null ? `단백질 ${product.proteinPerServing}g` : null,
+          product.proteinPerServing != null ? `${isSnack && product.nutritionBasis === "per_100g" ? "100g당 " : ""}단백질 ${product.proteinPerServing}g` : null,
           isChicken
             ? product.sodium != null ? `나트륨 ${product.sodium}mg` : null
             : product.sugar != null ? `당류 ${formatSugar(product)}` : null,
@@ -734,7 +752,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       ].slice(0, 3)
     : [];
   // 파우더는 게이너(1회 400kcal 이상)를 빼고 비교한다. 게이너 자체는 비교할 제품이 적어 위치를 내지 않는다.
-  const position = isChicken ? null : isPowder
+  const position = isChicken || isSnack ? null : isPowder
     ? product.powderType === "gainer"
       ? null
       : getProductPosition(product, categoryProducts.filter((p) => p.powderType !== "gainer"))
@@ -749,7 +767,19 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   const chickenTypeLabel = product.chickenType ? ({ whole: "통살", steak: "스테이크", sausage: "소시지", cube: "큐브", ball: "볼", crispy: "크리스피", smoked: "훈제", steamed: "스팀", slice: "슬라이스" } as const)[product.chickenType] : "-";
   const chickenStorageLabel = product.storage ? ({ frozen: "냉동", chilled: "냉장", ambient: "실온" } as const)[product.storage] : "-";
-  const summaryMetrics = isChicken
+  const snackTypeLabel = product.snackType ? ({ chip: "칩·크래커", puff: "퍼프·볼", cookie: "쿠키·웨하스", cereal: "시리얼·그래놀라" } as const)[product.snackType] : "-";
+  const snackBasisLabel = product.nutritionBasis === "per_100g" ? "100g당" : `1봉(${product.capacity})`;
+  const summaryMetrics = isSnack
+    ? [
+        product.nutritionBasis === "per_100g"
+          ? { label: "용량", value: product.capacity ?? "-", isCompact: false }
+          : { label: `${snackBasisLabel} 단백질`, value: `${product.proteinPerServing}g`, isCompact: false },
+        { label: "100g당 단백질", value: product.proteinPer100g != null ? `${product.proteinPer100g}g` : "-", isCompact: false },
+        { label: `${snackBasisLabel} 당류`, value: product.sugar != null ? (formatSugar(product) ?? "-") : "-", isCompact: false },
+        { label: `${snackBasisLabel} 열량`, value: product.calories != null ? `${product.calories}kcal` : "-", isCompact: false },
+        { label: "종류", value: snackTypeLabel, isCompact: false },
+      ]
+    : isChicken
     ? [
         { label: "1팩 용량", value: product.capacity ?? "-", isCompact: false },
         { label: "100g당 단백질", value: product.proteinPer100g != null ? `${product.proteinPer100g}g` : "-", isCompact: false },
@@ -830,6 +860,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       category: getProductKindLabel(product.productType),
       nutrition: {
         "@type": "NutritionInformation",
+        ...(isSnack && product.nutritionBasis === "per_100g" ? { servingSize: "100 g" } : {}),
         proteinContent: `${product.proteinPerServing} g`,
         ...(product.calories != null ? { calories: `${product.calories} kcal` } : {}),
         ...(product.sugar != null && !product.sugarLabel ? { sugarContent: `${product.sugar} g` } : {}),
@@ -851,7 +882,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
     },
   ];
 
-  const servingBasisLabel = isChicken
+  const servingBasisLabel = isSnack
+    ? snackBasisLabel
+    : isChicken
     ? `1팩(${product.capacity})`
     : isPowder
     ? `1회${product.servingSizeG ? `(${product.servingSizeG}g)` : ""}`
@@ -873,7 +906,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <div className="flex items-center gap-2">
               <ShareButton
                 url={`/product/${slug}`}
-                title={`${formatProductLabel(product.brand, product.name)} — 단백질 ${product.proteinPerServing}g`}
+                title={`${formatProductLabel(product.brand, product.name)} — ${isSnack && product.nutritionBasis === "per_100g" ? "100g당 " : ""}단백질 ${product.proteinPerServing}g`}
                 description={buildProductDescription(product)}
               />
               <AdminQuickEdit slug={slug} />
@@ -1130,7 +1163,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   productType={category}
                   alternatives={discontinuedAlternatives}
                 />
-                {isChicken && product.setOnly ? <p className="mt-1 text-center text-xs text-[var(--foreground-muted)]">혼합 세트로 판매</p> : null}
+                {(isChicken || isSnack) && product.setOnly ? <p className="mt-1 text-center text-xs text-[var(--foreground-muted)]">혼합 세트로 판매</p> : null}
               </div>
 
               {quickAlternatives.length > 0 ? (
@@ -1396,9 +1429,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
             <NutritionDetailSection
               rows={getNutritionDetail(product)}
               capacity={product.capacity}
-              unit={isPowder ? "serving" : isBar ? "piece" : isYogurt ? "cup" : isShake || isChicken || product.productType === "soymilk" ? "pack" : "bottle"}
+              unit={isPowder ? "serving" : isBar ? "piece" : isYogurt ? "cup" : isShake || isChicken || isSnack || product.productType === "soymilk" ? "pack" : "bottle"}
               servingSizeG={product.servingSizeG}
-              unitLabelOverride={isChicken ? `1팩(${product.capacity})` : undefined}
+              unitLabelOverride={isSnack ? snackBasisLabel : isChicken ? `1팩(${product.capacity})` : undefined}
             />
             {productSpecImageUrl ? (
               <section className="mt-6 rounded-[24px] border bg-white p-5 md:p-6" style={{ borderColor: "#E6DDCC" }}>

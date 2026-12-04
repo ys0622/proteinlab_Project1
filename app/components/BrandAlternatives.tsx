@@ -17,6 +17,7 @@ const KIND_LABEL: Record<string, string> = {
   soymilk: "두유",
   powder: "프로틴 파우더",
   chicken: "닭가슴살",
+  snack: "단백질 과자·시리얼",
 };
 
 const PICK = 5;

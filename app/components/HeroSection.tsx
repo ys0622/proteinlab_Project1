@@ -46,6 +46,12 @@ const PAGE_META: Record<string, { h1: string; sub: string; title: string; desc: 
     title: "닭가슴살 비교 | ProteinLab",
     desc: "닭가슴살 성분 비교",
   },
+  "/snack": {
+    h1: "단백질 과자·시리얼 추천 비교",
+    sub: "과자·시리얼 {count}종 · 1봉 단백질·100g당 단백질·당류·열량 직접 비교",
+    title: "단백질 과자·시리얼 비교 | ProteinLab",
+    desc: "단백질 칩·퍼프·쿠키·그래놀라 성분 비교",
+  },
 };
 
 interface HeroSectionProps {

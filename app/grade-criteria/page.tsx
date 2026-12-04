@@ -78,7 +78,7 @@ const FAQ = [
   },
   {
     q: "어떤 제품을 등록하나요?",
-    a: "카테고리마다 등록 기준이 있습니다. 음료는 1병 단백질 8g 이상, 바는 1개 5g 이상, 쉐이크·파우더는 1회 10g 이상, 요거트·두유는 1개 5g 이상, 닭가슴살은 1팩 15g 이상입니다. 닭가슴살은 원재료 첫 번째가 닭가슴살인 가공 제품만 등록하며 식사류·생 원육·1kg 이상 대용량은 제외합니다. 자세한 기준은 데이터 방법론 페이지에 있습니다.",
+    a: "카테고리마다 등록 기준이 있습니다. 음료는 1병 단백질 8g 이상, 바는 1개 5g 이상, 쉐이크·파우더는 1회 10g 이상, 요거트·두유는 1개 5g 이상, 닭가슴살은 1팩 15g 이상입니다. 단백질 과자·시리얼은 칩·퍼프·쿠키·웨하스가 1봉(1개) 5g 이상, 시리얼·그래놀라가 100g당 15g 이상입니다. 일반 과자와 냉동 쿠키는 제외하고 혼합 세트는 맛별로 등록합니다. 자세한 기준은 데이터 방법론 페이지에 있습니다.",
   },
 ];
 
@@ -113,8 +113,8 @@ export default function GradeCriteriaPage() {
         <CategoryTabs
           activeCategory={productType}
           counts={categoryCounts}
-          onSelect={(category) => { if (category !== "chicken") setProductType(category); }}
-          hiddenCategories={["chicken"]}
+          onSelect={(category) => { if (category !== "chicken" && category !== "snack") setProductType(category); }}
+          hiddenCategories={["chicken", "snack"]}
           stickyMobile
           className="mb-4"
         />

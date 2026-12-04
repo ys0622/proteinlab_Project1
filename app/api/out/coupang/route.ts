@@ -39,6 +39,7 @@ function toCategory(value: string | null): CoupangLinkCategory | null {
     value === "soymilk" ||
     value === "powder" ||
     value === "chicken" ||
+    value === "snack" ||
     value === "guide" ||
     value === "ranking"
   ) {

@@ -25,6 +25,7 @@ import {
   soymilkProducts,
   powderProducts,
   chickenProducts,
+  snackProducts,
   yogurtProductsWithGrades,
 } from "./data/products";
 
@@ -39,6 +40,7 @@ const PAGE_DATES: Record<string, string> = {
   "/yogurt": "2026-08-28",
   "/powder": "2026-11-03",
   "/chicken": "2026-12-03",
+  "/snack": "2026-12-04",
   "/products": "2026-06-28",
   "/ranking": "2026-07-15",
   "/trending": "2026-07-03",
@@ -180,6 +182,7 @@ const PRODUCT_DATES: Record<string, string> = {
   soymilk: "2026-10-12",
   powder: "2026-11-03",
   chicken: "2026-12-03",
+  snack: "2026-12-04",
 };
 
 const CATEGORY_GUIDE_CONFIGS = [
@@ -220,6 +223,7 @@ const staticRoutes = [
   "/soymilk",
   "/powder",
   "/chicken",
+  "/snack",
   "/yogurt",
   "/brands",
 ] as const;
@@ -448,6 +452,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...soymilkProducts,
     ...powderProducts,
     ...chickenProducts,
+    ...snackProducts,
     ...yogurtProductsWithGrades,
   ];
   const productRoutes = allProducts
@@ -473,7 +478,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}${route}`,
       lastModified,
       changeFrequency:
-        route === "/" || route === "/drinks" || route === "/bars" || route === "/yogurt" || route === "/shake" || route === "/soymilk" || route === "/powder" || route === "/chicken" || route === "/ranking"
+        route === "/" || route === "/drinks" || route === "/bars" || route === "/yogurt" || route === "/shake" || route === "/soymilk" || route === "/powder" || route === "/chicken" || route === "/snack" || route === "/ranking"
           ? ("daily" as const)
           : route.startsWith("/guides/") || route.startsWith("/curation/") || route.startsWith("/topics/") || route.startsWith("/compare/") || route.startsWith("/picks/")
             ? ("weekly" as const)
@@ -483,7 +488,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ? 1
           : route === "/guides" || route === "/recommend" || route === "/ranking"
             ? 0.9
-            : route === "/drinks" || route === "/bars" || route === "/yogurt" || route === "/shake" || route === "/soymilk" || route === "/powder" || route === "/chicken"
+            : route === "/drinks" || route === "/bars" || route === "/yogurt" || route === "/shake" || route === "/soymilk" || route === "/powder" || route === "/chicken" || route === "/snack"
               ? 0.88
               : route.startsWith("/curation/")
                 ? 0.85

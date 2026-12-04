@@ -44,7 +44,7 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   켈로그: "kellogg",
   곰곰: "gomgom",
   CJ제일제당: "cj-cheiljedang",
-  빼바: "ppaeba",
+  빼바: "ppaebar",
   마켓오네이처: "marketo-nature",
   소이조이: "soyjoy",
   프로티원: "proteone",
@@ -54,7 +54,7 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   룩트: "lookt",
   혜인담: "hyindam",
   올더배러: "allthebetter",
-  프롬잇: "fromit",
+  프롬잇: "fromeat",
   크런틴: "cruntin",
   바지오: "baggio",
   쉐이크베이비: "shakebaby",
@@ -134,6 +134,11 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   동원: "dongwon",
   푸라닭: "puradak",
   더건강한: "thehealthy",
+  // 2026-12-04 단백질 과자·시리얼 카테고리
+  CJ: "cj",
+  레디블룸: "readybloom",
+  이노센트: "innocent",
+  그라놀로지: "granology",
 };
 
 export function brandToSlug(brand: string) {

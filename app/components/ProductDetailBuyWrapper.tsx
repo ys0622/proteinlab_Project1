@@ -15,7 +15,7 @@ type Props = {
   quickFacts?: string[];
   imageUrl?: string;
   description?: string;
-  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
+  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
   alternatives?: DiscontinuedAlternative[];
 };
 

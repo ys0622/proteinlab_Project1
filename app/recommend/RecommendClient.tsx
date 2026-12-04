@@ -603,7 +603,7 @@ export default function RecommendClient({ categoryCounts }: RecommendClientProps
   }
 
   function handleCategoryChange(nextCategory: FullCatalogProductCategory) {
-    if (nextCategory === "chicken") return;
+    if (nextCategory === "chicken" || nextCategory === "snack") return;
     setCategory(nextCategory);
     setStep(0);
     setAnswers({ purpose: "", priority: "", conditions: [] });
@@ -668,7 +668,7 @@ export default function RecommendClient({ categoryCounts }: RecommendClientProps
             activeCategory={category}
             counts={categoryCounts}
             onSelect={handleCategoryChange}
-            hiddenCategories={["chicken"]}
+            hiddenCategories={["chicken", "snack"]}
             stickyMobile
             className="mb-4"
           />

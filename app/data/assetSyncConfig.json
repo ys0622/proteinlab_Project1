@@ -4,7 +4,8 @@
     "drinks": ["oneuldanbaek-caramel-latte-250"],
     "yogurt": ["yoplait-protein-plain-210", "maeil-bio-greek-plain-400", "who-greek-plain-80", "maeil-bio-greek-plain-150"],
     "powder": ["newyorkwhey-light-choco-2000", "test-powder-temp-1"],
-    "chicken": []
+    "chicken": [],
+    "snack": []
   },
   "specOverrides": {
     "bars": {

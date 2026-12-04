@@ -20,6 +20,7 @@ const SITE_SECTIONS = [
       { label: "고단백 두유", href: "/soymilk" },
       { label: "단백질 파우더", href: "/powder" },
       { label: "닭가슴살", href: "/chicken" },
+      { label: "단백질 과자·시리얼", href: "/snack" },
       { label: "전체 제품", href: "/products" },
     ],
   },

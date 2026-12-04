@@ -141,6 +141,8 @@ export default function ProductCard({
   chickenType,
   storage,
   setOnly,
+  snackType,
+  nutritionBasis,
   purchaseLinkCategory,
   maxVisibleBadges,
   fixedTitleLines,
@@ -158,7 +160,7 @@ export default function ProductCard({
   void _productUrl;
 
   const detailHref = slug ? `/product/${slug}` : "#";
-  const usesUnifiedSurface = ["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken"].includes(productType ?? "");
+  const usesUnifiedSurface = ["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken", "snack"].includes(productType ?? "");
   const imageUrl = slug ? getProductImageUrl(slug) : null;
   const resolvedPurchaseLinkCategory = purchaseLinkCategory ?? productType ?? null;
   const rawCoupangUrl = normalizeCoupangUrl(coupangUrl) ?? getKnownSourceCoupangUrlBySlug(slug);
@@ -216,6 +218,7 @@ export default function ProductCard({
   const chickenTypeLabel = chickenType ? ({ whole: "통살", steak: "스테이크", sausage: "소시지", cube: "큐브", ball: "볼", crispy: "크리스피", smoked: "훈제", steamed: "스팀", slice: "슬라이스" } as const)[chickenType] : null;
   const storageLabel = storage ? ({ frozen: "냉동", chilled: "냉장", ambient: "실온" } as const)[storage] : null;
   const sodiumPerProtein = sodium != null && proteinPerServing > 0 ? Math.round(sodium / proteinPerServing) : null;
+  const snackTypeLabel = snackType ? ({ chip: "칩·크래커", puff: "퍼프·볼", cookie: "쿠키·웨하스", cereal: "시리얼·그래놀라" } as const)[snackType] : null;
 
   useEffect(() => {
     if (!slug) return;
@@ -514,7 +517,8 @@ export default function ProductCard({
           ) : null}
           {productType === "chicken" && chickenTypeLabel ? <ProductBadge label={chickenTypeLabel} tone="neutral" className="product-card__badge" /> : null}
           {productType === "chicken" && storageLabel ? <ProductBadge label={storageLabel} tone="neutral" className="product-card__badge" /> : null}
-          {variant && variant !== "일반" && productType !== "yogurt" && productType !== "powder" && productType !== "chicken" && !hideSupplementalBadges && canShowSupplementalBadge ? (
+          {productType === "snack" && snackTypeLabel ? <ProductBadge label={snackTypeLabel} tone="neutral" className="product-card__badge" /> : null}
+          {variant && variant !== "일반" && productType !== "yogurt" && productType !== "powder" && productType !== "chicken" && productType !== "snack" && !hideSupplementalBadges && canShowSupplementalBadge ? (
             <ProductBadge
               label={variant}
               tone="neutral"
@@ -535,7 +539,14 @@ export default function ProductCard({
             usesUnifiedSurface ? "mt-1 md:mt-1.5" : "mt-1.5 md:mt-3"
           }`}
         >
-          {(productType === "chicken" ? [
+          {(productType === "snack" ? [
+            nutritionBasis === "per_100g"
+              ? { label: "용량", value: capacity ?? "-", isDensity: false }
+              : { label: `1봉(${capacity}) 단백질`, value: `${proteinPerServing}g`, isDensity: false },
+            { label: "100g당 단백질", value: proteinPer100g != null ? `${proteinPer100g}g` : "-", isDensity: false },
+            { label: nutritionBasis === "per_100g" ? "100g당 당류" : "1봉 당류", value: sugar != null ? `${sugar}g` : "-", isDensity: false },
+            { label: nutritionBasis === "per_100g" ? "100g당 열량" : "1봉 열량", value: calories != null ? `${calories}kcal` : "-", isDensity: false },
+          ] : productType === "chicken" ? [
             { label: "1팩 단백질", value: `${proteinPerServing}g`, isDensity: false },
             { label: "100g당 단백질", value: proteinPer100g != null ? `${proteinPer100g}g` : "-", isDensity: false },
             { label: "나트륨", value: sodium != null ? `${sodium}mg` : "-", isDensity: false },
@@ -634,9 +645,9 @@ export default function ProductCard({
                   })
                 }
               />
-              {productType === "chicken" && setOnly ? <p className="mt-1 text-[10px] text-[var(--foreground-muted)]">혼합 세트로 판매</p> : null}
+              {(productType === "chicken" || productType === "snack") && setOnly ? <p className="mt-1 text-[10px] text-[var(--foreground-muted)]">혼합 세트로 판매</p> : null}
             </div>
-            {slug && productType !== "chicken" ? (
+            {slug && productType !== "chicken" && productType !== "snack" ? (
               <div className="flex shrink-0 items-center gap-1">
                 <ActionTooltip label="비교 담기">
                   <CompareButton slug={slug} detailHref={detailHref} compact />

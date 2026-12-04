@@ -300,6 +300,27 @@ export function filterChickenProducts(products: ProductDetailProps[], filters: C
   });
 }
 
+export const SNACK_TYPE_LABELS = {
+  chip: "칩·크래커",
+  puff: "퍼프·볼",
+  cookie: "쿠키·웨하스",
+  cereal: "시리얼·그래놀라",
+} as const;
+
+export interface SnackFilters {
+  snackType: string[];
+}
+
+export const defaultSnackFilters: SnackFilters = { snackType: [] };
+
+export function filterSnackProducts(products: ProductDetailProps[], filters: SnackFilters): ProductDetailProps[] {
+  return products.filter((product) => {
+    if (product.productType !== "snack") return false;
+    const typeLabel = product.snackType ? SNACK_TYPE_LABELS[product.snackType] : "";
+    return filters.snackType.length === 0 || filters.snackType.includes(typeLabel);
+  });
+}
+
 export interface DrinkFilters {
   brand: string[];
   protein: string[];

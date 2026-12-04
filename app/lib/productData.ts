@@ -13,11 +13,12 @@ import {
   soymilkProducts,
   powderProducts,
   chickenProducts,
+  snackProducts,
 } from "@/app/data/products";
 import { getAllNewProductsFromKV } from "./productKV";
 import { withProductOverride, withProductOverrides } from "./productOverride";
 
-export type ProductCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
+export type ProductCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
 
 function toProductDetailProps(raw: Record<string, unknown>): ProductDetailProps {
   const p = raw as unknown as ProductDetailProps;
@@ -43,7 +44,8 @@ export function slugExistsInJson(slug: string): boolean {
     shakeProducts.some((p) => p.slug === slug) ||
     soymilkProducts.some((p) => p.slug === slug) ||
     powderProducts.some((p) => p.slug === slug) ||
-    chickenProducts.some((p) => p.slug === slug)
+    chickenProducts.some((p) => p.slug === slug) ||
+    snackProducts.some((p) => p.slug === slug)
   );
 }
 
@@ -58,6 +60,7 @@ export async function getProductBySlugAsync(
     soymilkProducts.find((p) => p.slug === slug) ??
     powderProducts.find((p) => p.slug === slug) ??
     chickenProducts.find((p) => p.slug === slug) ??
+    snackProducts.find((p) => p.slug === slug) ??
     mockProducts.find((p) => p.slug === slug) ??
     null;
 
@@ -108,7 +111,9 @@ async function loadProductsByCategory(
               ? soymilkProducts
               : category === "powder"
                 ? powderProducts
-                : chickenProducts;
+                : category === "chicken"
+                  ? chickenProducts
+                  : snackProducts;
 
   const kvNew = await getAllNewProductsFromKV();
   const newInCategory = kvNew
@@ -124,7 +129,7 @@ async function loadProductsByCategory(
 
 /** 전체 제품 (JSON + KV 신규, 카테고리별 병합) */
 export async function getAllProductsAsync(): Promise<ProductDetailProps[]> {
-  const [drinks, bars, yogurts, shakes, soymilks, powders, chickens] = await Promise.all([
+  const [drinks, bars, yogurts, shakes, soymilks, powders, chickens, snacks] = await Promise.all([
     getProductsByCategoryAsync("drink"),
     getProductsByCategoryAsync("bar"),
     getProductsByCategoryAsync("yogurt"),
@@ -132,6 +137,7 @@ export async function getAllProductsAsync(): Promise<ProductDetailProps[]> {
     getProductsByCategoryAsync("soymilk"),
     getProductsByCategoryAsync("powder"),
     getProductsByCategoryAsync("chicken"),
+    getProductsByCategoryAsync("snack"),
   ]);
-  return [...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders, ...chickens];
+  return [...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders, ...chickens, ...snacks];
 }

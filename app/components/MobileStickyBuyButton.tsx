@@ -11,7 +11,7 @@ type Props = {
   brand: string;
   productName: string;
   slug: string;
-  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
+  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
   /** 버튼 아래에 보여 줄 핵심 수치(예: "단백질 20g", "당류 1g"). */
   quickFacts?: string[];
 };

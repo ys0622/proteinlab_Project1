@@ -4,8 +4,8 @@ import { getVerifiedGoldboxOffers } from "@/app/lib/goldboxVerifiedOffers";
 import { getProductImageUrl } from "@/app/lib/productImage";
 import { getCoupangRedirectHref } from "@/app/lib/purchaseLinks";
 
-export type GoldboxCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
-export const GOLDBOX_CATEGORIES: GoldboxCategory[] = ["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken"];
+export type GoldboxCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
+export const GOLDBOX_CATEGORIES: GoldboxCategory[] = ["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken", "snack"];
 
 export interface ActiveGoldboxCard {
   id: string;

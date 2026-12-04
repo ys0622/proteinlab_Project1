@@ -27,6 +27,7 @@ interface SortBarProps {
   className?: string;
   showProteinPercentage?: boolean;
   showChickenOptions?: boolean;
+  showProteinPer100g?: boolean;
 }
 
 export default function SortBar({
@@ -35,6 +36,7 @@ export default function SortBar({
   className = "",
   showProteinPercentage = false,
   showChickenOptions = false,
+  showProteinPer100g = false,
 }: SortBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -43,7 +45,8 @@ export default function SortBar({
 
   const visibleOptions = sortOptions.filter((option) => {
     if (option.value === "protein_percentage") return showProteinPercentage;
-    if (["protein_per_100g", "sodium_asc", "sodium_per_protein_asc"].includes(option.value)) return showChickenOptions;
+    if (option.value === "protein_per_100g") return showChickenOptions || showProteinPer100g;
+    if (["sodium_asc", "sodium_per_protein_asc"].includes(option.value)) return showChickenOptions;
     return true;
   });
   const selectedOption =

@@ -68,6 +68,14 @@ const categories = [
     imageDir: path.join(rootDir, "public", "chicken-image"),
     specDir: path.join(rootDir, "public", "chicken-spec"),
   },
+  {
+    key: "snack",
+    label: "snack",
+    imageMapFile: path.join(rootDir, "app", "data", "slugToSnackImage.json"),
+    specMapFile: path.join(rootDir, "app", "data", "slugToSnackSpec.json"),
+    imageDir: path.join(rootDir, "public", "snack-image"),
+    specDir: path.join(rootDir, "public", "snack-spec"),
+  },
 ];
 
 function readJson(filePath) {

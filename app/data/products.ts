@@ -10,6 +10,7 @@ import { getSoymilkProducts } from "./soymilkProductsData";
 import { getPowderProducts } from "./powderProductsData";
 import { getYogurtProducts } from "./yogurtProductsData";
 import { getChickenProducts } from "./chickenProductsData";
+import { getSnackProducts } from "./snackProductsData";
 
 export type {
   NutritionDetailRow,
@@ -27,6 +28,7 @@ export const shakeProducts: ProductDetailProps[] = applyShakeGrades(getShakeProd
 export const soymilkProducts: ProductDetailProps[] = getSoymilkProducts();
 export const powderProducts: ProductDetailProps[] = applyPowderGrades(getPowderProducts());
 export const chickenProducts: ProductDetailProps[] = getChickenProducts();
+export const snackProducts: ProductDetailProps[] = getSnackProducts();
 
 function formatValue(value: number | undefined, unit: string) {
   return value != null ? `${value}${unit}` : "-";
@@ -70,7 +72,7 @@ export function getNutritionDetail(p: ProductDetailProps): NutritionDetailRow[] 
     return rows;
   }
 
-  if (n && (p.productType === "soymilk" || p.productType === "powder" || p.productType === "chicken")) {
+  if (n && (p.productType === "soymilk" || p.productType === "powder" || p.productType === "chicken" || p.productType === "snack")) {
     const rows: NutritionDetailRow[] = [
       { label: "칼로리", value: formatValue(n.caloriesKcal, "kcal") },
       { label: "탄수화물", value: formatValue(n.carbsG, "g") },
@@ -155,7 +157,7 @@ export function getNutritionDetail(p: ProductDetailProps): NutritionDetailRow[] 
 }
 
 export function getAllProducts(): ProductDetailProps[] {
-  return [...mockProducts, ...barProductsWithGrades, ...yogurtProductsWithGrades, ...shakeProducts, ...soymilkProducts, ...powderProducts, ...chickenProducts];
+  return [...mockProducts, ...barProductsWithGrades, ...yogurtProductsWithGrades, ...shakeProducts, ...soymilkProducts, ...powderProducts, ...chickenProducts, ...snackProducts];
 }
 
 export function getProductBySlug(slug: string): ProductDetailProps | null {
@@ -171,6 +173,8 @@ export function getProductBySlug(slug: string): ProductDetailProps | null {
   if (powder) return powder;
   const chicken = chickenProducts.find((p) => p.slug === slug);
   if (chicken) return chicken;
+  const snack = snackProducts.find((p) => p.slug === slug);
+  if (snack) return snack;
   return mockProducts.find((p) => p.slug === slug) ?? null;
 }
 

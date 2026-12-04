@@ -1,5 +1,6 @@
 import type { FullCatalogProductCategory } from "../lib/categories";
 import chickenProducts from "../data/chickenProductsData.json";
+import snackProducts from "../data/snackProductsData.json";
 
 type FaqItem = { question: string; answer: string };
 
@@ -7,6 +8,12 @@ const chickenProteinValues = chickenProducts.map((product) => product.proteinPer
 const chickenProteinRange = chickenProteinValues.length
   ? `${Math.min(...chickenProteinValues)}~${Math.max(...chickenProteinValues)}g`
   : "등록 제품 성분표 범위";
+const snackPackProteinValues = snackProducts
+  .filter((product) => product.nutritionBasis === "per_pack")
+  .map((product) => product.proteinPerServing)
+  .filter((value) => Number.isFinite(value));
+const snackProtein100gValues = snackProducts.map((product) => product.proteinPer100g).filter((value) => Number.isFinite(value));
+const numberRange = (values: number[]) => values.length ? `${Math.min(...values)}~${Math.max(...values)}g` : "등록 제품 성분표 범위";
 
 const FAQ_MAP: Record<FullCatalogProductCategory, FaqItem[]> = {
   drink: [
@@ -130,6 +137,20 @@ const FAQ_MAP: Record<FullCatalogProductCategory, FaqItem[]> = {
     {
       question: "냉동·냉장·실온 닭가슴살은 무엇이 다른가요?",
       answer: "보관 조건과 휴대 편의가 다릅니다. 냉동은 장기 보관에, 냉장은 바로 먹는 편의에, 실온 제품은 휴대에 유리할 수 있습니다. 실제 보관법과 소비기한은 각 제품 포장 표시를 따르세요.",
+    },
+  ],
+  snack: [
+    {
+      question: "단백질 과자 1봉 단백질은 보통 몇 g인가요?",
+      answer: `현재 등록된 1봉·1개 기준 단백질 과자의 성분표상 단백질 범위는 ${numberRange(snackPackProteinValues)}입니다. 시리얼·그래놀라는 1봉 전체가 아니라 100g당 값으로 비교합니다.`,
+    },
+    {
+      question: "일반 과자와 무엇이 다른가요?",
+      answer: `단백질을 제품명이나 앞면에 내세우고 등록 기준을 충족한 제품만 모았습니다. 현재 등록 제품의 100g당 단백질 범위는 ${numberRange(snackProtein100gValues)}이며, 제품별 당류와 열량도 함께 확인할 수 있습니다.`,
+    },
+    {
+      question: "그래놀라는 왜 100g당으로 비교하나요?",
+      answer: "등록된 시리얼·그래놀라 라벨은 영양정보를 100g당으로만 표시합니다. 우유를 붓기 전 제품 자체의 100g당 수치로 맞춰 비교하며, 포장 전체 용량은 별도로 표시합니다.",
     },
   ],
 };

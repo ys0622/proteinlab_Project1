@@ -14,7 +14,7 @@ import type { FullCatalogProductCategory } from "../lib/categories";
 export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [drinks, bars, yogurts, shakes, soymilks, powders, chickens] = await Promise.all([
+  const [drinks, bars, yogurts, shakes, soymilks, powders, chickens, snacks] = await Promise.all([
     getProductsByCategoryAsync("drink"),
     getProductsByCategoryAsync("bar"),
     getProductsByCategoryAsync("yogurt"),
@@ -22,10 +22,11 @@ export async function generateMetadata(): Promise<Metadata> {
     getProductsByCategoryAsync("soymilk"),
     getProductsByCategoryAsync("powder"),
     getProductsByCategoryAsync("chicken"),
+    getProductsByCategoryAsync("snack"),
   ]);
-  const totalCount = drinks.length + bars.length + yogurts.length + shakes.length + soymilks.length + powders.length + chickens.length;
+  const totalCount = drinks.length + bars.length + yogurts.length + shakes.length + soymilks.length + powders.length + chickens.length + snacks.length;
   const title = `단백질 제품 ${totalCount}종 비교 — 브랜드·카테고리·목적별로 찾기`;
-  const description = `단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살 ${totalCount}종을 브랜드와 성분 기준으로 바로 비교해보세요.`;
+  const description = `단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 과자·시리얼 ${totalCount}종을 브랜드와 성분 기준으로 바로 비교해보세요.`;
 
   return {
     title,
@@ -110,10 +111,15 @@ const categoryLinks = [
     title: "닭가슴살",
     body: "1팩 단백질, 100g당 단백질과 나트륨으로 닭가슴살을 비교해보세요.",
   },
+  {
+    href: "/snack",
+    title: "단백질 과자·시리얼",
+    body: "칩·퍼프·쿠키·그래놀라를 1봉 단백질, 100g당 단백질과 당류로 비교해보세요.",
+  },
 ];
 
 export default async function ProductsPage() {
-  const [drinks, bars, yogurts, shakes, soymilks, powders, chickens] = await Promise.all([
+  const [drinks, bars, yogurts, shakes, soymilks, powders, chickens, snacks] = await Promise.all([
     getProductsByCategoryAsync("drink"),
     getProductsByCategoryAsync("bar"),
     getProductsByCategoryAsync("yogurt"),
@@ -121,6 +127,7 @@ export default async function ProductsPage() {
     getProductsByCategoryAsync("soymilk"),
     getProductsByCategoryAsync("powder"),
     getProductsByCategoryAsync("chicken"),
+    getProductsByCategoryAsync("snack"),
   ]);
 
   const categoryCounts: Record<FullCatalogProductCategory, number> = {
@@ -131,8 +138,9 @@ export default async function ProductsPage() {
     soymilk: soymilks.length,
     powder: powders.length,
     chicken: chickens.length,
+    snack: snacks.length,
   };
-  const totalCount = drinks.length + bars.length + yogurts.length + shakes.length + soymilks.length + powders.length + chickens.length;
+  const totalCount = drinks.length + bars.length + yogurts.length + shakes.length + soymilks.length + powders.length + chickens.length + snacks.length;
   const byBrand = (list: typeof drinks) =>
     [...list].filter((product) => product.slug).sort((a, b) => a.brand.localeCompare(b.brand, "ko") || a.name.localeCompare(b.name, "ko"));
   const allGroups = [
@@ -143,6 +151,7 @@ export default async function ProductsPage() {
     { href: "/soymilk", title: "두유", products: byBrand(soymilks) },
     { href: "/powder", title: "단백질 파우더", products: byBrand(powders) },
     { href: "/chicken", title: "닭가슴살", products: byBrand(chickens) },
+    { href: "/snack", title: "단백질 과자·시리얼", products: byBrand(snacks) },
   ];
 
   const breadcrumbJsonLd = {
@@ -245,7 +254,7 @@ export default async function ProductsPage() {
                     <Link href={`/product/${product.slug}`} className="block break-keep hover:text-[var(--accent)]">
                       {product.brand} {product.name}
                       {product.proteinPerServing ? (
-                        <span className="text-[var(--foreground-muted)]"> · 단백질 {product.proteinPerServing}g</span>
+                        <span className="text-[var(--foreground-muted)]"> · {product.nutritionBasis === "per_100g" ? "100g당 " : ""}단백질 {product.proteinPerServing}g</span>
                       ) : null}
                     </Link>
                   </li>

@@ -84,6 +84,15 @@ const CATEGORY_CONFIG = {
     imageBox: { width: 600, height: 732 },
     feedRoute: "/chicken",
   },
+  snack: {
+    data: "snackProductsData.json",
+    imageMap: "slugToSnackImage.json",
+    specMap: "slugToSnackSpec.json",
+    imageDir: "public/snack-image",
+    specDir: "public/snack-spec",
+    imageBox: { width: 600, height: 732 },
+    feedRoute: "/snack",
+  },
 };
 
 const dataDir = resolve(root, "app/data");
@@ -150,8 +159,13 @@ function validateCategoryFields(item, where, errors) {
     if (!["frozen", "chilled", "ambient"].includes(item.storage)) errors.push(`${where}: storage 값이 올바르지 않음`);
     if (present(item.chickenContentPct) && (typeof item.chickenContentPct !== "number" || item.chickenContentPct < 0 || item.chickenContentPct > 100)) errors.push(`${where}: chickenContentPct는 0~100 숫자여야 함`);
     if (present(item.setOnly) && typeof item.setOnly !== "boolean") errors.push(`${where}: setOnly는 boolean이어야 함`);
+  } else if (item.category === "snack") {
+    requireFields(item, ["snackType", "nutritionBasis", "flavor", "variant", "tags"], where, errors);
+    if (!["chip", "puff", "cookie", "cereal"].includes(item.snackType)) errors.push(`${where}: snackType 값이 올바르지 않음`);
+    if (!["per_pack", "per_100g"].includes(item.nutritionBasis)) errors.push(`${where}: nutritionBasis 값이 올바르지 않음`);
+    if (present(item.setOnly) && typeof item.setOnly !== "boolean") errors.push(`${where}: setOnly는 boolean이어야 함`);
   }
-  if (["drink", "yogurt", "soymilk", "powder", "chicken"].includes(item.category) && present(item.tags)) {
+  if (["drink", "yogurt", "soymilk", "powder", "chicken", "snack"].includes(item.category) && present(item.tags)) {
     if (!Array.isArray(item.tags) || !item.tags.length || item.tags.some((tag) => typeof tag !== "string" || !tag)) {
       errors.push(`${where}: 'tags'는 하나 이상의 문자열 배열이어야 함`);
     }
@@ -177,7 +191,7 @@ function nutritionObject(n) {
 }
 
 function naverUrl(item) {
-  const withCapacity = ["drink", "yogurt", "soymilk", "chicken"].includes(item.category) && !item.name.toLowerCase().includes(item.capacity.toLowerCase());
+  const withCapacity = ["drink", "yogurt", "soymilk", "chicken", "snack"].includes(item.category) && !item.name.toLowerCase().includes(item.capacity.toLowerCase());
   const query = `${item.brand} ${item.name}${withCapacity ? ` ${item.capacity}` : ""}`;
   return item.naverUrl ?? `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(query)}`;
 }
@@ -241,6 +255,34 @@ function buildEntry(item, n, coupangUrl, capacityValue) {
     };
     addOptional(entry, "manufacturer", item.manufacturer);
     addOptional(entry, "chickenContentPct", item.chickenContentPct);
+    addOptional(entry, "setOnly", item.setOnly);
+    addOptional(entry, "officialUrl", item.officialUrl);
+    return entry;
+  }
+
+  if (item.category === "snack") {
+    const proteinPer100g = item.nutritionBasis === "per_100g" ? n.protein_g : round1((n.protein_g / capacityValue) * 100);
+    const entry = {
+      ...common,
+      variant: item.variant,
+      tags: item.tags,
+      flavor: item.flavor,
+      productType: "snack",
+      nutritionBasis: item.nutritionBasis,
+      snackType: item.snackType,
+      proteinPerServing: n.protein_g,
+      proteinPer100g,
+      calories: n.kcal,
+      sugar: n.sugar_g,
+      fat: n.fat_g,
+      sodium: n.sodium_mg,
+      density: `${proteinPer100g.toFixed(1)}g/100g`,
+      nutritionPerBottle,
+      coupangUrl,
+      naverUrl: naverUrl(item),
+      productUrl: "#",
+    };
+    addOptional(entry, "manufacturer", item.manufacturer);
     addOptional(entry, "setOnly", item.setOnly);
     addOptional(entry, "officialUrl", item.officialUrl);
     return entry;
@@ -456,6 +498,7 @@ for (const item of items) {
   let capacityValue = null;
   if (["drink", "soymilk"].includes(item.category)) capacityValue = capacityNumber(item.capacity, "mL", where, errors);
   if (item.category === "chicken") capacityValue = capacityNumber(item.capacity, "g", where, errors);
+  if (item.category === "snack") capacityValue = capacityNumber(item.capacity, "g", where, errors);
   if (item.category === "yogurt") {
     const capacityMatch = typeof item.capacity === "string" && item.capacity.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*(g|mL)$/i);
     if (!capacityMatch) {
@@ -492,6 +535,12 @@ for (const item of items) {
   }
   if (item.category === "chicken" && typeof nutrition.protein_g === "number" && nutrition.protein_g < 15) {
     errors.push(`${where}: 닭가슴살 등록 기준은 1팩 단백질 15g 이상임`);
+  }
+  if (item.category === "snack" && item.nutritionBasis === "per_pack" && typeof nutrition.protein_g === "number" && nutrition.protein_g < 5) {
+    errors.push(`${where}: 단백질 과자는 1봉(1개) 단백질 5g 이상이어야 함`);
+  }
+  if (item.category === "snack" && item.nutritionBasis === "per_100g" && typeof nutrition.protein_g === "number" && nutrition.protein_g < 15) {
+    errors.push(`${where}: 시리얼·그래놀라는 100g당 단백질 15g 이상이어야 함`);
   }
   for (const key of ["sugar_g", "fat_g", "sodium_mg", "carbs_g", "sat_fat_g", "trans_fat_g", "cholesterol_mg", "fiber_g"]) {
     if (typeof nutrition[key] === "number" && nutrition[key] < 0) errors.push(`${where}: ${key}는 0 이상이어야 함`);

@@ -1,4 +1,4 @@
-type CategoryIconType = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
+type CategoryIconType = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
 
 function Svg({ children }: { children: React.ReactNode }) {
   return (
@@ -110,6 +110,8 @@ export default function CategoryIcon({ type, color = "rgba(255,255,255,0.92)" }:
     case "powder":
       return <ShakeIcon color={color} />;
     case "chicken":
+      return <BarIcon color={color} />;
+    case "snack":
       return <BarIcon color={color} />;
     default:
       return null;

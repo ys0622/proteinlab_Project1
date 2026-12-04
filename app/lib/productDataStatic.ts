@@ -5,13 +5,14 @@ import {
   soymilkProducts,
   powderProducts,
   chickenProducts,
+  snackProducts,
   type ProductDetailProps,
   yogurtProductsWithGrades,
 } from "@/app/data/products";
 import localOverrideData from "@/app/data/productOverrideLocal.json";
 import { normalizeCoupangUrl } from "./purchaseLinks";
 
-export type ProductCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
+export type ProductCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
 
 type ProductOverrideRecord = Record<string, Record<string, unknown>>;
 
@@ -42,6 +43,7 @@ const staticProductsByCategory: Record<ProductCategory, ProductDetailProps[]> = 
   soymilk: soymilkProducts.map(applyLocalOverride),
   powder: powderProducts.map(applyLocalOverride),
   chicken: chickenProducts.map(applyLocalOverride),
+  snack: snackProducts.map(applyLocalOverride),
 };
 
 const allStaticProducts = [
@@ -52,6 +54,7 @@ const allStaticProducts = [
   ...staticProductsByCategory.soymilk,
   ...staticProductsByCategory.powder,
   ...staticProductsByCategory.chicken,
+  ...staticProductsByCategory.snack,
 ];
 
 export function getStaticProductsByCategory(category: ProductCategory): ProductDetailProps[] {

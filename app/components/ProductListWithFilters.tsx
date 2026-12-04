@@ -12,6 +12,7 @@ import {
   defaultDrinkFilters,
   defaultPowderFilters,
   defaultShakeFilters,
+  defaultSnackFilters,
   defaultSoymilkFilters,
   defaultYogurtFilters,
   filterBarProducts,
@@ -19,6 +20,7 @@ import {
   filterDrinkProducts,
   filterPowderProducts,
   filterShakeProducts,
+  filterSnackProducts,
   filterSoymilkProducts,
   filterYogurtProducts,
   getCapacityMl,
@@ -30,6 +32,7 @@ import {
   type DrinkFilters,
   type PowderFilters,
   type ShakeFilters,
+  type SnackFilters,
   type SoymilkFilters,
   type YogurtFilters,
 } from "../lib/productFilters";
@@ -62,6 +65,7 @@ type PersistedFilterState = {
   soymilkFilters: SoymilkFilters;
   powderFilters: PowderFilters;
   chickenFilters: ChickenFilters;
+  snackFilters: SnackFilters;
   sort: SortOptionValue;
   page: number;
   searchQuery: string;
@@ -149,6 +153,11 @@ function normalizeChickenFilters(value: unknown): ChickenFilters {
   return { chickenType: toStringArray(candidate.chickenType), storage: toStringArray(candidate.storage) };
 }
 
+function normalizeSnackFilters(value: unknown): SnackFilters {
+  const candidate = (value ?? {}) as Partial<Record<keyof SnackFilters, unknown>>;
+  return { snackType: toStringArray(candidate.snackType) };
+}
+
 function getPersistedFilterState(storageKey: string): Partial<PersistedFilterState> | null {
   if (typeof window === "undefined") return null;
 
@@ -167,6 +176,7 @@ function getPersistedFilterState(storageKey: string): Partial<PersistedFilterSta
       soymilkFilters: normalizeSoymilkFilters(parsed.soymilkFilters),
       powderFilters: normalizePowderFilters(parsed.powderFilters),
       chickenFilters: normalizeChickenFilters(parsed.chickenFilters),
+      snackFilters: normalizeSnackFilters(parsed.snackFilters),
       sort: normalizeSortValue(parsed.sort),
       page: typeof parsed.page === "number" && Number.isFinite(parsed.page) && parsed.page > 0 ? parsed.page : 1,
       searchQuery: typeof parsed.searchQuery === "string" ? parsed.searchQuery : "",
@@ -341,8 +351,11 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
   const [chickenFilters, setChickenFilters] = useState<ChickenFilters>(
     () => initialPersistedState?.chickenFilters ?? defaultChickenFilters,
   );
+  const [snackFilters, setSnackFilters] = useState<SnackFilters>(
+    () => initialPersistedState?.snackFilters ?? defaultSnackFilters,
+  );
   const [sort, setSort] = useState<SortOptionValue>(
-    () => initialPersistedState?.sort ? normalizeSortValue(initialPersistedState.sort) : productType === "chicken" ? "protein_per_100g" : "recommended",
+    () => initialPersistedState?.sort ? normalizeSortValue(initialPersistedState.sort) : productType === "chicken" || productType === "snack" ? "protein_per_100g" : "recommended",
   );
   const [page, setPage] = useState(() =>
     typeof initialPersistedState?.page === "number" && initialPersistedState.page > 0
@@ -368,10 +381,12 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
               ? powderFilters
               : productType === "chicken"
                 ? chickenFilters
+                : productType === "snack"
+                  ? snackFilters
                 : shakeFilters;
 
   const curationFiltered = useMemo(
-    () => productType === "chicken" ? products : applyCurationToCategoryProducts(products, productType, curationSlug),
+    () => productType === "chicken" || productType === "snack" ? products : applyCurationToCategoryProducts(products, productType, curationSlug),
     [curationSlug, productType, products],
   );
 
@@ -392,6 +407,7 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
       return filterPowderProducts(curationFiltered, filters as PowderFilters);
     }
     if (productType === "chicken") return filterChickenProducts(curationFiltered, filters as ChickenFilters);
+    if (productType === "snack") return filterSnackProducts(curationFiltered, filters as SnackFilters);
     return filterShakeProducts(curationFiltered, filters as ShakeFilters);
   }, [curationFiltered, filters, productType]);
 
@@ -445,13 +461,14 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
       soymilkFilters,
       powderFilters,
       chickenFilters,
+      snackFilters,
       sort,
       page,
       searchQuery,
     };
 
     window.sessionStorage.setItem(storageKey, JSON.stringify(persistedState));
-  }, [barFilters, chickenFilters, drinkFilters, page, powderFilters, searchQuery, shakeFilters, soymilkFilters, sort, storageKey, yogurtFilters]);
+  }, [barFilters, chickenFilters, drinkFilters, page, powderFilters, searchQuery, shakeFilters, snackFilters, soymilkFilters, sort, storageKey, yogurtFilters]);
 
   useEffect(() => {
     onUrlStateChange?.(sort, searchQuery);
@@ -537,6 +554,11 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
     setChickenFilters((prev) => ({ ...prev, [key]: prev[key].includes(value) ? prev[key].filter((item) => item !== value) : [...prev[key], value] }));
   };
 
+  const handleSnackFilterToggle = (key: keyof SnackFilters, value: string) => {
+    setPage(1);
+    setSnackFilters((prev) => ({ ...prev, [key]: prev[key].includes(value) ? prev[key].filter((item) => item !== value) : [...prev[key], value] }));
+  };
+
   const handleResetFilters = () => {
     setPage(1);
     setSearchQuery("");
@@ -562,6 +584,10 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
     }
     if (productType === "chicken") {
       setChickenFilters(defaultChickenFilters);
+      return;
+    }
+    if (productType === "snack") {
+      setSnackFilters(defaultSnackFilters);
       return;
     }
     setShakeFilters(defaultShakeFilters);
@@ -639,7 +665,7 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
           stickyMobile={stickyTabs}
         />
       </div>
-      <SortBar sort={sort} onSortChange={handleSortChange} showProteinPercentage={productType === "powder"} showChickenOptions={productType === "chicken"} className="relative z-[31] shrink-0 self-end md:self-auto" />
+      <SortBar sort={sort} onSortChange={handleSortChange} showProteinPercentage={productType === "powder"} showChickenOptions={productType === "chicken"} showProteinPer100g={productType === "snack"} className="relative z-[31] shrink-0 self-end md:self-auto" />
     </div>
   );
 
@@ -716,6 +742,15 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
             mobileToolbarSlot={mobileSearchButton}
             desktopSearchSlot={desktopSearchSlot}
           />
+        ) : productType === "snack" ? (
+          <FilterSection
+            productType="snack"
+            filters={filters as SnackFilters}
+            onFilterToggle={handleSnackFilterToggle}
+            onResetFilters={handleResetFilters}
+            mobileToolbarSlot={mobileSearchButton}
+            desktopSearchSlot={desktopSearchSlot}
+          />
         ) : (
           <FilterSection
             productType="shake"
@@ -739,7 +774,7 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
         {filterBox}
 
         <div>
-          {productType !== "chicken" ? <QuickCuration productType={productType} variant="inline" className="mt-1.5 mb-1 md:mt-2 md:mb-2" /> : null}
+          {productType !== "chicken" && productType !== "snack" ? <QuickCuration productType={productType} variant="inline" className="mt-1.5 mb-1 md:mt-2 md:mb-2" /> : null}
 
           {mobileSearchOpen ? (
         <div
@@ -785,7 +820,7 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
 
       {sorted.length !== products.length ? (
         <p className="mt-3 px-1 text-xs text-[var(--foreground-muted)]" aria-live="polite">
-          {curationSlug && productType !== "chicken" && getCurationDefinition(curationSlug)?.categories[productType]
+          {curationSlug && productType !== "chicken" && productType !== "snack" && getCurationDefinition(curationSlug)?.categories[productType]
             ? `'${getCurationDefinition(curationSlug)?.label}' 조건 · `
             : ""}
           조건에 맞는 제품 {sorted.length}개 (전체 {products.length}개)

@@ -3,6 +3,10 @@
 // 제목·설명은 app/data/feedPageMeta.json에서 가져온다.
 export const RECENT_REVISIONS: { date: string; paths: string[] }[] = [
   {
+    date: "2026-12-04",
+    paths: ["/snack", "/products", "/methodology", "/grade-criteria"],
+  },
+  {
     date: "2026-12-03",
     paths: ["/chicken", "/products", "/methodology", "/grade-criteria"],
   },
