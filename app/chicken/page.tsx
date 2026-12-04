@@ -50,6 +50,7 @@ export default async function ChickenPage() {
         <GoldboxStrip category="chicken" placement="category" className="mb-3 mt-1" initialCards={goldboxCards} />
         <ProductListWithFilters productType="chicken" products={products} categoryCounts={categoryCounts} tabsPlacement="before_grid" />
         <CategoryGuideLinks id="chicken-guides" title="닭가슴살 고르는 가이드" links={[
+          { href: "/guides/product-selection-comparison/chicken-breast-top10", label: "닭가슴살 추천 TOP 10" },
           { href: "/methodology", label: "닭가슴살 등록·비교 기준" },
           { href: "/grade-criteria", label: "성분 비교 기준 보기" },
           { href: "/products", label: "전체 단백질 제품 비교" },

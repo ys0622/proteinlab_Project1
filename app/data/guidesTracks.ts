@@ -186,6 +186,17 @@ export const guideTracks: GuideTrack[] = [
         ],
       },
       {
+        slug: "chicken-breast-top10",
+        title: "닭가슴살 추천 TOP 10",
+        description: "등록 닭가슴살을 100g당 단백질이 높고 단백질 1g당 나트륨이 낮은 순으로 10종 비교합니다.",
+        searchIntent: "닭가슴살 추천",
+        futureFocus: ["100g당 단백질", "나트륨", "통살·소시지 차이"],
+        internalLinkTargets: [
+          { label: "닭가슴살 비교", href: "/chicken" },
+          { label: "고단백 음식 정리", href: "/guides/basics/high-protein-foods" },
+        ],
+      },
+      {
         slug: "protein-powder-top10",
         title: "단백질 파우더 추천 TOP 10",
         description: "게이너·식사대용을 뺀 파우더를 단백질 함량(%)이 높고 당류가 낮은 순으로 10종 비교합니다.",

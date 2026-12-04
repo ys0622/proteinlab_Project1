@@ -415,6 +415,7 @@ function buildProductInternalLinks(product: ProductDetailProps) {
   if (category === "chicken") {
     return [
       { href: categoryHref, title: "닭가슴살 전체 보기", description: "1팩 단백질·100g당 단백질·나트륨 기준으로 닭가슴살을 비교합니다." },
+      { href: "/guides/product-selection-comparison/chicken-breast-top10", title: "닭가슴살 추천 TOP 10", description: "100g당 단백질이 높고 단백질 1g당 나트륨이 낮은 순으로 고른 10종입니다." },
       { href: "/methodology", title: "닭가슴살 등록·비교 기준", description: "등록 범위와 수치 계산 방법을 확인합니다." },
       { href: `/brands/${brandToSlug(product.brand)}`, title: `${product.brand} 브랜드 보기`, description: "같은 브랜드의 등록 제품을 확인합니다." },
     ];
