@@ -2,7 +2,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { ProductDetailProps } from "@/app/data/products";
 import localOverrideData from "@/app/data/productOverrideLocal.json";
 import { normalizeCoupangUrl } from "./purchaseLinks";
-import { KV_OVERRIDE_INDEX_KEY } from "./productKV";
+import { KV_OVERRIDE_BUNDLE_KEY, KV_OVERRIDE_INDEX_KEY } from "./productKV";
 
 interface KVStore {
   get(key: string, type: "json"): Promise<Record<string, unknown> | unknown[] | null>;
@@ -43,7 +43,7 @@ function getLocalOverride(slug: string): Record<string, unknown> | null {
  */
 // 목록 페이지는 제품마다(전체 약 580개) override를 KV에서 읽는다. KV 무료 읽기 한도(하루 10만)를 아끼려고
 // Worker 인스턴스마다 slug별 결과(없음 포함)를 10분 메모리에 둔다(2026-11-30 한도 초과 뒤). 읽기 실패는 저장하지 않는다.
-const KV_OVERRIDE_TTL_MS = 10 * 60 * 1000;
+const KV_OVERRIDE_TTL_MS = 30 * 60 * 1000; // 12/4 10분 → 30분(묶음 키가 없을 때만 쓰는 예전 방식)
 const kvOverrideCache = new Map<string, { at: number; value: Record<string, unknown> | null }>();
 
 async function getKvOverride(kv: KVStore, slug: string): Promise<Record<string, unknown> | null> {
@@ -77,20 +77,84 @@ async function getOverrideIndex(kv: KVStore): Promise<Set<string> | null> {
   }
 }
 
+// 2026-12-04 KV 읽기 한도가 네 번째로 찼다. 원인: 목록을 만들 때 제품 약 600개가 동시에 withProductOverride를 불러
+// 메모리 캐시가 비어 있는 새 인스턴스에서는 목록 키(product-index:override)를 600번, override 키를 219번 읽었다.
+// 그래서 override 전체를 키 하나(KV_OVERRIDE_BUNDLE_KEY)에 묶어 두고, 목록은 카테고리마다 한 번만 읽는다
+// (withProductOverrides). 묶음 키가 없으면 예전처럼 목록 키 + 제품별 키를 읽되 목록 키는 한 번만 읽는다.
+type OverrideMap = Record<string, Record<string, unknown>>;
+const BUNDLE_TTL_MS = 30 * 60 * 1000;
+let bundleCache: { at: number; value: OverrideMap | null } | undefined;
+
+/** null = 묶음 키가 아직 없음(예전 방식으로), undefined = 읽기 실패(KV override 없이 진행). */
+async function getOverrideBundle(kv: KVStore): Promise<OverrideMap | null | undefined> {
+  if (bundleCache && Date.now() - bundleCache.at < BUNDLE_TTL_MS) return bundleCache.value;
+  try {
+    const raw = await kv.get(KV_OVERRIDE_BUNDLE_KEY, "json");
+    const value = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as OverrideMap) : null;
+    bundleCache = { at: Date.now(), value };
+    return value;
+  } catch {
+    return bundleCache?.value ?? undefined;
+  }
+}
+
+type KvOverrideSource =
+  | { kind: "none" }
+  | { kind: "bundle"; map: OverrideMap }
+  | { kind: "perSlug"; kv: KVStore; index: Set<string> | null };
+
+async function getKvOverrideSource(): Promise<KvOverrideSource> {
+  const kv = await getKV();
+  if (!kv) return { kind: "none" };
+  const bundle = await getOverrideBundle(kv);
+  if (bundle) return { kind: "bundle", map: bundle };
+  if (bundle === undefined) return { kind: "none" };
+  return { kind: "perSlug", kv, index: await getOverrideIndex(kv) };
+}
+
+async function kvOverrideFor(
+  source: KvOverrideSource,
+  slug: string,
+  direct: boolean,
+): Promise<Record<string, unknown> | null> {
+  if (source.kind === "bundle") return source.map[slug] ?? null;
+  if (source.kind === "perSlug" && (source.index ? source.index.has(slug) : direct)) {
+    return getKvOverride(source.kv, slug);
+  }
+  return null;
+}
+
+/** 목록용: KV override 출처를 한 번만 정하고 모든 제품에 적용한다. */
+export async function withProductOverrides(bases: ProductDetailProps[]): Promise<ProductDetailProps[]> {
+  let source: KvOverrideSource = { kind: "none" };
+  try {
+    source = await getKvOverrideSource();
+  } catch {
+    // KV 없이 로컬 override만 적용
+  }
+  return Promise.all(bases.map((base) => applyOverride(base, source, false)));
+}
+
 export async function withProductOverride(
   base: ProductDetailProps,
   options: { direct?: boolean } = {},
 ): Promise<ProductDetailProps> {
+  let source: KvOverrideSource = { kind: "none" };
   try {
-    const kv = await getKV();
-    let kvOverride: Record<string, unknown> | null = null;
+    source = await getKvOverrideSource();
+  } catch {
+    // KV 없이 로컬 override만 적용
+  }
+  return applyOverride(base, source, Boolean(options.direct));
+}
 
-    if (kv) {
-      const index = await getOverrideIndex(kv);
-      if (index ? index.has(base.slug) : options.direct) {
-        kvOverride = await getKvOverride(kv, base.slug);
-      }
-    }
+async function applyOverride(
+  base: ProductDetailProps,
+  source: KvOverrideSource,
+  direct: boolean,
+): Promise<ProductDetailProps> {
+  try {
+    const kvOverride = await kvOverrideFor(source, base.slug, direct).catch(() => null);
     const localOverride = getLocalOverride(base.slug);
     const override =
       kvOverride || localOverride

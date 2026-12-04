@@ -15,7 +15,7 @@ import {
   chickenProducts,
 } from "@/app/data/products";
 import { getAllNewProductsFromKV } from "./productKV";
-import { withProductOverride } from "./productOverride";
+import { withProductOverride, withProductOverrides } from "./productOverride";
 
 export type ProductCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken";
 
@@ -118,9 +118,7 @@ async function loadProductsByCategory(
   const baseSlugs = new Set(base.map((p) => p.slug));
   const appended = newInCategory.filter((p) => !baseSlugs.has(p.slug));
 
-  const withOverrides = await Promise.all(
-    base.map((p) => withProductOverride(p))
-  );
+  const withOverrides = await withProductOverrides(base);
   return [...withOverrides, ...appended];
 }
 

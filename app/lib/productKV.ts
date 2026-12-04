@@ -51,6 +51,23 @@ export function kvKeyNew(slug: string): string {
 // admin 저장·삭제가 이 목록을 함께 고친다.
 export const KV_OVERRIDE_INDEX_KEY = "product-index:override";
 export const KV_NEW_INDEX_KEY = "product-index:new";
+// override 전체를 { slug: override } 하나로 묶은 키(2026-12-04). 목록은 이 키 하나만 읽는다.
+// admin 저장·삭제가 함께 고치고, 처음 만들기·전체 재생성은 scripts/kv/build-override-bundle.mjs.
+export const KV_OVERRIDE_BUNDLE_KEY = "product-index:override-bundle";
+
+export async function updateOverrideBundle(
+  kv: KVStore,
+  slug: string,
+  value: Record<string, unknown> | null,
+): Promise<void> {
+  const raw = await kv.get(KV_OVERRIDE_BUNDLE_KEY, "json");
+  // 묶음 키가 아직 없으면 만들지 않는다(일부만 담긴 묶음이 생기면 나머지 override가 목록에서 빠진다).
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return;
+  const map = raw as Record<string, unknown>;
+  if (value) map[slug] = value;
+  else delete map[slug];
+  await kv.put(KV_OVERRIDE_BUNDLE_KEY, JSON.stringify(map));
+}
 
 function toSlugList(raw: unknown): string[] | null {
   return Array.isArray(raw) ? raw.filter((s): s is string => typeof s === "string" && s.length > 0) : null;

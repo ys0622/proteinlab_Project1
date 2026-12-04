@@ -6,6 +6,7 @@ import {
   kvKeyOverride,
   kvKeyNew,
   updateSlugIndex,
+  updateOverrideBundle,
   KV_OVERRIDE_INDEX_KEY,
   KV_NEW_INDEX_KEY,
 } from "@/app/lib/productKV";
@@ -102,6 +103,7 @@ export async function PUT(
     const safeBody = { ...body, slug: base.product.slug, productType: base.product.productType, updatedAt };
     await kv.put(kvKeyOverride(slug), JSON.stringify(safeBody));
     await updateSlugIndex(kv, KV_OVERRIDE_INDEX_KEY, slug, true);
+    await updateOverrideBundle(kv, slug, safeBody);
     return NextResponse.json({ ok: true, savedAt: updatedAt, storageMode: "kv" });
   }
 
@@ -137,6 +139,7 @@ export async function DELETE(
   if (base) {
     await kv.delete(kvKeyOverride(slug));
     await updateSlugIndex(kv, KV_OVERRIDE_INDEX_KEY, slug, false);
+    await updateOverrideBundle(kv, slug, null);
   } else {
     await kv.delete(kvKeyNew(slug));
     await updateSlugIndex(kv, KV_NEW_INDEX_KEY, slug, false);

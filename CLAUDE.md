@@ -40,7 +40,7 @@ proteinlab.kr — 단백질 음료·바·요거트·쉐이크 제품 비교 서�
   - 응답 헤더 `x-pl-cache: HIT/MISS`로 확인한다.
   - 캐시하지 않는 것: no-store 페이지(/goldbox), 관리자 쿠키가 있는 요청, RSC 요청.
   - KV override를 바꾸면 최대 6시간 늦게 보인다(배포하면 캐시가 비워진다). 월이 바뀔 때 편의점 행사 칸도 최대 6시간 지난달 것이 남을 수 있다.
-- KV 무료 한도(하루 읽기 10만·list 1,000·쓰기 1,000, 09:00 KST 초기화): 11/30·12/1·12/2~3에 읽기가 차서 골드박스·편의점 행사·인기 순위가 사라졌다(사이트는 200). 증상은 `npx wrangler kv key get ... --remote`가 429. 요청 경로에서 KV를 여러 번 읽는 코드를 넣지 않는다 — 제품별 읽기는 목록 키(`product-index:*`, `review-index:v1`)로 거르고, 7일 인기 순위 재계산은 잠금 키 `popular:views:7d:lock`(2시간)으로 한 인스턴스만 한다(4ea3a691). 골드박스 스크립트는 읽기가 429면 오늘 특가만 쓴다.
+- KV 무료 한도(하루 읽기 10만·list 1,000·쓰기 1,000, 09:00 KST 초기화): 11/30·12/1·12/2~3에 읽기가 차서 골드박스·편의점 행사·인기 순위가 사라졌다(사이트는 200). 증상은 `npx wrangler kv key get ... --remote`가 429. 요청 경로에서 KV를 여러 번 읽는 코드를 넣지 않는다 — 12/4 네 번째 초과는 목록을 만들 때 제품 600개가 동시에 목록 키를 따로 읽은 것(새 인스턴스마다 약 800회)이라, 제품 override는 묶음 키 `product-index:override-bundle` 하나로 읽는다(`withProductOverrides`, 처음 만들기·재생성은 `node scripts/kv/build-override-bundle.mjs`, admin 저장·삭제가 함께 고침). 제품별 읽기는 목록 키(`product-index:*`, `review-index:v1`)로 거르고, 7일 인기 순위 재계산은 잠금 키 `popular:views:7d:lock`(2시간)으로 한 인스턴스만 한다(4ea3a691). 골드박스 스크립트는 읽기가 429면 오늘 특가만 쓴다.
 
 ## 배포 후 회귀 검사 (이 사이트에서 실제로 터진 것)
 - `/drinks /bars /shake /yogurt /products`는 서버 렌더링 HTML에 상품 링크가 전부 있어야 한다: `grep -o 'href="/product/[a-zA-Z0-9-]*"' | sort -u | wc -l` 이 135/100/112/57과 비슷해야 한다(과거에 정적 빌드가 Suspense fallback으로 빈 목록을 내보냈다). 2026-10-21부터 이 페이지들은 `revalidate = 300`이다. 목록 컴포넌트가 `useSearchParams`·`Suspense`를 쓰지 않게 바꿔(URL 파라미터는 브라우저에서 읽음) 정적 HTML에도 목록 전체가 들어간다. `next build` 후 `.next/server/app/<page>.html`의 제품 링크 수와 `<div hidden id="S:` 0개로 확인한다. 단, OpenNext 캐시 저장소(R2)가 없어 실제로는 매 요청 렌더링이다(`x-nextjs-cache: MISS`).
