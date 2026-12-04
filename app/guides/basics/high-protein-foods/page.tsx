@@ -9,6 +9,7 @@ import { formatProductLabel } from "@/app/lib/productLabel";
 import drinkProducts from "@/app/data/drinkProductsData.json";
 import barProducts from "@/app/data/barProductsData.json";
 import yogurtProducts from "@/app/data/yogurtProductsData.json";
+import chickenProducts from "@/app/data/chickenProductsData.json";
 
 // 2026-11-03 질문 허브: '단백질 많은 음식' 새 페이지(11/2 보류분).
 // 음식 수치는 식품의약품안전처 식품영양성분 데이터베이스(various.foodsafetykorea.go.kr/nutrient)의
@@ -120,6 +121,19 @@ function pickProducts(rows: ProductRow[], maxCapacity: number, count: number) {
   return sorted.filter((d, i, arr) => arr.findIndex((x) => x.brand === d.brand) === i).slice(0, count);
 }
 const drinkPicks = pickProducts(drinkProducts as ProductRow[], 350, 3);
+
+// 포장 닭가슴살 제품(/chicken) 100g당 단백질·나트륨 범위. 나트륨은 1팩 값을 용량(g)으로 100g당 환산.
+const chickenRows = (chickenProducts as { capacity: string; proteinPer100g: number; sodium: number }[]).map((p) => ({
+  protein: p.proteinPer100g,
+  sodium: Math.round((p.sodium * 100) / parseFloat(p.capacity)),
+}));
+const chickenStats = {
+  count: chickenRows.length,
+  proteinMin: Math.min(...chickenRows.map((r) => r.protein)),
+  proteinMax: Math.max(...chickenRows.map((r) => r.protein)),
+  sodiumMin: Math.min(...chickenRows.map((r) => r.sodium)),
+  sodiumMax: Math.max(...chickenRows.map((r) => r.sodium)),
+};
 const barPicks = pickProducts(barProducts as ProductRow[], 100, 3);
 const yogurtPicks = pickProducts(yogurtProducts as ProductRow[], 200, 3);
 const productRows: Array<{ kind: string; row: ProductRow }> = [
@@ -170,6 +184,8 @@ const faqItems = [
 ];
 
 const relatedLinks = [
+  { href: "/guides/product-selection-comparison/chicken-breast-top10", title: "닭가슴살 추천 TOP 10", body: "포장 닭가슴살 제품을 100g당 단백질·나트륨으로 비교." },
+  { href: "/guides/product-selection-comparison/protein-snack-top10", title: "단백질 과자 TOP 10", body: "칩·쿠키·그래놀라를 100g당 단백질·당류로 비교." },
   { href: "/guides/basics/daily-requirement", title: "단백질 하루 섭취량", body: "성별·나이·체중별 권장량과 실제 섭취량." },
   { href: "/guides/basics/muscle", title: "근육 합성에 단백질 얼마나", body: "한 끼 20~40g, 하루 1.6g/kg 근거." },
   { href: "/guides/product-selection-comparison/convenience-store-protein-guide", title: "편의점 단백질 음료·바", body: "CU·GS25·세븐일레븐에서 고르는 기준." },
@@ -476,7 +492,13 @@ export default function HighProteinFoodsPage() {
                 <h3 className="text-sm font-semibold text-[#24543d]">나트륨</h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
                   건멸치(100g당 {anchovy.sodium.toLocaleString()}mg), 체다 치즈(928mg), 훈제 닭가슴살({chickenSmoked.sodium}mg)은 같은
-                  단백질을 얻을 때 나트륨이 많이 따라옵니다. 같은 닭가슴살이라도 삶은 것은 {chickenBoiled.sodium}mg입니다.
+                  단백질을 얻을 때 나트륨이 많이 따라옵니다. 같은 닭가슴살이라도 삶은 것은 {chickenBoiled.sodium}mg입니다. 포장 닭가슴살
+                  제품은 ProteinLab에 등록된 {chickenStats.count}종 기준 100g당 단백질 {chickenStats.proteinMin}~{chickenStats.proteinMax}g,
+                  나트륨 {chickenStats.sodiumMin}~{chickenStats.sodiumMax}mg으로 제품마다 차이가 큽니다(
+                  <Link href="/guides/product-selection-comparison/chicken-breast-top10" className={linkClass}>
+                    닭가슴살 추천 TOP 10
+                  </Link>
+                  ).
                 </p>
               </article>
               <article className="rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4">
