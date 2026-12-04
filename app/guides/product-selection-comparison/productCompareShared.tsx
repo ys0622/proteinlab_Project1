@@ -11,7 +11,7 @@ import GuideProductHeroCards, { resolveGuideHeroProducts } from "@/app/component
 import GuideProductPhotoCards, { type GuideProductCardGroup } from "@/app/components/GuideProductPhotoCards";
 import GuideBrowseMore from "@/app/components/GuideBrowseMore";
 import { getDrinkProducts } from "@/app/data/drinkProductsData";
-import { chickenProducts, powderProducts, shakeProducts, soymilkProducts, type ProductDetailProps } from "@/app/data/products";
+import { chickenProducts, powderProducts, shakeProducts, snackProducts, soymilkProducts, type ProductDetailProps } from "@/app/data/products";
 import { getCoupangRedirectHref } from "@/app/lib/purchaseLinks";
 import { formatProductLabel } from "@/app/lib/productLabel";
 import { getGuideThumbnailUrl } from "@/app/lib/guideThumbnails";
@@ -82,7 +82,7 @@ export interface ComparePageConfig {
 }
 
 const drinkProducts = getDrinkProducts();
-const purchasableProducts = [...drinkProducts, ...shakeProducts, ...soymilkProducts, ...powderProducts, ...chickenProducts];
+const purchasableProducts = [...drinkProducts, ...shakeProducts, ...soymilkProducts, ...powderProducts, ...chickenProducts, ...snackProducts];
 const trackBHubLink: RelatedGuideLink = {
   title: "다른 비교 가이드 더 보기",
   href: "/guides/product-selection-comparison",

@@ -197,6 +197,17 @@ export const guideTracks: GuideTrack[] = [
         ],
       },
       {
+        slug: "protein-snack-top10",
+        title: "단백질 과자 추천 TOP 10",
+        description: "단백질 칩·퍼프·쿠키·그래놀라를 100g당 단백질이 높고 당류가 낮은 순으로 10개 제품 비교합니다.",
+        searchIntent: "단백질 과자 추천",
+        futureFocus: ["100g당 단백질", "당류", "칩·쿠키·그래놀라 차이"],
+        internalLinkTargets: [
+          { label: "단백질 과자·시리얼 비교", href: "/snack" },
+          { label: "다이어트 단백질바 추천", href: "/guides/product-selection-comparison/diet-protein-bar" },
+        ],
+      },
+      {
         slug: "protein-powder-top10",
         title: "단백질 파우더 추천 TOP 10",
         description: "게이너·식사대용을 뺀 파우더를 단백질 함량(%)이 높고 당류가 낮은 순으로 10종 비교합니다.",

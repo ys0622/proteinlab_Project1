@@ -53,6 +53,7 @@ export async function GET() {
 - [목적별 단백질 파우더 — 시니어·식사대용·게이너·운동용](${SITE_URL}/guides/product-selection-comparison/protein-powder-by-purpose): 1회 제공량 운동용 12.5~55g·시니어 30~40g·식사대용 35~45g·게이너 120~300g, 게이너 1회 417.7~1178kcal(1,000kcal 초과 3종), 시니어 7종 중 6종은 당류 미표시
 - [단백질 보충제 1스쿱 단백질 비교](${SITE_URL}/guides/product-selection-comparison/protein-powder-scoop-guide): 게이너를 뺀 등록 파우더의 1회 제공량(1스쿱 기준)·1회 단백질·단백질 함량·열량·한 통 회분을 단백질 많은 순으로 비교
 - [닭가슴살 추천 TOP 10](${SITE_URL}/guides/product-selection-comparison/chicken-breast-top10): 등록 닭가슴살 ${counts.chicken}종을 100g당 단백질 높은 순·같으면 단백질 1g당 나트륨 낮은 순으로 10종, 1팩 단백질·나트륨(1일 기준치 2,000mg 대비 %)·열량·형태 비교
+- [단백질 과자 추천 TOP 10](${SITE_URL}/guides/product-selection-comparison/protein-snack-top10): 등록 단백질 칩·퍼프·쿠키·그래놀라 ${counts.snack}종을 100g당 단백질 높은 순·같으면 100g당 당류 낮은 순으로 10개 제품(같은 제품은 대표 맛 1개), 1봉 단백질·당류·열량 비교. 그래놀라는 우유를 붓기 전 100g당 값
 - [랭킹](${SITE_URL}/ranking): 단백질 밀도, 다이어트, 퍼포먼스 기준 순위(1회 제공량 비교가 가능한 제품만)
 - [실시간 인기](${SITE_URL}/trending): 최근 7일 조회 기반 인기 제품
 - [제품 비교](${SITE_URL}/compare): 제품 2~3개를 나란히 비교

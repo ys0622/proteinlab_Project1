@@ -50,6 +50,7 @@ export default async function SnackPage() {
         <GoldboxStrip category="snack" placement="category" className="mb-3 mt-1" initialCards={goldboxCards} />
         <ProductListWithFilters productType="snack" products={products} categoryCounts={categoryCounts} tabsPlacement="before_grid" />
         <CategoryGuideLinks id="snack-guides" title="단백질 과자·시리얼 고르는 가이드" links={[
+          { href: "/guides/product-selection-comparison/protein-snack-top10", label: "단백질 과자 추천 TOP 10" },
           { href: "/methodology", label: "단백질 과자·시리얼 등록·비교 기준" },
           { href: "/grade-criteria", label: "성분 비교 기준 보기" },
           { href: "/products", label: "전체 단백질 제품 비교" },

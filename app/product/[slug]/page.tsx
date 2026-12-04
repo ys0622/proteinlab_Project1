@@ -433,6 +433,7 @@ function buildProductInternalLinks(product: ProductDetailProps) {
   if (category === "snack") {
     return [
       { href: categoryHref, title: "단백질 과자·시리얼 전체 보기", description: "1봉 단백질·100g당 단백질·당류·열량으로 제품을 비교합니다." },
+      { href: "/guides/product-selection-comparison/protein-snack-top10", title: "단백질 과자 추천 TOP 10", description: "100g당 단백질이 높고 당류가 낮은 순으로 고른 10개 제품입니다." },
       { href: "/methodology", title: "단백질 과자·시리얼 등록·비교 기준", description: "종류별 등록 범위와 비교 단위를 확인합니다." },
       { href: `/brands/${brandToSlug(product.brand)}`, title: `${product.brand} 브랜드 보기`, description: "같은 브랜드의 등록 제품을 확인합니다." },
     ];
