@@ -118,7 +118,9 @@ async function kvOverrideFor(
   direct: boolean,
 ): Promise<Record<string, unknown> | null> {
   if (source.kind === "bundle") return source.map[slug] ?? null;
-  if (source.kind === "perSlug" && (source.index ? source.index.has(slug) : direct)) {
+  // 12/5: 묶음 키가 없을 때 목록까지 제품별 키(219개)를 읽다가 16시 전에 읽기 한도가 다시 찼다.
+  // 묶음 키가 없으면 목록은 productOverrideLocal.json만 쓰고, 제품 상세(direct)만 제품별 키를 읽는다.
+  if (source.kind === "perSlug" && direct && (source.index ? source.index.has(slug) : true)) {
     return getKvOverride(source.kv, slug);
   }
   return null;
