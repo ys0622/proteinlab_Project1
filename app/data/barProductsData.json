@@ -2559,5 +2559,89 @@
     "officialUrl": "https://brand.naver.com/selex/products/13879867801",
     "fat": 5,
     "sodium": 50
+  },
+  {
+    "slug": "flymill-proteinbar-crunch-dark-choco-40",
+    "brand": "플라이밀",
+    "name": "단백질바 크런치 (다크초코)",
+    "capacity": "40g",
+    "variant": "다크초코",
+    "tags": [
+      "바"
+    ],
+    "proteinPerServing": 13.6,
+    "calories": 142,
+    "sugar": 0,
+    "density": "9.58g/100kcal",
+    "productUrl": "#",
+    "productType": "bar",
+    "gradeTags": [],
+    "coupangUrl": "https://www.coupang.com/vp/products/9210055302?itemId=27162952000&vendorItemId=95888221472",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%94%8C%EB%9D%BC%EC%9D%B4%EB%B0%80%20%EB%8B%A8%EB%B0%B1%EC%A7%88%EB%B0%94%20%ED%81%AC%EB%9F%B0%EC%B9%98%20(%EB%8B%A4%ED%81%AC%EC%B4%88%EC%BD%94)",
+    "fat": 7.4,
+    "sodium": 268.7
+  },
+  {
+    "slug": "cruntin-proteinbar-ny-choco-48",
+    "brand": "크런틴",
+    "name": "단백질바 (N.Y. 초코)",
+    "capacity": "48.5g",
+    "variant": "N.Y. 초코",
+    "tags": [
+      "바"
+    ],
+    "proteinPerServing": 13.02,
+    "calories": 203,
+    "sugar": 0.29,
+    "density": "6.41g/100kcal",
+    "productUrl": "#",
+    "productType": "bar",
+    "gradeTags": [],
+    "coupangUrl": "https://www.coupang.com/vp/products/9662727517?itemId=27718765613&vendorItemId=95748905963",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%81%AC%EB%9F%B0%ED%8B%B4%20%EB%8B%A8%EB%B0%B1%EC%A7%88%EB%B0%94%20(N.Y.%20%EC%B4%88%EC%BD%94)",
+    "fat": 12.37,
+    "sodium": 127.8
+  },
+  {
+    "slug": "cruntin-proteinbar-yogur-berry-tok-48",
+    "brand": "크런틴",
+    "name": "단백질바 (요거베리톡)",
+    "capacity": "48.5g",
+    "variant": "요거베리톡",
+    "tags": [
+      "바"
+    ],
+    "proteinPerServing": 11.98,
+    "calories": 194.6,
+    "sugar": 0.42,
+    "density": "6.16g/100kcal",
+    "productUrl": "#",
+    "productType": "bar",
+    "gradeTags": [],
+    "coupangUrl": "https://www.coupang.com/vp/products/9595841818?itemId=28645696058&vendorItemId=95780449559",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%81%AC%EB%9F%B0%ED%8B%B4%20%EB%8B%A8%EB%B0%B1%EC%A7%88%EB%B0%94%20(%EC%9A%94%EA%B1%B0%EB%B2%A0%EB%A6%AC%ED%86%A1)",
+    "fat": 13.51,
+    "sodium": 134.14
+  },
+  {
+    "slug": "benof-softbar-green-tea",
+    "brand": "베노프",
+    "name": "소프트바 (그린티)",
+    "capacity": "60g",
+    "variant": "일반",
+    "tags": [
+      "바"
+    ],
+    "proteinPerServing": 20,
+    "calories": 169,
+    "sugar": 2,
+    "density": "11.83g/100kcal",
+    "productUrl": "#",
+    "productType": "bar",
+    "gradeTags": [],
+    "coupangUrl": "https://www.coupang.com/vp/products/7576798499?itemId=19992829006&vendorItemId=92497886909",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%B2%A0%EB%85%B8%ED%94%84%20%EC%86%8C%ED%94%84%ED%8A%B8%EB%B0%94%20(%EA%B7%B8%EB%A6%B0%ED%8B%B0)",
+    "fat": 3,
+    "sodium": 180
   }
 ]

@@ -6111,5 +6111,42 @@
     },
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%8F%20%ED%85%8C%EC%9D%B4%ED%81%AC%ED%95%8F%20%EB%A7%A5%EC%8A%A4%20(%EB%94%B8%EA%B8%B0%EB%A7%9B)%20250mL",
     "coupangUrl": "https://www.coupang.com/vp/products/9675021781?itemId=28988522015&vendorItemId=95917380113"
+  },
+  {
+    "slug": "pasteur-protein-plus-grain-195",
+    "brand": "파스퇴르",
+    "name": "단백질+ 곡물맛",
+    "capacity": "195mL",
+    "variant": "일반",
+    "tags": [
+      "팩"
+    ],
+    "proteinPerServing": 12,
+    "calories": 110,
+    "sugar": 3,
+    "density": "6.2g/100ml",
+    "productUrl": "#",
+    "productType": "drink",
+    "gradeTags": [],
+    "manufacturer": "롯데웰푸드",
+    "flavor": "곡물",
+    "proteinSource": "혼합",
+    "fat": 5,
+    "sodium": 230,
+    "calorieDensity": "56.4kcal/100ml",
+    "drinkType": "밀크형",
+    "nutritionPerBottle": {
+      "caloriesKcal": 110,
+      "proteinG": 12,
+      "carbsG": 4,
+      "sugarsG": 3,
+      "fatG": 5,
+      "satFatG": 2,
+      "transFatG": 0,
+      "cholesterolMg": 5,
+      "sodiumMg": 230
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%8C%8C%EC%8A%A4%ED%87%B4%EB%A5%B4%20%EB%8B%A8%EB%B0%B1%EC%A7%88%2B%20%EA%B3%A1%EB%AC%BC%EB%A7%9B%20195mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/9393889554?itemId=27897802503&vendorItemId=94856676587"
   }
 ]
