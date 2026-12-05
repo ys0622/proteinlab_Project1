@@ -16,6 +16,7 @@
 - 새 GA4/서치콘솔/네이버 데이터, 색인·유입 정체, AI 인용, 쿠팡 클릭 늘릴 곳: `proteinlab-growth-analyst`
 - 제품 등록·쿠팡 링크 반영·성분 수치 변경 후, 큰 수정 전 영역 점검: `proteinlab-auditor`
 - 완료 보고·다른 세션/Codex 결과를 쓰기 전: `proteinlab-auditor` 모드 C
+- 주간 점검에서 네이버 순위·AI 브리핑 인용·빙 순위가 떨어진 검색어: 메인 작업자가 `proteinlab-exposure-fix` 스킬로 원인 확인→수정·배포→1주 뒤 재측정(원인 진단이 막히면 `proteinlab-growth-analyst`)
 - 배포: 메인 작업자가 CLAUDE.md 배포 절차대로 직접(배포 에이전트 없음)
 - 동일 변경은 수정 완료 후 한 번만 재검수한다.
 
