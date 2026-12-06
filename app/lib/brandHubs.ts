@@ -38,6 +38,7 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   힘내고: "himnaego",
   노브랜드: "nobrand",
   마이프로틴: "myprotein",
+  오스퀘어: "osquare",
   씨알로: "cralo",
   크라운: "crown",
   올가니카: "organica",

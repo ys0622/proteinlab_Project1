@@ -2782,5 +2782,43 @@
     },
     "coupangUrl": "https://www.coupang.com/vp/products/8540342437?itemId=23126779309&vendorItemId=93926042098",
     "productUrl": "#"
+  },
+  {
+    "slug": "osquare-protein-shake-choco-560",
+    "brand": "오스퀘어",
+    "name": "바른 단백질 쉐이크 (초코)",
+    "capacity": "560g",
+    "variant": "통",
+    "tags": [
+      "혼합",
+      "국내"
+    ],
+    "flavor": "초코",
+    "productType": "powder",
+    "nutritionBasis": "per_serving",
+    "servingSizeG": 40,
+    "servingsPerContainer": 14,
+    "proteinSource": "분리유청단백(WPI)·분리대두단백(ISP)",
+    "powderType": "blend",
+    "origin": "domestic",
+    "proteinPerServing": 26,
+    "calories": 130,
+    "sugar": 0.2,
+    "fat": 1.5,
+    "sodium": 200,
+    "density": "20.0g/100kcal",
+    "nutritionPerBottle": {
+      "caloriesKcal": 130,
+      "proteinG": 26,
+      "carbsG": 11,
+      "sugarsG": 0.2,
+      "fatG": 1.5,
+      "satFatG": 0.7,
+      "transFatG": 0,
+      "cholesterolMg": 10,
+      "sodiumMg": 200
+    },
+    "coupangUrl": "https://www.coupang.com/vp/products/9801778307?itemId=29350874548&vendorItemId=96264029890",
+    "productUrl": "#"
   }
 ]
