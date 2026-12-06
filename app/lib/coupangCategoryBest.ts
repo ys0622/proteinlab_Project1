@@ -3,6 +3,7 @@ import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { ProductDetailProps } from "../data/products";
 import { extractCoupangProductParams, getKnownSourceCoupangUrlBySlug } from "./purchaseLinks";
+import { takeCoupangApiCall } from "./coupangApiGuard";
 
 const HOST = "https://api-gateway.coupang.com";
 const PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/bestcategories";
@@ -44,6 +45,8 @@ async function authorization(accessKey: string, secretKey: string, path: string,
 async function fetchCategory(categoryId: number, accessKey: string, secretKey: string): Promise<BestOffer[]> {
   const path = `${PATH}/${categoryId}`;
   const query = "limit=100";
+  // 쿠팡 API 차단 기간·인스턴스 1분 상한(app/lib/coupangApiGuard.ts): 부르지 않고 network 실패로 처리해 저장된 값을 쓴다.
+  if (!takeCoupangApiCall()) throw new Error("network:guarded");
   const response = await fetch(`${HOST}${path}?${query}`, {
     headers: { Authorization: await authorization(accessKey, secretKey, path, query) },
     cache: "no-store",

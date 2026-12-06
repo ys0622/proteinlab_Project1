@@ -9,6 +9,7 @@ import {
   type CoupangLinkCategory,
   isValidExternalUrl,
 } from "@/app/lib/purchaseLinks";
+import { isBotUserAgent, takeCoupangApiCall } from "@/app/lib/coupangApiGuard";
 
 const DEEPLINK_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink";
 const DEEPLINK_HOST = "https://api-gateway.coupang.com";
@@ -190,8 +191,12 @@ export async function GET(request: NextRequest) {
     : pageKey && itemId && vendorItemId
       ? `https://www.coupang.com/vp/products/${pageKey}?itemId=${itemId}&vendorItemId=${vendorItemId}`
       : url;
+  // 단축 링크의 예비 주소: 상품 번호(옵션까지)를 알면 subid=proteinlab이 붙은 /re/AFFSDP 링크로, 모르면 원래 단축 링크로(2026-12-07).
+  const shortAffiliateFallback = shortTarget?.vendorItemId
+    ? getCoupangDestinationUrl(normalizedSourceUrl, category, slug)
+    : null;
   const fallbackDestination = shortTarget
-    ? `https://link.coupang.com/a/${shortCode}`
+    ? (shortAffiliateFallback ?? `https://link.coupang.com/a/${shortCode}`)
     : getCoupangDestinationUrl(normalizedSourceUrl, category, slug);
   // 딥링크 API에는 실제 쿠팡 상품 URL(raw)이 필요 — fallbackDestination은 이미
   // link.coupang.com 형태로 가공된 값이라 그대로 쓰면 파싱이 실패한다.
@@ -216,11 +221,30 @@ export async function GET(request: NextRequest) {
       // 키에 subId를 넣어, 예전(카테고리 이름 subId) 캐시를 쓰지 않고 새로 만든다.
       const cacheKey = `${DEEPLINK_CACHE_PREFIX}${params.pageKey}:${params.itemId}:${params.vendorItemId || "-"}:sub-${subId}`;
 
-      const cached = kv ? await kv.get(cacheKey).catch(() => null) : null;
+      // KV를 못 읽으면(바인딩 없음·오류·일일 한도 429) 저장 여부를 모르는 것이므로 API를 부르지 않는다.
+      // (KV 한도가 찬 날 클릭마다 API를 부르면 공용 한도 1분 100회를 넘길 수 있다. 2026-12-07 2회째 초과 뒤.)
+      let kvReadOk = false;
+      let cached: string | null = null;
+      if (kv) {
+        try {
+          cached = await kv.get(cacheKey);
+          kvReadOk = true;
+        } catch {
+          kvReadOk = false;
+        }
+      }
       if (cached) {
         partnersDestination = cached;
         deeplinkDebug = "cache_hit";
         cacheHit = true;
+      } else if (!kvReadOk) {
+        deeplinkDebug = "kv_unavailable_guarded";
+      } else if (isBotUserAgent(request.headers.get("user-agent"))) {
+        // 봇·미리보기 요청은 API 없이 예비 링크로(사람 클릭만 딥링크를 만든다).
+        deeplinkDebug = "bot_guarded";
+      } else if (!takeCoupangApiCall()) {
+        // 차단 기간이거나 인스턴스 1분 상한을 넘음: API를 부르지 않고 예비 링크로 보낸다.
+        deeplinkDebug = "api_guarded";
       } else {
         const result = await fetchCoupangDeeplink(
           rawProductUrl,

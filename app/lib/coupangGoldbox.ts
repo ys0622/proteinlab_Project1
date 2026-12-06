@@ -1,5 +1,6 @@
 import "server-only";
 import { goldboxRefreshBoundary } from "./goldboxRefreshWindow";
+import { takeCoupangApiCall } from "./coupangApiGuard";
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { ProductDetailProps } from "@/app/data/products";
@@ -154,7 +155,16 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}
     products: [], checkedAt: new Date().toISOString(), status: "unavailable", error,
     ...(errorDetail ? { errorDetail } : {}),
   });
-  const cached = kv ? await kv.get(GOLDBOX_CACHE_KEY).catch(() => null) : null;
+  let kvReadOk = false;
+  let cached: string | null = null;
+  if (kv) {
+    try {
+      cached = await kv.get(GOLDBOX_CACHE_KEY);
+      kvReadOk = true;
+    } catch {
+      kvReadOk = false;
+    }
+  }
   if (cached) {
     try {
       const parsed = JSON.parse(cached) as GoldboxSnapshot;
@@ -166,6 +176,8 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}
     }
   }
   if (options.cacheOnly) return unavailable("cache-miss");
+  // KV를 못 읽으면(일일 한도 429 등) 요청마다 API를 부르게 되므로 부르지 않는다(2026-12-07).
+  if (!kvReadOk) return unavailable("cache-miss");
 
   const [accessKey, secretKey, subId] = await Promise.all([
     getRuntimeEnvValue("COUPANG_ACCESS_KEY"),
@@ -173,6 +185,8 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}
     getRuntimeEnvValue("COUPANG_GOLDBOX_SUB_ID", "NEXT_PUBLIC_COUPANG_PARTNERS_SUB_ID", "COUPANG_PARTNERS_SUB_ID"),
   ]);
   if (!accessKey || !secretKey) return record(unavailable("credentials"));
+  // 쿠팡 API 차단 기간·인스턴스 1분 상한(app/lib/coupangApiGuard.ts). 기록(record)도 KV 쓰기라 하지 않는다.
+  if (!takeCoupangApiCall()) return unavailable("cache-miss");
 
   const queryParams = new URLSearchParams({
     subId: subId || "proteinlab",
