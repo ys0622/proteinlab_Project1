@@ -3,7 +3,16 @@ import { formatProductLabel } from "./productLabel";
 import { isComparableServing } from "./servingScope";
 import { withTopic } from "./koreanParticle";
 
-const KIND_LABEL = { drink: "단백질 음료", bar: "단백질 바", yogurt: "단백질 요거트", shake: "단백질 쉐이크" } as const;
+const KIND_LABEL = {
+  drink: "단백질 음료",
+  bar: "단백질 바",
+  yogurt: "단백질 요거트",
+  shake: "단백질 쉐이크",
+  soymilk: "두유",
+  powder: "단백질 파우더",
+  chicken: "닭가슴살",
+  snack: "단백질 과자",
+} as const;
 type Kind = keyof typeof KIND_LABEL;
 
 export type BrandProfileRow = {
@@ -40,8 +49,10 @@ function hasNumbers(p: ProductDetailProps) {
 }
 
 // 브랜드 표에는 1회 제공량 확인이 필요한 제품을 넣지 않는다(비교 풀은 상품 페이지와 같은 기준).
+// 시리얼·그래놀라처럼 100g 기준으로만 적힌 제품은 1봉·1회 제품과 같은 표에서 순위를 매기지 않는다.
 function usable(p: ProductDetailProps) {
-  return hasNumbers(p) && !p.needsServingCheck;
+  const basis = (p as { nutritionBasis?: string }).nutritionBasis;
+  return hasNumbers(p) && !p.needsServingCheck && basis !== "per_100g";
 }
 
 function range(values: number[], unit: string) {
