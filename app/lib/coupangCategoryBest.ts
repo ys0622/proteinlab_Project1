@@ -3,7 +3,7 @@ import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { ProductDetailProps } from "../data/products";
 import { extractCoupangProductParams, getKnownSourceCoupangUrlBySlug } from "./purchaseLinks";
-import { takeCoupangApiCall } from "./coupangApiGuard";
+import { noteCoupangApiResponse, takeCoupangApiCallChecked } from "./coupangApiGuard";
 
 const HOST = "https://api-gateway.coupang.com";
 const PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/products/bestcategories";
@@ -45,14 +45,17 @@ async function fetchCategory(categoryId: number, accessKey: string, secretKey: s
   const path = `${PATH}/${categoryId}`;
   const query = "limit=100";
   // 쿠팡 API 차단 기간·인스턴스 1분 상한(app/lib/coupangApiGuard.ts): 부르지 않고 network 실패로 처리해 저장된 값을 쓴다.
-  if (!takeCoupangApiCall()) throw new Error("network:guarded");
+  if (!(await takeCoupangApiCallChecked())) throw new Error("network:guarded");
   const response = await fetch(`${HOST}${path}?${query}`, {
     headers: { Authorization: await authorization(accessKey, secretKey, path, query) },
     cache: "no-store",
     signal: AbortSignal.timeout(4000),
   });
+  const bodyText = await response.text();
+  // 차단·한도 응답이면 24시간 모든 경로가 멈춘다(coupangApiGuard).
+  if (await noteCoupangApiResponse(response.status, bodyText)) throw new Error("http:tripped");
   if (!response.ok) throw new Error(`http:${response.status}`);
-  const payload = await response.json() as { rCode?: string; data?: unknown };
+  const payload = JSON.parse(bodyText) as { rCode?: string; data?: unknown };
   if (payload.rCode !== "0" || !Array.isArray(payload.data)) throw new Error("payload");
   return payload.data.flatMap((value, index) => {
     if (!value || typeof value !== "object") return [];

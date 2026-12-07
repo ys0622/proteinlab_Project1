@@ -1,6 +1,6 @@
 import "server-only";
 import { goldboxRefreshBoundary } from "./goldboxRefreshWindow";
-import { takeCoupangApiCall } from "./coupangApiGuard";
+import { noteCoupangApiResponse, takeCoupangApiCallChecked } from "./coupangApiGuard";
 
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { ProductDetailProps } from "@/app/data/products";
@@ -190,7 +190,7 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean; allow
   ]);
   if (!accessKey || !secretKey) return record(unavailable("credentials"));
   // 쿠팡 API 차단 기간·인스턴스 1분 상한(app/lib/coupangApiGuard.ts). 기록(record)도 KV 쓰기라 하지 않는다.
-  if (!takeCoupangApiCall()) return unavailable("cache-miss");
+  if (!(await takeCoupangApiCallChecked())) return unavailable("cache-miss");
 
   const queryParams = new URLSearchParams({
     subId: subId || "proteinlab",
@@ -210,9 +210,12 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean; allow
       // 이 호출은 /api/goldbox/health·관리자 화면과 캐시가 빌 때만 일어나고 페이지 렌더는 캐시를 쓴다.
       signal: AbortSignal.timeout(8000),
     });
+    const bodyText = await response.text();
+    // 차단·한도 응답이면 24시간 모든 경로가 멈춘다(coupangApiGuard, 2026-12-08).
+    if (await noteCoupangApiResponse(response.status, bodyText)) return record(unavailable("http", `tripped: HTTP ${response.status}`));
     if (!response.ok) return record(unavailable("http", `HTTP ${response.status}`));
 
-    const payload = (await response.json()) as { rCode?: string; data?: unknown };
+    const payload = JSON.parse(bodyText) as { rCode?: string; data?: unknown };
     if (payload.rCode !== "0" || !Array.isArray(payload.data)) return record(unavailable("payload"));
     const products = payload.data.filter(isGoldboxProduct);
     if (products.length === 0) {
