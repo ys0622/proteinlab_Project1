@@ -1,9 +1,9 @@
-﻿import Header from "../components/Header";
+import Header from "../components/Header";
 import Footer from "../components/Footer";
 import CommercialAdSection from "../components/CommercialAdSection";
 import type { ProductDetailProps } from "../data/products";
 import { getDensityValue, getDietScore, getPerformanceScore } from "../lib/gradeCalculation";
-import type { CatalogProductCategory } from "../lib/categories";
+import type { FullCatalogProductCategory } from "../lib/categories";
 import { getProductsByCategoryAsync } from "../lib/productData";
 import { formatProductLabel } from "../lib/productLabel";
 import { isComparableServing } from "../lib/servingScope";
@@ -16,7 +16,7 @@ const PAGE_SIZE = 16;
 export const metadata = {
   title: "단백질 랭킹 2026 — 밀도·다이어트·퍼포먼스 기준 순위",
   description:
-    "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
+    "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 단백질 과자를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
   alternates: {
     canonical: "https://proteinlab.kr/ranking",
   },
@@ -24,7 +24,7 @@ export const metadata = {
     images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
     title: "단백질 랭킹 2026 — 밀도·다이어트·퍼포먼스 기준 순위",
     description:
-      "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
+      "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 단백질 과자를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
     url: "https://proteinlab.kr/ranking",
     type: "website",
     locale: "ko_KR",
@@ -35,13 +35,15 @@ export const metadata = {
     card: "summary",
     title: "단백질 랭킹 2026 — 밀도·다이어트·퍼포먼스 기준 순위",
     description:
-      "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
+      "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 단백질 과자를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
   },
 };
 
 function prepareRankingData(products: ProductDetailProps[], metric: "density" | "diet" | "performance") {
   // 대용량 통(예: 요거트 800g)과 1회분 불명 제품은 용기 전체 수치라 1회 기준 순위에서 제외한다(상품·큐레이션과 같은 기준).
-  const comparable = products.filter((product) => !product.needsServingCheck && isComparableServing(product));
+  // 100g당 수치만 있는 시리얼·그래놀라는 1회(1봉) 기준이 없어 1봉 제품과 칼로리·당류를 나란히 비교할 수 없으므로 뺀다(2026-12-07).
+  const comparable = products.filter((product) =>
+    !product.needsServingCheck && isComparableServing(product) && product.nutritionBasis !== "per_100g");
   const scored = comparable.map((product) => {
     let rawScore: number;
     if (metric === "density") rawScore = getDensityValue(product);
@@ -89,57 +91,63 @@ export type RankingItem = {
   rank: number;
 };
 
-export async function renderRankingPage(category: CatalogProductCategory, metric: GradeMetric, requestedPage: number) {
+export async function renderRankingPage(category: FullCatalogProductCategory, metric: GradeMetric, requestedPage: number) {
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
-  const [drinkProducts, barProducts, yogurtProducts, shakeProducts, soymilkProducts, powderProducts] = await Promise.all([
+  const [drinkProducts, barProducts, yogurtProducts, shakeProducts, soymilkProducts, powderProducts, chickenProducts, snackProducts] = await Promise.all([
     getProductsByCategoryAsync("drink"),
     getProductsByCategoryAsync("bar"),
     getProductsByCategoryAsync("yogurt"),
     getProductsByCategoryAsync("shake"),
     getProductsByCategoryAsync("soymilk"),
     getProductsByCategoryAsync("powder"),
+    getProductsByCategoryAsync("chicken"),
+    getProductsByCategoryAsync("snack"),
   ]);
 
-  const productsByCategory = { drink: drinkProducts, bar: barProducts, yogurt: yogurtProducts, shake: shakeProducts, soymilk: soymilkProducts, powder: powderProducts };
-  const categoryCounts = {
-    drink: drinkProducts.length,
-    bar: barProducts.length,
-    yogurt: yogurtProducts.length,
-    shake: shakeProducts.length,
-    soymilk: soymilkProducts.length,
-    powder: powderProducts.length,
+  const productsByCategory: Record<FullCatalogProductCategory, ProductDetailProps[]> = {
+    drink: drinkProducts, bar: barProducts, yogurt: yogurtProducts, shake: shakeProducts,
+    soymilk: soymilkProducts, powder: powderProducts, chicken: chickenProducts, snack: snackProducts,
   };
+  const categoryCounts = Object.fromEntries(
+    (Object.entries(productsByCategory) as [FullCatalogProductCategory, ProductDetailProps[]][])
+      .map(([key, products]) => [key, products.length]),
+  ) as Record<FullCatalogProductCategory, number>;
   const allItems = prepareRankingData(productsByCategory[category], metric);
   const totalPages = Math.max(1, Math.ceil(allItems.length / PAGE_SIZE));
   if (page > totalPages) notFound();
   const currentPage = page;
   const items = allItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const categoryLabelMap: Record<CatalogProductCategory, string> = {
+  const categoryLabelMap: Record<FullCatalogProductCategory, string> = {
     drink: "단백질 음료",
     bar: "단백질 바",
     yogurt: "단백질 요거트",
     shake: "단백질 쉐이크",
     soymilk: "두유",
     powder: "단백질 파우더",
+    chicken: "닭가슴살",
+    snack: "단백질 과자",
   };
 
-  const itemListJsonLd = (Object.entries(productsByCategory) as [CatalogProductCategory, ProductDetailProps[]][]).map(
-    ([categoryKey, products]) => ({
+  const itemListJsonLd = (Object.entries(productsByCategory) as [FullCatalogProductCategory, ProductDetailProps[]][]).map(
+    ([categoryKey, products]) => {
+      const top = prepareRankingData(products, "density").slice(0, 10);
+      return {
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: `${categoryLabelMap[categoryKey]} 단백질 랭킹`,
       description: `단백질 밀도 기준으로 계산한 ${categoryLabelMap[categoryKey]} 추천 순위`,
       url: "https://proteinlab.kr/ranking",
       itemListOrder: "https://schema.org/ItemListOrderDescending",
-      numberOfItems: Math.min(10, products.length),
-      itemListElement: prepareRankingData(products, "density").slice(0, 10).map((item) => ({
+      numberOfItems: top.length,
+      itemListElement: top.map((item) => ({
         "@type": "ListItem",
         position: item.rank,
         name: formatProductLabel(item.product.brand, item.product.name),
         url: `https://proteinlab.kr/product/${item.product.slug}`,
       })),
-    }),
+      };
+    },
   );
 
   const breadcrumbJsonLd = {

@@ -191,7 +191,7 @@ export const proteinShakeTop7Config: CategoryGuideConfig = {
   intro: `ProteinLab DB 파우치형 쉐이크 ${shakeProducts.length}개를 단백질·칼로리·당류·식이섬유 종합 점수로 비교한 단백질쉐이크 추천 순위는 ${topPickSentence(shakeTop7)}입니다. 다이어트·아침 대용·허기 관리에 맞는 상위 7개를 아래 순위표에서 확인하고, 브랜드별 맛과 성분 차이까지 이어서 비교할 수 있습니다.`,
   // 12/5: 네이버 AI 브리핑 '단백질쉐이크 추천·순위' 인용이 빠져, 요약을 데이터에서 계산한 수치 문장으로 바꿈.
   summary: [
-    `TOP 7은 모두 1회 단백질 ${Math.min(...shakeTop7.map((p) => p.proteinPerServing))}~${Math.max(...shakeTop7.map((p) => p.proteinPerServing))}g, 당류 ${Math.min(...shakeTop7.map((p) => p.sugar))}~${Math.max(...shakeTop7.map((p) => p.sugar))}g, ${Math.min(...shakeTop7.map((p) => p.calories ?? 0))}~${Math.max(...shakeTop7.map((p) => p.calories ?? 0))}kcal입니다.`,
+    `TOP 7은 모두 1회 단백질 ${Math.min(...shakeTop7.map((p) => p.proteinPerServing))}~${Math.max(...shakeTop7.map((p) => p.proteinPerServing))}g, 당류 ${Math.min(...shakeTop7.map((p) => p.sugar ?? 0))}~${Math.max(...shakeTop7.map((p) => p.sugar ?? 0))}g, ${Math.min(...shakeTop7.map((p) => p.calories ?? 0))}~${Math.max(...shakeTop7.map((p) => p.calories ?? 0))}kcal입니다.`,
     `7개 중 단백질이 가장 많은 제품은 ${((p) => `${formatProductLabel(p.brand, p.name)}(${p.proteinPerServing}g)`)([...shakeTop7].sort((a, b) => b.proteinPerServing - a.proteinPerServing)[0])}이고, 식이섬유가 5g 이상인 제품은 ${shakeTop7.filter((p) => fiber(p) >= 5).length}개입니다.`,
     "점수는 단백질·식이섬유가 많고 칼로리·당류가 낮을수록 높습니다. 칼로리 하나만 본다면 순위 밖 제품이 더 맞을 수 있으니 브랜드 페이지에서 맛별 칼로리를 함께 확인하세요.",
   ],

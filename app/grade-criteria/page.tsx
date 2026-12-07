@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import CategoryTabs from "../components/CategoryTabs";
 import CommercialAdSection from "../components/CommercialAdSection";
-import type { CatalogProductCategory } from "../lib/categories";
+import type { FullCatalogProductCategory } from "../lib/categories";
 import productCategoryCounts from "../data/productCategoryCounts.json";
 
 const GRADE_COLORS: Record<string, { color: string; bg: string; border: string }> = {
@@ -73,8 +73,8 @@ const FAQ = [
     a: "네. 파우치형 단백질 쉐이크도 같은 카테고리 내부에서 단백질 밀도, 다이어트, 퍼포먼스 지표를 각각 계산한 뒤 상대 순위 기준으로 A~D 등급을 부여합니다.",
   },
   {
-    q: "두유와 파우더는 등급이 없나요?",
-    a: "두유는 A~D 등급 대신 1팩 단백질로 고단백(11g 이상)·단백질 강화(8~10g)·일반(5~7g) 구간을 나눕니다. 파우더는 제품 페이지에 등급을 붙이지 않고, 1회 제공량 기준 단백질 밀도·다이어트·퍼포먼스 순위로 파우더끼리 비교합니다(파우더 탭·순위 페이지).",
+    q: "두유·파우더·닭가슴살·과자는 등급이 없나요?",
+    a: "두유는 A~D 등급 대신 1팩 단백질로 고단백(11g 이상)·단백질 강화(8~10g)·일반(5~7g) 구간을 나눕니다. 파우더·닭가슴살·단백질 과자는 제품 페이지에 등급을 붙이지 않고, 같은 종류끼리 단백질 밀도·다이어트·퍼포먼스 순위로 비교합니다. 기준은 파우더 1회 제공량, 닭가슴살 1팩, 과자 1봉이며 100g당 수치만 있는 시리얼·그래놀라는 순위에서 뺍니다.",
   },
   {
     q: "어떤 제품을 등록하나요?",
@@ -83,7 +83,7 @@ const FAQ = [
 ];
 
 export default function GradeCriteriaPage() {
-  const [productType, setProductType] = useState<CatalogProductCategory>("drink");
+  const [productType, setProductType] = useState<FullCatalogProductCategory>("drink");
   const categoryCounts = productCategoryCounts;
   const rows =
     productType === "drink"
@@ -113,8 +113,7 @@ export default function GradeCriteriaPage() {
         <CategoryTabs
           activeCategory={productType}
           counts={categoryCounts}
-          onSelect={(category) => { if (category !== "chicken" && category !== "snack") setProductType(category); }}
-          hiddenCategories={["chicken", "snack"]}
+          onSelect={setProductType}
           stickyMobile
           className="mb-4"
         />
@@ -131,6 +130,36 @@ export default function GradeCriteriaPage() {
             </ul>
             <Link href="/ranking/powder/density/1" className="mt-2 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">
               파우더 순위 보기 →
+            </Link>
+          </div>
+        ) : productType === "chicken" ? (
+          <div className="mt-3 rounded-xl border border-[#e8e6e3] bg-[#FFFDF8] px-4 py-3.5" style={{ borderRadius: "16px" }}>
+            <p className="text-sm font-semibold" style={{ color: "#16412D" }}>닭가슴살은 제품 페이지에 등급을 붙이지 않고, 닭가슴살끼리 순위로 비교합니다</p>
+            <ul className="mt-1.5 space-y-1 text-xs leading-relaxed" style={{ color: "#6b6b6b" }}>
+              <li>모든 수치는 성분표의 1팩(100~120g) 기준입니다.</li>
+              <li>단백질 밀도: 100g당 단백질(g)이 높을수록 위입니다.</li>
+              <li>다이어트: 1팩의 칼로리와 당류가 낮을수록 위입니다.</li>
+              <li>퍼포먼스: 1팩 단백질 양과 칼로리·당류 균형으로 계산한 운동 후 보충 효율입니다.</li>
+              <li>나트륨은 제품마다 차이가 커서 점수에 섞지 않고 상품 카드·제품 페이지에 따로 표시합니다.</li>
+              <li>순위 화면의 A~D는 등록된 닭가슴살 안에서 상위 20%·50%·80%·나머지로 나눈 구간입니다.</li>
+            </ul>
+            <Link href="/ranking/chicken/density/1" className="mt-2 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">
+              닭가슴살 순위 보기 →
+            </Link>
+          </div>
+        ) : productType === "snack" ? (
+          <div className="mt-3 rounded-xl border border-[#e8e6e3] bg-[#FFFDF8] px-4 py-3.5" style={{ borderRadius: "16px" }}>
+            <p className="text-sm font-semibold" style={{ color: "#16412D" }}>단백질 과자는 제품 페이지에 등급을 붙이지 않고, 과자끼리 순위로 비교합니다</p>
+            <ul className="mt-1.5 space-y-1 text-xs leading-relaxed" style={{ color: "#6b6b6b" }}>
+              <li>칩·퍼프·쿠키·웨하스는 성분표의 1봉(1개) 기준으로 비교합니다.</li>
+              <li>단백질 밀도: 100g당 단백질(g)이 높을수록 위입니다.</li>
+              <li>다이어트: 1봉의 칼로리와 당류가 낮을수록 위입니다. 봉지가 작을수록 유리하니 용량도 함께 보세요.</li>
+              <li>퍼포먼스: 1봉 단백질 양과 칼로리·당류 균형으로 계산한 점수입니다.</li>
+              <li>100g당 수치만 표기된 시리얼·그래놀라는 1회 기준이 없어 순위에서 빼고, 제품 페이지에서 100g당 수치로 봅니다.</li>
+              <li>순위 화면의 A~D는 순위에 든 과자 안에서 상위 20%·50%·80%·나머지로 나눈 구간입니다.</li>
+            </ul>
+            <Link href="/ranking/snack/density/1" className="mt-2 inline-block text-xs font-semibold text-[var(--accent)] hover:underline">
+              단백질 과자 순위 보기 →
             </Link>
           </div>
         ) : productType === "soymilk" ? (
@@ -230,7 +259,7 @@ export default function GradeCriteriaPage() {
             <ul className="mt-1.5 space-y-1 text-xs leading-relaxed" style={{ color: "#6b6b6b" }}>
               <li>제품 유형별 기준 단위에 맞춰 비교합니다.</li>
               <li>음료는 mL, 요거트와 바는 g 기준으로 해석합니다.</li>
-              <li>쉐이크·파우더는 100kcal당 단백질로 봅니다.</li>
+              <li>쉐이크·파우더는 100kcal당 단백질, 닭가슴살·과자는 100g당 단백질로 봅니다.</li>
             </ul>
           </div>
           <div className="rounded-xl border border-[#e8e6e3] bg-[#FFFDF8] px-4 py-3.5" style={{ borderRadius: "16px" }}>
@@ -250,7 +279,7 @@ export default function GradeCriteriaPage() {
             <ul className="mt-1.5 space-y-1 text-xs leading-relaxed" style={{ color: "#6b6b6b" }}>
               <li>단백질 보충 효율과 실제 섭취 체감을 같이 반영합니다.</li>
               <li>추천과 랭킹도 같은 데이터 구조를 사용합니다.</li>
-              <li>두유는 1팩 단백질 구간, 파우더는 1회 제공량 기준 순위로 비교합니다.</li>
+              <li>두유는 1팩 단백질 구간, 파우더·닭가슴살·과자는 같은 종류끼리 순위로 비교합니다.</li>
             </ul>
           </div>
         </div>
