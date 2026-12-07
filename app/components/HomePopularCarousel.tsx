@@ -12,7 +12,7 @@ import type { DiscoveryReason } from "../lib/homeDiscovery";
 
 export type CarouselProduct = ProductCardProps & { rank?: number; discoveryReason?: DiscoveryReason };
 
-type CategoryKey = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder";
+type CategoryKey = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
 
 const TABS: { key: CategoryKey; label: string; href: string }[] = [
   { key: "drink", label: "음료", href: "/drinks" },
@@ -21,6 +21,8 @@ const TABS: { key: CategoryKey; label: string; href: string }[] = [
   { key: "shake", label: "쉐이크", href: "/shake" },
   { key: "soymilk", label: "두유", href: "/soymilk" },
   { key: "powder", label: "파우더", href: "/powder" },
+  { key: "chicken", label: "닭가슴살", href: "/chicken" },
+  { key: "snack", label: "과자·시리얼", href: "/snack" },
 ];
 
 interface Props {
@@ -124,8 +126,8 @@ export default function HomePopularCarousel({ products, available }: Props) {
         </span>
       </div>
       {/* Mobile category selector */}
-      {/* 6개 카테고리가 한 줄에 다 보이게 칸을 나눠 쓴다(2026-11-05 파우더 추가). 2026-11-07 제품 위로 옮김: 아래에 있으면 작은 폰 첫 화면에서 탭이 안 보였다. */}
-      <div className="relative mb-2 grid grid-cols-6 gap-1 md:hidden">
+      {/* 카테고리 8개(2026-12-07 닭가슴살·과자·시리얼 추가)를 4칸 × 2줄로 다 보이게 나눠 쓴다. 2026-11-07 제품 위로 옮김: 아래에 있으면 작은 폰 첫 화면에서 탭이 안 보였다. */}
+      <div className="relative mb-2 grid grid-cols-4 gap-1 md:hidden">
         {TABS.map((tab, i) => (
           <button
             key={tab.key}
@@ -142,13 +144,13 @@ export default function HomePopularCarousel({ products, available }: Props) {
             {tab.label}
           </button>
         ))}
-        {/* 선택 표시가 고른 탭으로 미끄러져 간다(칸 너비 = (전체 - 간격 4px×5) / 6) */}
+        {/* 선택 표시가 고른 탭으로 미끄러져 간다(칸 너비 = (전체 - 간격 4px×3) / 4, 5번째부터 둘째 줄) */}
         <span
           aria-hidden
           className="popular-tab-pill pointer-events-none absolute left-0 top-0 inline-flex h-7 items-center justify-center rounded-full text-[11px] font-bold"
           style={{
-            width: "calc((100% - 20px) / 6)",
-            transform: `translateX(calc(${tabIdx} * (100% + 4px)))`,
+            width: "calc((100% - 12px) / 4)",
+            transform: `translate(calc(${tabIdx % 4} * (100% + 4px)), calc(${Math.floor(tabIdx / 4)} * (100% + 4px)))`,
             background: "#1F5A3D",
             color: "#fff",
           }}

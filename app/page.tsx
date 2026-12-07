@@ -135,6 +135,8 @@ export default async function Home() {
   const topShakes = selectHomeDiscovery(shakes, views.shake ?? {}, coupangRanks);
   const topSoymilks = selectHomeDiscovery(soymilks, views.soymilk ?? {}, coupangRanks);
   const topPowders = selectHomeDiscovery(powders, views.powder ?? {}, coupangRanks);
+  const topChickens = selectHomeDiscovery(chickens, views.chicken ?? {}, coupangRanks);
+  const topSnacks = selectHomeDiscovery(snacks, views.snack ?? {}, coupangRanks);
 
   const productBySlug = new Map(
     [...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders, ...chickens, ...snacks].map((p) => [p.slug ?? "", p] as const),
@@ -152,6 +154,8 @@ export default async function Home() {
     shake: topShakes.map(({ product, reason }) => ({ ...toCarouselProduct(product), discoveryReason: reason })),
     soymilk: topSoymilks.map(({ product, reason }) => ({ ...toCarouselProduct(product), discoveryReason: reason })),
     powder: topPowders.map(({ product, reason }) => ({ ...toCarouselProduct(product), discoveryReason: reason })),
+    chicken: topChickens.map(({ product, reason }) => ({ ...toCarouselProduct(product), discoveryReason: reason })),
+    snack: topSnacks.map(({ product, reason }) => ({ ...toCarouselProduct(product), discoveryReason: reason })),
   };
 
 

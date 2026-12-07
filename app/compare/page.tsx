@@ -329,6 +329,8 @@ export default function ComparePage() {
                   { value: "shake", label: "쉐이크" },
                   { value: "soymilk", label: "두유" },
                   { value: "powder", label: "파우더" },
+                  { value: "chicken", label: "닭가슴살" },
+                  { value: "snack", label: "과자·시리얼" },
                 ] as const
               ).map((tab) => {
                 const active = pickerCategory === tab.value;
