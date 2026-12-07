@@ -4,6 +4,7 @@
  * - product-new:{slug}: 신규 제품
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { cache } from "react";
 
 export const KV_KEY_OVERRIDE_PREFIX = "product-override:";
 export const KV_KEY_NEW_PREFIX = "product-new:";
@@ -143,17 +144,25 @@ export async function getNewProductFromKV(slug: string): Promise<Record<string, 
 
 /** KV에서 신규 제품 전체 조회 */
 // 목록 캐시(60초)가 끝날 때마다 신규 제품을 하나씩 다시 읽지 않도록 결과를 10분 메모리에 둔다.
-let newProductsCache: { at: number; value: Promise<Record<string, unknown>[]> } | undefined;
+// 2026-12-07: 진행 중인 Promise가 아니라 끝난 결과만 둔다. Promise를 만든 요청이 CPU 한도로 끊기면 다른 요청이 끝나지 않는
+// Promise를 기다리다 500이 됐다(productData.ts categoryCache와 같은 문제).
+let newProductsCache: { at: number; value: Record<string, unknown>[] } | undefined;
 
-export function getAllNewProductsFromKV(): Promise<Record<string, unknown>[]> {
+export async function getAllNewProductsFromKV(): Promise<Record<string, unknown>[]> {
   if (newProductsCache && Date.now() - newProductsCache.at < NEW_SLUGS_TTL_MS) return newProductsCache.value;
-  const value = loadAllNewProductsFromKV().catch((error) => {
+  let value: Record<string, unknown>[];
+  try {
+    value = await loadAllNewProductsForRequest();
+  } catch (error) {
     console.error("[productKV] new products failed", error);
-    return [] as Record<string, unknown>[];
-  });
+    value = newProductsCache?.value ?? [];
+  }
   newProductsCache = { at: Date.now(), value };
   return value;
 }
+
+// 한 요청 안에서 카테고리 8개를 동시에 만들 때(랭킹·소개 등) KV를 8번 읽지 않도록, React cache로 같은 요청 안에서만 묶는다.
+const loadAllNewProductsForRequest = cache(() => loadAllNewProductsFromKV());
 
 async function loadAllNewProductsFromKV(): Promise<Record<string, unknown>[]> {
   const slugs = await listNewProductSlugs();
