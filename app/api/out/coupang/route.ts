@@ -9,12 +9,9 @@ import {
   type CoupangLinkCategory,
   isValidExternalUrl,
 } from "@/app/lib/purchaseLinks";
-import { isBotUserAgent, takeCoupangApiCall } from "@/app/lib/coupangApiGuard";
 
-const DEEPLINK_PATH = "/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink";
-const DEEPLINK_HOST = "https://api-gateway.coupang.com";
+
 const DEEPLINK_CACHE_PREFIX = "coupang-deeplink:";
-const DEEPLINK_CACHE_TTL_SECONDS = 60 * 60 * 24 * 25; // 25일 (쿠팡 딥링크 30일 만료보다 여유 있게)
 
 interface DeeplinkKV {
   get(key: string): Promise<string | null>;
@@ -98,80 +95,6 @@ async function getRuntimeCoupangTag(): Promise<string> {
   );
 }
 
-function toHex(buffer: ArrayBuffer): string {
-  return Array.from(new Uint8Array(buffer))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-async function hmacSha256Hex(secret: string, message: string): Promise<string> {
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"],
-  );
-  const signature = await crypto.subtle.sign("HMAC", key, encoder.encode(message));
-  return toHex(signature);
-}
-
-function buildSignedDate(): string {
-  const now = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const yy = String(now.getUTCFullYear()).slice(2);
-  const mm = pad(now.getUTCMonth() + 1);
-  const dd = pad(now.getUTCDate());
-  const hh = pad(now.getUTCHours());
-  const min = pad(now.getUTCMinutes());
-  const ss = pad(now.getUTCSeconds());
-  return `${yy}${mm}${dd}T${hh}${min}${ss}Z`;
-}
-
-async function buildCoupangAuthHeader(
-  accessKey: string,
-  secretKey: string,
-  method: string,
-  pathAndQuery: string,
-): Promise<string> {
-  const signedDate = buildSignedDate();
-  const message = `${signedDate}${method}${pathAndQuery}`;
-  const signature = await hmacSha256Hex(secretKey, message);
-  return `CEA algorithm=HmacSHA256, access-key=${accessKey}, signed-date=${signedDate}, signature=${signature}`;
-}
-
-async function fetchCoupangDeeplink(
-  productUrl: string,
-  accessKey: string,
-  secretKey: string,
-  subId: string,
-): Promise<{ url: string | null; debug: string }> {
-  try {
-    const authorization = await buildCoupangAuthHeader(accessKey, secretKey, "POST", DEEPLINK_PATH);
-    const res = await fetch(`${DEEPLINK_HOST}${DEEPLINK_PATH}`, {
-      method: "POST",
-      headers: {
-        Authorization: authorization,
-        "Content-Type": "application/json;charset=UTF-8",
-      },
-      body: JSON.stringify({ coupangUrls: [productUrl], subId }),
-    });
-
-    const bodyText = await res.text();
-    if (!res.ok) return { url: null, debug: `http_${res.status}: ${bodyText.slice(0, 300)}` };
-
-    const data = JSON.parse(bodyText) as {
-      data?: { shortenUrl?: string; landingUrl?: string }[];
-    };
-    const first = data.data?.[0];
-    const url = first?.shortenUrl ?? first?.landingUrl ?? null;
-    return { url, debug: url ? "ok" : `no_url_in_response: ${bodyText.slice(0, 300)}` };
-  } catch (err) {
-    return { url: null, debug: `exception: ${err instanceof Error ? err.message : String(err)}` };
-  }
-}
-
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const url = searchParams.get("url");
@@ -237,26 +160,10 @@ export async function GET(request: NextRequest) {
         partnersDestination = cached;
         deeplinkDebug = "cache_hit";
         cacheHit = true;
-      } else if (!kvReadOk) {
-        deeplinkDebug = "kv_unavailable_guarded";
-      } else if (isBotUserAgent(request.headers.get("user-agent"))) {
-        // 봇·미리보기 요청은 API 없이 예비 링크로(사람 클릭만 딥링크를 만든다).
-        deeplinkDebug = "bot_guarded";
-      } else if (!takeCoupangApiCall()) {
-        // 차단 기간이거나 인스턴스 1분 상한을 넘음: API를 부르지 않고 예비 링크로 보낸다.
-        deeplinkDebug = "api_guarded";
       } else {
-        const result = await fetchCoupangDeeplink(
-          rawProductUrl,
-          accessKey,
-          secretKey,
-          subId,
-        );
-        partnersDestination = result.url;
-        deeplinkDebug = result.debug;
-        if (result.url && kv) {
-          await kv.put(cacheKey, result.url, { expirationTtl: DEEPLINK_CACHE_TTL_SECONDS }).catch(() => {});
-        }
+        // 2026-12-07: 클릭 경로에서는 쿠팡 딥링크 API를 부르지 않는다(공용 한도 1분 100회, 초과 2/3회).
+        // 저장된 딥링크가 없으면 subid=proteinlab이 붙은 예비 링크(/re/AFFSDP)로 보낸다. 이 링크로도 주문이 잡힌다(docs/buy-link-check-2026-12-05.md).
+        deeplinkDebug = kvReadOk ? "no_cached_deeplink_fallback" : "kv_unavailable_fallback";
       }
     } else {
       deeplinkDebug = "no_params_extracted";

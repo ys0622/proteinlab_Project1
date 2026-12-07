@@ -20,7 +20,6 @@ export type CategoryBestSnapshot = {
   error?: "credentials" | "http" | "payload" | "network";
 };
 type KV = { get(key: string): Promise<string | null>; put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void> };
-let refreshInProgress: Promise<unknown> | undefined;
 
 async function envValue(env: Record<string, unknown>, name: string): Promise<string> {
   const value = env[name] ?? process.env[name];
@@ -72,7 +71,11 @@ async function refresh(kv: KV, env: Record<string, unknown>): Promise<CategoryBe
     return snapshot;
   };
   if (!accessKey || !secretKey) return failed("credentials");
-  const responses = await Promise.allSettled(CATEGORY_IDS.map((id) => fetchCategory(id, accessKey, secretKey)));
+  // 동시에 부르지 않고 하나씩 부른다(공용 한도 규칙: 순차 호출).
+  const responses: PromiseSettledResult<BestOffer[]>[] = [];
+  for (const id of CATEGORY_IDS) {
+    responses.push(await fetchCategory(id, accessKey, secretKey).then((value) => ({ status: "fulfilled" as const, value }), (reason) => ({ status: "rejected" as const, reason })));
+  }
   const offers = responses.flatMap((result) => result.status === "fulfilled" ? result.value : []);
   if (responses.every((result) => result.status === "rejected")) {
     const reason = responses[0].status === "rejected" ? String(responses[0].reason) : "";
@@ -84,40 +87,44 @@ async function refresh(kv: KV, env: Record<string, unknown>): Promise<CategoryBe
   return snapshot;
 }
 
-function startRefresh(kv: KV, env: Record<string, unknown>, waitUntil: (promise: Promise<unknown>) => void) {
-  if (refreshInProgress) return;
-  refreshInProgress = refresh(kv, env).catch((error) => console.error("[coupang-category-best]", error))
-    .finally(() => { refreshInProgress = undefined; });
-  waitUntil(refreshInProgress);
-}
-
-export async function getCoupangCategoryBest(waitForColdStart = false): Promise<CategoryBestSnapshot> {
+// 2026-12-07: 방문자 요청(홈·/api/popular/signals)은 쿠팡 API를 부르지 않고 KV 스냅샷만 읽는다. 예전에는 스냅샷이 오래되면
+// 요청을 받은 인스턴스마다 카테고리 2개를 동시에 불러, 인스턴스가 많이 뜬 날 공용 한도(1분 100회)에 가까워질 수 있었다.
+// 새로 받는 것은 GitHub 작업(goldbox-refresh.yml, 하루 4번)이 부르는 /api/goldbox/health의 refreshCoupangCategoryBestIfStale()뿐이다.
+export async function getCoupangCategoryBest(): Promise<CategoryBestSnapshot> {
   try {
-    const { env, ctx } = await getCloudflareContext({ async: true });
-    const runtimeEnv = env as Record<string, unknown>;
-    const kv = runtimeEnv.GUIDES_STATIC_DRAFTS_KV as KV | undefined;
+    const { env } = await getCloudflareContext({ async: true });
+    const kv = (env as Record<string, unknown>).GUIDES_STATIC_DRAFTS_KV as KV | undefined;
     if (!kv) return { status: "unavailable", checkedAt: null, offers: [], error: "network" };
     const raw = await kv.get(CACHE_KEY);
     if (raw) {
       const cached = JSON.parse(raw) as CategoryBestSnapshot;
       const age = Date.now() - Date.parse(cached.checkedAt ?? "");
-      if (cached.status === "unavailable" && age >= 0 && age < 60 * 60 * 1000) return cached;
-      if (cached.status === "ready" && Array.isArray(cached.offers) && age >= 0) {
-        if (age < FRESH_MS) return cached;
-        if (age < MAX_STALE_MS) {
-          startRefresh(kv, runtimeEnv, (promise) => ctx.waitUntil(promise));
-          return cached;
-        }
-      }
+      if (cached.status === "ready" && Array.isArray(cached.offers) && age >= 0 && age < MAX_STALE_MS) return cached;
     }
-    if (waitForColdStart) return await refresh(kv, runtimeEnv);
-    startRefresh(kv, runtimeEnv, (promise) => ctx.waitUntil(promise));
   } catch (error) {
     console.error("[coupang-category-best]", error);
   }
   return { status: "unavailable", checkedAt: null, offers: [], error: "network" };
 }
 
+/** health 경로 전용: 스냅샷이 FRESH_MS보다 오래됐을 때만 쿠팡 API(카테고리 2개, 순차)를 부른다. */
+export async function refreshCoupangCategoryBestIfStale(): Promise<void> {
+  try {
+    const { env } = await getCloudflareContext({ async: true });
+    const runtimeEnv = env as Record<string, unknown>;
+    const kv = runtimeEnv.GUIDES_STATIC_DRAFTS_KV as KV | undefined;
+    if (!kv) return;
+    const raw = await kv.get(CACHE_KEY);
+    if (raw) {
+      const cached = JSON.parse(raw) as CategoryBestSnapshot;
+      const age = Date.now() - Date.parse(cached.checkedAt ?? "");
+      if (age >= 0 && age < (cached.status === "ready" ? FRESH_MS : 60 * 60 * 1000)) return;
+    }
+    await refresh(kv, runtimeEnv);
+  } catch (error) {
+    console.error("[coupang-category-best]", error);
+  }
+}
 function normalize(value: string): string {
   return value.normalize("NFKC").toLowerCase().replace(/[^0-9a-z가-힣]/g, "");
 }

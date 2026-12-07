@@ -29,7 +29,7 @@ function isCoupangUrl(raw: string): boolean {
 export async function GET() {
   if (!(await authorized())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const [offers, snapshot, products] = await Promise.all([
-    getVerifiedGoldboxOffers(), fetchGoldboxSnapshot(), getAllProductsAsync(),
+    getVerifiedGoldboxOffers(), fetchGoldboxSnapshot({ allowApi: true }), getAllProductsAsync(),
   ]);
   const matchedIds = new Set(matchRegisteredProductsToGoldbox(products, snapshot.products).map(item => item.deal.productId));
   const unmatchedCandidates = snapshot.products

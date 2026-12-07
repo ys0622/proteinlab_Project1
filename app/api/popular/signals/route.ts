@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const [snapshot, products, popularity] = await Promise.all([
-    getCoupangCategoryBest(true), getAllProductsAsync(), getRecentPopularity(true),
+    getCoupangCategoryBest(), getAllProductsAsync(), getRecentPopularity(true),
   ]);
   const matches = matchCoupangCategoryBest(products, snapshot);
   const categories = ["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken", "snack"] as const;

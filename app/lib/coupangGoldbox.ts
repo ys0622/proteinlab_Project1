@@ -142,7 +142,7 @@ export async function getLastGoldboxDiagnostic(): Promise<GoldboxSnapshot | null
  * cacheOnly: KV에 저장된 스냅샷만 읽고 쿠팡 API는 부르지 않는다(카테고리 목록 5분 캐시 렌더링용, 2026-10-21).
  * API 호출(cache: "no-store")이 렌더 중에 일어나면 페이지가 매 요청 렌더링으로 바뀌고, 케어맵과 같이 쓰는 호출 한도도 쓴다.
  */
-export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}): Promise<GoldboxSnapshot> {
+export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean; allowApi?: boolean } = {}): Promise<GoldboxSnapshot> {
   const kv = await getGoldboxKV();
   const record = async (snapshot: GoldboxSnapshot) => {
     if (kv) {
@@ -168,14 +168,18 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}
   if (cached) {
     try {
       const parsed = JSON.parse(cached) as GoldboxSnapshot;
-      if (parsed.status === "ready" && Array.isArray(parsed.products) && parsed.checkedAt && Date.parse(parsed.checkedAt) >= goldboxRefreshBoundary() && Date.now() - Date.parse(parsed.checkedAt) < GOLDBOX_CACHE_TTL_SECONDS * 1000) {
+      // API를 부를 수 있는 경로(health·관리자)는 10분 지난 스냅샷이면 새로 받고, 방문자 경로는 오늘(07:00 이후) 받은 스냅샷이면 그대로 쓴다.
+      const fresh = !options.allowApi || Date.now() - Date.parse(parsed.checkedAt ?? "") < GOLDBOX_CACHE_TTL_SECONDS * 1000;
+      if (parsed.status === "ready" && Array.isArray(parsed.products) && parsed.checkedAt && Date.parse(parsed.checkedAt) >= goldboxRefreshBoundary() && fresh) {
         return { ...parsed, products: parsed.products.filter(isGoldboxProduct) };
       }
     } catch {
       // Ignore invalid cache and refresh it below.
     }
   }
-  if (options.cacheOnly) return unavailable("cache-miss");
+  // 2026-12-07: 방문자 요청(목록·/goldbox·/api/goldbox/active)은 쿠팡 API를 부르지 않는다. 새로 받는 것은
+  // /api/goldbox/health(GitHub 예약 점검)와 관리자 화면(allowApi)만 한다. 방문이 몰려도 호출 수가 늘지 않게.
+  if (options.cacheOnly || !options.allowApi) return unavailable("cache-miss");
   // KV를 못 읽으면(일일 한도 429 등) 요청마다 API를 부르게 되므로 부르지 않는다(2026-12-07).
   if (!kvReadOk) return unavailable("cache-miss");
 
@@ -227,7 +231,8 @@ export async function fetchGoldboxSnapshot(options: { cacheOnly?: boolean } = {}
 
     if (kv) {
       await Promise.all([
-        kv.put(GOLDBOX_CACHE_KEY, JSON.stringify(snapshot), { expirationTtl: GOLDBOX_CACHE_TTL_SECONDS }),
+        // 방문자 경로가 하루 종일 읽도록 26시간 둔다(유효 여부는 checkedAt이 오늘 07:00 이후인지로 본다).
+        kv.put(GOLDBOX_CACHE_KEY, JSON.stringify(snapshot), { expirationTtl: 60 * 60 * 26 }),
         ...(priorBaseline > 0 ? [] : [kv.put(baselineKey, String(products.length), { expirationTtl: 60 * 60 * 30 })]),
       ]).catch(() => undefined);
     }

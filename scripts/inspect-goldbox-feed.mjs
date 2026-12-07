@@ -15,6 +15,26 @@ function readLocalVars(path) {
   } catch { return {}; }
 }
 
+// 공용 쿠팡 API 차단 파일을 먼저 본다(계정 공용 한도, 초과 2/3회 — CLAUDE.md). 차단 중이면 부르지 않는다.
+function blockedUntilMs() {
+  let until = 0;
+  try {
+    const raw = readFileSync("D:/쓰레드 쿠파스 자동화/data/coupang_block_until.txt", "utf8").trim();
+    // 시간대 표기가 없으면 더 늦은 쪽(UTC)으로 본다.
+    const ms = Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(raw) ? raw : `${raw}Z`);
+    if (Number.isFinite(ms)) until = Math.max(until, ms);
+  } catch { /* 파일 없음 */ }
+  try {
+    const json = JSON.parse(readFileSync("D:/네이버 블로그 자동화/kdp-tools/data/coupang_block.json", "utf8"));
+    if (Number(json.blocked_until) > 0) until = Math.max(until, Number(json.blocked_until) * 1000);
+  } catch { /* 파일 없음 */ }
+  return Math.max(until, Date.parse("2026-12-08T04:05:00Z"));
+}
+if (Date.now() < blockedUntilMs()) {
+  console.error(`Coupang API blocked until ${new Date(blockedUntilMs()).toISOString()} — not calling.`);
+  process.exit(2);
+}
+
 const vars = { ...readLocalVars(".env.local"), ...readLocalVars(".dev.vars"), ...process.env };
 const accessKey = vars.COUPANG_ACCESS_KEY;
 const secretKey = vars.COUPANG_SECRET_KEY;
