@@ -26,7 +26,7 @@
     "sync:specs": "node scripts/sync-spec-images.mjs && npm run check:assets",
     "predeploy": "npm run check:assets && node scripts/check-build-env.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "node scripts/patch-next-batcher.mjs && opennextjs-cloudflare build && node scripts/patch-next-batcher.mjs --built && node scripts/patch-worker-robots.mjs && node scripts/patch-worker-cache.mjs && node deploy.cjs",
+    "deploy": "opennextjs-cloudflare build && node scripts/patch-worker-robots.mjs && node scripts/patch-worker-cache.mjs && node deploy.cjs",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "postinstall": "patch-package"
