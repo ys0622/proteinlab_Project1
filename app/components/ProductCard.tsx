@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent as ReactMouseEvent,
@@ -34,51 +34,9 @@ import {
 } from "./productBadgeUtils";
 import PurchaseLinkRow from "./PurchaseLinkRow";
 
-interface Review {
-  id: string;
-  rating: "up" | "mid" | "down";
-  tags: string[];
-  comment: string;
-  createdAt: string;
-}
-
 interface ReviewSummary {
   recommendCount: number;
   reviewCount: number;
-}
-
-const reviewSummaryCache = new Map<string, ReviewSummary>();
-const pendingReviewSummaryRequests = new Map<string, Promise<ReviewSummary>>();
-
-async function fetchReviewSummary(slug: string): Promise<ReviewSummary> {
-  const cached = reviewSummaryCache.get(slug);
-  if (cached) return cached;
-
-  const pending = pendingReviewSummaryRequests.get(slug);
-  if (pending) return pending;
-
-  const request = fetch(`/api/reviews/${slug}`)
-    .then((response) => response.json())
-    .then((data: { reviews?: Review[] }) => {
-      const reviews = Array.isArray(data.reviews) ? data.reviews : [];
-      const summary = {
-        recommendCount: reviews.filter((review) => review.rating === "up").length,
-        reviewCount: reviews.length,
-      };
-      reviewSummaryCache.set(slug, summary);
-      return summary;
-    })
-    .catch(() => {
-      const emptySummary = { recommendCount: 0, reviewCount: 0 };
-      reviewSummaryCache.set(slug, emptySummary);
-      return emptySummary;
-    })
-    .finally(() => {
-      pendingReviewSummaryRequests.delete(slug);
-    });
-
-  pendingReviewSummaryRequests.set(slug, request);
-  return request;
 }
 
 function renderMetricValue(value: string, isDensity: boolean) {
@@ -154,9 +112,9 @@ export default function ProductCard({
 }: ProductCardProps) {
   const router = useRouter();
   const cardRef = useRef<HTMLElement>(null);
-  const [reviewSummary, setReviewSummary] = useState<ReviewSummary | null>(() =>
-    slug ? reviewSummaryCache.get(slug) ?? null : null,
-  );
+  // 2026-12-07: 카드마다 /api/reviews를 따로 부르던 것을 껐다. 목록 한 번에 수십 건의 Worker 요청이 몰려 무료 플랜 CPU 한도(exceededCpu)로
+  // 페이지 렌더까지 끊겼다. 리뷰 수는 제품 상세에서만 보인다.
+  const [reviewSummary] = useState<ReviewSummary | null>(null);
   void _productUrl;
 
   const detailHref = slug ? `/product/${slug}` : "#";
@@ -219,43 +177,6 @@ export default function ProductCard({
   const storageLabel = storage ? ({ frozen: "냉동", chilled: "냉장", ambient: "실온" } as const)[storage] : null;
   const sodiumPerProtein = sodium != null && proteinPerServing > 0 ? Math.round(sodium / proteinPerServing) : null;
   const snackTypeLabel = snackType ? ({ chip: "칩·크래커", puff: "퍼프·볼", cookie: "쿠키·웨하스", cereal: "시리얼·그래놀라" } as const)[snackType] : null;
-
-  useEffect(() => {
-    if (!slug) return;
-
-    let cancelled = false;
-    let requested = false;
-    const loadSummary = () => {
-      if (requested) return;
-      requested = true;
-      void fetchReviewSummary(slug).then((summary) => {
-        if (!cancelled) setReviewSummary(summary);
-      });
-    };
-
-    const element = cardRef.current;
-    if (!element || typeof IntersectionObserver === "undefined") {
-      loadSummary();
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        loadSummary();
-        observer.disconnect();
-      },
-      { rootMargin: "200px 0px" },
-    );
-    observer.observe(element);
-
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-    };
-  }, [slug]);
 
   const shouldIgnoreCardClick = (target: EventTarget | null) => {
     if (!(target instanceof HTMLElement)) return false;
@@ -453,6 +374,7 @@ export default function ProductCard({
           {canOpenDetail ? (
             <Link
               href={detailHref}
+              prefetch={false}
               tabIndex={-1}
               className="no-underline"
               style={{ color: "inherit", textDecoration: "none" }}
