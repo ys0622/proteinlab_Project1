@@ -7,7 +7,7 @@ import { getProductsByCategoryAsync } from "../lib/productData";
 export const metadata = {
   title: "ProteinLab 소개 | 단백질 제품 성분 비교 플랫폼",
   description:
-    "ProteinLab은 국내 단백질 음료·바·요거트·쉐이크·두유·파우더를 성분 데이터 기준으로 직접 수집·정리한 독립 비교 플랫폼입니다. 데이터 수집 기준, 운영 방침, 업데이트 정책을 안내합니다.",
+    "ProteinLab은 국내 단백질 음료·바·요거트·쉐이크·두유·파우더·닭가슴살·과자를 성분 데이터 기준으로 직접 수집·정리한 독립 비교 플랫폼입니다. 데이터 수집 기준, 운영 방침, 업데이트 정책을 안내합니다.",
   alternates: { canonical: "https://proteinlab.kr/about" },
 };
 
@@ -54,16 +54,10 @@ const editorialList = [
 ];
 
 export default async function AboutPage() {
-  const [drinks, bars, yogurts, shakes, soymilks, powders] = await Promise.all([
-    getProductsByCategoryAsync("drink"),
-    getProductsByCategoryAsync("bar"),
-    getProductsByCategoryAsync("yogurt"),
-    getProductsByCategoryAsync("shake"),
-    getProductsByCategoryAsync("soymilk"),
-    getProductsByCategoryAsync("powder"),
-  ]);
-  // 두유(2026-10-21)·파우더(2026-11-06)가 빠져 있어 소개 페이지 숫자가 실제보다 적게 보였다.
-  const totalCount = drinks.length + bars.length + yogurts.length + shakes.length + soymilks.length + powders.length;
+  const categories = ["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken", "snack"] as const;
+  const lists = await Promise.all(categories.map((category) => getProductsByCategoryAsync(category)));
+  // 두유(2026-10-21)·파우더(2026-11-06)·닭가슴살·과자(2026-12-07)가 빠져 있어 소개 페이지 숫자가 실제보다 적게 보였다.
+  const totalCount = lists.reduce((sum, list) => sum + list.length, 0);
 
   const stats = [
     { label: "등록 제품", value: `${totalCount}종` },
@@ -87,7 +81,7 @@ export default async function AboutPage() {
             단백질 제품 성분 비교 플랫폼
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--foreground-muted)]">
-            ProteinLab은 국내에서 판매되는 단백질 음료·바·요거트·쉐이크·두유·파우더 {totalCount}종을
+            ProteinLab은 국내에서 판매되는 단백질 음료·바·요거트·쉐이크·두유·파우더·닭가슴살·과자 {totalCount}종을
             성분 데이터 기준으로 직접 수집·정리한 독립 비교 플랫폼입니다.
             마케팅 문구 대신 영양성분표 수치를 기준으로 소비자가 목적에 맞는 제품을 찾을 수 있도록 돕습니다.
           </p>
@@ -115,7 +109,7 @@ export default async function AboutPage() {
           <section>
             <h2 className="text-lg font-bold text-[var(--foreground)]">왜 만들었나요</h2>
             <p className="mt-3 text-[14px] leading-7 text-[var(--foreground-muted)]">
-              국내 단백질 제품 시장이 빠르게 커지면서 음료·바·요거트·쉐이크·두유·파우더까지 선택지가 수백 종에 달하지만,
+              국내 단백질 제품 시장이 빠르게 커지면서 음료·바·요거트·쉐이크·두유·파우더·닭가슴살·과자까지 선택지가 수백 종에 달하지만,
               소비자가 성분을 직접 비교할 수 있는 곳은 많지 않았습니다.
             </p>
             <p className="mt-3 text-[14px] leading-7 text-[var(--foreground-muted)]">

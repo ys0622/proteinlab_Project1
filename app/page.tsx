@@ -242,7 +242,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ─── 2. 카테고리 (센터 정렬 아이콘 카드) — 12/4 Scott: 모바일은 2행 유지하고 아이콘 왼쪽·글자 오른쪽 가로형으로 세로 공간을 줄인다. PC(lg)는 아이콘+글자를 칸 가운데로 모아 좌우 여백을 같게 ─── */}
+      {/* ─── 2. 카테고리 (센터 정렬 아이콘 카드) — 12/4 Scott: 모바일은 2행 유지하고 아이콘 왼쪽·글자 오른쪽 가로형으로 세로 공간을 줄인다. PC(lg)는 아이콘+글자를 칸 가운데로 모아 좌우 여백을 같게. 12/7: 8칸이 되면서 PC 가로형은 글자가 칸 밖으로 넘쳐 PC도 세로형(아이콘 위·글자 아래), 모바일 과자·시리얼은 두 줄 ─── */}
       <section className="mx-auto max-w-[1180px] px-2.5 pt-2 md:px-5 md:pt-4">
         <div className="grid grid-cols-4 gap-1 md:grid-cols-8 md:gap-2 lg:gap-3">
           {([
@@ -260,16 +260,16 @@ export default async function Home() {
               href={cat.href}
               eventName="home_category_click"
               eventParams={{ category: cat.countKey, destination_url: cat.href }}
-              className="group flex min-w-0 flex-row items-center justify-center gap-1.5 rounded-[10px] border border-[#E3E8E4] bg-white px-1 py-[5px] text-left shadow-[0_2px_6px_rgba(20,32,26,0.07)] transition-all duration-150 hover:shadow-[0_6px_16px_rgba(20,32,26,0.10)] md:flex-col md:gap-1.5 md:rounded-[12px] md:border-0 md:px-0.5 md:py-2.5 md:text-center lg:flex-row lg:gap-3 lg:px-3 lg:py-3 lg:text-left"
+              className="group flex min-w-0 flex-row items-center justify-center gap-1 rounded-[10px] border border-[#E3E8E4] bg-white px-[3px] py-[5px] text-left shadow-[0_2px_6px_rgba(20,32,26,0.07)] transition-all duration-150 hover:shadow-[0_6px_16px_rgba(20,32,26,0.10)] md:flex-col md:gap-1.5 md:rounded-[12px] md:border-0 md:px-0.5 md:py-2.5 md:text-center lg:gap-2 lg:py-3"
             >
               <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-[7px] transition-transform duration-150 group-hover:scale-105 md:h-11 md:w-11 md:rounded-[10px] lg:h-12 lg:w-12">
                 <Image src={`/category-icons/${cat.icon}-v2.jpg`} alt="" fill className="object-cover" sizes="56px" />
               </span>
               <div className="min-w-0">
-                <p className="whitespace-nowrap text-[clamp(11px,3.1vw,12px)] font-extrabold leading-tight tracking-[-0.04em] md:text-[16px] md:tracking-[-0.02em] lg:text-[18px]" style={{ color: "#14201A" }}>
-                  {cat.label.replace("단백질 ", "").replace("고단백 ", "")}
+                <p className="whitespace-nowrap text-[clamp(11px,3.1vw,12px)] font-extrabold leading-tight tracking-[-0.04em] md:text-[16px] md:tracking-[-0.02em] lg:text-[17px]" style={{ color: "#14201A" }}>
+                  {cat.icon === "snack" ? <>과자·<br className="md:hidden" />시리얼</> : cat.label.replace("단백질 ", "").replace("고단백 ", "")}
                 </p>
-                <p className="break-keep text-[10px] font-bold leading-tight md:mt-[3px] md:leading-normal md:text-[13px] lg:text-[15px]" style={{ color: "#1F5A3D" }}>
+                <p className="break-keep text-[10px] font-bold leading-tight md:mt-[3px] md:leading-normal md:text-[13px] lg:text-[14px]" style={{ color: "#1F5A3D" }}>
                   {categoryCounts[cat.countKey]}종
                 </p>
               </div>
