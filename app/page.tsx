@@ -262,8 +262,8 @@ export default async function Home() {
               eventParams={{ category: cat.countKey, destination_url: cat.href }}
               className="group flex min-w-0 flex-row items-center justify-center gap-1 rounded-[10px] border border-[#E3E8E4] bg-white px-[3px] py-[5px] text-left shadow-[0_2px_6px_rgba(20,32,26,0.07)] transition-all duration-150 hover:shadow-[0_6px_16px_rgba(20,32,26,0.10)] md:flex-col md:gap-1.5 md:rounded-[12px] md:border-0 md:px-0.5 md:py-2.5 md:text-center lg:gap-2 lg:py-3"
             >
-              <span className="relative h-6 w-6 shrink-0 overflow-hidden rounded-[7px] transition-transform duration-150 group-hover:scale-105 md:h-11 md:w-11 md:rounded-[10px] lg:h-12 lg:w-12">
-                <Image src={`/category-icons/${cat.icon}-v2.jpg`} alt="" fill className="object-cover" sizes="56px" />
+              <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-[8px] transition-transform duration-150 group-hover:scale-105 md:h-[60px] md:w-[60px] md:rounded-[12px] lg:h-[72px] lg:w-[72px] lg:rounded-[14px]">
+                <Image src={`/category-icons/${cat.icon}-v2.jpg`} alt="" fill className="scale-[1.45] object-cover" sizes="(min-width: 1024px) 72px, (min-width: 768px) 60px, 32px" />
               </span>
               <div className="min-w-0">
                 <p className="whitespace-nowrap text-[clamp(11px,3.1vw,12px)] font-extrabold leading-tight tracking-[-0.04em] md:text-[16px] md:tracking-[-0.02em] lg:text-[17px]" style={{ color: "#14201A" }}>
