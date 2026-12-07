@@ -51,20 +51,25 @@ const aside = join(process.env.LOCALAPPDATA, "Aside/CLI/current/aside.exe");
 const BODY = `
 const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
 const base="https://searchadvisor.naver.com/console/site/request/crawl?site=https%3A%2F%2Fproteinlab.kr";
-const page=await openTab(base); await sleep(5000);
-const site=await page.evaluate(()=>document.body.innerText.includes("수집 요청 내역"));
+let page=await openTab(base); await sleep(5000);
+// 2026-12-07: page.goto 뒤 evaluate가 "Frame isolated world is not ready"로 계속 실패해 12/6부터 매일 0건이 됐다.
+// 이동은 탭을 닫고 새로 여는 방식으로 하고, 읽기는 몇 번 다시 시도한다.
+const ev=async(f)=>{for(let k=0;k<6;k++){try{return await page.evaluate(f);}catch(e){await sleep(1500);}}return await page.evaluate(f);};
+const fresh=async()=>{try{await page.close();}catch(e){} page=await openTab(base); await sleep(4500);};
+const site=await ev(()=>document.body.innerText.includes("수집 요청 내역"));
 if(!site){console.log("LOGIN_NEEDED");}
 else for(const path of paths){
-  await page.goto(base); await sleep(3500);
-  const box=await page.evaluate(()=>{const i=document.querySelector("input[type=text]");i.scrollIntoView({block:"center"});const r=i.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};});
+  await fresh();
+  const box=await ev(()=>{const i=document.querySelector("input[type=text]");i.scrollIntoView({block:"center"});const r=i.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};});
   await page.mouse.click(box.x,box.y); await page.keyboard.press("Control+A"); await page.keyboard.press("Backspace");
   await page.keyboard.type("https://proteinlab.kr"+path); await sleep(300); await page.keyboard.press("Enter"); await sleep(2500);
-  await page.goto(base); await sleep(3500);
-  const top=await page.evaluate(()=>{const t=document.body.innerText;const i=t.indexOf("수집 요청 내역");return t.slice(i,i+200);});
+  await fresh();
+  const top=await ev(()=>{const t=document.body.innerText;const i=t.indexOf("수집 요청 내역");return t.slice(i,i+200);});
   const ok=top.split("\\n").slice(0,8).some(l=>l.trim()===path);
   console.log((ok?"OK ":"NO ")+path);
   if(!ok)break;
-}`;
+}
+try{await page.close();}catch(e){}`;
 
 // 2026-10-25 Scott 결정: 네이버 서치어드바이저는 Aside 담당(브라우저 배치 docs/browser-accounts.md).
 // 크롬 경로(naver-ys0622)는 BROWSER=chrome 일 때만 쓴다.
@@ -98,7 +103,7 @@ for (let i = 0; i < todo.length && !stop; ) {
   const ok = [...out.matchAll(/^OK (\S+)/gm)].map((m) => m[1]);
   for (const p of ok) { accepted.push(p); appendFileSync(submittedFile, p + "\n"); }
   if (/^NO /m.test(out)) stop = "접수 안 됨 — 하루 한도(약 50건)로 추정";
-  else if (!ok.length) stop = `진행 없음: ${(res.stderr || res.error?.message || "").slice(0, 200)}`;
+  else if (!ok.length) stop = `진행 없음: ${(res.stderr || res.error?.message || (out.match(/Error[^\n]*/) || [""])[0]).slice(0, 200)}`;
   i += ok.length || CHUNK;
 }
 
