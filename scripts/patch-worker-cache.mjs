@@ -16,6 +16,13 @@
  * never cached. Admin sessions, RSC/prefetch requests, /api, /admin and /_next are bypassed.
  * The cache key carries a per-build id, so every deploy starts with an empty cache.
  * Undo: remove this script from the "deploy" script in package.json.
+ *
+ * 2026-12-07 stale-if-error: right after a deploy every isolate is cold, renders hit the free-plan CPU
+ * limit, and a killed render leaves that route stuck on the isolate ("This promise was created by a
+ * request that has since ended", "Cannot access X before initialization") -> 500 for minutes (measured:
+ * 18 of 20 product pages). Each cached page is now also stored under a build-independent "last-good"
+ * key for 7 days and served (x-pl-cache: STALE, no-store) when the render returns 5xx or throws.
+ * A 503 exceededCpu is raised by the runtime itself and cannot be replaced here.
  */
 
 import { readFileSync, writeFileSync } from "fs";
@@ -66,6 +73,26 @@ function __plCacheKey(request) {
     url.searchParams.set("__plb", __PL_BUILD);
     return new Request(url.toString(), { method: "GET" });
 }
+// Last good copy of each page, kept across deploys (no build id in the key). Served only when a render fails.
+const __PL_STALE_TTL = 604800;
+function __plStaleKey(key) {
+    const url = new URL(key.url);
+    url.searchParams.set("__plb", "last-good");
+    return new Request(url.toString(), { method: "GET" });
+}
+async function __plServeStale(cache, key) {
+    try {
+        const hit = await cache.match(__plStaleKey(key));
+        if (!hit) return null;
+        const headers = new Headers(hit.headers);
+        headers.set("cache-control", "no-store");
+        headers.delete("x-pl-orig-cc");
+        headers.set("x-pl-cache", "STALE");
+        return new Response(hit.body, { status: 200, headers });
+    } catch (e) {
+        return null;
+    }
+}
 function __plCacheable(response) {
     if (response.status !== 200 || response.headers.has("set-cookie")) return false;
     const type = response.headers.get("content-type") || "";
@@ -89,7 +116,19 @@ async function __plWithEdgeCache(request, ctx, render) {
             }
         } catch (e) {}
     }
-    const response = await render();
+    let response;
+    try {
+        response = await render();
+    } catch (e) {
+        const stale = key && cache ? await __plServeStale(cache, key) : null;
+        if (stale) return stale;
+        throw e;
+    }
+    // A render that failed (e.g. the isolate is stuck after a CPU-limit kill) gets the last good copy instead of a 500.
+    if (key && cache && response instanceof Response && response.status >= 500) {
+        const stale = await __plServeStale(cache, key);
+        if (stale) return stale;
+    }
     if (!key || !cache || !(response instanceof Response) || !__plCacheable(response)) return response;
     try {
         const stored = response.clone();
@@ -98,7 +137,11 @@ async function __plWithEdgeCache(request, ctx, render) {
         headers.set("cache-control", "public, max-age=" + __plTtl(request));
         // Cloudflare does not store responses that Vary on anything but Accept-Encoding; RSC requests bypass this cache anyway.
         headers.delete("vary");
+        const staleCopy = response.clone();
         ctx.waitUntil(cache.put(key, new Response(stored.body, { status: 200, headers })).catch(() => {}));
+        const staleHeaders = new Headers(headers);
+        staleHeaders.set("cache-control", "public, max-age=" + __PL_STALE_TTL);
+        ctx.waitUntil(cache.put(__plStaleKey(key), new Response(staleCopy.body, { status: 200, headers: staleHeaders })).catch(() => {}));
     } catch (e) {}
     const out = new Headers(response.headers);
     out.set("x-pl-cache", "MISS");
