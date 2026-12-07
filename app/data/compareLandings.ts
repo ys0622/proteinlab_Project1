@@ -463,7 +463,7 @@ const compareLandings: CompareLanding[] = [
     title: "셀렉스 프로핏 vs 테이크핏 맥스 비교",
     description: "매일유업 셀렉스 프로핏과 남양 테이크핏 맥스를 단백질, 당류, 칼로리 기준으로 비교합니다.",
     intro: "퍼포먼스와 일상 보충을 각각 대표하는 셀렉스와 테이크핏을 성분 기준으로 비교합니다.",
-    bullets: ["단백질: 셀렉스 20g, 테이크핏 24g", "열량: 셀렉스 105kcal, 테이크핏 105kcal", "100kcal당 단백질: 셀렉스 19.0g, 테이크핏 22.9g"],
+    bullets: ["단백질: 셀렉스 25g, 테이크핏 24g", "열량: 셀렉스 125kcal, 테이크핏 105kcal", "100kcal당 단백질: 셀렉스 20.0g, 테이크핏 22.9g"],
     productSlugs: ["sellex-profit-milk-vanilla-250", "takefit-max-goso-250"],
     relatedLinks: [
       { href: "/brands/sellex", title: "셀렉스 브랜드 허브", description: "셀렉스 전 제품을 확인합니다." },
@@ -471,9 +471,9 @@ const compareLandings: CompareLanding[] = [
       { href: "/guides/product-selection-comparison/selex-vs-takefit-vs-himune", title: "셀렉스·테이크핏·하이뮨 3종 비교", description: "하이뮨까지 더해 대표 RTD 세 제품을 같은 기준으로 비교합니다." },
     ],
     faq: [
-      { question: "열량이 같은데 단백질은 얼마나 다른가", answer: "두 제품 모두 105kcal이며 셀렉스 프로핏은 20g, 테이크핏 맥스는 24g으로 4g 차이입니다." },
+      { question: "단백질과 열량은 얼마나 다른가", answer: "셀렉스 프로핏은 25g·125kcal, 테이크핏 맥스는 24g·105kcal입니다. 단백질은 셀렉스가 1g 많고 열량은 테이크핏이 20kcal 낮습니다." },
       { question: "당류와 나트륨을 같이 보면 어떻게 다른가", answer: "셀렉스는 당류 0g·나트륨 300mg, 테이크핏은 당류 0.7g·나트륨 210mg입니다." },
-      { question: "100kcal당 단백질은 어느 쪽이 높은가", answer: "셀렉스 19.0g, 테이크핏 22.9g으로 열량 대비 단백질은 테이크핏이 높습니다." },
+      { question: "100kcal당 단백질은 어느 쪽이 높은가", answer: "셀렉스 20.0g, 테이크핏 22.9g으로 열량 대비 단백질은 테이크핏이 높습니다." },
     ],
   },
   {
@@ -528,9 +528,9 @@ const compareLandings: CompareLanding[] = [
   {
     slug: "sellex-profit-vs-lactosefree",
     title: "셀렉스 프로핏 vs 락토프리 비교 | 성분·용량",
-    description: "셀렉스 프로핏 밀크 바닐라 1병(250mL)은 단백질 20g·당류 0g·105kcal, 프로틴 락토프리 오리지널 1팩(190mL)은 단백질 14g·당류 1.4g·140kcal입니다.",
-    intro: "셀렉스 프로핏 밀크 바닐라 1병(250mL)과 프로틴 락토프리 오리지널 1팩(190mL)을 비교합니다. 표시 단백질은 각각 20g과 14g이며, 당류는 각각 0g과 1.4g입니다.",
-    bullets: ["프로핏 밀크 바닐라 1병(250mL): 단백질 20g·당류 0g·105kcal", "프로틴 락토프리 오리지널 1팩(190mL): 단백질 14g·당류 1.4g·140kcal", "1회 용량 비교: 프로핏 250mL·락토프리 190mL"],
+    description: "셀렉스 프로핏 밀크 바닐라 1병(250mL)은 단백질 25g·당류 0g·125kcal, 프로틴 락토프리 오리지널 1팩(190mL)은 단백질 14g·당류 1.4g·140kcal입니다.",
+    intro: "셀렉스 프로핏 밀크 바닐라 1병(250mL)과 프로틴 락토프리 오리지널 1팩(190mL)을 비교합니다. 표시 단백질은 각각 25g과 14g이며, 당류는 각각 0g과 1.4g입니다.",
+    bullets: ["프로핏 밀크 바닐라 1병(250mL): 단백질 25g·당류 0g·125kcal", "프로틴 락토프리 오리지널 1팩(190mL): 단백질 14g·당류 1.4g·140kcal", "1회 용량 비교: 프로핏 250mL·락토프리 190mL"],
     productSlugs: ["sellex-profit-milk-vanilla-250", "sellex-protein-lactosefree-original-190"],
     relatedLinks: [
       { href: "/brands/sellex", title: "셀렉스 브랜드 허브", description: "셀렉스 전체 제품을 확인합니다." },
@@ -541,9 +541,9 @@ const compareLandings: CompareLanding[] = [
   {
     slug: "sellex-profit-flavor-comparison",
     title: "셀렉스 프로핏 맛 비교 | 밀크 바닐라·딸기초코·모카 초콜릿",
-    description: "셀렉스 프로핏 밀크 바닐라·딸기초코·모카 초콜릿은 모두 1병 250mL·단백질 20g·당류 0g이며, 열량은 각각 105kcal·100kcal·105kcal입니다.",
-    intro: "셀렉스 프로핏 3가지 맛을 1병(250mL) 기준으로 비교합니다. 세 제품은 단백질 20g과 당류 0g이 같고, 딸기초코는 100kcal, 밀크 바닐라와 모카 초콜릿은 105kcal입니다.",
-    bullets: ["밀크 바닐라 1병(250mL): 단백질 20g·당류 0g·105kcal", "딸기초코 1병(250mL): 단백질 20g·당류 0g·100kcal", "모카 초콜릿 1병(250mL): 단백질 20g·당류 0g·105kcal"],
+    description: "셀렉스 프로핏 3가지 맛은 모두 1병 250mL·당류 0g입니다. 밀크 바닐라·모카 초콜릿은 단백질 25g·125kcal, 딸기초코는 20g·100kcal입니다(성분표 기준).",
+    intro: "셀렉스 프로핏 3가지 맛을 1병(250mL) 기준으로 비교합니다. 세 제품 모두 당류 0g이고, 리뉴얼한 밀크 바닐라와 모카 초콜릿은 단백질 25g·125kcal, 딸기초코는 단백질 20g·100kcal입니다.",
+    bullets: ["밀크 바닐라 1병(250mL): 단백질 25g·당류 0g·125kcal", "딸기초코 1병(250mL): 단백질 20g·당류 0g·100kcal", "모카 초콜릿 1병(250mL): 단백질 25g·당류 0g·125kcal"],
     productSlugs: ["sellex-profit-milk-vanilla-250", "sellex-profit-strawberry-choco-250", "sellex-profit-mocha-chocolate-250"],
     relatedLinks: [
       { href: "/brands/sellex", title: "셀렉스 브랜드 허브", description: "셀렉스 전체 제품과 맛을 확인합니다." },
@@ -786,19 +786,19 @@ const compareLandings: CompareLanding[] = [
   },
   {
     slug: "sellex-vs-mymeal-drink",
-    title: "셀렉스 vs 마이밀 단백질 음료 비교 | 단백질 20g·20g 성분 차이",
-    description: "셀렉스 프로핏 밀크 바닐라는 단백질 20g·당류 0g·105kcal, 마이밀 퓨로틴 초코맛은 단백질 20g·당류 0g·130kcal입니다.",
+    title: "셀렉스 vs 마이밀 단백질 음료 비교 | 단백질 25g·20g 성분 차이",
+    description: "셀렉스 프로핏 밀크 바닐라는 단백질 25g·당류 0g·125kcal, 마이밀 퓨로틴 초코맛은 단백질 20g·당류 0g·130kcal입니다.",
     intro: "셀렉스 프로핏 밀크 바닐라와 마이밀 퓨로틴 초코맛을 250mL 한 병 기준으로 비교합니다. 단백질·당류·열량과 100kcal당 단백질 수치를 나란히 확인할 수 있습니다.",
-    bullets: ["두 제품 모두 250mL 음료", "셀렉스 20g·0g·105kcal, 마이밀 20g·0g·130kcal", "100kcal당 단백질은 셀렉스 19.0g, 마이밀 15.4g"],
+    bullets: ["두 제품 모두 250mL 음료", "셀렉스 25g·0g·125kcal, 마이밀 20g·0g·130kcal", "100kcal당 단백질은 셀렉스 20.0g, 마이밀 15.4g"],
     productSlugs: ["sellex-profit-milk-vanilla-250", "mymil-furotein-choco-250"],
     relatedLinks: [
       { href: "/brands/sellex", title: "셀렉스 브랜드 허브", description: "셀렉스 등록 제품의 성분을 확인합니다." },
       { href: "/brands/maymil", title: "마이밀 브랜드 허브", description: "마이밀 등록 제품의 성분을 확인합니다." },
     ],
     faq: [
-      { question: "셀렉스와 마이밀의 단백질 차이는 얼마인가", answer: "셀렉스 프로핏 밀크 바닐라와 마이밀 퓨로틴 초코맛은 모두 20g입니다." },
-      { question: "셀렉스와 마이밀의 당류와 열량은 어떻게 다른가", answer: "셀렉스는 당류 0g·105kcal, 마이밀은 당류 0g·130kcal입니다." },
-      { question: "셀렉스와 마이밀의 100kcal당 단백질은 얼마인가", answer: "셀렉스는 19.0g, 마이밀은 15.4g입니다." },
+      { question: "셀렉스와 마이밀의 단백질 차이는 얼마인가", answer: "셀렉스 프로핏 밀크 바닐라는 25g, 마이밀 퓨로틴 초코맛은 20g으로 셀렉스가 5g 많습니다." },
+      { question: "셀렉스와 마이밀의 당류와 열량은 어떻게 다른가", answer: "셀렉스는 당류 0g·125kcal, 마이밀은 당류 0g·130kcal입니다." },
+      { question: "셀렉스와 마이밀의 100kcal당 단백질은 얼마인가", answer: "셀렉스는 20.0g, 마이밀은 15.4g입니다." },
     ],
   },
   {

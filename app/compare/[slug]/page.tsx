@@ -239,6 +239,30 @@ function buildDifferenceCards(products: ProductDetailProps[]): DifferenceCard[] 
 /** 첫 두 제품의 1회 기준 단백질·당류·칼로리(성분표 데이터)로 메타 제목 꼬리말과 설명 첫 문장을 만든다. 수치가 빠지면 null. */
 function buildNumericMeta(productSlugs: string[]): { titleSuffix: string; descriptionLead: string } | null {
   const allProducts = getAllProducts();
+  // 2026-12-07: 맛별·라인업 비교(3개 이상)는 첫 두 제품 수치만 붙으면 전체 범위처럼 읽혀(잇더핏 9종인데 "21.3g·21.9g, 122·135kcal")
+  // 전체 제품의 범위를 붙인다.
+  if (productSlugs.length >= 3) {
+    const items = productSlugs
+      .map((productSlug) => allProducts.find((item) => item.slug === productSlug))
+      .filter((item): item is NonNullable<typeof item> => item != null && item.proteinPerServing != null && item.calories != null);
+    if (items.length < 3) return null;
+    // 용량이 섞인 라인(요즘 그릭요거트 컵·대용량 통 등)은 범위가 8~96g처럼 넓어져 오히려 헷갈리므로 붙이지 않는다.
+    const proteins = items.map((p) => p.proteinPerServing as number);
+    if (Math.max(...proteins) > Math.min(...proteins) * 3) return null;
+    const range = (values: number[], unit: string) => {
+      const lo = Math.min(...values);
+      const hi = Math.max(...values);
+      return lo === hi ? `${fmt(lo)}${unit}` : `${fmt(lo)}~${fmt(hi)}${unit}`;
+    };
+    const sugars = items.map((p) => p.sugar).filter((v): v is number => v != null);
+    const protein = range(items.map((p) => p.proteinPerServing as number), "g");
+    const kcal = range(items.map((p) => p.calories as number), "kcal");
+    const sugar = sugars.length === items.length ? range(sugars, "g") : null;
+    return {
+      titleSuffix: `${items.length}종 단백질 ${protein}${sugar ? `·당류 ${sugar}` : ""}·${kcal}`,
+      descriptionLead: `${items.length}종은 1회 기준 단백질 ${protein}${sugar ? `·당류 ${sugar}` : ""}·${kcal}입니다(성분표 기준).`,
+    };
+  }
   const pair = productSlugs
     .slice(0, 2)
     .map((productSlug) => allProducts.find((item) => item.slug === productSlug))
