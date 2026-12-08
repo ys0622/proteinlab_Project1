@@ -6232,5 +6232,46 @@
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%98%A4%ED%8A%B8%EB%AA%AC%EB%93%9C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%A0%9C%EB%A1%9C%EC%8A%88%EA%B1%B0%20(%EC%BB%A4%ED%94%BC%EC%85%B0%EC%9D%B4%ED%81%AC)%20250mL",
     "officialUrl": "https://brand.naver.com/lottechilsung/category/0303e981ebc84de2a312d1267edae2b5",
     "coupangUrl": "https://www.coupang.com/vp/products/9570391954?itemId=28621670621&vendorItemId=95952770716"
+  },
+  {
+    "slug": "nobrand-protein-drink-choco-250",
+    "brand": "노브랜드",
+    "name": "프로틴드링크 (초코)",
+    "capacity": "250mL",
+    "variant": "일반",
+    "tags": [
+      "팩"
+    ],
+    "proteinPerServing": 20,
+    "calories": 100,
+    "sugar": 1,
+    "sugarLabel": "1g 미만",
+    "density": "8.0g/100ml",
+    "productUrl": "#",
+    "productType": "drink",
+    "gradeTags": [],
+    "manufacturer": "서연에스씨알티",
+    "flavor": "초코",
+    "bcaa": "4000mg",
+    "proteinSource": "혼합",
+    "fat": 1,
+    "sodium": 250,
+    "calorieDensity": "40.0kcal/100ml",
+    "drinkType": "밀크형",
+    "nutritionPerBottle": {
+      "caloriesKcal": 100,
+      "proteinG": 20,
+      "carbsG": 3,
+      "sugarsG": 1,
+      "fatG": 1,
+      "satFatG": 0,
+      "transFatG": 0,
+      "cholesterolMg": 4.3,
+      "sodiumMg": 250,
+      "calciumMg": 200,
+      "bcaaMg": 4000
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%85%B8%EB%B8%8C%EB%9E%9C%EB%93%9C%20%ED%94%84%EB%A1%9C%ED%8B%B4%EB%93%9C%EB%A7%81%ED%81%AC%20(%EC%B4%88%EC%BD%94)%20250mL",
+    "coupangUrl": ""
   }
 ]

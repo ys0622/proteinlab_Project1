@@ -2643,5 +2643,47 @@
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%B2%A0%EB%85%B8%ED%94%84%20%EC%86%8C%ED%94%84%ED%8A%B8%EB%B0%94%20(%EA%B7%B8%EB%A6%B0%ED%8B%B0)",
     "fat": 3,
     "sodium": 180
+  },
+  {
+    "slug": "simpleat-protein-bar-50",
+    "brand": "심플잇",
+    "name": "단백질바",
+    "capacity": "50g",
+    "variant": "일반",
+    "tags": [
+      "바"
+    ],
+    "proteinPerServing": 14,
+    "calories": 254,
+    "sugar": 10,
+    "density": "5.51g/100kcal",
+    "productUrl": "#",
+    "productType": "bar",
+    "gradeTags": [],
+    "coupangUrl": "https://www.coupang.com/vp/products/5855813090?itemId=23596541236&vendorItemId=79335280652",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%8B%AC%ED%94%8C%EC%9E%87%20%EB%8B%A8%EB%B0%B1%EC%A7%88%EB%B0%94",
+    "fat": 14,
+    "sodium": 90
+  },
+  {
+    "slug": "simpleat-protein-bar-low-sugar-30",
+    "brand": "심플잇",
+    "name": "단백질바 저당",
+    "capacity": "30g",
+    "variant": "일반",
+    "tags": [
+      "바"
+    ],
+    "proteinPerServing": 6,
+    "calories": 132,
+    "sugar": 1.2,
+    "density": "4.55g/100kcal",
+    "productUrl": "#",
+    "productType": "bar",
+    "gradeTags": [],
+    "coupangUrl": "https://www.coupang.com/vp/products/7984415312?itemId=25362300545&vendorItemId=93594909560",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%8B%AC%ED%94%8C%EC%9E%87%20%EB%8B%A8%EB%B0%B1%EC%A7%88%EB%B0%94%20%EC%A0%80%EB%8B%B9",
+    "fat": 6,
+    "sodium": 25
   }
 ]
