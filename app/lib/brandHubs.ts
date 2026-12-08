@@ -140,6 +140,20 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   레디블룸: "readybloom",
   이노센트: "innocent",
   그라놀로지: "granology",
+  // 2026-12-08 누락 제품 37개 등록 때 생긴 브랜드(빠지면 /brands/<한글> 정적 생성에서 빌드가 멈춘다)
+  심플잇: "simpleat",
+  베러밀: "bettermeal",
+  베지어트: "veggiet",
+  푸드올로지: "foodology",
+  단백질과자점: "protein-snack-shop",
+  잇츠베러: "itsbetter",
+  카인다바이트: "kindabite",
+  풀무원: "pulmuone",
+  풀무원녹즙: "pulmuone-greenjuice",
+  소미노: "somino",
+  클룹: "cloop",
+  김구원선생: "kimguwon",
+  프로퍼마켓: "propermarket",
 };
 
 export function brandToSlug(brand: string) {
