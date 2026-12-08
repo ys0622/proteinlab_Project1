@@ -2820,5 +2820,43 @@
     },
     "coupangUrl": "https://www.coupang.com/vp/products/9801778307?itemId=29350874548&vendorItemId=96264029890",
     "productUrl": "#"
+  },
+  {
+    "slug": "dymatize-iso100-gourmetvanilla-610",
+    "brand": "다이마타이즈",
+    "name": "ISO 100 (고메 바닐라)",
+    "capacity": "610g",
+    "variant": "통",
+    "tags": [
+      "아이솔레이트",
+      "해외 직구"
+    ],
+    "flavor": "고메 바닐라",
+    "productType": "powder",
+    "nutritionBasis": "per_serving",
+    "servingSizeG": 30,
+    "servingsPerContainer": 20,
+    "proteinSource": "가수분해분리유청단백(HWPI)·분리유청단백(WPI)",
+    "powderType": "isolate",
+    "origin": "overseas",
+    "proteinPerServing": 25,
+    "calories": 110,
+    "sugar": 1,
+    "fat": 1,
+    "sodium": 120,
+    "density": "22.7g/100kcal",
+    "nutritionPerBottle": {
+      "caloriesKcal": 110,
+      "proteinG": 25,
+      "carbsG": 2,
+      "sugarsG": 1,
+      "fatG": 1,
+      "satFatG": 0,
+      "transFatG": 0,
+      "cholesterolMg": 10,
+      "sodiumMg": 120
+    },
+    "coupangUrl": "https://www.coupang.com/vp/products/6694543320?itemId=28572004213&vendorItemId=95366000076",
+    "productUrl": "#"
   }
 ]
