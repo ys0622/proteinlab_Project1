@@ -154,6 +154,16 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   클룹: "cloop",
   김구원선생: "kimguwon",
   프로퍼마켓: "propermarket",
+  // 2026-12-08 저녁 소규모 그릭요거트 등록
+  어니스트그릭: "honestgreek",
+  유얼거트: "yourgut",
+  디어파인: "dearpine",
+  그릭오: "greeko",
+  밀키요: "milkyo",
+  강훈목장: "ganghun-farm",
+  그리키: "greeky",
+  제주우유: "jeju-milk",
+  볼비: "bowlb",
 };
 
 export function brandToSlug(brand: string) {

@@ -8,7 +8,7 @@ proteinlab.kr — 단백질 음료·바·요거트·쉐이크 제품 비교 서�
 
 ## 구조
 - Next.js 16 App Router, TypeScript, Cloudflare Workers(OpenNext), Windows에서 개발·배포. 빌드는 `next build --webpack`.
-- 제품 데이터: `app/data/{drink,bar,shake,yogurt,soymilk}ProductsData.json` (음료 136, 바 108, 쉐이크 112, 요거트 57, 두유 47). 이미지 매핑은 `slugTo*Image.json`, 성분표 원본 이미지는 `public/*-spec/`.
+- 제품 데이터: `app/data/{drink,bar,shake,yogurt,soymilk,powder,chicken,snack}ProductsData.json` (2026-12-08: 음료 149, 바 125, 쉐이크 152, 요거트 100, 두유 88, 파우더 76, 닭가슴살 23, 과자·시리얼 40, 최신 수는 `productCategoryCounts.json`). 이미지 매핑은 `slugTo*Image.json`, 성분표 원본 이미지는 `public/*-spec/`.
 - 카테고리 등록 기준(2026-11-06 Scott 승인, `/methodology` '카테고리별 등록 기준'에 공개): 음료 RTD 1병 단백질 8g 이상 · 바 1개 5g 이상(`BAR_MIN_PROTEIN_G`, 그 전 등록된 5g 미만 9개는 남기고 제품 페이지에 '단백질 보조 간식' 배지) · 쉐이크 1회분 파우치·스틱 10g 이상(통 제품은 파우더) · 요거트 1개 5g 이상 · 파우더 1회 제공량 10g 이상. 기준을 바꾸면 methodology·categories.ts·grade-criteria FAQ를 같이 고친다.
 - 두유(`/soymilk`) 등록 기준: 소포장(250mL 이하) 대두 기반 두유 중 1팩 단백질 g 표기 5g 이상(% 표기만 있는 제품·대용량·유단백 혼합 프로틴밀류는 제외). 구간: 고단백 11g 이상(기준치 55g의 20%), 단백질 강화 8~10g, 일반 5~7g(`getSoymilkTier`). 링크는 파트너스 단축 링크를 받아 `coupangUrl`에 넣는다.
 - 가이드는 대부분 `app/guides/**`에 있고, 비교 가이드는 `app/guides/product-selection-comparison/*Content.ts`의 config를 공통 템플릿이 렌더링한다. 비교 랜딩은 `app/data/compareLandings.ts`(손으로 쓴 것)와 `app/data/compareLandingsGenerated.ts`(데이터로 만드는 PAIRS·LINES, 맛별 비교 대부분)를 합친 것이다. 같은 slug면 손으로 쓴 쪽이 덮어쓴다 — 새 비교를 넣기 전에 `getAllCompareLandings()`로 두 곳 모두 확인한다(2026-10-29 이미 있는 맛별 5개를 새 페이지로 잘못 보고함).
@@ -44,7 +44,7 @@ proteinlab.kr — 단백질 음료·바·요거트·쉐이크 제품 비교 서�
 - KV 무료 한도(하루 읽기 10만·list 1,000·쓰기 1,000, 09:00 KST 초기화): 11/30·12/1·12/2~3에 읽기가 차서 골드박스·편의점 행사·인기 순위가 사라졌다(사이트는 200). 증상은 `npx wrangler kv key get ... --remote`가 429. 요청 경로에서 KV를 여러 번 읽는 코드를 넣지 않는다 — 12/4 네 번째 초과는 목록을 만들 때 제품 600개가 동시에 목록 키를 따로 읽은 것(새 인스턴스마다 약 800회)이라, 제품 override는 묶음 키 `product-index:override-bundle` 하나로 읽는다(`withProductOverrides`, 처음 만들기·재생성은 `node scripts/kv/build-override-bundle.mjs`, admin 저장·삭제가 함께 고침). 제품별 읽기는 목록 키(`product-index:*`, `review-index:v1`)로 거르고, 7일 인기 순위 재계산은 잠금 키 `popular:views:7d:lock`(2시간)으로 한 인스턴스만 한다(4ea3a691). 골드박스 스크립트는 읽기가 429면 오늘 특가만 쓴다.
 
 ## 배포 후 회귀 검사 (이 사이트에서 실제로 터진 것)
-- `/drinks /bars /shake /yogurt /products`는 서버 렌더링 HTML에 상품 링크가 전부 있어야 한다: `grep -o 'href="/product/[a-zA-Z0-9-]*"' | sort -u | wc -l` 이 135/100/112/57과 비슷해야 한다(과거에 정적 빌드가 Suspense fallback으로 빈 목록을 내보냈다). 2026-10-21부터 이 페이지들은 `revalidate = 300`이다. 목록 컴포넌트가 `useSearchParams`·`Suspense`를 쓰지 않게 바꿔(URL 파라미터는 브라우저에서 읽음) 정적 HTML에도 목록 전체가 들어간다. `next build` 후 `.next/server/app/<page>.html`의 제품 링크 수와 `<div hidden id="S:` 0개로 확인한다. 단, OpenNext 캐시 저장소(R2)가 없어 실제로는 매 요청 렌더링이다(`x-nextjs-cache: MISS`).
+- `/drinks /bars /shake /yogurt /products`는 서버 렌더링 HTML에 상품 링크가 전부 있어야 한다: `grep -o 'href="/product/[a-zA-Z0-9-]*"' | sort -u | wc -l` 이 `productCategoryCounts.json`의 음료·바·쉐이크·요거트 수(12/8: 149/125/152/100)와 비슷해야 한다(과거에 정적 빌드가 Suspense fallback으로 빈 목록을 내보냈다). 2026-10-21부터 이 페이지들은 `revalidate = 300`이다. 목록 컴포넌트가 `useSearchParams`·`Suspense`를 쓰지 않게 바꿔(URL 파라미터는 브라우저에서 읽음) 정적 HTML에도 목록 전체가 들어간다. `next build` 후 `.next/server/app/<page>.html`의 제품 링크 수와 `<div hidden id="S:` 0개로 확인한다. 단, OpenNext 캐시 저장소(R2)가 없어 실제로는 매 요청 렌더링이다(`x-nextjs-cache: MISS`).
 - 개발 서버(`next dev`)는 이 문제를 숨긴다. 프로덕션 빌드와 라이브 응답으로 확인한다.
 - robots 메타 `index, follow`, canonical 자기 참조, `/robots.txt`, `og:image` 존재.
 - 쿠팡 링크에 `rel="sponsored"`가 있다.

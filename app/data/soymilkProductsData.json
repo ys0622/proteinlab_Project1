@@ -3267,5 +3267,42 @@
     "manufacturer": "(주)다원",
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%94%84%EB%A1%9C%ED%8D%BC%EB%A7%88%EC%BC%93%20%EA%B3%A0%EC%B9%BC%EC%8A%98%20%EC%84%9C%EB%A6%AC%ED%83%9C%20%EC%BD%A9%EB%AC%BC%EB%91%90%EC%9C%A0%20190mL",
     "coupangUrl": "https://www.coupang.com/vp/products/8444651035?itemId=28005625716&vendorItemId=94963070252"
+  },
+  {
+    "slug": "gokmuldogam-matcha-seoritae-soymilk-180",
+    "brand": "곡물도감",
+    "name": "말차 서리태 가득 콩물 두유",
+    "capacity": "180mL",
+    "variant": "말차 서리태",
+    "tags": [
+      "파우치"
+    ],
+    "proteinPerServing": 6,
+    "calories": 66,
+    "sugar": 0,
+    "density": "3.3g/100ml",
+    "productUrl": "#",
+    "productType": "soymilk",
+    "gradeTags": [],
+    "flavor": "말차",
+    "proteinSource": "대두",
+    "fat": 2.7,
+    "sodium": 150,
+    "calorieDensity": "36.7kcal/100ml",
+    "soymilkType": "두유",
+    "nutritionPerBottle": {
+      "caloriesKcal": 66,
+      "proteinG": 6,
+      "carbsG": 4,
+      "sugarsG": 0,
+      "fatG": 2.7,
+      "satFatG": 0,
+      "transFatG": 0,
+      "cholesterolMg": 0,
+      "sodiumMg": 150
+    },
+    "manufacturer": "농업회사법인 논산딸기랜드(주)",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EA%B3%A1%EB%AC%BC%EB%8F%84%EA%B0%90%20%EB%A7%90%EC%B0%A8%20%EC%84%9C%EB%A6%AC%ED%83%9C%20%EA%B0%80%EB%93%9D%20%EC%BD%A9%EB%AC%BC%20%EB%91%90%EC%9C%A0%20180mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/7387990316?itemId=19093449945&vendorItemId=94182934833"
   }
 ]
