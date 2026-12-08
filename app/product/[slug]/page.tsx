@@ -946,10 +946,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
             ) : (
               /* 음료·요거트·쉐이크: 세로형 — 모바일 200px, 데스크톱 좌 20% 세로 직사각형 */
               <div
-                className="flex items-center justify-center overflow-hidden rounded-[16px] border lg:w-[32%] lg:shrink-0"
+                className="flex items-center justify-center overflow-hidden rounded-[16px] border lg:sticky lg:top-20 lg:w-[32%] lg:shrink-0 lg:self-start"
                 style={{ backgroundColor: "#FFFFFF", borderColor: "#E8E4DC" }}
               >
-                <div className="relative h-[156px] w-full sm:h-[180px] lg:h-[380px]">
+                <div className="relative h-[156px] w-full sm:h-[180px] lg:h-[460px]">
                   {productImageUrl ? (
                     <Image
                       src={productImageUrl}
