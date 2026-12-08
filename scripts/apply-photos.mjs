@@ -168,6 +168,16 @@ if (!dryRun) {
     mkdirSync(doneDir, { recursive: true });
     for (const f of moved) renameSync(join(inbox, f), join(doneDir, f));
   }
+  // 새 사진을 넣은 slug는 '사진 교체 필요'(docs/photo-refresh.json, 리뉴얼 등)에서 뺀다.
+  const refreshPath = join(root, "docs/photo-refresh.json");
+  if (existsSync(refreshPath)) {
+    const refresh = JSON.parse(readFileSync(refreshPath, "utf-8"));
+    const applied = photoDone.map((l) => l.split(" ")[0]).filter((s) => s in refresh);
+    if (applied.length) {
+      applied.forEach((s) => delete refresh[s]);
+      writeFileSync(refreshPath, JSON.stringify(refresh, null, 1) + "\n", "utf-8");
+    }
+  }
   execFileSync("node", ["scripts/list-placeholder-images.mjs"], { cwd: root, stdio: "ignore" });
 }
 
