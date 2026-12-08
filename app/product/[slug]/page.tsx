@@ -47,7 +47,7 @@ import {
   getStaticProductBySlug,
   getStaticProductsByCategory,
 } from "../../lib/productDataStatic";
-import { getProductImageUrl, getProductSpecImageUrl } from "../../lib/productImage";
+import { getProductImageUrl, getProductSeoImage, getProductSpecImageUrl } from "../../lib/productImage";
 import specSearchTitleSlugs from "../../data/specSearchTitleSlugs.json";
 import { formatProductLabel } from "../../lib/productLabel";
 import { getSimilarProducts } from "../../lib/similarProducts";
@@ -601,8 +601,8 @@ export async function generateMetadata({ params }: PageProps) {
   const product = getStaticProductBySlug(slug);
   if (!product) return { title: "제품을 찾을 수 없음 | ProteinLab" };
 
-  const imageUrl = getProductImageUrl(slug);
-  const ogImage = imageUrl ? `https://proteinlab.kr${imageUrl}` : undefined;
+  const seoImage = getProductSeoImage(slug, product.productType);
+  const ogImage = seoImage ? `https://proteinlab.kr${seoImage.url}` : undefined;
 
   return {
     title: buildProductTitle(product),
@@ -615,7 +615,11 @@ export async function generateMetadata({ params }: PageProps) {
           title: buildProductTitle(product),
           description: buildProductDescription(product),
           url: `https://proteinlab.kr/product/${slug}`,
-          images: [{ url: ogImage, width: 800, height: 800, alt: formatProductLabel(product.brand, product.name) }],
+          images: [
+            seoImage?.isSpec
+              ? { url: ogImage, alt: `${formatProductLabel(product.brand, product.name)} 성분표` }
+              : { url: ogImage, width: 800, height: 800, alt: formatProductLabel(product.brand, product.name) },
+          ],
         }
       : undefined,
     twitter: {
@@ -649,6 +653,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     .filter((item): item is NonNullable<typeof item> => Boolean(item?.slug));
   const productImageUrl = getProductImageUrl(product.slug);
   const productSpecImageUrl = getProductSpecImageUrl(product.slug, product.productType);
+  const productSeoImage = getProductSeoImage(product.slug, product.productType);
   const category = (product.productType ?? "drink") as "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
   const faqItems = getProductFaqs(product);
   const hasCapacityInName = Boolean(product.capacity && product.name.includes(product.capacity));
@@ -857,7 +862,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       sku: slug,
       brand: { "@type": "Brand", name: product.brand },
       description: buildProductDescription(product),
-      ...(productImageUrl ? { image: `https://proteinlab.kr${productImageUrl}` } : {}),
+      ...(productSeoImage ? { image: `https://proteinlab.kr${productSeoImage.url}` } : {}),
       category: getProductKindLabel(product.productType),
       nutrition: {
         "@type": "NutritionInformation",

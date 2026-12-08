@@ -149,3 +149,19 @@ export function getProductSpecImageUrl(
   if (productType === "snack") return getSnackSpecImageUrl(slug);
   return null;
 }
+
+/**
+ * 검색엔진·공유 미리보기(og:image, Product JSON-LD)용 이미지.
+ * 제품 사진이 아직 없는(no-image) 제품은 모두 같은 자리표시 그림이 되므로, 그 제품의 성분표 이미지를 대신 쓴다.
+ */
+export function getProductSeoImage(
+  slug: string,
+  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack",
+): { url: string; isSpec: boolean } | null {
+  const photo = getProductImageUrl(slug);
+  if (isPlaceholderImage(slug)) {
+    const spec = getProductSpecImageUrl(slug, productType);
+    if (spec) return { url: spec, isSpec: true };
+  }
+  return photo ? { url: photo, isSpec: false } : null;
+}
