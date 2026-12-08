@@ -17,8 +17,10 @@ function wrangler(args) {
   return execFileSync("npx", ["wrangler", ...args], { encoding: "utf8", shell: true, maxBuffer: 64 * 1024 * 1024 });
 }
 function parseJson(out) {
+  // wrangler가 JSON 뒤에 "Success!" 같은 줄을 붙이므로(2026-12-08 bulk get) 마지막 닫는 괄호까지만 읽는다.
   const start = out.search(/[[{]/);
-  return JSON.parse(out.slice(start));
+  const end = Math.max(out.lastIndexOf("}"), out.lastIndexOf("]"));
+  return JSON.parse(out.slice(start, end + 1));
 }
 
 const keys = parseJson(wrangler(["kv", "key", "list", `--namespace-id=${NS}`, "--remote", `--prefix=${PREFIX}`]))

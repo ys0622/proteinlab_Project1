@@ -3,9 +3,74 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import GuideBuySection from "@/app/components/GuideBuySection";
 import { buildGuideJsonLd } from "@/app/lib/guideJsonLd";
+import { isComparableServing } from "@/app/lib/servingScope";
+import type { ProductDetailProps } from "@/app/data/products";
+import newProductsRaw from "@/app/data/newProducts.json";
+import drinkData from "@/app/data/drinkProductsData.json";
+import barData from "@/app/data/barProductsData.json";
+import shakeData from "@/app/data/shakeProductsData.json";
+import yogurtData from "@/app/data/yogurtProductsData.json";
+import soymilkData from "@/app/data/soymilkProductsData.json";
+import powderData from "@/app/data/powderProductsData.json";
+import chickenData from "@/app/data/chickenProductsData.json";
+import snackData from "@/app/data/snackProductsData.json";
 
-const _pageTitle = "2026 단백질 신제품 분석 가이드 | 뉴케어·테이크핏·랩노쉬 업데이트";
-const _pageDesc = "최근 출시·등록된 단백질 음료와 쉐이크를 기준으로 신제품 포지셔닝, 성분표, 기존 제품 대비 차이, 구매 전 확인 기준을 정리했습니다.";
+// 2026-12-08: 최근 등록 제품 표는 newProducts.json(등록일)과 제품 데이터에서 계산한다(손으로 쓴 8월 표가 낡아서).
+type RecentItem = { slug: string; brand?: string; name: string; proteinPerServing?: number | null; sugar?: number | null };
+const RECENT_WINDOW_DAYS = 30;
+// 카테고리 제품의 절반 넘게 기간 안에 등록됐으면 새 카테고리 개설이라 "신제품" 줄에서 뺀다(12/3~4 닭가슴살·과자).
+const NEW_CATEGORY_SHARE = 0.5;
+const recentCategories: { label: string; href: string; items: RecentItem[] }[] = [
+  { label: "단백질 음료", href: "/drinks", items: drinkData as RecentItem[] },
+  { label: "단백질 쉐이크", href: "/shake", items: shakeData as RecentItem[] },
+  { label: "그릭·프로틴 요거트", href: "/yogurt", items: yogurtData as RecentItem[] },
+  { label: "단백질 바", href: "/bars", items: barData as RecentItem[] },
+  { label: "고단백 두유", href: "/soymilk", items: soymilkData as RecentItem[] },
+  { label: "단백질 파우더", href: "/powder", items: powderData as RecentItem[] },
+  { label: "닭가슴살", href: "/chicken", items: chickenData as RecentItem[] },
+  { label: "단백질 과자·시리얼", href: "/snack", items: snackData as RecentItem[] },
+];
+const addedAtBySlug = new Map((newProductsRaw as { slug: string; addedAt: string }[]).map((r) => [r.slug, r.addedAt]));
+const latestAddedAt = [...addedAtBySlug.values()].sort().at(-1) ?? "2026-12-08";
+const windowStart = new Date(Date.parse(latestAddedAt) - RECENT_WINDOW_DAYS * 86_400_000).toISOString().slice(0, 10);
+const md = (iso: string) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
+const num = (v: number) => String(Math.round(v * 10) / 10);
+const recentGroups = recentCategories
+  .map((cat) => {
+    const items = cat.items
+      .filter((p) => {
+        const at = addedAtBySlug.get(p.slug);
+        return (
+          at != null &&
+          at >= windowStart &&
+          typeof p.proteinPerServing === "number" &&
+          isComparableServing(p as unknown as ProductDetailProps)
+        );
+      })
+      .map((p) => ({ ...p, addedAt: addedAtBySlug.get(p.slug) as string, protein: p.proteinPerServing as number }));
+    const inWindow = cat.items.filter((p) => (addedAtBySlug.get(p.slug) ?? "") >= windowStart).length;
+    return { ...cat, items, newCategory: inWindow > cat.items.length * NEW_CATEGORY_SHARE };
+  })
+  .filter((cat) => !cat.newCategory && cat.items.length >= 2);
+const recentTotal = recentGroups.reduce((sum, cat) => sum + cat.items.length, 0);
+const autoRecentRows = recentGroups.map((cat) => {
+  const proteins = cat.items.map((p) => p.protein);
+  const sugars = cat.items.map((p) => p.sugar).filter((v): v is number => typeof v === "number");
+  const dates = cat.items.map((p) => p.addedAt).sort();
+  const top = [...cat.items].sort((a, b) => b.protein - a.protein)[0];
+  const lowSugar = cat.items.filter((p) => typeof p.sugar === "number").sort((a, b) => (a.sugar as number) - (b.sugar as number) || b.protein - a.protein)[0];
+  const label = (p: RecentItem) => [p.brand, p.name].filter(Boolean).join(" ");
+  return [
+    `${cat.label} 새로 등록 ${cat.items.length}종`,
+    `${md(dates[0])}~${md(dates[dates.length - 1])} 등록`,
+    `1회 단백질 ${num(Math.min(...proteins))}~${num(Math.max(...proteins))}g` + (sugars.length ? ` · 당류 ${num(Math.min(...sugars))}~${num(Math.max(...sugars))}g` : ""),
+    `단백질이 가장 많은 제품은 ${label(top)}(${num(top.protein)}g)` + (lowSugar ? `, 당류가 가장 낮은 제품은 ${label(lowSugar)}(${num(lowSugar.sugar as number)}g)입니다.` : "입니다."),
+    cat.href,
+  ];
+});
+
+const _pageTitle = `단백질 신제품 분석 — 최근 ${RECENT_WINDOW_DAYS}일 새로 등록한 ${recentTotal}종 성분표 (${md(latestAddedAt)} 기준)`;
+const _pageDesc = `ProteinLab이 ${md(windowStart)}~${md(latestAddedAt)}에 새로 등록한 단백질 제품 ${recentTotal}종(${recentGroups.map((c) => `${c.label} ${c.items.length}`).join("·")})을 카테고리별 단백질·당류 범위와 대표 제품으로 정리하고, 신제품 성분표를 읽는 기준을 함께 설명합니다.`;
 export const metadata = {
   title: _pageTitle,
   description: _pageDesc,
@@ -207,7 +272,7 @@ export default function NewProductAnalysisPage() {
           </div>
           <div className="mt-3">
             <span className="rounded-md bg-[#eef4ea] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#4c7a57]">TRACK E</span>
-            <span className="ml-2 text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-08-18</span>
+            <span className="ml-2 text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 {latestAddedAt}</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">
             2026년 단백질 신제품, 어떤 기준으로 읽어야 할까?
@@ -225,7 +290,7 @@ export default function NewProductAnalysisPage() {
           <section className="rounded-[28px] border border-[#e2ebe4] bg-[#f7fbf8] px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
             <h2 className="text-xl font-bold text-[var(--foreground)]">최근 제품 흐름 한눈에 보기</h2>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              최근 출시·등록 제품은 크게 일상형 RTD, 초고단백 RTD, 워터형, 건강관리형, 파우치 쉐이크로 나뉩니다. 같은 단백질 제품이라도 비교 기준이 서로 다릅니다.
+              {md(windowStart)}~{md(latestAddedAt)}에 새로 등록한 {recentTotal}종을 카테고리별로 먼저 묶고(위쪽 줄, 등록 데이터로 자동 계산), 그 아래에 라인별 포지션을 정리했습니다. 같은 단백질 제품이라도 일상형 RTD, 초고단백 RTD, 워터형, 건강관리형, 파우치 쉐이크는 비교 기준이 서로 다릅니다.
             </p>
             <div className="mt-5 overflow-x-auto rounded-2xl border border-[#ece9e2] bg-white">
               <table className="min-w-[860px] border-collapse text-left text-sm">
@@ -239,7 +304,7 @@ export default function NewProductAnalysisPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {recentProductRows.map((row) => (
+                  {[...autoRecentRows, ...recentProductRows].map((row) => (
                     <tr key={row[0]} className="border-b border-[#f0eeeb] last:border-b-0">
                       <td className="px-3 py-3 font-semibold text-[var(--foreground)]">{row[0]}</td>
                       <td className="px-3 py-3 text-[var(--foreground-muted)]">{row[1]}</td>

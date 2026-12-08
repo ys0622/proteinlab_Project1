@@ -251,8 +251,8 @@ export async function generateMetadata({
 
   if (track === "protein-basics" && slug === "protein-functions") {
     return buildBasicsMetadata(
-      "단백질, 몸에서 어떤 일을 할까?",
-      "근육, 면역, 호르몬까지 — 단백질이 몸에서 하는 핵심 역할을 데이터 기반으로 정리했습니다.",
+      "단백질 역할 3가지 — 근육·면역·호르몬, 체중별 하루 섭취량 표까지",
+      "단백질이 몸에서 하는 3가지 역할(근육 합성·회복, 항체·면역세포, 인슐린·소화효소)과 조직별 단백질 비중, 활동 수준·체중(60·70·80kg)별 하루 섭취량을 한국인 영양소 섭취기준 2020·ISSN 기준 표로 정리했습니다.",
       track, slug,
     );
   }
