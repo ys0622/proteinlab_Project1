@@ -40,6 +40,8 @@ const nvStop = (nv.match(/^중단: (.*)$/m) || [])[1] || "";
 const nvLeft = +((nv.match(/남은 주소: (\d+)건/) || [])[1] || 0);
 out.crawl = { date: nvDate, accepted: nvAccepted, left: nvLeft, stop: nvStop };
 if (nvDate !== today) reasons.push(`네이버 수집 오늘 실행 안 됨(마지막 ${nvDate || "없음"})`);
+// '하루 한도'로 끝나도 접수 0이면 실제로는 한 건도 못 낸 것(12/8·12/9 이틀 0건이 '이상 없음'으로 넘어감).
+else if (nvAccepted === 0) reasons.push(`네이버 수집 0건 접수${nvStop && nvStop !== "없음" ? `(${nvStop})` : ""}`);
 else if (nvStop && nvStop !== "없음" && !/하루 한도/.test(nvStop)) reasons.push(`네이버 수집 중단: ${nvStop}`);
 
 // 2-1. 편의점 단백질 행사(scripts/cvs, 매일 09:20)
@@ -81,11 +83,27 @@ try {
 }
 out.rssYesterday = rssYesterday;
 
+// 5. PC 예약 작업 전체(다른 프로젝트 포함): 실행됨 ≠ 실제로 함(scripts/ops/routine-check.mjs, 2026-12-09)
+// 프로틴랩 작업은 위에서 따로 보므로 여기서는 다른 프로젝트 것만 이유에 더한다.
+let routine = null;
+try {
+  const r = execFileSync("node", [join(root, "scripts/ops/routine-check.mjs"), "--json"], { encoding: "utf-8", timeout: 120_000, stdio: ["ignore", "pipe", "ignore"] });
+  routine = JSON.parse(r.trim().split(/\r?\n/).pop());
+} catch (e) {
+  // 확인 필요가 있으면 종료 코드 1이라 여기로 온다.
+  try { routine = JSON.parse(String(e.stdout || "").trim().split(/\r?\n/).pop()); } catch { reasons.push("PC 예약 작업 점검 실패"); }
+}
+if (routine) {
+  out.routines = routine.rows.map((r) => ({ project: r.project, task: r.task, ok: r.ok, problems: r.problems, note: r.note }));
+  for (const r of routine.rows.filter((x) => !x.ok && x.project !== "프로틴랩")) reasons.push(`[${r.project}] ${r.what}: ${r.problems.join(", ")}${r.note ? ` (${r.note.slice(0, 60)})` : ""}`);
+}
+
 out.ok = reasons.length === 0;
 out.reasons = reasons;
 console.log(`아침 요약 ${today}`);
 console.log(`- 골드박스: ${out.goldbox.matched.length ? out.goldbox.matched.join(", ") : "일치 0"} · 확인 필요 ${out.goldbox.review}`);
 console.log(`- 네이버 수집: ${nvAccepted}건 접수 · 남은 ${nvLeft}${nvStop && nvStop !== "없음" ? ` · 중단: ${nvStop}` : ""}`);
 console.log(`- 블로그: 오늘 ${blogRows.length}편 (${blogRows.map((r) => r.state).join("/") || "-"}) · 어제 게시 ${rssYesterday ?? "?"}편`);
+if (routine) console.log(`- PC 예약 작업: ${routine.rows.length}개 중 확인 필요 ${routine.rows.filter((r) => !r.ok).length}(D:/ops-shared/routine-status.json)`);
 console.log(out.ok ? "- 판단: 이상 없음" : `- Claude 확인 필요: ${reasons.join(" / ")}`);
 console.log("SUMMARY " + JSON.stringify(out));

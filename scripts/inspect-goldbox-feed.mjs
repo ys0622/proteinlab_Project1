@@ -48,6 +48,9 @@ const query = new URLSearchParams({
   subId: vars.COUPANG_GOLDBOX_SUB_ID || vars.NEXT_PUBLIC_COUPANG_PARTNERS_SUB_ID || vars.COUPANG_PARTNERS_SUB_ID || "proteinlab",
   imageSize: "300x300",
 }).toString();
+// PC-wide Coupang API queue (D:/ops-shared/coupang-api/guard.mjs, 2026-12-09): wait for a slot, stop if any shared block file is active.
+const shared = await import("file:///D:/ops-shared/coupang-api/guard.mjs").catch(() => null);
+try { await shared?.takeCoupangSlot("proteinlab"); } catch (e) { console.error(e.message); process.exit(2); }
 const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/^20/, "").replace(/\.\d{3}Z$/, "Z");
 const signature = createHmac("sha256", secretKey).update(`${stamp}GET${path}${query}`).digest("hex");
 const response = await fetch(`https://api-gateway.coupang.com${path}?${query}`, {
@@ -56,6 +59,7 @@ const response = await fetch(`https://api-gateway.coupang.com${path}?${query}`, 
 });
 const payload = await response.json().catch(() => null);
 if (!response.ok || payload?.rCode !== "0" || !Array.isArray(payload.data)) {
+  if (response.status === 403 || response.status === 429 || !payload) shared?.recordCoupangBlock("proteinlab", `inspect-goldbox-feed HTTP ${response.status}`);
   console.error(`Goldbox API unavailable: HTTP ${response.status}, rCode ${payload?.rCode ?? "unknown"}`);
   process.exit(1);
 }
