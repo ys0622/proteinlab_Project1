@@ -2,7 +2,7 @@ import type { CompareLanding } from "./compareLandings";
 import { getAllProducts, type ProductDetailProps } from "./products";
 import { brandToSlug } from "../lib/brandHubs";
 import { compareLandingHref } from "./compareCanonicalOverrides";
-import { withSubject } from "../lib/koreanParticle";
+import { withSubject, withTopic } from "../lib/koreanParticle";
 
 /**
  * 데이터로 만드는 비교 랜딩(2026-10-20, 네이버 신규 유입용).
@@ -109,7 +109,16 @@ function brandHub(brand: string) {
 
 type PairSpec = { slug: string; a: string; b: string; titleA: string; titleB: string; topic?: string; intro?: string };
 // itemWord: 맛이 아니라 크기·라인이 다른 묶음은 "제품"으로 쓴다(기본 "맛").
-type LineSpec = { slug: string; title: string; filter: (p: ProductDetailProps) => boolean; lineName: string; itemWord?: string };
+// byCapacity: 크기가 다른 라인(70g·50g·24g 등)은 설명을 용량 묶음별 수치로 쓰고, 제목 뒤에 1개 단백질 범위를 붙인다
+// (2026-12-09 닥터유 단백질바: 네이버 30일 노출 1,227·CTR 0.6%, 설명의 전체 범위 98.4~355kcal로는 크기 차이가 안 보였다).
+type LineSpec = {
+  slug: string;
+  title: string;
+  filter: (p: ProductDetailProps) => boolean;
+  lineName: string;
+  itemWord?: string;
+  byCapacity?: Record<string, string>;
+};
 
 const PAIRS: PairSpec[] = [
   { slug: "maeil-vs-yonsei-protein-soymilk", a: "maeil-soymilk-protein-plain-190", b: "yonsei-protein-plain-unsweetened-190", titleA: "매일두유 고단백", titleB: "연세두유 고단백" },
@@ -160,7 +169,7 @@ const LINES: LineSpec[] = [
   { slug: "vegemil-soymilk-flavor-comparison", title: "베지밀 두유 맛별 비교", lineName: "베지밀 두유", filter: (p) => p.productType === "soymilk" && p.brand === "베지밀" },
   // 2026-10-20 네이버 자동완성(닥터유 단백질바 미니·24g·칼로리, 하이뮨 액티브, 더단백 초코·커피·딸기, 마이밀 뉴프로틴·퓨로틴,
   // 오트몬드 초코·쿠키앤크림, 요즘 그릭요거트 블루베리·말차·플레인, 그릭데이 시그니처·라이트·유자, 매일 두유 종류 차이)에 맞춘 묶음.
-  { slug: "dryou-proteinbar-lineup-comparison", title: "닥터유 단백질바 종류별 비교 (프로·미니·한입쏙)", lineName: "닥터유 단백질바", itemWord: "제품", filter: (p) => p.productType === "bar" && p.brand === "닥터유" },
+  { slug: "dryou-proteinbar-lineup-comparison", title: "닥터유 단백질바 종류별 비교 (프로·견과·저당·한입쏙)", lineName: "닥터유 단백질바", itemWord: "제품", byCapacity: { "70g": "프로 70g", "50g": "견과·저당 50g", "24g": "한입쏙 24g" }, filter: (p) => p.productType === "bar" && p.brand === "닥터유" },
   { slug: "hymune-balance-active-flavor-comparison", title: "하이뮨 프로틴 밸런스 액티브 맛별 비교", lineName: "하이뮨 프로틴 밸런스 액티브", filter: (p) => p.productType === "drink" && p.brand === "하이뮨" && p.name.includes("액티브") },
   { slug: "hymune-protein-balance-190-flavor-comparison", title: "하이뮨 프로틴 밸런스 190mL 맛별 비교", lineName: "하이뮨 프로틴 밸런스 190mL", filter: (p) => p.productType === "drink" && p.brand === "하이뮨" && p.name.startsWith("프로틴 밸런스 (") && p.capacity === "190mL" },
   // 2026-11-05 하이뮨 액티브 프로틴바·쉐이크 신규 등록분.
@@ -288,6 +297,19 @@ function extremePhrase(
   return `${topic} ${withSubject(who)} ${fmt(best)}${unit}${particle} 가장 ${higher ? "많고" : "낮고"}`;
 }
 
+// "프로 70g 3종은 단백질 24~25g·312~355kcal·당류 8~9g" — 용량이 같은 제품끼리 묶는다(등록 순서대로).
+function capacityGroupLines(items: ProductDetailProps[], labels: Record<string, string>) {
+  const groups = new Map<string, ProductDetailProps[]>();
+  for (const p of items) {
+    const key = p.capacity ?? "-";
+    groups.set(key, [...(groups.get(key) ?? []), p]);
+  }
+  return [...groups.entries()].map(([capacity, group]) => {
+    const name = `${labels[capacity] ?? capacity} ${group.length}종`;
+    return `${withTopic(name)} 단백질 ${range(group, (p) => p.proteinPerServing)}g·${range(group, (p) => p.calories)}kcal·당류 ${range(group, (p) => p.sugar)}g`;
+  });
+}
+
 function buildLine(spec: LineSpec, products: ProductDetailProps[]): CompareLanding | null {
   const items = products.filter(spec.filter);
   if (items.length < 3) return null;
@@ -304,10 +326,15 @@ function buildLine(spec: LineSpec, products: ProductDetailProps[]): CompareLandi
   const verdict = phrases.length
     ? `${spec.lineName} ${items.length}종 중 ${phrases.join(", ").replace(/(많고|낮고|같고)$/, (m) => ({ 많고: "많습니다", 낮고: "낮습니다", 같고: "같습니다" })[m] ?? m)}.`
     : undefined;
+  const capacityGroups = spec.byCapacity ? capacityGroupLines(items, spec.byCapacity) : null;
   return {
     slug: spec.slug,
-    title: `${spec.title} | 단백질·당류·칼로리`,
-    description: `등록된 ${spec.lineName} ${items.length}종을 비교합니다. 단백질 ${range(items, (p) => p.proteinPerServing)}g, 당류 ${range(items, (p) => p.sugar)}g, 열량 ${range(items, (p) => p.calories)}kcal 범위입니다.`,
+    title: capacityGroups
+      ? `${spec.title} | 1개 단백질 ${range(items, (p) => p.proteinPerServing)}g·칼로리·당류`
+      : `${spec.title} | 단백질·당류·칼로리`,
+    description: capacityGroups
+      ? `${spec.lineName} ${items.length}종을 1개 기준으로 비교합니다. ${capacityGroups.join(", ")}입니다.`
+      : `등록된 ${spec.lineName} ${items.length}종을 비교합니다. 단백질 ${range(items, (p) => p.proteinPerServing)}g, 당류 ${range(items, (p) => p.sugar)}g, 열량 ${range(items, (p) => p.calories)}kcal 범위입니다.`,
     intro: `${spec.lineName} ${items.length}종의 표시 기준량 성분을 한 번에 비교합니다. ${word}마다 단백질·당류·칼로리가 어떻게 다른지 확인하고 제품 상세로 이어서 볼 수 있습니다.`,
     // 맛(제품)마다 한 줄: "초코맛 1회(40g): 단백질 23g·당류 1g·128kcal"
     bullets: items.map((p) => {

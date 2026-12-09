@@ -248,7 +248,8 @@ export const wpiWpcIspPowderConfig: ComparePageConfig = {
   slug: "wpi-wpc-isp-powder-guide",
   title: "WPI·WPC·분리대두 파우더 차이 | 원료별 함량·당류",
   seoTitle: "WPI·WPC·분리대두 단백질 파우더 차이 — 원료별 함량·당류 비교",
-  description: `ProteinLab 등록 단백질 파우더를 아이솔레이트(WPI)·웨이(WPC)·식물성·혼합으로 나눠 평균 단백질 함량(%)과 당류를 성분표 수치로 계산했습니다. 원료 이름 읽는 법과 유형별 대표 제품을 함께 봅니다.`,
+  // 2026-12-09: 네이버 30일 노출 1,084·CTR 1.1%(평균 1.5위). 설명 첫 줄에 계산한 평균 함량을 먼저 쓴다.
+  description: `WPI(분리유청)·WPC(농축유청)·분리대두 파우더 차이를 성분표 ${sourceGroups.reduce((n, g) => n + g.list.length, 0)}종으로 계산했습니다. 평균 단백질 함량은 ${sourceGroups.map((g) => `${g.name} ${fmt(mean(g.list.map(pct)))}%(${g.list.length}종)`).join("·")}, 평균 당류는 ${sourceGroups.map((g) => `${g.name} ${sugarMean(g.list).replace(/ \(\d+종\)$/, "")}`).join("·")}. 원료 이름 읽는 법과 유형별 함량 높은 제품까지 정리했습니다.`,
   keywords: ["WPI WPC 차이", "분리유청단백 농축유청단백 차이", "분리대두단백 파우더", "아이솔레이트 단백질 파우더", "WPI 단백질 함량", "식물성 단백질 파우더"],
   badge: "원료별 비교",
   readingTime: "5분 읽기",
