@@ -69,6 +69,23 @@ export async function getConvenienceDeals(): Promise<ConvenienceDeals | null> {
   }
 }
 
+/** 검색 제목·설명용 요약: "12월", 행사 제품 수(중복 slug 제외), 편의점, 묶음별 수. */
+export function summarizeConvenienceDeals(d: ConvenienceDeals) {
+  const slugs = new Set<string>();
+  const stores = new Set<ConvenienceStore>();
+  const byGroup: Record<ConvenienceDealGroup["key"], number> = { drink: 0, "bar-shake": 0, yogurt: 0, soymilk: 0 };
+  for (const g of d.groups) {
+    for (const it of g.items) {
+      if (!slugs.has(it.slug)) byGroup[g.key] = (byGroup[g.key] ?? 0) + 1;
+      slugs.add(it.slug);
+      for (const o of it.offers) stores.add(o.store);
+    }
+  }
+  const monthLabel = (d.month.match(/(\d{1,2})월/) || [])[0] ?? d.month;
+  const storeOrder: ConvenienceStore[] = ["CU", "세븐일레븐"];
+  return { monthLabel, count: slugs.size, stores: storeOrder.filter((s) => stores.has(s)), byGroup };
+}
+
 /** 행사 묶음으로 샀을 때 1개 값(원 단위 반올림). */
 export function getDealUnitPrice(offer: ConvenienceDealOffer): number {
   return offer.type === "1+1" ? Math.round(offer.price / 2) : Math.round((offer.price * 2) / 3);

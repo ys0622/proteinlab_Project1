@@ -4,6 +4,8 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import GuideCompareListCta from "@/app/components/GuideCompareListCta";
 import ConvenienceStoreDeals from "@/app/components/ConvenienceStoreDeals";
+import { getConvenienceDeals, summarizeConvenienceDeals } from "@/app/lib/convenienceDeals";
+import type { Metadata } from "next";
 import { mockProducts, mockBarProducts } from "@/app/data/products";
 
 // 편의점 큐레이션(app/lib/curationSystem.ts matchesConvenienceDrink/Bar)과 같은 브랜드 기준.
@@ -40,11 +42,23 @@ const PAGE_URL = "https://proteinlab.kr/guides/product-selection-comparison/conv
 // 편의점 행사 칸(#cvs-deals)이 KV를 읽어 매달 바뀐다(배포 없이 갱신, 2026-11-28).
 export const revalidate = 300;
 
-export const metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  alternates: { canonical: PAGE_URL },
-};
+// 이달 행사가 있으면 검색 제목·설명 앞에 "12월 1+1·2+1 N종"을 넣는다(2026-12-09: 네이버 평균 1위·30일 노출 1,929인데 CTR 0.4%).
+// 행사 값이 없거나 기간 밖이면 원래 제목. getConvenienceDeals는 인스턴스 10분 메모리 캐시라 행사 칸과 같은 KV 읽기를 나눠 쓴다.
+export async function generateMetadata(): Promise<Metadata> {
+  const deals = await getConvenienceDeals();
+  if (!deals) return { title: PAGE_TITLE, description: PAGE_DESC, alternates: { canonical: PAGE_URL } };
+  const s = summarizeConvenienceDeals(deals);
+  if (s.count === 0) return { title: PAGE_TITLE, description: PAGE_DESC, alternates: { canonical: PAGE_URL } };
+  const parts = [
+    s.byGroup.drink ? `음료 ${s.byGroup.drink}` : "",
+    s.byGroup["bar-shake"] ? `바·쉐이크 ${s.byGroup["bar-shake"]}` : "",
+    s.byGroup.yogurt ? `그릭요거트 ${s.byGroup.yogurt}` : "",
+    s.byGroup.soymilk ? `두유 ${s.byGroup.soymilk}` : "",
+  ].filter(Boolean);
+  const title = `편의점 단백질 음료 추천 · ${s.monthLabel} 1+1·2+1 ${s.count}종 | 브랜드 ${convDrinks.length}종 비교(20g 이상 ${d20.length}종·당류 3g 이하 ${d20LowSugar.length}종)`;
+  const description = `${s.monthLabel} ${s.stores.join("·")} 단백질 1+1·2+1 행사 ${s.count}종(${parts.join("·")})을 성분표와 함께 정리했습니다. ${PAGE_DESC}`;
+  return { title, description, alternates: { canonical: PAGE_URL } };
+}
 
 const drinkBrands = [
   {
