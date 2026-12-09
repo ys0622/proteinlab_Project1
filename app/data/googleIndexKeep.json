@@ -1,5 +1,5 @@
 {
- "_설명": "구글에만 색인을 허용하는 주소(2026-10-26 Scott 승인). 나머지 페이지는 middleware가 X-Robots-Tag: googlebot: noindex, follow 를 붙인다(네이버 등 다른 검색엔진은 영향 없음). 기준: 핵심 허브 + 네이버 90일 클릭 가이드 10·비교 8·브랜드 10·제품 20 이상. 근거 docs/google-index-recovery-2026-10-26.md · 2026-11-16 +22(Scott 주간 계획 진행: 11/9~14 새 가이드 15 + 네이버 30일 클릭 기준 7, 124→146) · 2026-11-23 +4(Scott 주간 계획 2ⓐ: 11/3에 생긴 파우더 카테고리·파우더 TOP10이 빠져 있었음) · 2026-12-01 +8(Scott 카드 google-keep-1128 승인 4페이지 + 전략 B 파우더 브랜드 4: 디마타이즈·바디랩·옵티멈·BSN)",
+ "_설명": "구글에만 색인을 허용하는 주소(2026-10-26 Scott 승인). 나머지 페이지는 middleware가 X-Robots-Tag: googlebot: noindex, follow 를 붙인다(네이버 등 다른 검색엔진은 영향 없음). 기준: 핵심 허브 + 네이버 90일 클릭 가이드 10·비교 8·브랜드 10·제품 20 이상. 근거 docs/google-index-recovery-2026-10-26.md · 2026-11-16 +22(Scott 주간 계획 진행: 11/9~14 새 가이드 15 + 네이버 30일 클릭 기준 7, 124→146) · 2026-11-23 +4(Scott 주간 계획 2ⓐ: 11/3에 생긴 파우더 카테고리·파우더 TOP10이 빠져 있었음) · 2026-12-01 +8(Scott 카드 google-keep-1128 승인 4페이지 + 전략 B 파우더 브랜드 4: 디마타이즈·바디랩·옵티멈·BSN) · 2026-12-09 +7(Scott 카드 google-keep-1205 승인: 네이버 30일 클릭 기준 청소년 가이드·닥터유 단백질바 라인업 비교·고단백 음식 가이드 + 새 페이지 닭가슴살·단백질 과자 TOP10·/chicken·/snack)",
  "paths": [
   "/",
   "/grade-criteria",
@@ -158,6 +158,13 @@
   "/guides/intake-strategy-health/kidney-disease-protein",
   "/product/danbaek-water-grapefruit-400",
   "/compare/maeilbio-greek-yogurt-lineup-comparison",
-  "/product/proutin-protein-shake-grain-40"
+  "/product/proutin-protein-shake-grain-40",
+  "/guides/intake-strategy-health/teen-protein",
+  "/compare/dryou-proteinbar-lineup-comparison",
+  "/guides/basics/high-protein-foods",
+  "/guides/product-selection-comparison/chicken-breast-top10",
+  "/guides/product-selection-comparison/protein-snack-top10",
+  "/chicken",
+  "/snack"
  ]
 }
