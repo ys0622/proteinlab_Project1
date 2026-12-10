@@ -14,13 +14,15 @@ export type CarouselProduct = ProductCardProps & { rank?: number; discoveryReaso
 
 type CategoryKey = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
 
+// 2026-12-10 시안: 첫 탭을 홈 카테고리 칸에서 가장 많이 누른 쉐이크로(GA4 11/11~12/8: 쉐이크 15·파우더 12·음료 11명).
+// PC는 84명 중 2명만 탭을 바꿔, 첫 탭이 사실상 유일하게 보이는 목록이다.
 const TABS: { key: CategoryKey; label: string; href: string }[] = [
+  { key: "shake", label: "쉐이크", href: "/shake" },
+  { key: "powder", label: "파우더", href: "/powder" },
   { key: "drink", label: "음료", href: "/drinks" },
   { key: "bar", label: "바", href: "/bars" },
   { key: "yogurt", label: "요거트", href: "/yogurt" },
-  { key: "shake", label: "쉐이크", href: "/shake" },
   { key: "soymilk", label: "두유", href: "/soymilk" },
-  { key: "powder", label: "파우더", href: "/powder" },
   { key: "chicken", label: "닭가슴살", href: "/chicken" },
   { key: "snack", label: "과자·시리얼", href: "/snack" },
 ];
@@ -127,63 +129,66 @@ export default function HomePopularCarousel({ products, available }: Props) {
       </div>
       {/* Mobile category selector */}
       {/* 카테고리 8개(2026-12-07 닭가슴살·과자·시리얼 추가)를 4칸 × 2줄로 다 보이게 나눠 쓴다. 2026-11-07 제품 위로 옮김: 아래에 있으면 작은 폰 첫 화면에서 탭이 안 보였다. */}
-      <div className="relative mb-2 grid grid-cols-4 gap-1 md:hidden">
+      {/* 2026-12-10 시안 v2: 초록 알약 8개 대신 옅은 바탕 위에 흰 선택 칸이 미끄러지는 분할 버튼 */}
+      <div className="relative mb-2.5 grid grid-cols-4 gap-1 rounded-[14px] bg-[#EFEAE0] p-1 md:hidden">
         {TABS.map((tab, i) => (
           <button
             key={tab.key}
             type="button"
             onClick={() => handleTabClick(i)}
             aria-pressed={i === tabIdx}
-            className="inline-flex h-7 min-w-0 items-center justify-center whitespace-nowrap rounded-full px-1 text-[11px] font-bold transition-colors"
-            style={
-              i === tabIdx
-                ? { background: "#1F5A3D", color: "#fff" }
-                : { background: "#FFFDF7", color: "#5E6E61", border: "1px solid #E4D9CC" }
-            }
+            className="inline-flex h-8 min-w-0 items-center justify-center whitespace-nowrap rounded-[10px] px-1 text-[12px] font-bold transition-colors"
+            style={{ color: i === tabIdx ? "transparent" : "#6B7A70" }}
           >
             {tab.label}
           </button>
         ))}
-        {/* 선택 표시가 고른 탭으로 미끄러져 간다(칸 너비 = (전체 - 간격 4px×3) / 4, 5번째부터 둘째 줄) */}
+        {/* 선택 표시가 고른 탭으로 미끄러져 간다(바깥 여백 4px, 칸 너비 = (전체 - 여백 8px - 간격 4px×3) / 4, 5번째부터 둘째 줄) */}
         <span
           aria-hidden
-          className="popular-tab-pill pointer-events-none absolute left-0 top-0 inline-flex h-7 items-center justify-center rounded-full text-[11px] font-bold"
+          className="popular-tab-pill pointer-events-none absolute left-1 top-1 inline-flex h-8 items-center justify-center rounded-[10px] bg-white text-[12px] font-extrabold text-[#16412D] shadow-[0_1px_3px_rgba(20,32,26,0.12),0_1px_1px_rgba(20,32,26,0.06)]"
           style={{
-            width: "calc((100% - 12px) / 4)",
+            width: "calc((100% - 20px) / 4)",
             transform: `translate(calc(${tabIdx % 4} * (100% + 4px)), calc(${Math.floor(tabIdx / 4)} * (100% + 4px)))`,
-            background: "#1F5A3D",
-            color: "#fff",
           }}
         >
           {curTab.label}
         </span>
       </div>
 
-      <div className="mb-3 hidden flex-nowrap items-center justify-between gap-2 md:flex">
-        <h2 className="shrink-0 text-[24px] font-extrabold" style={{ color: "#1A2B1E", letterSpacing: "-0.02em" }}>
-          지금 인기 제품
-        </h2>
-        <div className="flex min-w-0 shrink-0 items-center gap-2">
-          <div className="flex gap-1">
-            {TABS.map((tab, i) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => handleTabClick(i)}
-                className="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold transition-all"
-                style={
-                  tabIdx === i
-                    ? { background: "#1F5A3D", color: "#fff", boxShadow: "0 2px 6px rgba(31,90,61,0.20)" }
-                    : { background: "#FFFDF7", color: "#5E6E61", border: "1px solid #E4D9CC" }
-                }
-              >
-                {tab.label}
-              </button>
-            ))}
+      {/* 2026-12-10 시안 v2: PC 탭을 11px 알약에서 제목 아래 밑줄 탭(14px)으로 */}
+      <div className="mb-4 hidden md:block">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2 className="text-[24px] font-extrabold" style={{ color: "#1A2B1E", letterSpacing: "-0.02em" }}>
+              지금 인기 제품
+            </h2>
+            <p className="mt-0.5 text-[14px] text-[#6B7A70]">최근 7일 많이 본 제품 · 쿠팡 베스트 · 신제품</p>
           </div>
-          <Link href={curTab.href} className="shrink-0 text-[11px] font-bold" style={{ color: "#1F5A3D" }}>
-            전체 보기 →
+          <Link href={curTab.href} className="group/all inline-flex shrink-0 items-center gap-1 pb-0.5 text-[14px] font-bold text-[#1F5A3D]">
+            {curTab.label} 전체 보기
+            <span aria-hidden className="transition-transform duration-200 group-hover/all:translate-x-0.5">→</span>
           </Link>
+        </div>
+        <div role="tablist" aria-label="인기 제품 카테고리" className="mt-3 flex gap-1 border-b border-[#E6E0D4]">
+          {TABS.map((tab, i) => (
+            <button
+              key={tab.key}
+              type="button"
+              role="tab"
+              aria-selected={tabIdx === i}
+              onClick={() => handleTabClick(i)}
+              className={`relative -mb-px px-3.5 pb-2.5 pt-1 text-[14.5px] font-bold transition-colors ${
+                tabIdx === i ? "text-[#14201A]" : "text-[#8A958D] hover:text-[#1F5A3D]"
+              }`}
+            >
+              {tab.label}
+              <span
+                aria-hidden
+                className={`absolute inset-x-3 bottom-0 h-[2.5px] rounded-full bg-[#1F5A3D] transition-opacity duration-200 ${tabIdx === i ? "opacity-100" : "opacity-0"}`}
+              />
+            </button>
+          ))}
         </div>
       </div>
       {curProducts.length === 0 ? (

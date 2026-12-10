@@ -66,17 +66,20 @@ const GUIDE_CARDS: {
   thumbProductImgs?: readonly string[];
   thumbBg: string;
   thumbEmoji: string;
+  thumbIcon?: string;
   meta?: string;
 }[] = [
   // 2026-11-03 데이터 기준 재편: 첫 방문 상위(10/24~30 GA4)·네이버 클릭 상위(11/2 서치어드바이저)·쿠팡 클릭이 난 랜딩.
   // MPI 가이드(첫 방문 1위·네이버 클릭 274), 쉐이크 TOP7(첫 방문 38·쿠팡 클릭 5), 바 TOP10(35·6), 프로티원 vs 잇더핏(네이버 클릭 155),
   // 당뇨 음료(네이버 CTR 10.4%), 쉐이크 칼로리 순위(쿠팡 클릭 3). 사진은 글자 없는 생활 장면(Codex 생성).
+  // 2026-12-10 시안(GA4 11/11~12/8 홈): 50명 넘게 보고 0클릭인 바 TOP10·당뇨 음료·쉐이크 칼로리 순위를 빼고,
+  // 첫 방문→쿠팡 클릭이 높은 파우더 TOP10(18세션·14클릭)·음료 TOP10·두유 단백질 순위(5·3)를 넣었다. 홈 카테고리 칸 클릭은 쉐이크 15·파우더 12·음료 11.
+  { category: "보충제 랭킹", title: "단백질 보충제 추천 TOP 10", desc: "함량 높고 당류 낮은 파우더 10종", meta: `파우더 ${productCategoryCountsData.powder}종 비교`, href: "/guides/product-selection-comparison/protein-powder-top10", thumbImg: "/guide-thumbnails/home-threeway-v2.webp", thumbBg: "linear-gradient(135deg, #5a4a2e 0%, #8c7040 100%)", thumbEmoji: "🥄" },
+  { category: "쉐이크 랭킹", title: "단백질 쉐이크 추천 TOP 7", desc: "성분표로 고른 쉐이크 7가지", meta: `쉐이크 ${productCategoryCountsData.shake}종 비교`, href: "/guides/product-selection-comparison/protein-shake-top7", thumbImg: "/guide-thumbnails/home-shake-top7.jpg", thumbBg: "linear-gradient(135deg, #1f3a2e 0%, #2f5a45 100%)", thumbEmoji: "🥤" },
   { category: "성분 가이드", title: "MPI·WPI·WPC 단백질 차이", desc: "우유·유청 단백질 원료별 특징 비교", meta: "가장 많이 읽는 글", href: "/guides/basics/protein-source-types", thumbImg: "/guide-thumbnails/protein-source-types-v1.png", thumbBg: "linear-gradient(135deg, #5a4a2e 0%, #8c7040 100%)", thumbEmoji: "🧪" },
-  { category: "쉐이크 랭킹", title: "단백질 쉐이크 추천 TOP 7", desc: "성분표로 고른 쉐이크 7가지", meta: `쉐이크 ${productCategoryCountsData.shake}종 비교`, href: "/guides/product-selection-comparison/protein-shake-top7", thumbImg: "/guide-thumbnails/home-shake-top7.jpg", thumbBg: "linear-gradient(135deg, #1f3a2e 0%, #2f5a45 100%)", thumbEmoji: "🥤" },
-  { category: "바 랭킹", title: "단백질 바 추천 TOP 10", desc: "운동 후·다이어트 간식 기준으로 골랐어요", meta: `바 ${productCategoryCountsData.bar}종 비교`, href: "/guides/product-selection-comparison/protein-bar-top10", thumbImg: "/guide-thumbnails/home-bar-top10-v2.webp", thumbBg: "linear-gradient(135deg, #6a4a2a 0%, #a8763c 100%)", thumbEmoji: "🍫" },
+  { category: "음료 랭킹", title: "단백질 음료 추천 TOP 10", desc: "40g 넘는 초고단백 RTD까지 비교", meta: `음료 ${productCategoryCountsData.drink}종 비교`, href: "/guides/product-selection-comparison/protein-drink-top10", thumbImg: "/guide-thumbnails/home-ranking-v3.webp", thumbBg: "linear-gradient(135deg, #1a6b5a 0%, #2d9e7f 100%)", thumbEmoji: "🥛" },
+  { category: "두유 랭킹", title: "두유 단백질 함량 순위", desc: "1팩 단백질 높은 순으로 전체 비교", meta: `두유 ${productCategoryCountsData.soymilk}종`, href: "/guides/product-selection-comparison/soymilk-protein-ranking", thumbImg: "/guide-thumbnails/home-soymilk-ranking.webp", thumbBg: "linear-gradient(135deg, #8a7550 0%, #c4ab7c 100%)", thumbEmoji: "🫘", thumbIcon: "/category-icons/soymilk-v2.jpg" },
   { category: "쉐이크 비교", title: "프로티원 vs 잇더핏", desc: "저당 파우치형 쉐이크 맛별 성분 비교", meta: "맛별 성분표", href: "/compare/proteone-vs-itthefit-shake", thumbImg: "/guide-thumbnails/home-shake-compare-v3.webp", thumbBg: "linear-gradient(135deg, #6b4a2e 0%, #a67c4a 100%)", thumbEmoji: "🥤" },
-  { category: "건강 가이드", title: "당뇨 있을 때 단백질 음료", desc: "당류·칼로리·탄수화물로 고르는 기준", meta: "저당 음료 후보", href: "/guides/product-selection-comparison/protein-drink-for-diabetes", thumbImg: "/guide-thumbnails/home-diabetes-drink.jpg", thumbBg: "linear-gradient(135deg, #4a6b3a 0%, #7fa060 100%)", thumbEmoji: "🥛" },
-  { category: "칼로리 데이터", title: "단백질 쉐이크 칼로리 순위", desc: "칼로리 낮은 순 TOP 20, 당류도 함께", meta: `쉐이크 ${productCategoryCountsData.shake}종`, href: "/guides/product-selection-comparison/protein-shake-calorie-ranking", thumbImg: "/guide-thumbnails/home-shake-calorie.jpg", thumbBg: "linear-gradient(135deg, #3a5a52 0%, #6a9a8a 100%)", thumbEmoji: "📊" },
 ];
 
 function toCarouselProduct(p: ProductDetailProps): CarouselProduct {
@@ -318,26 +321,28 @@ export default async function Home() {
 
       {/* ─── 5. 가이드 & 인사이트 ─── */}
       <section className="mx-auto max-w-[1180px] px-4 pt-4 md:px-5 md:pt-6">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-extrabold text-[17px] md:text-[24px]" style={{ color: "#1A2B1E", letterSpacing: "-0.02em" }}>
-            가이드 & 인사이트
-          </h2>
+        <div className="mb-3 flex items-end justify-between gap-3 md:mb-4">
+          <div className="min-w-0">
+            <h2 className="font-extrabold text-[17px] md:text-[24px]" style={{ color: "#1A2B1E", letterSpacing: "-0.02em" }}>
+              가이드 & 인사이트
+            </h2>
+            <p className="mt-0.5 text-[12px] text-[#6B7A70] md:text-[14px]">성분표 수치로 고른 순위와 비교</p>
+          </div>
           <Link
             href="/guides"
-            className="shrink-0 rounded-full border px-3.5 py-1.5 text-[12px] font-bold transition-colors hover:bg-[#E4EDEA]"
-            style={{ borderColor: "#C2D4C8", color: "#1F5A3D", background: "#EBF3ED" }}
+            className="group/all inline-flex shrink-0 items-center gap-1 pb-0.5 text-[12.5px] font-bold text-[#1F5A3D] md:text-[14px]"
           >
-            전체 보기 →
+            전체 가이드
+            <span aria-hidden className="transition-transform duration-200 group-hover/all:translate-x-0.5">→</span>
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-3">
-          {GUIDE_CARDS.map((guide) => (
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-4">
+          {GUIDE_CARDS.map((guide, i) => (
             <HomeGuideCardLink
               key={guide.href}
               href={guide.href}
               category={guide.category}
-              className="group block overflow-hidden rounded-[16px] border transition-all duration-150 hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(31,90,61,0.18)]"
-              style={{ borderColor: "#E4D9CC", boxShadow: "0 2px 8px rgba(60,45,30,0.07)" }}
+              className="group block overflow-hidden rounded-[16px] border border-[#EAE5DB] bg-white shadow-[0_1px_2px_rgba(20,32,26,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-14px_rgba(22,65,45,0.35)] md:rounded-[18px]"
             >
               <GuideThumbImage
                 src={guide.thumbImg}
@@ -347,8 +352,10 @@ export default async function Home() {
                 desc={guide.desc}
                 fallbackBg={guide.thumbBg}
                 fallbackEmoji={guide.thumbEmoji}
+                fallbackIcon={guide.thumbIcon}
                 category={guide.category}
                 meta={guide.meta}
+                featured={i === 0}
               />
             </HomeGuideCardLink>
           ))}
