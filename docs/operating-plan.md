@@ -77,7 +77,7 @@ Scott은 운영실 페이지(https://claude.ai/artifact/D89GJZzP51Zkg2H7BMYiuW)�
 8. **공통 운영 틀(2026-12-11 Scott 승인, `D:/ops-shared/README-portfolio.md`)** — 보고서 5번 '지난주 고친 것의 효과'는 실험 대장으로 쓴다:
    - `node D:/ops-shared/tools/experiments.mjs due --site proteinlab` → 네이버 URL 30일 출력(`scripts/naver/url-query-30d.aside.js`)을 `D:/ops-shared/naver/proteinlab-url-30d-YYYY-MM-DD.txt`로 저장해 `measure --site proteinlab --naver <파일>` → 나머지(AI 인용·빙·GA4·manual)는 이번 측정값으로 `record <id> --value <값> --verdict <오름|그대로|내림|측정 못 함>`. 결과 표를 보고서에 붙인다.
    - 끝난 월~일 주 한 줄: `node D:/ops-shared/tools/kpi.mjs set --site proteinlab --week <월요일> --visits <GA4 사용자> --clicks <affiliate_click> --orders <proteinlab 주문 줄> --revenue <proteinlab 수수료> --naver <네이버 클릭> --work "<그 주 한 일>" --verdict "<좋아짐|나빠짐|판단 불가: 이유>"`. 빠진 주·칸이 있으면 같이 채운다(11/30 주 수수료·네이버 비어 있음).
-   - **매월 첫 토요일**: `node D:/ops-shared/tools/portfolio.mjs --month <지난달>` → `D:/ops-shared/portfolio/YYYY-MM.md`의 판단 칸(키운다/유지만/멈춘다·근거)과 다음 달 집중 사이트를 채워 보고서 맨 아래에 붙이고, '측정 안 됨' 목록을 Scott에게 알린다(다른 사이트 칸은 그 사이트 세션 몫).
+   - **매월 첫 토요일**: `node D:/ops-shared/tools/portfolio.mjs --month <지난달>`(숫자는 `portfolio/monthly.mjs`가 모은 달력 한 달 쿠팡 subId별·작업 시간, 방문은 kpi 파일 — 12/11 두 도구 합침) → `D:/ops-shared/portfolio/YYYY-MM.md`의 판단 칸(키운다/유지만/멈춘다·근거)과 다음 달 집중 사이트를 채워 보고서 맨 아래에 붙이고, '측정 안 됨' 목록을 Scott에게 알린다(다른 사이트 칸은 그 사이트 세션 몫).
 
 월요일 아침에 Scott이 계획을 보고 "진행"이라고 하면 그 주의 일이 확정된다. 답이 없으면 제안대로 진행한다.
 
