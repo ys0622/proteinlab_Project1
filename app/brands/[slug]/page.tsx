@@ -339,7 +339,14 @@ export async function generateMetadata({ params }: PageProps) {
     const max = Math.max(...nums);
     return min === max ? `${min}${unit}` : `${min}~${max}${unit}`;
   };
-  const servingItems = items.filter(isOneServing);
+  // 게이너(1회 300g·1,100kcal대)가 섞이면 범위가 "단백질 20~122g·114~1149kcal"처럼 오류로 보여(2026-12-11 뉴욕웨이·BUP)
+  // 일반 파우더가 있는 브랜드는 범위에서 게이너를 빼고 "게이너 N종 별도"로 적는다.
+  const oneServingItems = items.filter(isOneServing);
+  const gainerCount = oneServingItems.filter((item) => item.powderType === "gainer").length;
+  const servingItems = gainerCount > 0 && gainerCount < oneServingItems.length
+    ? oneServingItems.filter((item) => item.powderType !== "gainer")
+    : oneServingItems;
+  const gainerNote = servingItems.length < oneServingItems.length ? `, 게이너 ${gainerCount}종 별도` : "";
   const proteinRange = range(servingItems.map((item) => item.proteinPerServing), "g");
   const sugarRange = range(servingItems.map((item) => item.sugar), "g");
   const calorieRange = range(servingItems.map((item) => item.calories), "kcal");
@@ -374,7 +381,15 @@ export async function generateMetadata({ params }: PageProps) {
       (facts.length ? ` 1회 기준 ${facts.join(" · ")}.` : "") +
       ` 같은 제품군의 다른 브랜드와 단백질·당류를 비교해 보세요.`
     : `${brand} ${isSingleCategory ? `${mainLabel || "제품"} ${items.length}종` : `제품 ${items.length}종(${mainLabel} ${mainCount}종 포함)`}의 성분표를 표로 비교합니다.` +
-    (facts.length ? ` 1회 기준 ${facts.join(" · ")}${servingItems.length < items.length ? `(1회 제공량 비교가 되는 ${servingItems.length}종)` : ""}.` : "") +
+    (facts.length
+      ? ` 1회 기준 ${facts.join(" · ")}${
+          oneServingItems.length < items.length
+            ? `(1회 제공량 비교가 되는 ${servingItems.length}종${gainerNote})`
+            : gainerNote
+            ? `(${gainerNote.slice(2)})`
+            : ""
+        }.`
+      : "") +
     ` 어떤 제품부터 봐야 할지 바로 확인하세요.`;
   return {
     title,
@@ -409,7 +424,13 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
     const max = Math.max(...list);
     return min === max ? `${min}${unit}` : `${min}~${max}${unit}`;
   };
-  const servingItems = items.filter(isOneServing);
+  // 게이너는 1회 제공량이 300g대라 범위·1위에서 빼고 따로 한 문장으로 적는다(generateMetadata와 같은 기준, 2026-12-11).
+  const oneServingItems = items.filter(isOneServing);
+  const gainers = oneServingItems.filter((item) => item.powderType === "gainer");
+  const servingItems = gainers.length > 0 && gainers.length < oneServingItems.length
+    ? oneServingItems.filter((item) => item.powderType !== "gainer")
+    : oneServingItems;
+  const separateGainers = servingItems.length < oneServingItems.length ? gainers : [];
   const protein = span(servingItems.map((item) => item.proteinPerServing), "g");
   const sugar = span(servingItems.map((item) => item.sugar), "g");
   const facts = [protein && `단백질 ${protein}`, sugar && `당류 ${sugar}`, span(servingItems.map((item) => item.calories), "kcal")].filter(Boolean);
@@ -423,7 +444,12 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
   // 1위가 여러 개면 한 제품만 "가장 많은 제품"으로 부르지 않는다(12/1: 다이마타이즈 3종이 모두 25g인데 한 제품만 1위로 적혀 있었음).
   const topTies = top ? withProtein.filter((item) => item.proteinPerServing === top.proteinPerServing).length : 0;
   const zeroSugar = items.filter((item) => item.sugar === 0).length;
-  const scope = servingItems.length < total ? `제품 ${total}종 중 1회 제공량 비교가 되는 ${servingItems.length}종은` : `제품 ${total}종은`;
+  const scope = servingItems.length < total
+    ? `제품 ${total}종 중 ${separateGainers.length > 0 && oneServingItems.length === total ? `게이너를 뺀 ${servingItems.length}종은` : `1회 제공량 비교가 되는 ${servingItems.length}종은`}`
+    : `제품 ${total}종은`;
+  const gainerSentence = separateGainers.length > 0
+    ? `체중 증가용 게이너 ${separateGainers.map((item) => `${formatProductLabel(item.brand, item.name)}(1회 ${item.servingSizeG ?? "?"}g, 단백질 ${item.proteinPerServing}g·${item.calories}kcal)`).join(", ")}는 1회 제공량이 커서 따로 봅니다.`
+    : null;
   const sentences = [
     facts.length > 0 ? `${brandName} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandName} 제품 ${total}종을 한 번에 볼 수 있게 정리했습니다.`,
     top && topTies > 1
@@ -435,6 +461,7 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
       : top
         ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}단백질이 가장 많은 제품은 ${formatProductLabel(top.brand, top.name)}(${top.proteinPerServing}g)${zeroSugar > 0 ? `이고, 당류 0g 제품은 ${zeroSugar}종` : ""}입니다.`
         : null,
+    gainerSentence,
     "라인업 차이와 대표 비교 페이지를 먼저 보고 제품 상세로 이어서 확인하세요.",
   ];
   return sentences.filter(Boolean).join(" ");
