@@ -79,20 +79,29 @@ export default function BrandLineupGlance({ brand, items, mainCategory }: { bran
 
   const maxProtein = (line: BrandLine) => Math.max(...line.items.map((i) => i.proteinPerServing ?? 0));
   const minKcal = (line: BrandLine) => Math.min(...line.items.map((i) => i.calories ?? Number.POSITIVE_INFINITY));
+  // 게이너(1회 300g 안팎)는 일반 파우더와 1회 제공량이 달라 순서·배지 비교에서 뺀다(뉴욕웨이 몬스터 122g이 '단백질 최다'로 맨 위에 서던 문제).
+  const isGainerLine = (line: BrandLine) => line.items.every((i) => i.powderType === "gainer");
   const ordered = [...lines].sort((a, b) => {
     if (a.category !== b.category) {
       if (a.category === mainCategory) return -1;
       if (b.category === mainCategory) return 1;
       return a.category.localeCompare(b.category);
     }
+    if (isGainerLine(a) !== isGainerLine(b)) return isGainerLine(a) ? 1 : -1;
     return maxProtein(b) - maxProtein(a);
   });
   const shown = ordered.slice(0, 8);
 
   // 배지는 같은 카테고리 라인끼리만 비교한다(파우더 1스쿱과 음료 1병을 한 줄에 세우지 않는다).
   const badgesFor = (line: BrandLine) => {
-    const peers = lines.filter((l) => l.category === line.category);
+    const sameCategory = lines.filter((l) => l.category === line.category);
+    const nonGainers = sameCategory.filter((l) => !isGainerLine(l));
     const badges: string[] = [];
+    if (isGainerLine(line) && nonGainers.length > 0) {
+      badges.push("게이너");
+      return badges;
+    }
+    const peers = nonGainers.length > 0 ? nonGainers : sameCategory;
     if (peers.length >= 2) {
       if (maxProtein(line) === Math.max(...peers.map(maxProtein))) badges.push("단백질 최다");
       if (minKcal(line) === Math.min(...peers.map(minKcal))) badges.push("열량 최저");
