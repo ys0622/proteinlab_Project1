@@ -432,6 +432,23 @@ const scoopMinPct = [...scoopPool].sort((a, b) => pct(a) - pct(b))[0];
 // 단백질 20g이 들어 있는 분말 양 = 20 ÷ 함량. 계산 예시일 뿐 섭취 권장량이 아니다.
 const gramsFor20 = (p: ProductDetailProps) => (pct(p) > 0 ? (20 / pct(p)) * 100 : 0);
 const servingsText = (p: ProductDetailProps) => (typeof p.servingsPerContainer === "number" ? `${p.servingsPerContainer}회분` : "-");
+// 검색 설명용(2026-12-11): 범위만으로는 "1스쿱 몇 g?"에 답이 안 돼 흔한 구간·중앙값·대표 라인 수치를 앞에 둔다.
+const median = (values: number[]) => {
+  const s = [...values].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+const scoopTypical = scoopPool.filter((p) => serving(p) >= 25 && serving(p) <= 35);
+const scoopExamples = [
+  { brand: "옵티멈뉴트리션", line: "골드스탠다드 웨이" },
+  { brand: "마이프로틴", line: "임팩트 웨이 프로틴" },
+  { brand: "다이마타이즈", line: "ISO 100" },
+]
+  .map(({ brand, line }) => {
+    const items = scoopPool.filter((p) => p.brand === brand && p.name.startsWith(line));
+    return items.length ? `${line} ${range(items.map(serving), "g")}에 ${range(items.map((p) => p.proteinPerServing), "g")}` : null;
+  })
+  .filter((x): x is string => Boolean(x));
 const dailyLink: RelatedGuideLink = {
   title: "하루 단백질 권장량",
   href: "/guides/basics/daily-requirement",
@@ -442,7 +459,7 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
   slug: "protein-powder-scoop-guide",
   title: "단백질 보충제 1스쿱 단백질 비교 | 1회 제공량·칼로리",
   seoTitle: `단백질 보충제 1스쿱 단백질 몇 g? 파우더 ${scoopPool.length}종 1회 제공량·칼로리 비교`,
-  description: `단백질 보충제 1스쿱(제조사 1회 제공량)은 등록 제품 기준 ${range(scoopPool.map(serving), "g")}이고 1회 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}입니다. 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량·단백질·함량·열량·한 통 회분을 성분표 수치로 비교합니다.`,
+  description: `단백질 보충제 1스쿱(1회 제공량)은 등록 파우더 ${scoopPool.length}종(게이너 제외) 중 ${scoopTypical.length}종이 25~35g이고, 1회 단백질 중앙값은 ${fmt(median(scoopPool.map((p) => p.proteinPerServing)))}g입니다.${scoopExamples.length ? ` ${scoopExamples.join(", ")}.` : ""} ${scoopPool.length}종의 1회 제공량·단백질·열량·한 통 회분을 성분표로 비교합니다.`,
   keywords: ["단백질 보충제 1스쿱 단백질", "프로틴 1스쿱 몇 g", "단백질 파우더 1회 제공량", "보충제 1스쿱 칼로리", "단백질 보충제 한 통 몇 회분", "단백질 20g 보충제"],
   badge: "1스쿱 비교",
   readingTime: "4분 읽기",
