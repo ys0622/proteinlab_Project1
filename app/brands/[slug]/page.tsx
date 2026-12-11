@@ -376,7 +376,26 @@ export async function generateMetadata({ params }: PageProps) {
     : // 여러 제품군 브랜드도 "브랜드 + 주력 제품군 + 성분표"로 시작한다. 네이버 브랜드 검색("하이뮨", "커클랜드 프로틴바")의
       // 클릭률이 0.3~0.9%로 낮아(2026-10-20), 검색어와 같은 말이 제목 맨 앞에 오게 했다.
       `${brandWithSearchAlias(brand)}${forcedLineName ? ` ${(mainLabel ? forcedLineName.replace(mainLabel, "") : forcedLineName).trim()}` : ""}${mainLabel ? ` ${mainLabel}` : ""} 성분표 — ${mainCount}종 포함 전체 ${items.length}종 단백질·당류·칼로리 비교`;
-  const description = single
+  // 파우더 라인이 2개 이상인 브랜드는 검색 설명에 라인별 1회 수치를 적는다(2026-12-11: 네이버 30일 옵티멈 노출 3,405·CTR 0.5%,
+  // 다이마타이즈 3,014·0.8% — "골드스탠다드 성분", "엘리트 iso100 차이" 검색에 범위만 보여 차이가 안 보임).
+  // 뉴욕웨이는 12/11 게이너 수정 효과를 재는 중(실험 proteinlab-1211-1)이라 그대로 둔다.
+  const powderLineFacts =
+    !single && lineNames.length >= 2 && getBrandMainCategory(brand, items).category === "powder" && brand !== "뉴욕웨이"
+      ? getBrandLines(brand, items)
+          .filter((line) => line.category === "powder" && lineNames.includes(line.shortName))
+          .map((line) => {
+            const serv = line.items.filter((i) => isOneServing(i) && i.powderType !== "gainer");
+            const p = range(serv.map((i) => i.proteinPerServing), "g");
+            const k = range(serv.map((i) => i.calories), "kcal");
+            return p ? { name: line.shortName, protein: Math.max(...serv.map((i) => i.proteinPerServing ?? 0)), sugars: serv.map((i) => i.sugar), text: `${line.shortName} ${p}${k ? `·${k}` : ""}` } : null;
+          })
+          .filter((x): x is { name: string; protein: number; sugars: Array<number | undefined>; text: string } => Boolean(x))
+          .sort((a, b) => b.protein - a.protein)
+      : [];
+  const powderSugarRange = range(powderLineFacts.flatMap((x) => x.sugars), "g");
+  const description = powderLineFacts.length >= 2
+    ? `${brand} 단백질 파우더 1회 기준 ${powderLineFacts.map((x) => x.text).join(", ")}${powderSugarRange ? `, 당류 ${powderSugarRange}` : ""}${gainerNote}. ${mainCount}종 성분표를 표로 비교합니다.`
+    : single
     ? `${brand} ${single.name} 성분표를 정리했습니다.` +
       (facts.length ? ` 1회 기준 ${facts.join(" · ")}.` : "") +
       ` 같은 제품군의 다른 브랜드와 단백질·당류를 비교해 보세요.`
