@@ -98,6 +98,16 @@ if (routine) {
   for (const r of routine.rows.filter((x) => !x.ok && x.project !== "프로틴랩")) reasons.push(`[${r.project}] ${r.what}: ${r.problems.join(", ")}${r.note ? ` (${r.note.slice(0, 60)})` : ""}`);
 }
 
+// 6. 실험 대장(D:/ops-shared/experiments.csv, 2026-12-11): 재측정일이 지난 실험. 판정은 토요일 주간 점검이 한다(이유에 넣지 않음).
+let dueExperiments = [];
+try {
+  const r = execFileSync("node", ["D:/ops-shared/tools/experiments.mjs", "due", "--site", "proteinlab", "--json"], { encoding: "utf-8", timeout: 30_000 });
+  dueExperiments = JSON.parse(r.trim().split(/\r?\n/).pop());
+} catch {
+  // 실험 대장이 없거나 읽기 실패: 아침 판단과 무관하므로 넘어간다.
+}
+out.experimentsDue = dueExperiments.map((e) => e.id);
+
 out.ok = reasons.length === 0;
 out.reasons = reasons;
 console.log(`아침 요약 ${today}`);
@@ -105,5 +115,6 @@ console.log(`- 골드박스: ${out.goldbox.matched.length ? out.goldbox.matched.
 console.log(`- 네이버 수집: ${nvAccepted}건 접수 · 남은 ${nvLeft}${nvStop && nvStop !== "없음" ? ` · 중단: ${nvStop}` : ""}`);
 console.log(`- 블로그: 오늘 ${blogRows.length}편 (${blogRows.map((r) => r.state).join("/") || "-"}) · 어제 게시 ${rssYesterday ?? "?"}편`);
 if (routine) console.log(`- PC 예약 작업: ${routine.rows.length}개 중 확인 필요 ${routine.rows.filter((r) => !r.ok).length}(D:/ops-shared/routine-status.json)`);
+if (dueExperiments.length) console.log(`- 다시 잴 실험: ${dueExperiments.length}개(${dueExperiments.map((e) => e.page).join(", ")}) — 토요일 주간 점검에서 판정`);
 console.log(out.ok ? "- 판단: 이상 없음" : `- Claude 확인 필요: ${reasons.join(" / ")}`);
 console.log("SUMMARY " + JSON.stringify(out));

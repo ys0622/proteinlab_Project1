@@ -32,6 +32,7 @@ Scott이 "추가 작업", "다음 작업", "더 할 거 없어?"라고만 하면
 - 화면 디자인 변경은 기존 원칙대로 시안 승인을 먼저 받는다. 외부 제출이나 돈이 드는 일도 먼저 확인한다. 나머지(콘텐츠·SEO·데이터·분석)는 바로 진행한다.
 - 이미 끝난 일을 다시 제안하지 않는다. 고르기 전에 `git log --since=<1주 전>`과 이 문서 5장·주간 보고 4장으로 확인한다(11/8 허브 18개를 다시 제안했던 실수).
 - 끝나면 운영실 log와 status를 고치고, 이 표의 달성률이 바뀌었으면 함께 고친다.
+- 지표를 움직이려고 배포한 작업은 실험 대장에 한 줄 넣는다(2026-12-11): `node D:/ops-shared/tools/experiments.mjs add --site proteinlab --page <경로> --metric <naver_ctr 등> --baseline <지금 값> --recheck <1주 뒤,2주 뒤> --commit <해시> --note "<무엇>"`. 아침 요약이 재측정일이 지난 실험을 보여 주고, 토요일 주간 점검이 판정한다.
 
 ## 1. 목표와 KPI (2026-10-28 고점 기준으로 재설정, Scott)
 **목표와 비교는 최근 평균이 아니라 지금까지의 고점 기준이다.** 11월은 고점 회복, 12월은 고점 돌파. 주간 보고는 "고점 대비 몇 %"를 먼저 쓴다. 근거: docs/conversion-baseline-2026-10-28.md
@@ -73,6 +74,10 @@ Scott은 운영실 페이지(https://claude.ai/artifact/D89GJZzP51Zkg2H7BMYiuW)�
 5. **지난주 계획 결과**(했다/못했다/효과)
 6. **다음 주 계획 제안 3~5개**: 백로그에서 KPI에 가장 가까운 것을 고른다. 각 항목에 "어떤 KPI를 얼마나 움직일지" 적는다.
 7. Scott 결정 필요(있을 때만)
+8. **공통 운영 틀(2026-12-11 Scott 승인, `D:/ops-shared/README-portfolio.md`)** — 보고서 5번 '지난주 고친 것의 효과'는 실험 대장으로 쓴다:
+   - `node D:/ops-shared/tools/experiments.mjs due --site proteinlab` → 네이버 URL 30일 출력(`scripts/naver/url-query-30d.aside.js`)을 `D:/ops-shared/naver/proteinlab-url-30d-YYYY-MM-DD.txt`로 저장해 `measure --site proteinlab --naver <파일>` → 나머지(AI 인용·빙·GA4·manual)는 이번 측정값으로 `record <id> --value <값> --verdict <오름|그대로|내림|측정 못 함>`. 결과 표를 보고서에 붙인다.
+   - 끝난 월~일 주 한 줄: `node D:/ops-shared/tools/kpi.mjs set --site proteinlab --week <월요일> --visits <GA4 사용자> --clicks <affiliate_click> --orders <proteinlab 주문 줄> --revenue <proteinlab 수수료> --naver <네이버 클릭> --work "<그 주 한 일>" --verdict "<좋아짐|나빠짐|판단 불가: 이유>"`. 빠진 주·칸이 있으면 같이 채운다(11/30 주 수수료·네이버 비어 있음).
+   - **매월 첫 토요일**: `node D:/ops-shared/tools/portfolio.mjs --month <지난달>` → `D:/ops-shared/portfolio/YYYY-MM.md`의 판단 칸(키운다/유지만/멈춘다·근거)과 다음 달 집중 사이트를 채워 보고서 맨 아래에 붙이고, '측정 안 됨' 목록을 Scott에게 알린다(다른 사이트 칸은 그 사이트 세션 몫).
 
 월요일 아침에 Scott이 계획을 보고 "진행"이라고 하면 그 주의 일이 확정된다. 답이 없으면 제안대로 진행한다.
 
@@ -148,6 +153,7 @@ Scott 11/1: "신규 유입을 늘려서 쿠파스를 더 많이 누르게 해야
 | 36 | 편의점 단백질 가이드 CTR: 네이버 30일 평균 1위·노출 1,929·CTR 0.4%(12/9). 이달 1+1·2+1 행사(KV, 12/9 기준 49종)가 있으면 검색 제목·설명에 "12월 1+1·2+1 N종"을 넣고, 없으면 원래 제목 | A | 네이버 클릭 | 작음 | **배포 12/9**, 12/16·12/23 CTR 재측정 |
 | 37 | 네이버 노출 많고 CTR 낮은 페이지 2개 검색 설명에 계산 수치: 닥터유 단백질바 비교(노출 1,227·CTR 0.6%, 제목의 없는 '미니' 삭제, 용량별 70g·50g·24g 수치)·WPI 가이드(1,084·1.1%, 유형별 평균 함량·당류). llms.txt WPI 줄의 옛 수치(79.1%·14종)도 계산값으로. 바디랩 브랜드(2,172·0.6%)는 검색어가 두유 밖일 수 있어 보류 | A | 네이버 클릭 | 작음 | **배포 12/9**, 12/16·12/23 CTR 재측정 |
 | 38 | 운영 효율(12/9 Scott, 영상 보고 제안 4개): PC 예약 작업 실제 처리 점검 routine-check(아침 요약에 포함)·쿠팡 API PC 공용 순번표(D:/ops-shared/coupang-api, 5개 프로젝트)·배포 확인 verify-deploy·전 프로젝트 시간표(D:/ops-shared/schedule.md) | B | 운영 | 중간 | **완료 12/9**(1cca85f3), 남은 것: 노출 스킬 CTR 절차(.claude 수정은 Scott)·kdp-tools 서버 재시작 |
+| 39 | 사이트 공통 운영 틀(12/11 Scott "차례대로 진행해", 기준 문서·주간 점검·작업 요청·포트폴리오 틀을 지금 방식에 맞춤): ① 실험 대장 D:/ops-shared/experiments.csv(9줄로 시작, 아침 요약에 재측정일 표시) ② 주간 숫자 kpi/<site>.csv(프로틴랩 11월 5주 채움) ③ 월간 포트폴리오 portfolio.mjs(작업 시간은 세션 기록으로 추정, 11월 시험: 프로틴랩 77시간·수수료 44,583원, 다른 5개는 측정 안 됨) ④ 기준 1장 sites/<site>.md | B | 운영 | 중간 | **완료 12/11**, 남은 것: 다른 5개 사이트 주간 작업에 kpi 한 줄 붙이기(각 세션) |
 
 새 요청은 여기에 한 줄 추가한다. 끝난 일은 지우고 주간 보고의 "지난주 결과"에 남긴다.
 
