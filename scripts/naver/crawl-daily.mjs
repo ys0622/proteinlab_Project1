@@ -21,7 +21,7 @@ const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const max = Number(opt("--max", 50));
 const dry = args.includes("--dry");
 const SITE = "https://proteinlab.kr";
-const CHUNK = 8;
+const CHUNK = 4; // 2026-12-12: 8건 묶음(약 2분)이 Aside에서 중간에 other side closed로 끊겨 4건으로(K-RamenLab 585b22c와 같음)
 
 const outDir = join(root, ".naver-crawl");
 mkdirSync(outDir, { recursive: true });
@@ -83,6 +83,26 @@ function run(code) {
 
 const accepted = [];
 let stop = "";
+// 2026-12-12: 묶음 도중 Aside 연결이 끊기면(other side closed) 실제로 접수된 주소가 submitted.txt에 안 남고,
+// 재시도가 같은 주소를 다시 넣어 '새 줄 없음 → 한도'로 잘못 멈춘다(12/12 '접수 0건'). K-RamenLab 585b22c와 같은 보정:
+// 넣기 전에 요청 내역 첫 쪽을 읽어 오늘 이미 들어간 주소는 기록하고 건너뛰며, 하루 한도에서도 뺀다.
+let syncedToday = [];
+if (!dry) {
+  const today = kstDate.slice(2).replace(/-/g, ".");
+  const syncCode = `const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const page=await openTab("https://searchadvisor.naver.com/console/site/request/crawl?site=https%3A%2F%2Fproteinlab.kr"); await sleep(6000);
+let t="";for(let k=0;k<6;k++){try{t=await page.evaluate(()=>document.body.innerText);break;}catch(e){await sleep(1500);}}
+if(!t.includes("수집 요청 내역"))console.log("LOGIN_NEEDED");
+const lines=t.slice(t.indexOf("수집 요청 내역")).split("\\n").map(s=>s.trim());
+for(let k=0;k<lines.length-1;k++){if(/^\\//.test(lines[k])&&/^\\d\\d\\.\\d\\d\\.\\d\\d /.test(lines[k+1]))console.log("SEEN "+lines[k]+" "+lines[k+1].slice(0,8));}
+try{await page.close();}catch(e){}`;
+  const out = run(syncCode).stdout || "";
+  syncedToday = [...out.matchAll(/^SEEN (\S+) (\S+)/gm)].filter((m) => m[2] === today).map((m) => m[1]);
+  for (const p of syncedToday) if (!submitted.has(p)) { submitted.add(p); appendFileSync(submittedFile, p + "\n"); }
+  const left = Math.max(0, max - syncedToday.length);
+  todo.splice(0, todo.length, ...todo.filter((p) => !syncedToday.includes(p)).slice(0, left));
+  if (syncedToday.length) console.log(`오늘 이미 들어간 ${syncedToday.length}건(기록 보정): ${syncedToday.join(" ")}`);
+}
 if (dry) {
   console.log(`(dry) 대상 ${todo.length}건`);
   for (const p of todo) console.log("  " + p);
@@ -107,8 +127,8 @@ for (let i = 0; i < todo.length && !stop; ) {
   i += ok.length || CHUNK;
 }
 
-if (accepted.length && existsSync(queueFile)) {
-  const done = new Set(accepted);
+if ((accepted.length || syncedToday.length) && existsSync(queueFile)) {
+  const done = new Set([...accepted, ...syncedToday]);
   const lines = readFileSync(queueFile, "utf-8").split(/\r?\n/).filter((l) => { const m = l.match(/^- https:\/\/proteinlab\.kr(\/\S*)/); return !m || !done.has(m[1]); });
   writeFileSync(queueFile, lines.join("\n"));
 }
@@ -116,7 +136,7 @@ if (accepted.length && existsSync(queueFile)) {
 const remaining = [...new Set([...queued, ...fromSitemap])].filter((p) => !submitted.has(p) && !accepted.includes(p)).length;
 const summary = [
   `네이버 수집 요청 ${kstDate}`,
-  `접수: ${accepted.length}건 / 대상 ${todo.length}건`,
+  `접수: ${accepted.length}건 / 대상 ${todo.length}건${syncedToday.length ? ` (그 전에 오늘 이미 들어간 ${syncedToday.length}건 따로)` : ""}`,
   stop ? `중단: ${stop}` : "중단: 없음",
   `브라우저: ${backend === "chrome" ? "크롬(naver-ys0622)" : "Aside(백업)"}`,
   `남은 주소: ${remaining}건`,
