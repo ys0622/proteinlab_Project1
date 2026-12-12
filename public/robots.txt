@@ -1,0 +1,22 @@
+#DaumWebMasterTool:3b2ff1b178605a24979ac56f1e5d4cca8ac86945ded2f0e9c032270bd16dcfb1:fjbPToQo9CIdABBLcO2OJw==
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /compare?
+Disallow: /*?_rsc=
+Disallow: /*&_rsc=
+
+User-Agent: AdsBot-Google
+User-Agent: AdsBot-Google-Mobile
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Host: https://proteinlab.kr
+Sitemap: https://proteinlab.kr/sitemap.xml
