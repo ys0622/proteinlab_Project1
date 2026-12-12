@@ -292,6 +292,9 @@ function getMainLineNames(brand: string, items: ProductDetailProps[], category: 
     .filter((_, i, all) => i < 2 || all.slice(0, i + 1).join("·").length <= 24);
 }
 
+// 검색 설명에 제품별 수치를 적는 브랜드(generateMetadata의 perItemFacts). 효과를 브랜드별로 재려고 하나씩 넣는다.
+const PER_ITEM_DESCRIPTION_BRANDS = new Set(["바디랩"]);
+
 const BRAND_MAIN_CATEGORY_OVERRIDE: Record<string, FullCatalogProductCategory> = {
   비에스엔: "powder",
   마이프로틴: "powder",
@@ -393,7 +396,25 @@ export async function generateMetadata({ params }: PageProps) {
           .sort((a, b) => b.protein - a.protein)
       : [];
   const powderSugarRange = range(powderLineFacts.flatMap((x) => x.sugars), "g");
-  const description = powderLineFacts.length >= 2
+  // 제품 수가 적은 단일 제품군 브랜드는 제품별 수치를 검색 설명에 적는다(2026-12-12: 바디랩 네이버 30일 노출 2,172·CTR 0.6% —
+  // "검은콩 vs 검은약콩 차이" 검색에 범위만 보였다). 효과를 따로 재려고 한 브랜드씩 넣는다(실험 proteinlab-1212-3).
+  const perItemFacts =
+    PER_ITEM_DESCRIPTION_BRANDS.has(brand) && isSingleCategory && items.length >= 2 && items.length <= 6
+      ? [...items]
+          .sort((a, b) => (a.sugar ?? 99) - (b.sugar ?? 99) || (b.proteinPerServing ?? 0) - (a.proteinPerServing ?? 0))
+          .map((i) => {
+            const parts = [
+              typeof i.proteinPerServing === "number" ? `단백질 ${i.proteinPerServing}g` : null,
+              typeof i.sugar === "number" ? `당류 ${i.sugar}g` : null,
+              typeof i.calories === "number" ? `${i.calories}kcal` : null,
+            ].filter(Boolean);
+            return parts.length ? `${i.name} ${parts.join("·")}` : null;
+          })
+          .filter((x): x is string => Boolean(x))
+      : [];
+  const description = perItemFacts.length >= 2
+    ? `${brand} ${mainLabel || "제품"} ${items.length}종 1개 기준(당류 낮은 순): ${perItemFacts.join(", ")}. 성분표를 표로 비교합니다.`
+    : powderLineFacts.length >= 2
     ? `${brand} 단백질 파우더 1회 기준 ${powderLineFacts.map((x) => x.text).join(", ")}${powderSugarRange ? `, 당류 ${powderSugarRange}` : ""}${gainerNote}. ${mainCount}종 성분표를 표로 비교합니다.`
     : single
     ? `${brand} ${single.name} 성분표를 정리했습니다.` +
