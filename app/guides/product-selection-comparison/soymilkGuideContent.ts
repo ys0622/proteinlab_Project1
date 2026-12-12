@@ -545,13 +545,18 @@ const pregnancyPlainProtein = pregnancyPlainSoy.map(proteinOf);
 const pregnancyPlainSugar = pregnancyPlainSoy.map(sugarOf);
 const pregnancyPlainRange = (values: number[], unit: string) =>
   `${fmt(Math.min(...values))}~${fmt(Math.max(...values))}${unit}`;
+// 검색 설명용(2026-12-12): 범위만으로는 "어떤 두유?"에 답이 안 돼 당류 1g 이하 수와 당류가 낮은 제품 이름·수치를 앞에 둔다.
+const pregnancyLowSugarCount = pregnancyPlainSugar.filter((s) => s <= 1).length;
+const pregnancyExampleText = pregnancySoymilkExamples
+  .map((p) => `${label(p)}(당류 ${fmt(sugarOf(p))}g·단백질 ${fmt(proteinOf(p))}g)`)
+  .join(", ");
 
 export const pregnancySoymilkConfig: ComparePageConfig = {
   slug: "pregnancy-soymilk-guide",
   dataSection: { category: "soymilk", mode: "lowSugar", limit: 12 },
   title: "임산부 두유 추천 검색 가이드 | 원재료·당류 비교",
   seoTitle: `임산부 두유 추천 — 플레인 두유 ${pregnancyPlainSoy.length}종 당류·단백질 성분표 비교`,
-  description: `임산부 두유를 찾을 때 볼 라벨 항목(대두 알레르기 표시·원재료·당류)을 정리하고, 플레인 두유 ${pregnancyPlainSoy.length}종의 한 팩 단백질 ${pregnancyPlainRange(pregnancyPlainProtein, "g")}·당류 ${pregnancyPlainRange(pregnancyPlainSugar, "g")}를 성분표로 비교했습니다. 섭취 여부와 양은 담당 의료진 안내를 따르세요.`,
+  description: `플레인 두유 ${pregnancyPlainSoy.length}종 중 ${pregnancyLowSugarCount}종이 한 팩 당류 1g 이하입니다. 당류가 낮은 순으로 ${pregnancyExampleText}. 단백질 ${pregnancyPlainRange(pregnancyPlainProtein, "g")}·대두 알레르기 표시·원재료를 성분표로 비교했고, 섭취 여부와 양은 담당 의료진 안내를 따르세요.`,
   keywords: ["임산부 두유 추천", "임신 중 두유", "임산부 두유 성분", "무가당 두유", "두유 원재료"],
   badge: "성분표 확인",
   readingTime: "4분 읽기",
