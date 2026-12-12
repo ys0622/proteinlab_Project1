@@ -28,7 +28,7 @@ const write = args.includes("--write");
 const KV_NAMESPACE_ID = "cb0554d5dbaf413d8fe971f91d1d968c"; // GUIDES_STATIC_DRAFTS_KV (wrangler.jsonc)
 const KV_KEY = "coupang-goldbox:verified-offers:v1";
 
-const CATEGORIES = ["drink", "bar", "shake", "yogurt", "soymilk", "powder", "chicken"]; // powder: 2026-11-04 추가(하이뮨 프로틴 밸런스 L 608g 특가), chicken: 2026-12-04 카테고리 신설
+const CATEGORIES = ["drink", "bar", "shake", "yogurt", "soymilk", "powder", "chicken", "snack"]; // snack: 2026-12-12 추가(과자·시리얼 40개가 빠져 있었음), powder: 2026-11-04 추가(하이뮨 프로틴 밸런스 L 608g 특가), chicken: 2026-12-04 카테고리 신설
 // 제품명에서 구분 단어로 보지 않는 말(어느 제품에나 붙는다).
 const GENERIC = new Set(["프로틴", "단백질", "음료", "드링크", "고단백", "쉐이크", "단백질바", "프로틴바", "요거트", "그릭요거트", "두유", "닭가슴살", "protein"]);
 
@@ -95,6 +95,7 @@ const CATEGORY_WORD = {
   soymilk: /두유/,
   powder: /단백질|프로틴|보충제|파우더|분말|protein/i,
   chicken: /닭가슴살|닭가슴|chicken/i,
+  snack: /칩|팝|쿠키|웨하스|그래놀라|크런치볼|크리스피롤|과자|스낵/,
 };
 
 /** "exact"(용량 같음) · "multiple"(묶음 총용량이 낱개의 정수배, 카테고리 단어 필요) · null */
