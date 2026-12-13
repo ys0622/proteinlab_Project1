@@ -9,6 +9,7 @@ import { getCategoryHref, getCategoryLabel, type CatalogProductCategory } from "
 import { getProductsByCategoryAsync } from "../lib/productData";
 import { selectHomeDiscovery } from "../lib/homeDiscovery";
 import { getRecentPopularity } from "../lib/recentPopularity";
+import { formatProductLabel } from "../lib/productLabel";
 
 export const revalidate = 300; // 5분마다 재생성 (조회수 실시간 반영)
 type ProductCategory = Exclude<CatalogProductCategory, "chicken">;
@@ -74,6 +75,24 @@ export default async function TrendingPage() {
     selectHomeDiscovery(byCategory[type], views[type] ?? {}, {}).slice(0, 8).map(({ product }) => product);
   const hasRankedProducts = CATEGORIES.some(({ type }) => topByCategory(type).length > 0);
 
+  // 첫 문단이 '단백질 음료 순위' 같은 검색에 바로 답하도록 순위를 문장으로도 쓴다(2026-12-13, 네이버 AI 브리핑 인용 12/5 → 12/12 빠짐).
+  const spec = (p: ProductDetailProps) =>
+    `${formatProductLabel(p.brand, p.name)}(단백질 ${p.proteinPerServing}g·당류 ${p.sugar}g·${p.calories}kcal)`;
+  const drinkTop = topByCategory("drink").slice(0, 3);
+  const otherFirsts = CATEGORIES.filter(({ type }) => type !== "drink")
+    .map(({ type }) => {
+      const first = topByCategory(type)[0];
+      const label = { bar: "단백질바", yogurt: "요거트", shake: "쉐이크", soymilk: "두유", powder: "프로틴 파우더" }[type as Exclude<ProductCategory, "drink">];
+      return first ? `${label} 1위는 ${spec(first)}` : null;
+    })
+    .filter(Boolean);
+  const rankingSummary = [
+    drinkTop.length > 0 ? `최근 7일 단백질 음료 인기 순위는 ${drinkTop.map((p, i) => `${i + 1}위 ${spec(p)}`).join(", ")}입니다.` : "",
+    otherFirsts.length > 0 ? `${otherFirsts.join(", ")}입니다.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -96,6 +115,9 @@ export default async function TrendingPage() {
           <p className="mt-2 max-w-[760px] text-sm leading-6 text-[var(--foreground-muted)] md:text-[15px]">
             최근 7일 조회수(같은 브라우저 탭의 반복 방문은 한 번으로 집계)를 중심으로, 단백질 밀도·당류·칼로리 기준과 신제품을 소량 반영해 정합니다. 한 브랜드가 순위를 독점하지 않도록 브랜드당 최대 2개까지만 보여줍니다. 순위는 약 30분 간격으로 갱신됩니다.
           </p>
+          {rankingSummary ? (
+            <p className="mt-2 max-w-[760px] text-sm leading-6 text-[var(--foreground)] md:text-[15px]">{rankingSummary}</p>
+          ) : null}
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               href="/ranking"
