@@ -133,7 +133,7 @@ export const metadata = {
 };
 
 const quickAnswer = [
-  `분리유청단백질(WPI)은 Whey Protein Isolate의 약자로, 치즈를 만들고 남은 유청에서 단백질을 분리해 원료 기준 단백질 비율을 90% 이상으로 높인 것입니다. 농축유청단백(WPC)은 같은 유청을 농축한 원료로 등급(WPC34·WPC80 등)에 따라 단백질 비율이 다르고, WPI보다 유당이 많을 수 있습니다.`,
+  `분리유청단백질(WPI)은 Whey Protein Isolate의 약자입니다. 아이솔레이트(isolate)는 '분리한 것'이라는 뜻으로, 치즈를 만들고 남은 유청에서 단백질을 분리해 원료 기준 단백질 비율을 90% 이상으로 높인 것입니다. 농축유청단백(WPC)은 같은 유청을 농축한 원료로 등급(WPC34·WPC80 등)에 따라 단백질 비율이 다르고, WPI보다 유당이 많을 수 있습니다.`,
   `ProteinLab에 등록된 단백질 파우더 중 WPI(가수분해 WPI 포함)만 단백질 원료로 쓴 제품은 ${pure.length}종입니다. 1회 단백질 중앙값 ${pureProteinMedian}g, 가루 무게 대비 단백질 ${purePctMedian}%, 열량 ${pureKcalMedian}kcal이고, 함량이 가장 높은 제품은 ${top.label}(${top.servingSizeG}g 중 ${top.proteinPerServing}g, ${top.proteinPct}%)입니다.`,
   `WPI가 들어갔지만 다른 원료와 섞은 제품은 ${mixed.length}종(함량 중앙값 ${mixedPctMedian}%)이고, 그중 ${mixedOtherFirst.length}종은 원재료 표시 첫 자리가 WPI가 아닙니다(분리대두단백이 첫 자리인 제품 ${ispFirst.length}종). 원재료명은 많이 쓴 순서로 적으므로, 'WPI 함유'라는 이름보다 원료 순서를 보세요.`,
 ];
@@ -142,6 +142,10 @@ const faqItems = [
   {
     question: "WPI 뜻이 뭔가요?",
     answer: "Whey Protein Isolate, 우리말로 분리유청단백(질)입니다. 우유에서 치즈를 만들고 남은 유청(웨이)에서 단백질을 분리한 원료로, 원료 기준 단백질 비율이 90% 이상입니다.",
+  },
+  {
+    question: "아이솔레이트 뜻이 뭔가요?",
+    answer: "아이솔레이트(isolate)는 '분리한 것'이라는 뜻입니다. 단백질 제품에서 웨이 아이솔레이트(WPI)는 유청에서 단백질을 분리한 원료, 소이 아이솔레이트(ISP)는 콩에서 단백질을 분리한 분리대두단백을 말합니다. 둘 다 원료 기준 단백질 비율이 90% 안팎으로 높습니다.",
   },
   {
     question: "WPI와 WPC 차이는 무엇인가요?",
