@@ -313,9 +313,18 @@ proteinBarTop10Config.methodologyNote =
   `ProteinLab DB 바 ${barProducts.length}개 기준 · 단백질 함량, 당류, 칼로리, 식이섬유, 브랜드 편중을 함께 반영`;
 proteinBarTop10Config.intro =
   `이 페이지는 다이어트 조건만 적용한 순위가 아니라 ProteinLab DB 단백질바 ${barProducts.length}개 전체에서 단백질, 당류, 칼로리, 식이섬유와 브랜드 편중을 함께 본 종합 추천 TOP 10입니다. 운동 후 보충용인지, 다이어트 간식인지, 편의점에서 바로 살 제품인지에 따라 상위 후보 중 맞는 제품을 다시 고를 수 있습니다.`;
+// 핵심 요약 첫 두 줄은 순위표 데이터에서 계산한다(2026-12-14, 네이버 노출 0이 된 '바 TOP10' 첫 답 보강 — 쉐이크 TOP7 c9903546 방식).
+const rangeText = (values: number[], unit: string) => {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  return min === max ? `${min}${unit}` : `${min}~${max}${unit}`;
+};
+const barTop10First = barTop10[0];
+const barTop10MostProtein = [...barTop10].sort((a, b) => b.proteinPerServing - a.proteinPerServing)[0];
+const barTop10Sugar1 = barTop10.filter((product) => (product.sugar ?? 99) <= 1).length;
 proteinBarTop10Config.summary = [
-  "상위권은 대체로 170~200kcal 구간에서 단백질 15~20g 이상을 제공하는 제품이 많습니다.",
-  "다이어트 간식 목적이라면 단백질보다 먼저 칼로리와 당류를 함께 봐야 합니다.",
+  `TOP 10은 모두 1개 단백질 ${rangeText(barTop10.map((p) => p.proteinPerServing), "g")}, ${rangeText(barTop10.map((p) => p.calories ?? 0), "kcal")}, 당류 ${rangeText(barTop10.map((p) => p.sugar ?? 0), "g")}입니다. 10개 중 당류 1g 이하는 ${barTop10Sugar1}개입니다.`,
+  `1위는 ${formatProductLabel(barTop10First.brand, barTop10First.name)}(단백질 ${barTop10First.proteinPerServing}g·${barTop10First.calories}kcal·당류 ${barTop10First.sugar}g)이고, 단백질이 가장 많은 제품은 ${formatProductLabel(barTop10MostProtein.brand, barTop10MostProtein.name)}(${barTop10MostProtein.proteinPerServing}g)입니다. 다이어트 간식이면 단백질보다 칼로리와 당류를 먼저 보세요.`,
   "처음 사는 제품은 박스 구매보다 단품이나 소량 묶음으로 식감과 단맛을 확인하는 편이 안전합니다.",
 ];
 proteinBarTop10Config.comparisonTitle = "단백질바 종합 추천 순위 TOP 10";
@@ -581,9 +590,12 @@ export const convenienceProteinBarConfig: CategoryGuideConfig = {
 };
 convenienceProteinBarConfig.methodologyNote =
   "ProteinLab DB + 기존 편의점 유통 가이드 기준 · 실제 입점/재고는 매장별로 다를 수 있음";
+// 첫 줄은 비교표 제품에서 계산한다(2026-12-14, 네이버 '편의점 단백질바' 노출 0 — 첫 답에 수치가 없었음).
+const convenienceTop = [...convenienceBars].sort((a, b) => b.proteinPerServing - a.proteinPerServing)[0];
+const convenience20 = convenienceBars.filter((product) => product.proteinPerServing >= 20).length;
 convenienceProteinBarConfig.summary = [
-  "편의점 바는 단품 접근성이 좋지만 개당 가격은 온라인 박스보다 높습니다.",
-  "닥터유처럼 대형 유통 채널에 강한 제품은 찾기 쉽고, 랩노쉬나 롯데웰푸드는 매장별 편차가 있을 수 있습니다.",
+  `편의점에서 볼 가능성이 높은 단백질바 ${convenienceBars.length}종은 1개 단백질 ${rangeText(convenienceBars.map((p) => p.proteinPerServing), "g")}, ${rangeText(convenienceBars.map((p) => p.calories ?? 0), "kcal")}입니다. 단백질이 가장 많은 제품은 ${formatProductLabel(convenienceTop.brand, convenienceTop.name)}(${convenienceTop.proteinPerServing}g·${convenienceTop.calories}kcal)이고, 20g 이상은 ${convenience20}종입니다.`,
+  "편의점 바는 단품 접근성이 좋지만 개당 가격은 온라인 박스보다 높습니다. 닥터유처럼 대형 유통 채널에 강한 제품은 찾기 쉽고, 다른 브랜드는 매장별 편차가 있을 수 있습니다.",
   "이 페이지는 실제 매장 재고를 보장하는 목록이 아니라 편의점 채널에서 접근할 가능성이 높은 제품을 정리한 가이드로 읽는 편이 맞습니다.",
 ];
 convenienceProteinBarConfig.faq = [
