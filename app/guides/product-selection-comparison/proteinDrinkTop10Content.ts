@@ -106,6 +106,28 @@ const top10UnderOneSugar = drinkTop10.filter((p) => (p.sugar ?? 0) > 0 && (p.sug
 const top10OverOneSugar = drinkTop10.length - top10ZeroSugar - top10UnderOneSugar;
 const top1 = drinkTop10[0];
 
+// 초고단백(TOP 10 최대치보다 많은) 제품과 TOP 10 브랜드별 단백질도 데이터에서 계산한다(2026-12-14: 제목·본문이 '52g까지'로 적혀 있었으나 62g·60g 제품이 있음).
+const top10MaxProtein = Math.max(...drinkTop10.map((p) => p.proteinPerServing));
+const ultraDrinks = (() => {
+  const seen = new Set<string>();
+  return [...drinkProducts]
+    .filter((p) => p.proteinPerServing > top10MaxProtein)
+    .sort((a, b) => b.proteinPerServing - a.proteinPerServing || (a.calories ?? 999) - (b.calories ?? 999))
+    .filter((p) => (seen.has(p.brand) ? false : (seen.add(p.brand), true)));
+})();
+const maxDrinkProtein = ultraDrinks[0]?.proteinPerServing ?? top10MaxProtein;
+const ultraText = ultraDrinks
+  .slice(0, 3)
+  .map((p) => `${formatProductLabel(p.brand, p.name).replace(/\s*\(([^)]*)\)$/, " $1")} ${p.proteinPerServing}g(${p.calories}kcal)`)
+  .join(", ");
+const top10BrandProtein = (() => {
+  const seen = new Set<string>();
+  return drinkTop10
+    .filter((p) => (seen.has(p.brand) ? false : (seen.add(p.brand), true)))
+    .map((p) => `${p.brand} ${p.proteinPerServing}g`)
+    .join(", ");
+})();
+
 function uniqueBrands(list: typeof drinkProducts) {
   return [...new Set(list.map((p) => p.brand))];
 }
@@ -166,10 +188,10 @@ function rankingRows(products: typeof drinkTop10): CategoryMetricRow[] {
 export const proteinDrinkTop10Config: CategoryGuideConfig = {
   slug: "protein-drink-top10",
   compareListCta: { category: "drink" },
-  title: "단백질 음료 추천 TOP 10 | 47g·52g 초고단백 RTD까지 비교 2026",
+  title: `단백질 음료 추천 TOP 10 | ${top1.proteinPerServing}g·${maxDrinkProtein}g 초고단백 RTD까지 비교 2026`,
   description:
-    `단백질 음료 추천 1위는 ${formatProductLabel(top1.brand, top1.name).replace(/\s*\(([^)]*)\)$/, " $1")}(단백질 ${top1.proteinPerServing}g·당류 ${top1.sugar}g·${top1.calories}kcal)입니다. 음료 ${drinkProducts.length}종 중 단백질 20g 이상·당류 8g 이하·205kcal 이하 제품을 성분표 기준으로 점수화한 TOP 10(단백질 ${top10Protein}g)과 52g 초고단백 RTD 선택 기준을 정리했습니다.`,
-  keywords: ["단백질 음료 추천", "단백질 음료 TOP10", "프로틴 음료 추천", "RTD 단백질 음료", "저당 단백질 음료", "고단백 RTD", "단백질 음료 47g", "단백질 음료 52g"],
+    `단백질 음료 추천 1위는 ${formatProductLabel(top1.brand, top1.name).replace(/\s*\(([^)]*)\)$/, " $1")}(단백질 ${top1.proteinPerServing}g·당류 ${top1.sugar}g·${top1.calories}kcal)입니다. 음료 ${drinkProducts.length}종 중 단백질 20g 이상·당류 8g 이하·205kcal 이하 제품을 성분표 기준으로 점수화한 TOP 10(단백질 ${top10Protein}g)과 ${maxDrinkProtein}g까지의 초고단백 RTD 선택 기준을 정리했습니다.`,
+  keywords: ["단백질 음료 추천", "단백질 음료 TOP10", "프로틴 음료 추천", "RTD 단백질 음료", "저당 단백질 음료", "고단백 RTD", "단백질 음료 47g", "단백질 음료 52g", "단백질 음료 60g", "단백질 음료 62g"],
   badge: "음료 랭킹",
   readingTime: "6분 읽기",
   updatedAt: "2026-10-03",
@@ -178,8 +200,8 @@ export const proteinDrinkTop10Config: CategoryGuideConfig = {
     `ProteinLab DB 음료 ${drinkProducts.length}종 중 단백질 20g 이상, 당류 8g 이하, 205kcal 이하 조건을 통과한 제품을 종합 점수화한 단백질 음료 추천 순위는 ${topPickSentence(drinkTop10)}입니다. 한 브랜드는 2개까지만 반영했고, 1위만 보기보다 단백질 함량·당류·칼로리·단백질 밀도를 함께 보는 편이 정확합니다.`,
   summary: [
     `TOP 10은 단백질 ${top10Protein}g, 당류 ${top10Sugar}g, ${top10Kcal}kcal 구간에 있어 단백질 밀도와 칼로리 조합이 최종 판단 포인트입니다.`,
-    "테이크핏 47g, 더단백 40g, 이정후 프로틴 33g, 랩노쉬 퍼펙트 27g, 뉴케어 올프로틴 25g처럼 단백질 구간이 넓어 1위보다 자신의 용도에 맞는 구간 선택이 더 중요합니다.",
-    "랩노쉬 프로틴 맥스 52g처럼 총량이 높은 제품은 별도 초고단백 후보로 볼 수 있지만, TOP 10에서는 칼로리와 당류까지 반영해 매일 선택하기 쉬운 제품을 우선합니다.",
+    `${top10BrandProtein}처럼 단백질 구간이 넓어 1위보다 자신의 용도에 맞는 구간 선택이 더 중요합니다.`,
+    `${ultraText}처럼 단백질이 TOP 10보다 많은 제품은 대부분 205kcal를 넘어 별도 초고단백 후보로 봅니다. TOP 10에서는 칼로리와 당류까지 반영해 매일 선택하기 쉬운 제품을 우선합니다.`,
     "브랜드명보다 먼저 TOP 10 후보를 보여주고, 이후 용도별 가이드나 구매 채널로 넘기는 흐름이 체류와 전환 모두에 유리합니다.",
   ],
   comparisonTitle: "TOP 10 순위표",
@@ -247,7 +269,7 @@ export const proteinDrinkTop10Config: CategoryGuideConfig = {
         },
         {
           title: "운동 직후 고단백만 더 보고 싶다면",
-          body: `${[...new Set(highProteinDrinkPicks.map((p) => p.brand))].slice(0, 3).join(", ")}처럼 24g 이상 구간이 따로 있습니다. 최근에는 47g·52g 초고단백 제품까지 생겨 이 경우 40g 이상 비교나 고단백 브랜드 비교로 이어지는 편이 빠릅니다.`,
+          body: `${[...new Set(highProteinDrinkPicks.map((p) => p.brand))].slice(0, 3).join(", ")}처럼 24g 이상 구간이 따로 있습니다. 최근에는 ${maxDrinkProtein}g 초고단백 제품까지 생겨 이 경우 40g 이상 비교나 고단백 브랜드 비교로 이어지는 편이 빠릅니다.`,
         },
         {
           title: "워터형만 따로 보고 싶다면",
@@ -287,7 +309,7 @@ export const proteinDrinkTop10Config: CategoryGuideConfig = {
     {
       title: "40g 이상 고단백 음료 비교",
       href: "/guides/product-selection-comparison/high-protein-40g-comparison",
-      description: "운동 직후 보충 목적이라면 47g·52g까지 포함한 초고단백 흐름을 같이 보는 편이 빠릅니다.",
+      description: `운동 직후 보충 목적이라면 ${maxDrinkProtein}g까지 포함한 초고단백 흐름을 같이 보는 편이 빠릅니다.`,
     },
     {
       title: "단백질 밀도 순위 가이드",
@@ -351,10 +373,10 @@ export const proteinDrinkTop10Config: CategoryGuideConfig = {
   ],
 };
 
-proteinDrinkTop10Config.updatedAt = "2026-11-15";
+proteinDrinkTop10Config.updatedAt = "2026-12-14";
 proteinDrinkTop10Config.summary = [
   proteinDrinkTop10Config.summary[0],
-  "테이크핏·더단백 같은 상위 고단백 RTD와 함께 뉴케어 올프로틴도 별도 라인업으로 봐야 합니다. 41g, 25g, 워터, 식물성 라인이 서로 다른 목적을 담당하기 때문입니다.",
+  proteinDrinkTop10Config.summary[1],
   proteinDrinkTop10Config.summary[2],
   "순위표에서 2~3개를 고른 뒤 저당·40g 이상·밀도 같은 목적별 가이드나 뉴케어 비교로 넘어가면 차이를 더 정확히 볼 수 있습니다.",
 ];
