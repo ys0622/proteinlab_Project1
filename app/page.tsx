@@ -23,6 +23,11 @@ import { selectHomeDiscovery } from "./lib/homeDiscovery";
 
 export const revalidate = 300; // 5분마다 재생성 (조회수 반영)
 
+// 홈 검색 제목·설명은 카테고리와 제품 수를 데이터에서 계산한다(2026-12-14 Scott: 구글에 3월 문구 '음료·바·요거트·쉐이크'가 그대로 뜸, 지금은 8개 카테고리).
+const HOME_PRODUCT_TOTAL = Object.values(productCategoryCountsData as Record<string, number>).reduce((sum, n) => sum + n, 0);
+const HOME_CATEGORY_TEXT = "단백질 음료·바·쉐이크·요거트·두유·파우더·닭가슴살·과자";
+const HOME_DESCRIPTION = `프로틴랩은 ${HOME_CATEGORY_TEXT} ${HOME_PRODUCT_TOTAL}개를 성분표 기준으로 비교합니다. 1회 단백질·당류·칼로리 순위와 TOP 10 추천, 오늘 쿠팡 골드박스 특가까지 한곳에서 확인하세요.`;
+
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -31,7 +36,8 @@ const websiteJsonLd = {
       "@id": "https://proteinlab.kr/#website",
       url: "https://proteinlab.kr",
       name: "ProteinLab",
-      description: "단백질 음료, 바, 요거트, 쉐이크를 성분 데이터로 비교하고 추천, 계산, 가이드까지 한곳에서 확인하는 프로틴랩 ProteinLab입니다.",
+      alternateName: "프로틴랩",
+      description: HOME_DESCRIPTION,
       inLanguage: "ko",
       potentialAction: { "@type": "SearchAction", target: "https://proteinlab.kr/search?q={search_term_string}", "query-input": "required name=search_term_string" },
     },
@@ -41,14 +47,15 @@ const websiteJsonLd = {
       name: "ProteinLab",
       url: "https://proteinlab.kr",
       logo: { "@type": "ImageObject", url: "https://proteinlab.kr/proteinlab-logo.png", width: 715, height: 717 },
-      description: "단백질 음료, 바, 요거트, 쉐이크를 성분 데이터로 비교·추천하는 프로틴랩 ProteinLab입니다.",
+      alternateName: "프로틴랩",
+      description: `${HOME_CATEGORY_TEXT} ${HOME_PRODUCT_TOTAL}개를 성분표 기준으로 비교·추천하는 프로틴랩 ProteinLab입니다.`,
     },
   ],
 };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "ProteinLab | 단백질 제품 비교 플랫폼";
-  const description = "단백질 음료·바·요거트·쉐이크를 성분 데이터로 비교합니다. 단백질 함량, 당류, 칼로리 기준으로 내게 맞는 제품을 골라보세요.";
+  const title = `프로틴랩 ProteinLab | 단백질 음료·바·쉐이크·파우더 ${HOME_PRODUCT_TOTAL}개 성분 비교`;
+  const description = HOME_DESCRIPTION;
   return {
     title, description,
     alternates: { canonical: "https://proteinlab.kr" },
