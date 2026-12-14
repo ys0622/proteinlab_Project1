@@ -3,6 +3,7 @@ import { formatCalories100, formatDensity, getDrinkProduct, getMl } from "./prod
 import { formatProductLabel } from "../../lib/productLabel";
 import { hasNoPurchasableCoupangLink } from "../../lib/purchaseLinks";
 import { getDrinkProducts } from "@/app/data/drinkProductsData";
+import { getStaticProductsByCategory, type ProductCategory } from "../../lib/productDataStatic";
 import { soymilkGuideConfigs } from "./soymilkGuideContent";
 
 const drinkProductCount = getDrinkProducts().length;
@@ -2506,18 +2507,38 @@ export const danbaekVsHimuneConfig: ComparePageConfig = {
 };
 danbaekVsHimuneConfig.jsonLd = [articleJsonLd(danbaekVsHimuneConfig), faqJsonLd(danbaekVsHimuneConfig)];
 
+// 12/14 네이버 노출 0(30일 속도 237): '전체 정리'인데 첫 답이 음료 4개뿐이었다. 등록된 닥터유 제품 전체를 카테고리별로 센다.
+const DRYOU_CATEGORY_LABELS: [ProductCategory, string][] = [
+  ["drink", "음료"],
+  ["bar", "단백질바"],
+  ["shake", "쉐이크"],
+  ["powder", "파우더"],
+  ["snack", "단백질칩"],
+];
+const dryouByCategory = DRYOU_CATEGORY_LABELS.map(([category, label]) => {
+  const items = getStaticProductsByCategory(category).filter(
+    (p) => p.brand === "닥터유" && typeof p.proteinPerServing === "number" && p.proteinPerServing > 0,
+  );
+  const protein = items.map((p) => p.proteinPerServing);
+  const min = Math.min(...protein);
+  const max = Math.max(...protein);
+  return { label, count: items.length, range: min === max ? `${min}g` : `${min}~${max}g` };
+}).filter((c) => c.count > 0);
+const dryouTotal = dryouByCategory.reduce((sum, c) => sum + c.count, 0);
+const dryouCategoryText = dryouByCategory.map((c) => `${c.label} ${c.count}종(${c.range})`).join("·");
+
 export const dryouLineupConfig: ComparePageConfig = {
   slug: "dryou-lineup",
   dataSection: { category: "drink", brand: "닥터유", limit: 20 },
   title: "닥터유 제품 종류 전체 정리",
-  seoTitle: "닥터유 단백질 제품 종류 정리 | PRO·40g 라인업 비교",
-  description: "닥터유 PRO 단백질 드링크와 40g 라인업을 중심으로 어떤 제품이 어떤 목적에 맞는지 정리했습니다.",
-  keywords: ["닥터유 단백질 종류", "닥터유PRO 라인업", "닥터유 프로틴 차이", "닥터유 62g"],
+  seoTitle: `닥터유 단백질 제품 종류 ${dryouTotal}종 정리 | 음료 24·40·62g 라인업·단백질바 비교`,
+  description: `닥터유 단백질 제품 ${dryouTotal}종을 성분표 1회 기준으로 정리했습니다. ${dryouCategoryText}. 음료는 24g·40g·62g 라인으로 나뉩니다.`,
+  keywords: ["닥터유 단백질 종류", "닥터유PRO 라인업", "닥터유 프로틴 차이", "닥터유 62g", "닥터유 단백질바"],
   badge: "브랜드 라인업",
   readingTime: "5분 읽기",
-  updatedAt: "2026-08-26",
+  updatedAt: "2026-12-14",
   methodologyNote: "ProteinLab DB 음료 중심 정리",
-  intro: "닥터유는 맛 완성도를 앞세운 고단백 라인업이 특징입니다. 일반 프로 단백질 드링크 24g 라인, 40g 고단백 라인에 더해 62g 초고단백 라인까지 나오면서 입문용인지 집중 보충용인지부터 나눠 보는 편이 가장 정확해졌습니다.",
+  intro: `프로틴랩에 등록된 닥터유 단백질 제품은 ${dryouTotal}종으로, 성분표 1회 기준 ${dryouCategoryText}입니다. 닥터유는 맛 완성도를 앞세운 고단백 라인업이 특징입니다. 일반 프로 단백질 드링크 24g 라인, 40g 고단백 라인에 더해 62g 초고단백 라인까지 나오면서 입문용인지 집중 보충용인지부터 나눠 보는 편이 가장 정확해졌습니다.`,
   summary: [
     "닥터유는 24g 일반 라인과 40g 고단백 라인이 뚜렷하게 나뉩니다.",
     "맛으로 시작하려면 24g 라인, 함량을 바로 끌어올리려면 40g 라인으로 보면 됩니다.",
