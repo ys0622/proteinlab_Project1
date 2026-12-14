@@ -6,7 +6,17 @@ import { getProductImageUrl } from "@/app/lib/productImage";
 import GoldboxCatalog, { type GoldboxCard } from "./GoldboxCatalog";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "오늘의 골드박스 | ProteinLab", robots: { index: false, follow: true } };
+// 공유 미리보기가 홈 주소·기본 문구로 나가던 것(2026-12-14) → 이 페이지 주소와 문구. 요청 때 KV를 더 읽지 않게 고정 문구.
+const GOLDBOX_TITLE = "오늘의 골드박스 단백질 특가 | 프로틴랩 ProteinLab";
+const GOLDBOX_DESCRIPTION = "오늘 쿠팡 골드박스에 나온 단백질 음료·바·쉐이크·두유·파우더 특가를 성분표 수치와 함께 봅니다. 특가는 매일 아침 바뀝니다.";
+export const metadata = {
+  title: "오늘의 골드박스 | ProteinLab",
+  description: GOLDBOX_DESCRIPTION,
+  robots: { index: false, follow: true },
+  alternates: { canonical: "https://proteinlab.kr/goldbox" },
+  openGraph: { title: GOLDBOX_TITLE, description: GOLDBOX_DESCRIPTION, url: "https://proteinlab.kr/goldbox", type: "website", locale: "ko_KR", siteName: "ProteinLab" },
+  twitter: { card: "summary_large_image", title: GOLDBOX_TITLE, description: GOLDBOX_DESCRIPTION },
+};
 
 export default async function GoldboxPage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   const params = await searchParams;
