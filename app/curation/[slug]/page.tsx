@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: CurationPageProps) {
 
   if (!data) {
     const fallbackTitle = "조건별 단백질 제품 큐레이션 — 저당·고단백·다이어트·러닝";
-    const fallbackDesc = "저당, 고단백, 다이어트, 러닝 기준으로 단백질 음료·바·요거트·쉐이크를 바로 비교해보세요.";
+    const fallbackDesc = "저당, 고단백, 다이어트, 러닝 기준으로 단백질 음료·바·쉐이크·요거트·두유·파우더를 바로 비교해보세요.";
     return {
       title: fallbackTitle,
       description: fallbackDesc,

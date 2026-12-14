@@ -186,7 +186,7 @@ export default async function ProductsPage() {
             브랜드, 카테고리, 목적별로 바로 비교해보세요.
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            단백질 음료, 바, 요거트, 쉐이크, 두유를 한곳에서 찾고 필터링할 수 있습니다. 저당, 40g,
+            단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 과자를 한곳에서 찾고 필터링할 수 있습니다. 저당, 40g,
             다이어트, 식사대용, 50대 같은 조건도 바로 좁혀볼 수 있습니다.
           </p>
         </div>

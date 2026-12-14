@@ -29,8 +29,12 @@ export const metadata: Metadata = {
   title: "단백질 제품 비교 — ProteinLab",
   description: "단백질 음료·바·요거트·쉐이크·두유·파우더·닭가슴살·과자를 단백질 함량, 당류, 칼로리 기준으로 바로 비교합니다.",
   icons: {
-    icon: "/proteinlab-logo.png",
-    apple: "/proteinlab-logo.png",
+    // 검색 결과 파비콘: 구글은 48px 배수의 정사각형만 쓴다(2026-12-14, 원래 로고는 715×717·410KB).
+    icon: [
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.json",
   appleWebApp: {

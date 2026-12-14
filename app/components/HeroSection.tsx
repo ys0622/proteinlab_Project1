@@ -65,7 +65,7 @@ export default function HeroSection({ totalCount, categoryCount, answer }: HeroS
   const pathname = usePathname();
   const meta = PAGE_META[pathname] ?? {
     h1: "단백질 제품 추천 비교",
-    sub: "음료·바·요거트·쉐이크·두유 {count}종 · 단백질·당류·칼로리 성분 기준 직접 비교",
+    sub: "단백질 제품 {count}종 · 단백질·당류·칼로리 성분 기준 직접 비교",
     title: "단백질 제품 비교 | ProteinLab",
     desc: "단백질 제품 성분 비교",
   };

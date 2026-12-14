@@ -276,7 +276,7 @@ const searchTopics: SearchTopic[] = [
   {
     slug: "best-protein-ranking",
     title: "단백질 제품 순위 총정리",
-    description: "단백질 음료, 바, 요거트, 쉐이크를 한곳에서 순위 기준으로 비교하는 허브입니다.",
+    description: "단백질 음료, 바, 쉐이크, 요거트, 두유, 파우더, 닭가슴살, 과자를 한곳에서 순위 기준으로 비교하는 허브입니다.",
     intro: "순위형 검색어를 받는 대표 랜딩으로, 카테고리별 상세 순위와 가이드 진입점 역할을 맡습니다.",
     bullets: ["순위형 검색 대응", "카테고리 전체 허브 역할", "가이드/추천/상세로 분기하기 좋음"],
     primaryCta: { href: "/ranking", title: "순위 페이지 보기", description: "카테고리별 점수와 순위를 바로 확인합니다." },
