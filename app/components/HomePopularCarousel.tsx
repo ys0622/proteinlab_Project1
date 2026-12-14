@@ -16,16 +16,18 @@ type CategoryKey = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" |
 
 // 2026-12-10 시안: 첫 탭을 홈 카테고리 칸에서 가장 많이 누른 쉐이크로(GA4 11/11~12/8: 쉐이크 15·파우더 12·음료 11명).
 // PC는 84명 중 2명만 탭을 바꿔, 첫 탭이 사실상 유일하게 보이는 목록이다.
+// 2026-12-14 Scott: 탭 순서는 위 카테고리 칸과 같게, 처음 선택은 그대로 쉐이크(INITIAL_TAB).
 const TABS: { key: CategoryKey; label: string; href: string }[] = [
-  { key: "shake", label: "쉐이크", href: "/shake" },
-  { key: "powder", label: "파우더", href: "/powder" },
   { key: "drink", label: "음료", href: "/drinks" },
   { key: "bar", label: "바", href: "/bars" },
   { key: "yogurt", label: "요거트", href: "/yogurt" },
+  { key: "shake", label: "쉐이크", href: "/shake" },
   { key: "soymilk", label: "두유", href: "/soymilk" },
+  { key: "powder", label: "파우더", href: "/powder" },
   { key: "chicken", label: "닭가슴살", href: "/chicken" },
   { key: "snack", label: "과자·시리얼", href: "/snack" },
 ];
+const INITIAL_TAB = TABS.findIndex((tab) => tab.key === "shake");
 
 interface Props {
   products: Record<CategoryKey, CarouselProduct[]>;
@@ -41,7 +43,7 @@ const SWIPE_DOMINANCE = 1.5;
 const NUDGE_SEEN_KEY = "proteinlab:home-popular-nudge:v1";
 
 export default function HomePopularCarousel({ products, available }: Props) {
-  const [tabIdx, setTabIdx] = useState(0);
+  const [tabIdx, setTabIdx] = useState(INITIAL_TAB);
   const [switched, setSwitched] = useState(false);
   const [nudging, setNudging] = useState(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
