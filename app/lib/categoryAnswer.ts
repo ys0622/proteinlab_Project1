@@ -17,3 +17,26 @@ export function getCategoryAnswer(products: AnswerProduct[], unitLabel: string, 
   const topLabel = top ? formatProductLabel(top.brand, top.name).replace(/\s*\(([^)]*)\)$/, " $1") : "";
   return `${unitLabel} 단백질 중간값 ${median}g, ${highProteinG}g 이상 ${high}종${topLabel ? `, 가장 많은 제품은 ${topLabel} ${top.proteinPerServing}g` : ""}${zeroSugar > 0 ? `, 당류 0g ${zeroSugar}종` : ""}입니다.`;
 }
+
+// 닭가슴살·과자·요거트 목록 첫 답(2026-12-14 Scott 승인, 다른 카테고리와 같은 형식).
+type ServingAnswerProduct = AnswerProduct & { nutritionBasis?: string; capacity?: string; productType?: string };
+
+export function getSnackAnswer(products: ServingAnswerProduct[]) {
+  // 시리얼·그래놀라는 100g당 수치만 있어 1봉 비교에서 따로 적는다.
+  const perPack = products.filter((p) => p.nutritionBasis !== "per_100g");
+  const cereal = products.filter((p) => p.nutritionBasis === "per_100g" && p.proteinPerServing > 0).map((p) => p.proteinPerServing);
+  const packAnswer = getCategoryAnswer(perPack, "칩·퍼프·쿠키 1봉", 10);
+  if (cereal.length === 0) return packAnswer;
+  return `${packAnswer} 시리얼·그래놀라 ${cereal.length}종은 100g당 ${Math.min(...cereal)}~${Math.max(...cereal)}g입니다.`;
+}
+
+export const YOGURT_ANSWER_MAX_SIZE = 250;
+
+export function getYogurtAnswer(products: ServingAnswerProduct[]) {
+  // 400g 이상 통 제품은 용기 전체 수치라 1개 비교에서 뺀다(servingScope와 같은 기준).
+  const single = products.filter((p) => {
+    const size = Number(p.capacity?.match(/(\d+(?:\.\d+)?)/)?.[1]);
+    return !p.needsServingCheck && Number.isFinite(size) && size <= YOGURT_ANSWER_MAX_SIZE;
+  });
+  return getCategoryAnswer(single, `${YOGURT_ANSWER_MAX_SIZE}g 이하 1개`, 15);
+}
