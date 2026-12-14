@@ -18,7 +18,11 @@ interface CurationLandingTemplateProps {
   recommendedSoymilks: ProductDetailProps[];
   powderProducts?: ProductDetailProps[];
   recommendedPowders?: ProductDetailProps[];
-  focusCategory?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder";
+  chickenProducts?: ProductDetailProps[];
+  recommendedChickens?: ProductDetailProps[];
+  snackProducts?: ProductDetailProps[];
+  recommendedSnacks?: ProductDetailProps[];
+  focusCategory?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
 }
 
 function ProductSection({
@@ -92,6 +96,10 @@ export default function CurationLandingTemplate({
   recommendedSoymilks,
   powderProducts = [],
   recommendedPowders = [],
+  chickenProducts = [],
+  recommendedChickens = [],
+  snackProducts = [],
+  recommendedSnacks = [],
   focusCategory,
 }: CurationLandingTemplateProps) {
   const drinkCopy = curation.categories.drink?.landingCopy;
@@ -106,6 +114,8 @@ export default function CurationLandingTemplate({
   const hasSoymilkCategory = Boolean(curation.categories.soymilk);
   const powderCopy = curation.categories.powder?.landingCopy;
   const hasPowderCategory = Boolean(curation.categories.powder);
+  const chickenCopy = curation.categories.chicken?.landingCopy;
+  const snackCopy = curation.categories.snack?.landingCopy;
   const isPopularLanding = curation.slug === "popular";
   // ?category= 로 들어온 경우 그 카테고리만 보여준다(큐레이션이 지원하지 않는 카테고리면 무시하고 전체를 보여준다).
   const focus = focusCategory && curation.categories[focusCategory] ? focusCategory : undefined;
@@ -287,6 +297,32 @@ export default function CurationLandingTemplate({
               hideWhenEmpty
               note={recommendedPowders.length > 0 ? "위 추천 제품을 제외한 나머지입니다." : undefined}
               totalCount={powderProducts.length}
+            />
+          </>
+        ) : null}
+
+        {curation.categories.chicken && (!focus || focus === "chicken") ? (
+          <>
+            <ProductSection title={chickenCopy?.recommendationTitle ?? "추천 닭가슴살"} note={chickenCopy?.recommendationNote} products={recommendedChickens} />
+            <ProductSection
+              title={chickenCopy?.comparisonTitle ?? "닭가슴살 비교"}
+              products={restOf(chickenProducts, recommendedChickens)}
+              hideWhenEmpty
+              note={recommendedChickens.length > 0 ? "위 추천 제품을 제외한 나머지입니다." : undefined}
+              totalCount={chickenProducts.length}
+            />
+          </>
+        ) : null}
+
+        {curation.categories.snack && (!focus || focus === "snack") ? (
+          <>
+            <ProductSection title={snackCopy?.recommendationTitle ?? "추천 단백질 과자"} note={snackCopy?.recommendationNote} products={recommendedSnacks} />
+            <ProductSection
+              title={snackCopy?.comparisonTitle ?? "단백질 과자 비교"}
+              products={restOf(snackProducts, recommendedSnacks)}
+              hideWhenEmpty
+              note={recommendedSnacks.length > 0 ? "위 추천 제품을 제외한 나머지입니다." : undefined}
+              totalCount={snackProducts.length}
             />
           </>
         ) : null}

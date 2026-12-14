@@ -15,6 +15,7 @@ import MetricBadgeGroup from "../../components/MetricBadgeGroup";
 import NutritionDetailSection from "../../components/NutritionDetailSection";
 import { withTopic } from "../../lib/koreanParticle";
 import ProductBadge from "../../components/ProductBadge";
+import { getSoymilkProteinRange } from "../../lib/productFilters";
 import ProductDetailBuyWrapper from "../../components/ProductDetailBuyWrapper";
 import RankingReturnLink from "../../components/RankingReturnLink";
 import GoldboxStrip from "../../components/GoldboxStrip";
@@ -637,6 +638,10 @@ export default async function ProductDetailPage({ params }: PageProps) {
   if (!product) notFound();
 
   const gradeLabels = product.gradeTags ?? [];
+  // 두유는 등급 대신 1팩 단백질 구간을 카드와 같은 기준으로 제품 페이지 위에도 보여준다(2026-12-14).
+  const soymilkTierLabel = product.productType === "soymilk" && product.proteinPerServing > 0
+    ? `${getSoymilkProteinRange(product)} 두유`
+    : null;
   const isNewProduct = NEW_PRODUCT_SLUGS.has(product.slug);
   const tvAdInfo = TV_AD_PRODUCTS_MAP.get(product.slug);
   const gradeDescs = product.gradeDescriptions ?? ["-", "-", "-"];
@@ -1002,7 +1007,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 {position ? (
                   <p className="mt-1.5 break-keep text-[13px] leading-[1.55]" style={{ color: "#3F4A42" }}>{position.lead}</p>
                 ) : null}
-                {(isNewProduct || Boolean(tvAdInfo) || isSnackBar || gradeLabels.length > 0) && (
+                {(isNewProduct || Boolean(tvAdInfo) || isSnackBar || soymilkTierLabel || gradeLabels.length > 0) && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {isNewProduct ? (
                       <span
@@ -1028,6 +1033,16 @@ export default async function ProductDetailPage({ params }: PageProps) {
                         style={{ background: "#F1EFEA", color: "#6B6B6B" }}
                       >
                         단백질 보조 간식 · 1개 {BAR_MIN_PROTEIN_G}g 미만
+                      </Link>
+                    ) : null}
+                    {soymilkTierLabel ? (
+                      <Link
+                        href="/grade-criteria"
+                        title="두유는 A~D 등급 대신 1팩 단백질 구간(고단백 11g 이상·단백질 강화 8~10g·일반 5~7g)으로 나눕니다"
+                        className="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                        style={{ background: "#E6F2EC", color: "#1F5A3D" }}
+                      >
+                        {soymilkTierLabel}
                       </Link>
                     ) : null}
                     {gradeLabels.map((label) => {

@@ -42,8 +42,14 @@ export const metadata = {
 function prepareRankingData(products: ProductDetailProps[], metric: "density" | "diet" | "performance") {
   // 대용량 통(예: 요거트 800g)과 1회분 불명 제품은 용기 전체 수치라 1회 기준 순위에서 제외한다(상품·큐레이션과 같은 기준).
   // 100g당 수치만 있는 시리얼·그래놀라는 1회(1봉) 기준이 없어 1봉 제품과 칼로리·당류를 나란히 비교할 수 없으므로 뺀다(2026-12-07).
+  // 카드·제품 페이지와 같은 등급을 보여준다(2026-12-14). 등급이 붙는 카테고리는 gradeCalculation이 낸 gradeTags를 그대로 쓰고,
+  // 다이어트·퍼포먼스 등급이 없는 제품(당류 표기 없는 파우더 통)은 당류를 0g으로 계산하게 되므로 그 두 순위에서 뺀다.
+  const tagPrefix = metric === "density" ? "밀도" : metric === "diet" ? "다이어트" : "퍼포먼스";
+  const tagGradeOf = (product: ProductDetailProps) =>
+    product.gradeTags?.find((tag) => tag.startsWith(`${tagPrefix} `))?.slice(tagPrefix.length + 1);
   const comparable = products.filter((product) =>
-    !product.needsServingCheck && isComparableServing(product) && product.nutritionBasis !== "per_100g");
+    !product.needsServingCheck && isComparableServing(product) && product.nutritionBasis !== "per_100g" &&
+    !(product.gradeTags?.length && !tagGradeOf(product)));
   const scored = comparable.map((product) => {
     let rawScore: number;
     if (metric === "density") rawScore = getDensityValue(product);
@@ -77,7 +83,7 @@ function prepareRankingData(products: ProductDetailProps[], metric: "density" | 
   const len = scored.length;
   return scored.map((item, idx) => {
     const pct = idx / len;
-    const grade = pct < 0.2 ? "A" : pct < 0.5 ? "B" : pct < 0.8 ? "C" : "D";
+    const grade = tagGradeOf(item.product) ?? (pct < 0.2 ? "A" : pct < 0.5 ? "B" : pct < 0.8 ? "C" : "D");
     const score = scoreByRawValue.get(item.rawScore) ?? 0;
 
     return { ...item, score, grade, rank: idx + 1 };

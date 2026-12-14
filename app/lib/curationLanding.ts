@@ -1,10 +1,10 @@
-import { barProductsWithGrades, mockProducts, powderProducts, shakeProducts, soymilkProducts, yogurtProducts } from "../data/products";
+import { barProductsWithGrades, chickenProducts, mockProducts, powderProducts, shakeProducts, snackProducts, soymilkProducts, yogurtProducts } from "../data/products";
 import type { ProductDetailProps } from "../data/products";
 import { selectHomeDiscovery } from "./homeDiscovery";
 import type { CurationDefinition, CurationGuideLink, CurationInfoSection } from "./curationSystem";
 import { getCurationDefinition, getPopularCurations, getRecommendedProductsForCuration } from "./curationSystem";
 
-type CategoryKey = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "both";
+type CategoryKey = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack" | "both";
 
 interface LandingProfile {
   heroTitle?: string;
@@ -22,6 +22,8 @@ function getCategoryKey(curation: CurationDefinition): CategoryKey {
   const hasSoymilk = Boolean(curation.categories.soymilk);
   if (hasDrink && hasBar) return "both";
   if (curation.categories.powder) return "powder";
+  if (curation.categories.chicken) return "chicken";
+  if (curation.categories.snack) return "snack";
   if (hasSoymilk) return "soymilk";
   if (hasShake) return "shake";
   if (hasYogurt) return "yogurt";
@@ -35,6 +37,8 @@ function getCategoryLabel(categoryKey: CategoryKey) {
   if (categoryKey === "shake") return "단백질 쉐이크";
   if (categoryKey === "soymilk") return "두유";
   if (categoryKey === "powder") return "단백질 파우더";
+  if (categoryKey === "chicken") return "닭가슴살";
+  if (categoryKey === "snack") return "단백질 과자";
   return "단백질 요거트";
 }
 
@@ -702,6 +706,12 @@ export function getCurationLandingData(slug: string, views?: Record<string, Reco
   const powderProductsForCuration = curation.categories.powder
     ? powderProducts.filter(curation.categories.powder.filter)
     : [];
+  const chickenProductsForCuration = curation.categories.chicken
+    ? chickenProducts.filter(curation.categories.chicken.filter)
+    : [];
+  const snackProductsForCuration = curation.categories.snack
+    ? snackProducts.filter(curation.categories.snack.filter)
+    : [];
 
   // 인기 랜딩은 정적 점수 대신 홈·트렌딩과 같은 블렌딩 순위를 쓴다(조회수 데이터가 넘어온 경우).
   const popularPick = (products: ProductDetailProps[], category: "drink" | "bar" | "yogurt" | "shake" | "soymilk") =>
@@ -735,6 +745,9 @@ export function getCurationLandingData(slug: string, views?: Record<string, Reco
       ["쉐이크", shakeProductsForCuration],
       ["두유", soymilkProductsForCuration],
       ["파우더", powderProductsForCuration],
+      ["닭가슴살", chickenProductsForCuration],
+      // 시리얼·그래놀라는 100g당 수치라 '성분표 1회 기준' 범위에 넣지 않는다(시리얼만 있는 큐레이션은 답 문장 없이 둔다).
+      ["과자", snackProductsForCuration.filter((product) => product.nutritionBasis !== "per_100g")],
     ]);
     if (answer) {
       const intro = curation.introText ?? "";
@@ -763,6 +776,14 @@ export function getCurationLandingData(slug: string, views?: Record<string, Reco
     powderProducts: powderProductsForCuration,
     recommendedPowders: curation.categories.powder
       ? getRecommendedProductsForCuration(powderProducts, "powder", curation.slug, 6)
+      : [],
+    chickenProducts: chickenProductsForCuration,
+    recommendedChickens: curation.categories.chicken
+      ? getRecommendedProductsForCuration(chickenProducts, "chicken", curation.slug, 6)
+      : [],
+    snackProducts: snackProductsForCuration,
+    recommendedSnacks: curation.categories.snack
+      ? getRecommendedProductsForCuration(snackProducts, "snack", curation.slug, 6)
       : [],
   };
 }

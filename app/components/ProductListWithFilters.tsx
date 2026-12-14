@@ -386,7 +386,7 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
                 : shakeFilters;
 
   const curationFiltered = useMemo(
-    () => productType === "chicken" || productType === "snack" ? products : applyCurationToCategoryProducts(products, productType, curationSlug),
+    () => applyCurationToCategoryProducts(products, productType, curationSlug),
     [curationSlug, productType, products],
   );
 
@@ -774,7 +774,7 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
         {filterBox}
 
         <div>
-          {productType !== "chicken" && productType !== "snack" ? <QuickCuration productType={productType} variant="inline" className="mt-1.5 mb-1 md:mt-2 md:mb-2" /> : null}
+          <QuickCuration productType={productType} variant="inline" className="mt-1.5 mb-1 md:mt-2 md:mb-2" />
 
           {mobileSearchOpen ? (
         <div
@@ -820,7 +820,7 @@ function ProductListWithFiltersInner(props: ProductListWithFiltersInnerProps) {
 
       {sorted.length !== products.length ? (
         <p className="mt-3 px-1 text-xs text-[var(--foreground-muted)]" aria-live="polite">
-          {curationSlug && productType !== "chicken" && productType !== "snack" && getCurationDefinition(curationSlug)?.categories[productType]
+          {curationSlug && getCurationDefinition(curationSlug)?.categories[productType]
             ? `'${getCurationDefinition(curationSlug)?.label}' 조건 · `
             : ""}
           조건에 맞는 제품 {sorted.length}개 (전체 {products.length}개)

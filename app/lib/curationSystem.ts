@@ -3,7 +3,7 @@ import { getPopularityScore } from "./productPopularity";
 import { hasNoPurchasableCoupangLink } from "./purchaseLinks";
 import { isComparableServing } from "./servingScope";
 
-export type CurationCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder";
+export type CurationCategory = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
 export type CurationKind = "ingredient" | "goal" | "context";
 
 type CurationFilter = (product: ProductDetailProps) => boolean;
@@ -216,6 +216,31 @@ function sortPowderByLowSugar(products: ProductDetailProps[]) {
 function sortPowderByCalories(products: ProductDetailProps[]) {
   return [...products].sort((a, b) => (a.calories ?? 999) - (b.calories ?? 999) || (b.proteinPerServing ?? 0) - (a.proteinPerServing ?? 0));
 }
+
+function sortChickenByProtein(products: ProductDetailProps[]) {
+  return [...products].sort((a, b) => (b.proteinPerServing ?? 0) - (a.proteinPerServing ?? 0) || (a.sodium ?? 9999) - (b.sodium ?? 9999));
+}
+
+function sortChickenBySodium(products: ProductDetailProps[]) {
+  return [...products].sort((a, b) => (a.sodium ?? 9999) - (b.sodium ?? 9999) || (b.proteinPerServing ?? 0) - (a.proteinPerServing ?? 0));
+}
+
+// 시리얼·그래놀라는 100g당 수치만 있어 1봉 기준 수치 조건(단백질·당류)에서 뺀다.
+function isPerPackSnack(product: ProductDetailProps) {
+  return product.productType === "snack" && product.nutritionBasis !== "per_100g";
+}
+
+const CHICKEN_GUIDE_LINKS: CurationGuideLink[] = [
+  { href: "/guides/product-selection-comparison/chicken-breast-top10", title: "닭가슴살 추천 TOP 10", description: "1팩 단백질·100g당 단백질·나트륨 기준으로 고른 상위 제품입니다." },
+  { href: "/ranking/chicken/density/1", title: "닭가슴살 순위", description: "100g당 단백질·다이어트·퍼포먼스 순위로 닭가슴살끼리 비교합니다." },
+  { href: "/chicken", title: "닭가슴살 전체 비교", description: "등록된 닭가슴살 전체를 종류·보관 방법으로 좁혀 비교합니다." },
+];
+
+const SNACK_GUIDE_LINKS: CurationGuideLink[] = [
+  { href: "/guides/product-selection-comparison/protein-snack-top10", title: "단백질 과자 추천 TOP 10", description: "1봉 단백질·당류·칼로리 기준으로 고른 상위 제품입니다." },
+  { href: "/ranking/snack/density/1", title: "단백질 과자 순위", description: "100g당 단백질·다이어트·퍼포먼스 순위로 과자끼리 비교합니다." },
+  { href: "/snack", title: "단백질 과자 전체 비교", description: "칩·퍼프·쿠키·시리얼을 한 번에 비교합니다." },
+];
 
 function getFiberValue(product: ProductDetailProps) {
   return product.nutritionPerBottle?.fiberG ?? 0;
@@ -1872,6 +1897,218 @@ const curations: CurationDefinition[] = [
       },
     },
   },
+  // 닭가슴살·단백질 과자 빠른 큐레이션(2026-12-14 Scott 승인). 문턱값은 등록 데이터 분포로 정했다:
+  // 닭가슴살 23종 1팩 단백질 22g 이상 9종·나트륨 550mg 이하 9종·110kcal 이하 7종, 과자 1봉 단백질 10g 이상 18종·당류 1g 이하 10종.
+  // '저나트륨·저칼로리'는 식품 표시 기준이 따로 있는 말이라 수치로만 이름 붙인다.
+  {
+    id: "chicken-high-protein",
+    slug: "chicken-high-protein",
+    label: "고단백 22g+",
+    icon: "💪",
+    kind: "ingredient",
+    categoryTargets: ["chicken"],
+    routeMode: "category-query",
+    seoTitle: "고단백 닭가슴살 추천 (1팩 단백질 22g 이상) | ProteinLab",
+    relatedGuideLinks: CHICKEN_GUIDE_LINKS,
+    categories: {
+      chicken: {
+        category: "chicken",
+        quickLabel: "고단백 22g+",
+        quickIcon: "💪",
+        quickOrder: 10,
+        filter: (product) => product.productType === "chicken" && (product.proteinPerServing ?? 0) >= 22,
+        recommend: (products) => sortChickenByProtein(products.filter((product) => product.productType === "chicken" && (product.proteinPerServing ?? 0) >= 22)),
+        landingCopy: {
+          recommendationTitle: "추천 고단백 닭가슴살",
+          recommendationNote: "1팩 단백질 22g 이상 제품을 단백질 함량 순으로 보여줍니다.",
+          comparisonTitle: "고단백 닭가슴살 비교",
+        },
+      },
+    },
+  },
+  {
+    id: "chicken-sodium-550",
+    slug: "chicken-sodium-550",
+    label: "나트륨 550mg 이하",
+    icon: "🧂",
+    kind: "ingredient",
+    categoryTargets: ["chicken"],
+    routeMode: "category-query",
+    seoTitle: "나트륨 적은 닭가슴살 추천 (1팩 550mg 이하) | ProteinLab",
+    relatedGuideLinks: CHICKEN_GUIDE_LINKS,
+    categories: {
+      chicken: {
+        category: "chicken",
+        quickLabel: "나트륨 550mg↓",
+        quickIcon: "🧂",
+        quickOrder: 20,
+        filter: (product) => product.productType === "chicken" && product.sodium != null && product.sodium <= 550,
+        recommend: (products) => sortChickenBySodium(products.filter((product) => product.productType === "chicken" && product.sodium != null && product.sodium <= 550)),
+        landingCopy: {
+          recommendationTitle: "추천 나트륨 적은 닭가슴살",
+          recommendationNote: "1팩 나트륨 550mg 이하 제품을 나트륨이 적은 순으로 보여줍니다.",
+          comparisonTitle: "나트륨 550mg 이하 닭가슴살 비교",
+        },
+      },
+    },
+  },
+  {
+    id: "chicken-kcal-110",
+    slug: "chicken-kcal-110",
+    label: "110kcal 이하",
+    icon: "🪶",
+    kind: "ingredient",
+    categoryTargets: ["chicken"],
+    routeMode: "category-query",
+    seoTitle: "칼로리 낮은 닭가슴살 추천 (1팩 110kcal 이하) | ProteinLab",
+    relatedGuideLinks: CHICKEN_GUIDE_LINKS,
+    categories: {
+      chicken: {
+        category: "chicken",
+        quickLabel: "110kcal 이하",
+        quickIcon: "🪶",
+        quickOrder: 30,
+        filter: (product) => product.productType === "chicken" && (product.calories ?? 999) <= 110,
+        recommend: (products) => sortPowderByCalories(products.filter((product) => product.productType === "chicken" && (product.calories ?? 999) <= 110)),
+        landingCopy: {
+          recommendationTitle: "추천 칼로리 낮은 닭가슴살",
+          recommendationNote: "1팩 110kcal 이하 제품을 열량이 낮은 순으로 보여줍니다.",
+          comparisonTitle: "110kcal 이하 닭가슴살 비교",
+        },
+      },
+    },
+  },
+  {
+    id: "snack-high-protein",
+    slug: "snack-high-protein",
+    label: "고단백 10g+",
+    icon: "💪",
+    kind: "ingredient",
+    categoryTargets: ["snack"],
+    routeMode: "category-query",
+    seoTitle: "고단백 단백질 과자 추천 (1봉 단백질 10g 이상) | ProteinLab",
+    relatedGuideLinks: SNACK_GUIDE_LINKS,
+    categories: {
+      snack: {
+        category: "snack",
+        quickLabel: "고단백 10g+",
+        quickIcon: "💪",
+        quickOrder: 10,
+        filter: (product) => isPerPackSnack(product) && (product.proteinPerServing ?? 0) >= 10,
+        recommend: (products) => sortPowderByProtein(products.filter((product) => isPerPackSnack(product) && (product.proteinPerServing ?? 0) >= 10)),
+        landingCopy: {
+          recommendationTitle: "추천 고단백 단백질 과자",
+          recommendationNote: "칩·퍼프·쿠키 중 1봉 단백질 10g 이상 제품을 단백질 함량 순으로 보여줍니다.",
+          comparisonTitle: "고단백 단백질 과자 비교",
+        },
+      },
+    },
+  },
+  {
+    id: "snack-sugar-0-1",
+    slug: "snack-sugar-0-1",
+    label: "당류 0~1g",
+    icon: "🍬",
+    kind: "ingredient",
+    categoryTargets: ["snack"],
+    routeMode: "category-query",
+    seoTitle: "당류 0~1g 단백질 과자 추천 | ProteinLab",
+    relatedGuideLinks: SNACK_GUIDE_LINKS,
+    categories: {
+      snack: {
+        category: "snack",
+        quickLabel: "당류 0~1g",
+        quickIcon: "🍬",
+        quickOrder: 20,
+        filter: (product) => isPerPackSnack(product) && product.sugar != null && product.sugar <= 1,
+        recommend: (products) => sortPowderByLowSugar(products.filter((product) => isPerPackSnack(product) && product.sugar != null && product.sugar <= 1)),
+        landingCopy: {
+          recommendationTitle: "추천 당류 0~1g 단백질 과자",
+          recommendationNote: "1봉 당류 1g 이하 제품을 당류가 낮고 단백질이 높은 순으로 보여줍니다.",
+          comparisonTitle: "당류 0~1g 단백질 과자 비교",
+        },
+      },
+    },
+  },
+  {
+    id: "snack-chip",
+    slug: "snack-chip",
+    label: "칩·퍼프",
+    icon: "🥔",
+    kind: "context",
+    categoryTargets: ["snack"],
+    routeMode: "category-query",
+    seoTitle: "단백질 칩·퍼프 추천 | ProteinLab",
+    relatedGuideLinks: SNACK_GUIDE_LINKS,
+    categories: {
+      snack: {
+        category: "snack",
+        quickLabel: "칩·퍼프",
+        quickIcon: "🥔",
+        quickOrder: 30,
+        filter: (product) => product.productType === "snack" && (product.snackType === "chip" || product.snackType === "puff"),
+        recommend: (products) => sortPowderByProtein(products.filter((product) => product.productType === "snack" && (product.snackType === "chip" || product.snackType === "puff"))),
+        landingCopy: {
+          recommendationTitle: "추천 단백질 칩·퍼프",
+          recommendationNote: "칩·퍼프를 1봉 단백질 순으로 보여줍니다.",
+          comparisonTitle: "단백질 칩·퍼프 비교",
+        },
+      },
+    },
+  },
+  {
+    id: "snack-cookie",
+    slug: "snack-cookie",
+    label: "쿠키·웨하스",
+    icon: "🍪",
+    kind: "context",
+    categoryTargets: ["snack"],
+    routeMode: "category-query",
+    seoTitle: "단백질 쿠키·웨하스 추천 | ProteinLab",
+    relatedGuideLinks: SNACK_GUIDE_LINKS,
+    categories: {
+      snack: {
+        category: "snack",
+        quickLabel: "쿠키·웨하스",
+        quickIcon: "🍪",
+        quickOrder: 40,
+        filter: (product) => product.productType === "snack" && product.snackType === "cookie",
+        recommend: (products) => sortPowderByProtein(products.filter((product) => product.productType === "snack" && product.snackType === "cookie")),
+        landingCopy: {
+          recommendationTitle: "추천 단백질 쿠키·웨하스",
+          recommendationNote: "쿠키·웨하스를 1개(1봉) 단백질 순으로 보여줍니다.",
+          comparisonTitle: "단백질 쿠키·웨하스 비교",
+        },
+      },
+    },
+  },
+  {
+    id: "snack-cereal",
+    slug: "snack-cereal",
+    label: "시리얼·그래놀라",
+    icon: "🥣",
+    kind: "context",
+    categoryTargets: ["snack"],
+    routeMode: "category-query",
+    seoTitle: "단백질 시리얼·그래놀라 추천 (100g당 단백질 비교) | ProteinLab",
+    seoDescription: "단백질 시리얼·그래놀라를 100g당 단백질·당류·칼로리 기준으로 비교합니다. 1회 기준 수치가 없는 제품이라 100g당 값으로 봅니다.",
+    relatedGuideLinks: SNACK_GUIDE_LINKS,
+    categories: {
+      snack: {
+        category: "snack",
+        quickLabel: "시리얼·그래놀라",
+        quickIcon: "🥣",
+        quickOrder: 50,
+        filter: (product) => product.productType === "snack" && product.snackType === "cereal",
+        recommend: (products) => sortPowderByProtein(products.filter((product) => product.productType === "snack" && product.snackType === "cereal")),
+        landingCopy: {
+          recommendationTitle: "단백질 시리얼·그래놀라",
+          recommendationNote: "100g당 단백질 순입니다. 1회 기준 수치가 아니니 먹는 양을 함께 보세요.",
+          comparisonTitle: "단백질 시리얼·그래놀라 비교",
+        },
+      },
+    },
+  },
 ];
 
 const manualPopularCurations = [
@@ -1924,6 +2161,9 @@ export function getQuickCurations(category: CurationCategory) {
     )
     .sort((a, b) => a.order - b.order);
 
+  // /trending에는 닭가슴살·과자 칸이 없어 인기 칩을 붙이지 않는다(2026-12-14).
+  if (category === "chicken" || category === "snack") return items;
+
   return [
     {
       slug: "popular",
@@ -1963,6 +2203,8 @@ export function buildCategoryCurationHref(category: CurationCategory, slug: stri
   if (category === "shake") return `/shake?curation=${slug}`;
   if (category === "soymilk") return `/soymilk?curation=${slug}`;
   if (category === "powder") return `/powder?curation=${slug}`;
+  if (category === "chicken") return `/chicken?curation=${slug}`;
+  if (category === "snack") return `/snack?curation=${slug}`;
   return `/?curation=${slug}`;
 }
 
