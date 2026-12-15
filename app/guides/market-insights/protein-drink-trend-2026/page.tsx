@@ -1,18 +1,32 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import GuideBuySection from "@/app/components/GuideBuySection";
+import { getDrinkProducts } from "@/app/data/drinkProductsData";
+
+// 초고단백 최고 함량은 데이터에서 계산한다(12/15: 4월 글이 "47g·52g", "랩노쉬 52g 출시 준비"에 머물러 있었음).
+const ultraDrinks = (() => {
+  const seen = new Set<string>();
+  return [...getDrinkProducts()]
+    .sort((a, b) => (b.proteinPerServing ?? 0) - (a.proteinPerServing ?? 0))
+    .filter((p) => (seen.has(p.brand) ? false : (seen.add(p.brand), true)))
+    .slice(0, 2);
+})();
+const maxDrinkProtein = ultraDrinks[0]?.proteinPerServing ?? 0;
+const ultraText = ultraDrinks.map((p) => `${p.brand} ${p.proteinPerServing}g`).join("·");
+const TREND_TITLE = `2026 단백질 음료 시장 트렌드 | 47g·${maxDrinkProtein}g 초고단백 경쟁`;
+const TREND_DESCRIPTION = `테이크핏 몬스터 47g, 랩노쉬 맥스 52g에 이어 ${ultraText}까지 올라간 2026년 단백질 음료 초고단백 경쟁과 저당 RTD 흐름을 정리합니다.`;
 
 export const metadata = {
-  title: "2026 단백질 음료 시장 트렌드 | 47g·52g 초고단백 경쟁",
-  description: "테이크핏 몬스터 딸기맛 47g 리뉴얼과 랩노쉬 52g 초고함량 제품 출시 준비까지, 2026년 단백질 음료 시장의 초고단백 경쟁과 저당 RTD 흐름을 정리합니다.",
+  title: TREND_TITLE,
+  description: TREND_DESCRIPTION,
   alternates: {
     canonical: "https://proteinlab.kr/guides/market-insights/protein-drink-trend-2026",
   },
   openGraph: {
     images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
-    title: "2026 단백질 음료 시장 트렌드 | 47g·52g 초고단백 경쟁",
-    description: "테이크핏 몬스터 딸기맛 47g 리뉴얼과 랩노쉬 52g 초고함량 제품 출시 준비까지, 2026년 단백질 음료 시장의 초고단백 경쟁과 저당 RTD 흐름을 정리합니다.",
+    title: TREND_TITLE,
+    description: TREND_DESCRIPTION,
     url: "https://proteinlab.kr/guides/market-insights/protein-drink-trend-2026",
     type: "article",
     locale: "ko_KR",
@@ -20,9 +34,9 @@ export const metadata = {
   },
   twitter: {
     images: ["https://proteinlab.kr/og-image.jpg"],
-    card: "summary",
-    title: "2026 단백질 음료 시장 트렌드 | 47g·52g 초고단백 경쟁",
-    description: "테이크핏 몬스터 딸기맛 47g 리뉴얼과 랩노쉬 52g 초고함량 제품 출시 준비까지, 2026년 단백질 음료 시장의 초고단백 경쟁과 저당 RTD 흐름을 정리합니다.",
+    card: "summary_large_image",
+    title: TREND_TITLE,
+    description: TREND_DESCRIPTION,
   },
 };
 
@@ -33,7 +47,7 @@ const articleJsonLd = {
   description: "2026년 단백질 음료 시장 트렌드를 초고단백 RTD, 저당 설계, 시니어 건강관리형, 편의점 단품 구매 흐름까지 자료 기반으로 정리합니다.",
   inLanguage: "ko-KR",
   mainEntityOfPage: "https://proteinlab.kr/guides/market-insights/protein-drink-trend-2026",
-  dateModified: "2026-04-16",
+  dateModified: "2026-12-15",
   author: { "@type": "Organization", name: "ProteinLab" },
   publisher: {
     "@type": "Organization",
@@ -45,7 +59,7 @@ const articleJsonLd = {
 const trendCards = [
   {
     title: "47g 이상 초고단백 경쟁",
-    body: "2026년에는 테이크핏 몬스터가 딸기맛 47g으로 확장되고, 랩노쉬도 52g 초고함량 제품 출시를 준비하면서 40g대 경쟁이 50g대까지 확장되는 흐름입니다.",
+    body: `2026년에는 테이크핏 몬스터가 딸기맛 47g으로 확장되고 랩노쉬 프로틴 드링크 맥스가 52g으로 나온 데 이어, 지금 등록 제품 중 가장 높은 것은 ${ultraText}입니다. 40g대 경쟁이 ${maxDrinkProtein}g대까지 올라왔습니다.`,
     tag: "고단백",
   },
   {
@@ -71,7 +85,7 @@ const changeRows = [
 
 const insightPoints = [
   "2026년에는 '단백질 몇 g인가'만으로는 차별화가 어렵고, 당류와 음용감까지 함께 설계한 제품이 유리합니다.",
-  "초고단백 제품은 40g대에서 47g·52g 경쟁으로 이동하고, 20g 전후 제품은 입문형·일상형으로 더 뚜렷하게 갈립니다.",
+  `초고단백 제품은 40g대에서 47g·52g을 지나 ${maxDrinkProtein}g까지 올라왔고, 20g 전후 제품은 입문형·일상형으로 더 뚜렷하게 갈립니다.`,
   "국내 RTD 단백질 음료 시장은 글로벌 스포츠 뉴트리션 안에서도 성장성이 높은 축으로 거론되고 있어, 신제품 경쟁은 당분간 함량·저당·편의성 중심으로 이어질 가능성이 큽니다.",
   "워터형과 락토프리 키워드는 취향 문제가 아니라 소화 부담과 생활 맥락을 해결하는 포지션으로 읽히고 있습니다.",
   "중장년 타깃은 여전히 중요합니다. 단순 고단백보다 균형 영양, 저당, 소화 부담 완화 메시지가 함께 붙는 흐름이 이어집니다.",
@@ -86,7 +100,7 @@ const retailRows = [
 const faqItems = [
   {
     question: "2026년 단백질 음료 시장의 가장 큰 변화는 무엇인가요?",
-    answer: "40g대였던 초고단백 경쟁이 47g·52g대까지 올라간 것이 가장 큰 변화입니다. 여기에 당류 0g 저당 설계와 중장년 건강관리형 메시지가 함께 강화되고 있습니다.",
+    answer: `40g대였던 초고단백 경쟁이 47g·52g을 지나 ${ultraText}까지 올라간 것이 가장 큰 변화입니다. 여기에 당류 0g 저당 설계와 중장년 건강관리형 메시지가 함께 강화되고 있습니다.`,
   },
   {
     question: "초고단백 제품만 좋은 건가요?",
@@ -156,7 +170,7 @@ export default function ProteinDrinkTrend2026Page() {
             2026 단백질 음료 시장 트렌드
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            2026년 국내 단백질 음료 시장은 47g·52g으로 올라가는 초고단백 경쟁, 저당 설계 확대, 중장년 건강관리형 강화라는 세 축으로 읽는 것이 가장 정확합니다.
+            2026년 국내 단백질 음료 시장은 47g·52g을 지나 {maxDrinkProtein}g까지 올라간 초고단백 경쟁, 저당 설계 확대, 중장년 건강관리형 강화라는 세 축으로 읽는 것이 가장 정확합니다.
             <br />
             최근 출시 흐름과 유통 현장 데이터를 함께 보면 브랜드별 다음 움직임도 훨씬 선명해집니다.
           </p>
@@ -254,7 +268,7 @@ export default function ProteinDrinkTrend2026Page() {
             <div className="mt-5 grid gap-3 md:grid-cols-3">
               <Link href="/guides/product-selection-comparison/high-protein-40g-comparison" className="rounded-2xl border border-[#e5d8ee] bg-white p-4 transition-colors hover:bg-[#f6f1fa]">
                 <p className="text-sm font-semibold text-[#6b4d7c]">40g 이상 RTD 비교</p>
-                <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">47g·52g 초고단백 경쟁이 실제 제품 비교에서 어떻게 보이는지 바로 확인합니다.</p>
+                <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">47g·{maxDrinkProtein}g 초고단백 경쟁이 실제 제품 비교에서 어떻게 보이는지 바로 확인합니다.</p>
               </Link>
               <Link href="/compare/newcare-41g-vs-labnosh-max-drink" className="rounded-2xl border border-[#e5d8ee] bg-white p-4 transition-colors hover:bg-[#f6f1fa]">
                 <p className="text-sm font-semibold text-[#6b4d7c]">41g vs 52g 직접 비교</p>

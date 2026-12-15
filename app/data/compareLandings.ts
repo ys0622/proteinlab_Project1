@@ -340,7 +340,7 @@ const compareLandings: CompareLanding[] = [
     bullets: ["초코 계열 대표 맛 비교", "단백질 22g와 21.3g 차이 확인", "당류와 칼로리를 함께 보는 다이어트 관점 비교"],
     productSlugs: ["flymill-proteinshake-choco-45", "itthefit-proteinshake-double-choco-40"],
     relatedLinks: [
-      { href: "/brands/flymill", title: "플라이밀 쉐이크 13종", description: "플라이밀 전체 맛과 성분을 비교합니다." },
+      { href: "/brands/flymill", title: "플라이밀 쉐이크 전체", description: "플라이밀 전체 맛과 성분을 비교합니다." },
       { href: "/brands/itthefit", title: "잇더핏 쉐이크 9종", description: "잇더핏 전체 맛과 성분을 비교합니다." },
       { href: "/curation/shake-dessert-flavor", title: "초코·디저트 쉐이크", description: "다른 초코 계열 제품까지 함께 확인합니다." },
     ],
