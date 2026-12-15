@@ -28,7 +28,7 @@ export async function generateMetadata() {
       canonical: "https://proteinlab.kr/soymilk",
     },
     openGraph: {
-    images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
+    images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
       title: `두유 추천 비교 ${products.length}종 — 고단백·저당 기준 2026`,
       description: `소포장 두유 ${products.length}개를 1팩 단백질(고단백 11g 이상), 당류, 칼로리, 단백질 밀도 기준으로 비교합니다. 고단백·플레인·검은콩·저당 두유 추천과 순위까지 한 번에 확인하세요.`,
       url: "https://proteinlab.kr/soymilk",
@@ -37,7 +37,7 @@ export async function generateMetadata() {
       siteName: "ProteinLab",
     },
     twitter: {
-    images: ["https://proteinlab.kr/opengraph-image"],
+    images: ["https://proteinlab.kr/og-image.jpg"],
       card: "summary",
       title: `두유 추천 비교 ${products.length}종 — 고단백·저당 기준 2026`,
       description: `소포장 두유 ${products.length}개를 1팩 단백질(고단백 11g 이상), 당류, 칼로리, 단백질 밀도 기준으로 비교합니다. 고단백·플레인·검은콩·저당 두유 추천과 순위까지 한 번에 확인하세요.`,

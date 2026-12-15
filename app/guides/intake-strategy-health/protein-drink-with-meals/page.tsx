@@ -20,13 +20,13 @@ export const metadata = {
     type: "article" as const,
     locale: "ko_KR",
     siteName: "ProteinLab",
-    images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: pageTitle }],
+    images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: pageTitle }],
   },
   twitter: {
     card: "summary_large_image" as const,
     title: pageTitle,
     description: pageDescription,
-    images: ["https://proteinlab.kr/opengraph-image"],
+    images: ["https://proteinlab.kr/og-image.jpg"],
   },
 };
 

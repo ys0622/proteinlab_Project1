@@ -10,8 +10,8 @@ const description = "단백질 제품 선택부터 섭취법, 성분 이해까�
 export const metadata = {
   title, description,
   alternates: { canonical: "https://proteinlab.kr/guides" },
-  openGraph: { title, description, url: "https://proteinlab.kr/guides", type: "website", locale: "ko_KR", siteName: "ProteinLab", images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }] },
-  twitter: { card: "summary", title, description, images: ["https://proteinlab.kr/opengraph-image"] },
+  openGraph: { title, description, url: "https://proteinlab.kr/guides", type: "website", locale: "ko_KR", siteName: "ProteinLab", images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }] },
+  twitter: { card: "summary", title, description, images: ["https://proteinlab.kr/og-image.jpg"] },
 };
 
 export default async function GuidesPage() {

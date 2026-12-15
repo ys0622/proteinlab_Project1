@@ -114,8 +114,7 @@ export function formatCalories100(product: ProductDetailProps) {
 export function buildGuideMetadata(config: ComparePageConfig): Metadata {
   const canonical = `https://proteinlab.kr/guides/product-selection-comparison/${config.slug}`;
   const generatedThumbnail = getGuideThumbnailUrl(config.slug);
-  const hasLargeOg = !!config.ogImage || !!generatedThumbnail;
-  const ogImage = config.ogImage ?? generatedThumbnail ?? "/proteinlab-logo.png";
+  const ogImage = config.ogImage ?? generatedThumbnail ?? "/og-image.jpg";
   return {
     title: config.seoTitle ?? config.title,
     description: config.description,
@@ -128,15 +127,11 @@ export function buildGuideMetadata(config: ComparePageConfig): Metadata {
       type: "article",
       locale: "ko_KR",
       siteName: "ProteinLab",
-      images: [
-        hasLargeOg
-          ? { url: ogImage, width: 1200, height: 630, alt: `${config.title} - ProteinLab` }
-          : { url: ogImage, width: 715, height: 717, alt: "ProteinLab" },
-      ],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${config.title} - ProteinLab` }],
       ...(config.updatedAt ? { modifiedTime: config.updatedAt } : {}),
     },
     twitter: {
-      card: hasLargeOg ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: config.seoTitle ?? config.title,
       description: config.description,
       images: [ogImage],

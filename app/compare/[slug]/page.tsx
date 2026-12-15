@@ -321,7 +321,7 @@ export async function generateMetadata({ params }: PageProps) {
     alternates: { canonical },
     ...(compareNoindexSlugs.has(landing.slug) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
-    images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
+    images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
       title,
       description,
       url: canonical,
@@ -330,7 +330,7 @@ export async function generateMetadata({ params }: PageProps) {
       siteName: "ProteinLab",
     },
     twitter: {
-    images: ["https://proteinlab.kr/opengraph-image"],
+    images: ["https://proteinlab.kr/og-image.jpg"],
       card: "summary",
       title,
       description,

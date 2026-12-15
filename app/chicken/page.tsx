@@ -24,8 +24,8 @@ export async function generateMetadata() {
     title,
     description,
     alternates: { canonical: "https://proteinlab.kr/chicken" },
-    openGraph: { images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: "ProteinLab 닭가슴살 비교" }], title, description, url: "https://proteinlab.kr/chicken", type: "website", locale: "ko_KR", siteName: "ProteinLab" },
-    twitter: { images: ["https://proteinlab.kr/opengraph-image"], card: "summary", title, description },
+    openGraph: { images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 닭가슴살 비교" }], title, description, url: "https://proteinlab.kr/chicken", type: "website", locale: "ko_KR", siteName: "ProteinLab" },
+    twitter: { images: ["https://proteinlab.kr/og-image.jpg"], card: "summary", title, description },
   };
 }
 

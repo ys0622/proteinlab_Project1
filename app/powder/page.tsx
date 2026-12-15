@@ -24,7 +24,7 @@ export async function generateMetadata() {
     description,
     alternates: { canonical: "https://proteinlab.kr/powder" },
     openGraph: {
-      images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: "ProteinLab 단백질 파우더 비교" }],
+      images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 파우더 비교" }],
       title,
       description,
       url: "https://proteinlab.kr/powder",
@@ -32,7 +32,7 @@ export async function generateMetadata() {
       locale: "ko_KR",
       siteName: "ProteinLab",
     },
-    twitter: { images: ["https://proteinlab.kr/opengraph-image"], card: "summary", title, description },
+    twitter: { images: ["https://proteinlab.kr/og-image.jpg"], card: "summary", title, description },
   };
 }
 

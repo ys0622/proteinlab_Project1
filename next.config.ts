@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        // 2026-12-15: 기본 공유 이미지를 정적 파일로 바꿈(예전 주소로 캐시된 미리보기용)
+        source: "/opengraph-image",
+        destination: "/og-image.jpg",
+        statusCode: 301,
+      },
+      {
         source: "/drink",
         destination: "/drinks",
         statusCode: 301,

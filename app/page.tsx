@@ -59,8 +59,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title, description,
     alternates: { canonical: "https://proteinlab.kr" },
-    openGraph: { title, description, url: "https://proteinlab.kr", type: "website", locale: "ko_KR", siteName: "ProteinLab", images: [{ url: "https://proteinlab.kr/proteinlab-logo.png", width: 715, height: 717, alt: "ProteinLab" }] },
-    twitter: { card: "summary", title, description, images: ["https://proteinlab.kr/proteinlab-logo.png"] },
+    openGraph: { title, description, url: "https://proteinlab.kr", type: "website", locale: "ko_KR", siteName: "ProteinLab", images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "프로틴랩 ProteinLab 단백질 제품 성분 비교" }] },
+    twitter: { card: "summary_large_image", title, description, images: ["https://proteinlab.kr/og-image.jpg"] },
   };
 }
 

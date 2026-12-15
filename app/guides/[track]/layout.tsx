@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: { params: Promise<{ track: st
       type: "website",
       locale: "ko_KR",
       siteName: "ProteinLab",
-      images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
+      images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
     },
     twitter: {
       card: "summary",
       title,
       description,
-      images: ["https://proteinlab.kr/opengraph-image"],
+      images: ["https://proteinlab.kr/og-image.jpg"],
     },
   };
 }

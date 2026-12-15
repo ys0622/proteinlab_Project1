@@ -33,7 +33,7 @@ const description = `단백질 음료 ${products.length}종 성분표 기준 ${g
       canonical: "https://proteinlab.kr/drinks",
     },
     openGraph: {
-    images: [{ url: "https://proteinlab.kr/opengraph-image", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
+    images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
       title,
       description,
       url: "https://proteinlab.kr/drinks",
@@ -42,7 +42,7 @@ const description = `단백질 음료 ${products.length}종 성분표 기준 ${g
       siteName: "ProteinLab",
     },
     twitter: {
-    images: ["https://proteinlab.kr/opengraph-image"],
+    images: ["https://proteinlab.kr/og-image.jpg"],
       card: "summary",
       title,
       description,
