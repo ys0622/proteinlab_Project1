@@ -174,16 +174,22 @@ export const selexVsHimuneConfig: ComparePageConfig = {
 };
 selexVsHimuneConfig.jsonLd = [articleJsonLd(selexVsHimuneConfig), faqJsonLd(selexVsHimuneConfig)];
 
+// 40g 이상 RTD 수·최대 함량은 데이터에서 계산한다(12/15: 제목이 8월의 "47g·52g"에 머물러 있었음, 지금 최대 62g).
+const drinks40Plus = getDrinkProducts().filter((p) => (p.proteinPerServing ?? 0) >= 40);
+const drinks40PlusCount = drinks40Plus.length;
+const drinks40PlusBrandCount = new Set(drinks40Plus.map((p) => p.brand)).size;
+const drinkMaxProtein = Math.max(...getDrinkProducts().map((p) => p.proteinPerServing ?? 0));
+
 export const highProtein40gConfig: ComparePageConfig = {
   slug: "high-protein-40g-comparison",
-  title: "단백질 음료 40g 이상 추천 비교 | 47g·52g 초고단백 RTD 2026",
-  description: "테이크핏 몬스터 47g, 뉴케어 올프로틴 41g, 닥터유 40g을 단백질, 당류, 칼로리, 밀도 기준으로 비교하고 랩노쉬 프로틴 맥스 52g까지 초고단백 RTD 흐름을 함께 정리합니다.",
-  keywords: ["단백질 음료 40g", "단백질 음료 47g", "단백질 음료 52g", "고단백 단백질 음료 비교", "테이크핏 몬스터", "랩노쉬 프로틴 맥스", "뉴케어 올프로틴 41g", "닥터유 40g"],
+  title: `단백질 음료 40g 이상 ${drinks40PlusCount}개 비교 | 47g·${drinkMaxProtein}g 초고단백 RTD 2026`,
+  description: `1병 단백질 40g 이상 음료는 ${drinks40PlusBrandCount}개 브랜드 ${drinks40PlusCount}개입니다. 테이크핏 몬스터 47g, 뉴케어 올프로틴 41g, 닥터유 40g을 단백질·당류·칼로리·밀도로 비교하고 ${formatProductLabel(dryou62.brand, dryou62.name)} ${dryou62.proteinPerServing}g까지 초고단백 RTD를 함께 정리합니다.`,
+  keywords: ["단백질 음료 40g", "단백질 음료 47g", "단백질 음료 52g", "단백질 음료 60g", "단백질 음료 62g", "고단백 단백질 음료 비교", "테이크핏 몬스터", "랩노쉬 프로틴 맥스", "뉴케어 올프로틴 41g", "닥터유 40g"],
   badge: "고단백 비교",
   readingTime: "5분 읽기",
-  updatedAt: "2026-08-18",
+  updatedAt: "2026-12-15",
   methodologyNote: "ProteinLab DB 350mL 이상 40g급 RTD 기준 · 50g대 초고함량 제품은 별도 참고",
-  intro: "40g 이상 단백질 음료를 찾는 사람은 대체로 운동 후 보충 효율을 가장 먼저 봅니다. 2026년에는 테이크핏 몬스터가 47g 딸기맛까지 확장되고 랩노쉬 프로틴 맥스 52g 제품까지 등장하면서 검색 의도가 40g대에서 50g대 초고단백으로 넓어졌습니다. 다만 실제 선택은 총량만으로 끝나지 않고 칼로리, 락토프리 여부, 맛 만족도까지 같이 봐야 합니다.",
+  intro: `ProteinLab에 등록된 1병 단백질 40g 이상 음료는 ${drinks40PlusBrandCount}개 브랜드 ${drinks40PlusCount}개이고, 가장 많은 제품은 ${formatProductLabel(dryou62.brand, dryou62.name)} ${dryou62.proteinPerServing}g(${dryou62.calories}kcal)입니다. 40g 이상 음료를 찾는 사람은 대체로 운동 후 보충 효율을 먼저 보지만, 테이크핏 몬스터 47g, ${formatProductLabel(takefitExtreme.brand, takefitExtreme.name)} ${takefitExtreme.proteinPerServing}g처럼 총량이 커질수록 칼로리도 함께 올라갑니다. 그래서 실제 선택은 총량만으로 끝나지 않고 칼로리, 락토프리 여부, 맛 만족도까지 같이 봐야 합니다.`,
   summary: [
     "운동 직후 단백질 효율만 보면 테이크핏 몬스터 47g이 가장 직선적입니다.",
     `초고함량까지 넓히면 ${formatProductLabel(dryou62.brand, dryou62.name)} ${dryou62.proteinPerServing}g, ${formatProductLabel(takefitExtreme.brand, takefitExtreme.name)} ${takefitExtreme.proteinPerServing}g도 함께 확인해야 합니다.`,
