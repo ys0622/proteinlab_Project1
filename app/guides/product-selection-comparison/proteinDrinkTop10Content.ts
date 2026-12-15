@@ -2,6 +2,7 @@ import type { CategoryGuideConfig, CategoryMetricRow } from "./categoryGuideShar
 import { getDrinkProducts } from "@/app/data/drinkProductsData";
 import { formatProductLabel } from "@/app/lib/productLabel";
 import { hasNoPurchasableCoupangLink } from "@/app/lib/purchaseLinks";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 첫 문단이 '추천' 검색에 바로 답하도록 상위 3개 제품명과 성분 수치를 쓴다(2026-10-31, ChatGPT·네이버 인용용).
 function topPickSentence(list: Array<{ brand: string; name: string; proteinPerServing?: number; sugar?: number; calories?: number }>) {
@@ -188,7 +189,7 @@ function rankingRows(products: typeof drinkTop10): CategoryMetricRow[] {
 export const proteinDrinkTop10Config: CategoryGuideConfig = {
   slug: "protein-drink-top10",
   compareListCta: { category: "drink" },
-  title: `단백질 음료 추천 TOP 10 | ${top1.proteinPerServing}g·${maxDrinkProtein}g 초고단백 RTD까지 비교 2026`,
+  title: `단백질 음료 추천 TOP 10 | ${top1.proteinPerServing}g·${maxDrinkProtein}g 초고단백 RTD까지 비교 ${SEO_YEAR}`,
   description:
     `단백질 음료 추천 1위는 ${formatProductLabel(top1.brand, top1.name).replace(/\s*\(([^)]*)\)$/, " $1")}(단백질 ${top1.proteinPerServing}g·당류 ${top1.sugar}g·${top1.calories}kcal)입니다. 음료 ${drinkProducts.length}종 중 단백질 20g 이상·당류 8g 이하·205kcal 이하 제품을 성분표 기준으로 점수화한 TOP 10(단백질 ${top10Protein}g)과 ${maxDrinkProtein}g까지의 초고단백 RTD 선택 기준을 정리했습니다.`,
   keywords: ["단백질 음료 추천", "단백질 음료 TOP10", "프로틴 음료 추천", "RTD 단백질 음료", "저당 단백질 음료", "고단백 RTD", "단백질 음료 47g", "단백질 음료 52g", "단백질 음료 60g", "단백질 음료 62g"],

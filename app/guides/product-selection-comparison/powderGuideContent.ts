@@ -3,6 +3,7 @@ import type { GuideProductCardItem } from "@/app/components/GuideProductPhotoCar
 import { formatProductLabel } from "../../lib/productLabel";
 import { powderProducts, type ProductDetailProps } from "@/app/data/products";
 import { getPowderProteinPercentage, POWDER_TYPE_LABELS } from "@/app/lib/productFilters";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 단백질 파우더 가이드 3편(2026-11-03). 수치는 전부 powderProductsData.json(성분표 대조값)에서 계산한다.
 // 가격·판매량·외부 순위·효능 표현은 쓰지 않는다. 당류가 표에 없는 제품(null)은 0g으로 보지 않는다.
@@ -147,7 +148,7 @@ export const proteinPowderTop10Config: ComparePageConfig = {
   slug: "protein-powder-top10",
   // 2026-11-18 빙 '단백질 보충제 추천' 1~8위에 없음('파우더 추천'은 2위) → 제목 앞에 '보충제'와 데이터 수치.
   title: "단백질 보충제·파우더 추천 TOP 10 | 함량·당류 비교",
-  seoTitle: `단백질 보충제 추천 TOP 10 (2026) | 파우더 ${powder.length}종 중 함량 ${range(top10.map(pct), "%")}·당류 0g ${top10ZeroSugar}종`,
+  seoTitle: `단백질 보충제 추천 TOP 10 (${SEO_YEAR}) | 파우더 ${powder.length}종 중 함량 ${range(top10.map(pct), "%")}·당류 0g ${top10ZeroSugar}종`,
   description: `단백질 보충제(파우더) 추천: ProteinLab 등록 단백질 파우더 ${powder.length}종 중 게이너·식사대용을 뺀 제품을 단백질 함량(1회 제공량 대비 단백질 %)이 높고 당류가 낮은 순으로 10종 골랐습니다. 1회 단백질·함량·당류·열량·원료를 성분표 수치로 비교합니다.`,
   keywords: ["단백질 파우더 추천", "단백질 보충제 추천", "프로틴 파우더 추천", "단백질 함량 높은 보충제", "저당 단백질 파우더", "WPI 보충제 추천"],
   badge: "파우더 TOP 10",

@@ -13,12 +13,13 @@ import GoldboxStrip from "../components/GoldboxStrip";
 import { getActiveGoldboxCards } from "../lib/activeGoldbox";
 import { getCategoryAnswer } from "../lib/categoryAnswer";
 import type { CatalogProductCategory } from "../lib/categories";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 export const revalidate = 300;
 
 export async function generateMetadata() {
   const products = await getProductsByCategoryAsync("chicken");
-  const title = `닭가슴살 추천 비교 ${products.length}종 — 100g당 단백질·나트륨 기준 2026`;
+  const title = `닭가슴살 추천 비교 ${products.length}종 — 100g당 단백질·나트륨 기준 ${SEO_YEAR}`;
   const description = `닭가슴살 ${products.length}종 성분표 기준 ${getCategoryAnswer(products, "1팩", 22)} 100g당 단백질·단백질 1g당 나트륨·열량을 비교합니다.`;
   return {
     title,

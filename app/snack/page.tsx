@@ -13,12 +13,13 @@ import GoldboxStrip from "../components/GoldboxStrip";
 import { getActiveGoldboxCards } from "../lib/activeGoldbox";
 import { getSnackAnswer } from "../lib/categoryAnswer";
 import type { CatalogProductCategory } from "../lib/categories";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 export const revalidate = 300;
 
 export async function generateMetadata() {
   const products = await getProductsByCategoryAsync("snack");
-  const title = `단백질 과자 추천 비교 ${products.length}종 — 칩·쿠키·그래놀라 100g당 단백질 기준 2026`;
+  const title = `단백질 과자 추천 비교 ${products.length}종 — 칩·쿠키·그래놀라 100g당 단백질 기준 ${SEO_YEAR}`;
   const description = `단백질 과자·시리얼 ${products.length}종 성분표 기준 ${getSnackAnswer(products)} 당류·열량·100g당 단백질을 비교합니다.`;
   return {
     title,

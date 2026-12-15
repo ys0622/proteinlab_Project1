@@ -1,6 +1,7 @@
 import type { CategoryGuideConfig } from "./categoryGuideShared";
 import { getShakeProducts } from "@/app/data/shakeProductsData";
 import { formatProductLabel } from "@/app/lib/productLabel";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 const shakeProducts = getShakeProducts();
 
@@ -74,7 +75,7 @@ const oliveYoungShakePicks = oliveYoungShakeProducts.slice(0, 6);
 export const proteinShakeForWomenConfig: CategoryGuideConfig = {
   slug: "protein-shake-for-women",
   dataSection: {category: "shake", mode: "lowCalorie"},
-  title: "여성을 위한 단백질 쉐이크 추천 | 다이어트·아침대용 비교 2026",
+  title: `여성을 위한 단백질 쉐이크 추천 | 다이어트·아침대용 비교 ${SEO_YEAR}`,
   description:
     "여성용 단백질 쉐이크를 다이어트, 아침 대용, 체형 유지 기준으로 직접 비교했습니다. 맛, 칼로리, 포만감까지 같이 보고 입문용 후보를 빠르게 좁혀볼 수 있습니다.",
   keywords: ["여성 단백질 쉐이크", "여자 프로틴 쉐이크", "여성 다이어트 단백질", "여성 프로틴 추천"],
@@ -217,7 +218,7 @@ proteinShakeForWomenConfig.jsonLd = [
 
 export const morningProteinShakeConfig: CategoryGuideConfig = {
   slug: "morning-protein-shake",
-  title: "아침 단백질쉐이크 추천 (2026) | 식사대용·포만감 비교",
+  title: `아침 단백질쉐이크 추천 (${SEO_YEAR}) | 식사대용·포만감 비교`,
   description:
     "아침 식사대용 단백질쉐이크를 포만감·칼로리·식이섬유로 비교하고 물과 우유 중 무엇에 타 먹을지, 출근 전 어떤 제품이 편한지 정리했습니다.",
   keywords: ["아침 단백질 쉐이크", "단백질 쉐이크 아침", "아침 식사 대용 쉐이크", "아침 대용 단백질", "아침 프로틴 쉐이크", "단백질 쉐이크 우유"],
@@ -365,7 +366,7 @@ morningProteinShakeConfig.jsonLd = [articleJsonLd(morningProteinShakeConfig), fa
 
 export const oliveYoungProteinShakeConfig: CategoryGuideConfig = {
   slug: "oliveyoung-protein-shake",
-  title: "올리브영 단백질쉐이크 추천 (2026) | 올더배러·프롬잇 성분 비교",
+  title: `올리브영 단백질쉐이크 추천 (${SEO_YEAR}) | 올더배러·프롬잇 성분 비교`,
   description:
     `올리브영 채널이 확인된 단백질쉐이크 ${oliveYoungShakeProducts.length}종 중 올더배러·프롬잇 대표 제품의 단백질·칼로리·당류를 비교하고 다이어트 식단과 식사대용 선택 기준을 정리했습니다.`,
   keywords: ["올리브영 단백질 쉐이크", "올리브영 단백질쉐이크 추천", "올리브영 프로틴쉐이크", "다이어트 단백질 쉐이크", "식사대용 쉐이크"],

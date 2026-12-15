@@ -3,6 +3,7 @@ import type { GuideProductCardItem } from "@/app/components/GuideProductPhotoCar
 import { formatProductLabel } from "../../lib/productLabel";
 import { chickenProducts, type ProductDetailProps } from "@/app/data/products";
 import { CHICKEN_STORAGE_LABELS, CHICKEN_TYPE_LABELS } from "@/app/lib/productFilters";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 닭가슴살 TOP 10 가이드(2026-12-04, docs/chicken-category-plan-2026-12-03.md 3장).
 // 수치는 전부 chickenProductsData.json(성분표 대조값)에서 계산한다. 가격·판매량·맛 평가·효능 표현은 쓰지 않는다.
@@ -95,7 +96,7 @@ const card = (p: ProductDetailProps, rank?: number): GuideProductCardItem => ({
 export const chickenBreastTop10Config: ComparePageConfig = {
   slug: "chicken-breast-top10",
   title: "닭가슴살 추천 TOP 10 | 100g당 단백질·나트륨 비교",
-  seoTitle: `닭가슴살 추천 TOP 10 (2026) | ${chicken.length}종 100g당 단백질 ${range(top10.map(per100), "g")}·나트륨 비교`,
+  seoTitle: `닭가슴살 추천 TOP 10 (${SEO_YEAR}) | ${chicken.length}종 100g당 단백질 ${range(top10.map(per100), "g")}·나트륨 비교`,
   description: `닭가슴살 추천: ProteinLab 등록 닭가슴살 ${chicken.length}종을 100g당 단백질이 높은 순으로, 같으면 단백질 1g당 나트륨이 낮은 순으로 10종 골랐습니다. 1팩 단백질·나트륨·열량·형태(통살·스테이크·소시지 등)를 성분표 수치로 비교합니다.`,
   keywords: ["닭가슴살 추천", "닭가슴살 순위", "단백질 많은 닭가슴살", "나트륨 낮은 닭가슴살", "닭가슴살 단백질 함량", "닭가슴살 비교"],
   badge: "닭가슴살 TOP 10",

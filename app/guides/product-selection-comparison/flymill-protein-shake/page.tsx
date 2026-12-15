@@ -6,9 +6,10 @@ import GuideBuySection from "@/app/components/GuideBuySection";
 import CategoryDataSection from "@/app/components/CategoryDataSection";
 
 import GuideDataAnswer from "@/app/components/GuideDataAnswer";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 export const metadata = {
   alternates: { canonical: "https://proteinlab.kr/guides/product-selection-comparison/flymill-protein-shake" },
-  title: "플라이밀 단백질 쉐이크 추천 | 피넛버터·초코·쿠키앤크림 비교 2026",
+  title: `플라이밀 단백질 쉐이크 추천 | 피넛버터·초코·쿠키앤크림 비교 ${SEO_YEAR}`,
   description:
     "플라이밀 단백질 쉐이크를 피넛버터, 초코, 쿠키앤크림 기준으로 직접 비교했습니다. 고단백, 저당, 입문용 중 어떤 맛이 더 맞는지 빠르게 확인해보세요.",
 };
@@ -51,7 +52,7 @@ const faqItems = [
 
 export default function FlymillProteinShakePage() {
   const jsonLd = buildGuideJsonLd({
-    title: "플라이밀 단백질 쉐이크 추천 | 피넛버터·초코·쿠키앤크림 비교 2026",
+    title: `플라이밀 단백질 쉐이크 추천 | 피넛버터·초코·쿠키앤크림 비교 ${SEO_YEAR}`,
     description: "플라이밀 단백질 쉐이크를 피넛버터, 초코, 쿠키앤크림 기준으로 직접 비교했습니다. 고단백, 저당, 입문용 중 어떤 맛이 더 맞는지 빠르게 확인해보세요.",
     url: "https://proteinlab.kr/guides/product-selection-comparison/flymill-protein-shake",
     datePublished: "2026-03-01",

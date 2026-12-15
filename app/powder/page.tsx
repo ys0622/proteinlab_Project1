@@ -12,12 +12,13 @@ import { formatProductLabel } from "../lib/productLabel";
 import { getCategoryAnswer } from "../lib/categoryAnswer";
 import GoldboxStrip from "../components/GoldboxStrip";
 import { getActiveGoldboxCards } from "../lib/activeGoldbox";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 export const revalidate = 300;
 
 export async function generateMetadata() {
   const products = await getProductsByCategoryAsync("powder");
-  const title = `단백질 보충제 추천 비교 ${products.length}종 — 1회 단백질·함량 기준 2026`;
+  const title = `단백질 보충제 추천 비교 ${products.length}종 — 1회 단백질·함량 기준 ${SEO_YEAR}`;
   const description = `단백질 파우더 ${products.length}종을 1회 제공량 단백질 g, 단백질 함량 %, 당류, 칼로리 기준으로 비교합니다.`;
   return {
     title,

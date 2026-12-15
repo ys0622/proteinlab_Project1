@@ -9,7 +9,7 @@ import { MILK_200ML, drinkStats, shakeStats } from "@/app/lib/shakeStats";
 
 const pageTitle = "단백질 쉐이크 다이어트 — 한 끼 대신? 간식 대신? 열량·단백질 기준과 연구";
 const pageDescription =
-  "단백질 쉐이크(단백질 음료 포함)로 다이어트할 때 한 끼 대용과 간식 대체 중 무엇이 맞는지, 식사대용 연구(Heymsfield 2003)와 고단백 감량 연구(Leidy 2015), 식약처 체중조절용 조제식품 기준(1회 200~400kcal), 등록 쉐이크 112개 열량·당류 분포로 정리했습니다.";
+  `단백질 쉐이크(단백질 음료 포함)로 다이어트할 때 한 끼 대용과 간식 대체 중 무엇이 맞는지, 식사대용 연구(Heymsfield 2003)와 고단백 감량 연구(Leidy 2015), 식약처 체중조절용 조제식품 기준(1회 200~400kcal), 등록 쉐이크 ${shakeStats.total}개 열량·당류 분포로 정리했습니다.`;
 const canonical = "https://proteinlab.kr/guides/intake-strategy-health/protein-shake-diet";
 
 export const metadata = {

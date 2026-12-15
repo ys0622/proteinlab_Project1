@@ -7,9 +7,10 @@ import GuideBuySection from "@/app/components/GuideBuySection";
 import CategoryDataSection from "@/app/components/CategoryDataSection";
 
 import GuideDataAnswer from "@/app/components/GuideDataAnswer";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 export const metadata = {
   alternates: { canonical: "https://proteinlab.kr/guides/product-selection-comparison/danbaekhani-protein-shake" },
-  title: "단백하니 단백질 쉐이크 추천 | 시그니처·초코·말차 비교 2026",
+  title: `단백하니 단백질 쉐이크 추천 | 시그니처·초코·말차 비교 ${SEO_YEAR}`,
   description:
     "단백하니 단백질 쉐이크를 시그니처, 초코, 말차 기준으로 직접 비교했습니다. 저당, 칼로리, 단백질 밀도를 함께 보며 어떤 맛이 더 잘 맞는지 빠르게 확인해보세요.",
 };
@@ -53,7 +54,7 @@ const faqItems = [
 export default function DanbaekhaniProteinShakePage() {
   const dataFaqs = buildBrandDataFaqs({ brands: ["단백하니"], productType: "shake" });
   const jsonLd = buildGuideJsonLd({
-    title: "단백하니 단백질 쉐이크 추천 | 시그니처·초코·말차 비교 2026",
+    title: `단백하니 단백질 쉐이크 추천 | 시그니처·초코·말차 비교 ${SEO_YEAR}`,
     description: "단백하니 단백질 쉐이크를 시그니처, 초코, 말차 기준으로 직접 비교했습니다. 저당, 칼로리, 단백질 밀도를 함께 보며 어떤 맛이 더 잘 맞는지 빠르게 확인해보세요.",
     url: "https://proteinlab.kr/guides/product-selection-comparison/danbaekhani-protein-shake",
     faq: [...faqItems, ...dataFaqs],

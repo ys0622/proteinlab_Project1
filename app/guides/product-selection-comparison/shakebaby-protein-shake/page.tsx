@@ -6,9 +6,10 @@ import GuideBuySection from "@/app/components/GuideBuySection";
 import CategoryDataSection from "@/app/components/CategoryDataSection";
 
 import GuideDataAnswer from "@/app/components/GuideDataAnswer";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 export const metadata = {
   alternates: { canonical: "https://proteinlab.kr/guides/product-selection-comparison/shakebaby-protein-shake" },
-  title: "쉐이크베이비 단백질 쉐이크 추천 | 초코·딸기·말차·곡물·스윗콘 비교 2026",
+  title: `쉐이크베이비 단백질 쉐이크 추천 | 초코·딸기·말차·곡물·스윗콘 비교 ${SEO_YEAR}`,
   description:
     "쉐이크베이비 단백질 쉐이크 5종을 초코, 딸기, 말차, 곡물, 스윗콘 플레이크 기준으로 직접 비교했습니다. 단백질, 당류, 칼로리, 단백질 밀도를 함께 보며 어떤 맛이 더 잘 맞는지 빠르게 확인해보세요.",
 };
@@ -53,7 +54,7 @@ const faqItems = [
 
 export default function ShakebabyProteinShakePage() {
   const jsonLd = buildGuideJsonLd({
-    title: "쉐이크베이비 단백질 쉐이크 추천 | 초코·딸기·말차·곡물·스윗콘 비교 2026",
+    title: `쉐이크베이비 단백질 쉐이크 추천 | 초코·딸기·말차·곡물·스윗콘 비교 ${SEO_YEAR}`,
     description:
       "쉐이크베이비 단백질 쉐이크 5종을 초코, 딸기, 말차, 곡물, 스윗콘 플레이크 기준으로 직접 비교했습니다. 단백질, 당류, 칼로리, 단백질 밀도를 함께 보며 어떤 맛이 더 잘 맞는지 빠르게 확인해보세요.",
     url: "https://proteinlab.kr/guides/product-selection-comparison/shakebaby-protein-shake",

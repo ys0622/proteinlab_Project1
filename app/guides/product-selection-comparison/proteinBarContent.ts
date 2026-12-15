@@ -1,6 +1,7 @@
 import type { CategoryGuideConfig, CategoryMetricRow } from "./categoryGuideShared";
 import { getBarProducts } from "@/app/data/barProductsData";
 import { formatProductLabel } from "@/app/lib/productLabel";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 const barProducts = getBarProducts();
 
@@ -121,7 +122,7 @@ function rankingRows(products: typeof barProducts): CategoryMetricRow[] {
 export const proteinBarTop10Config: CategoryGuideConfig = {
   slug: "protein-bar-top10",
   compareListCta: { category: "bar" },
-  title: "단백질바 추천 TOP 10 (2026) | 저당·고단백·다이어트 비교",
+  title: `단백질바 추천 TOP 10 (${SEO_YEAR}) | 저당·고단백·다이어트 비교`,
   description:
     `ProteinLab DB 단백질바 ${barProducts.length}개의 단백질·칼로리·당류·밀도를 비교해 2026년 추천 TOP 10을 선정하고 운동 후, 다이어트, 편의점용 선택 기준을 정리했습니다.`,
   keywords: ["단백질 바 추천", "프로틴바 추천", "단백질바 추천", "다이어트 단백질 바", "편의점 단백질 바", "단백질 바 비교"],
@@ -295,7 +296,7 @@ proteinBarTop10Config.faq = [
 ];
 proteinBarTop10Config.jsonLd = [articleJsonLd(proteinBarTop10Config), faqJsonLd(proteinBarTop10Config)];
 
-proteinBarTop10Config.title = `단백질바 추천 순위 TOP 10 (2026) | ${barProducts.length}개 성분 비교`;
+proteinBarTop10Config.title = `단백질바 추천 순위 TOP 10 (${SEO_YEAR}) | ${barProducts.length}개 성분 비교`;
 proteinBarTop10Config.description =
   `ProteinLab DB 단백질바 ${barProducts.length}개의 단백질·칼로리·당류·식이섬유를 종합 비교해 추천 순위 TOP 10을 선정하고 운동 후·다이어트·편의점용 후보를 구분했습니다.`;
 proteinBarTop10Config.keywords = [
@@ -614,7 +615,7 @@ convenienceProteinBarConfig.dataSection = { category: "bar", mode: "protein" };
 
 export const dietProteinBarConfig: CategoryGuideConfig = {
   slug: "diet-protein-bar",
-  title: "다이어트 단백질바 추천 순위 (2026) | 200kcal·당류 5g 이하",
+  title: `다이어트 단백질바 추천 순위 (${SEO_YEAR}) | 200kcal·당류 5g 이하`,
   description:
     "ProteinLab DB에서 200kcal 이하·당류 5g 이하·단백질 15g 이상을 모두 충족한 제품만 추려 다이어트 단백질바 추천 순위와 간식용 선택 기준을 정리했습니다.",
   keywords: ["다이어트 단백질 바", "저당 단백질 바", "저칼로리 프로틴바", "다이어트 프로틴바", "200칼로리 이하 단백질바", "당류 낮은 단백질바"],
@@ -757,9 +758,9 @@ function leadBrands(list: { brand: string }[], count = 3): string {
   return brands.join("·");
 }
 // 네이버 '단백질바' 노출 대비 클릭률이 0.3%라(2026-11-02) 고른 기준(단백질 15g 이상·당류 8g 이하·220kcal 이하)을 제목에 넣는다.
-proteinBarTop10Config.seoTitle = `단백질바 추천 순위 TOP 10 (2026) | ${barProducts.length}개 중 단백질 15g↑·당류 8g↓만 골라 비교`;
+proteinBarTop10Config.seoTitle = `단백질바 추천 순위 TOP 10 (${SEO_YEAR}) | ${barProducts.length}개 중 단백질 15g↑·당류 8g↓만 골라 비교`;
 proteinBarTop10Config.description =
   `${leadBrands(barTop10)} 등 단백질바 ${barProducts.length}개의 단백질·칼로리·당류를 1개 기준 성분표로 비교한 추천 순위 TOP 10. 운동 후·다이어트·편의점용 후보를 따로 정리했습니다.`;
-dietProteinBarConfig.seoTitle = `다이어트 단백질바 추천 (2026) | ${leadBrands(dietBarProducts)} 등 200kcal·당류 5g 이하 ${dietBarProducts.length}종`;
+dietProteinBarConfig.seoTitle = `다이어트 단백질바 추천 (${SEO_YEAR}) | ${leadBrands(dietBarProducts)} 등 200kcal·당류 5g 이하 ${dietBarProducts.length}종`;
 dietProteinBarConfig.description =
   `${leadBrands(dietBarProducts)} 등 200kcal 이하·당류 5g 이하·단백질 15g 이상을 모두 충족한 단백질바 ${dietBarProducts.length}종만 추려 칼로리 낮은 순으로 비교했습니다.`;

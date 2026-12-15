@@ -3,6 +3,7 @@ import type { GuideProductCardItem } from "@/app/components/GuideProductPhotoCar
 import { formatProductLabel } from "../../lib/productLabel";
 import { snackProducts, type ProductDetailProps } from "@/app/data/products";
 import { SNACK_TYPE_LABELS } from "@/app/lib/productFilters";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 단백질 과자·시리얼 TOP 10 가이드(2026-12-04, docs/snack-category-plan-2026-12-04.md 4장).
 // 수치는 전부 snackProductsData.json(성분표 대조값)에서 계산한다. 가격·판매량·맛 평가·효능 표현은 쓰지 않는다.
@@ -100,7 +101,7 @@ const card = (p: ProductDetailProps, rank?: number): GuideProductCardItem => ({
 export const proteinSnackTop10Config: ComparePageConfig = {
   slug: "protein-snack-top10",
   title: "단백질 과자 추천 TOP 10 | 칩·쿠키·그래놀라 100g당 단백질 비교",
-  seoTitle: `단백질 과자 추천 TOP 10 (2026) | 칩·쿠키·그래놀라 ${snacks.length}종 100g당 단백질 ${range(top10.map(protein100), "g")} 비교`,
+  seoTitle: `단백질 과자 추천 TOP 10 (${SEO_YEAR}) | 칩·쿠키·그래놀라 ${snacks.length}종 100g당 단백질 ${range(top10.map(protein100), "g")} 비교`,
   description: `단백질 과자 추천: ProteinLab 등록 단백질 칩·퍼프·쿠키·그래놀라 ${snacks.length}종을 100g당 단백질이 높은 순으로, 같으면 당류가 낮은 순으로 10개 제품을 골랐습니다. 같은 제품의 맛 버전은 대표 맛 하나만 올리고 1봉 단백질·당류·열량을 성분표 수치로 비교합니다.`,
   keywords: ["단백질 과자 추천", "단백질 과자", "프로틴 칩", "단백질 쿠키", "프로틴 그래놀라", "단백질 시리얼", "고단백 과자"],
   badge: "단백질 과자 TOP 10",

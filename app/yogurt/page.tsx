@@ -12,6 +12,7 @@ import { formatProductLabel } from "../lib/productLabel";
 import GoldboxStrip from "../components/GoldboxStrip";
 import { getActiveGoldboxCards } from "../lib/activeGoldbox";
 import { getYogurtAnswer } from "../lib/categoryAnswer";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 2026-10-21: 5분 캐시(ISR). 예전에는 ProductListWithFilters의 useSearchParams 때문에 정적 렌더링에서 목록이
 // Suspense fallback으로 비어 force-dynamic이었다. 이제 URL 파라미터는 브라우저에서 읽어 서버 HTML에 목록 전체가 들어간다.
@@ -24,14 +25,14 @@ export async function generateMetadata() {
   const description = `단백질 요거트 ${products.length}종 성분표 기준 ${getYogurtAnswer(products)} 그릭·드링킹·대용량 요거트의 단백질·당류·칼로리·밀도를 비교합니다.`;
 
   return {
-    title: `단백질 요거트 추천 비교 ${products.length}종 — 그릭·드링킹·저당 기준 2026`,
+    title: `단백질 요거트 추천 비교 ${products.length}종 — 그릭·드링킹·저당 기준 ${SEO_YEAR}`,
     description,
     alternates: {
       canonical: "https://proteinlab.kr/yogurt",
     },
     openGraph: {
     images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
-      title: `단백질 요거트 추천 비교 ${products.length}종 — 그릭·드링킹·저당 기준 2026`,
+      title: `단백질 요거트 추천 비교 ${products.length}종 — 그릭·드링킹·저당 기준 ${SEO_YEAR}`,
       description,
       url: "https://proteinlab.kr/yogurt",
       type: "website",
@@ -41,7 +42,7 @@ export async function generateMetadata() {
     twitter: {
     images: ["https://proteinlab.kr/og-image.jpg"],
       card: "summary",
-      title: `단백질 요거트 추천 비교 ${products.length}종 — 그릭·드링킹·저당 기준 2026`,
+      title: `단백질 요거트 추천 비교 ${products.length}종 — 그릭·드링킹·저당 기준 ${SEO_YEAR}`,
       description,
     },
   };

@@ -2,6 +2,7 @@ import type { CategoryGuideConfig } from "./categoryGuideShared";
 import { getYogurtProducts } from "@/app/data/yogurtProductsData";
 import { formatProductLabel } from "@/app/lib/productLabel";
 import { isComparableServing } from "@/app/lib/servingScope";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 const yogurtProducts = getYogurtProducts();
 
@@ -75,7 +76,7 @@ const proteinYogurtRange = {
 
 export const proteinYogurtTop5Config: CategoryGuideConfig = {
   slug: "protein-yogurt-top5",
-  title: "프로틴 요거트 추천 TOP 5 (2026) | 단백질·당류·칼로리 비교",
+  title: `프로틴 요거트 추천 TOP 5 (${SEO_YEAR}) | 단백질·당류·칼로리 비교`,
   description:
     // 첫 문장을 1위 제품과 수치로 시작한다(2026-11-15, 빙 AI 인용 2위 페이지).
     `프로틴 요거트 추천 1위는 ${formatProductLabel(yogurtTopPicks[0].brand, yogurtTopPicks[0].name)}(단백질 ${yogurtTopPicks[0].proteinPerServing}g·당류 ${yogurtTopPicks[0].sugar}g·${yogurtTopPicks[0].calories}kcal)입니다. 요거트 ${yogurtProducts.length}개의 성분표로 고른 TOP 5(단백질 ${Math.min(...yogurtTopPicks.map((p) => p.proteinPerServing))}~${Math.max(...yogurtTopPicks.map((p) => p.proteinPerServing))}g)와 그릭요거트와의 차이, 다이어트·운동 후 선택 기준을 정리했습니다.`,

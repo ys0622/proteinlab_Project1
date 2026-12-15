@@ -13,6 +13,7 @@ import { formatProductLabel } from "../lib/productLabel";
 import { getCategoryAnswer } from "../lib/categoryAnswer";
 import GoldboxStrip from "../components/GoldboxStrip";
 import { getActiveGoldboxCards } from "../lib/activeGoldbox";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 2026-10-21: 5분 캐시(ISR). 예전에는 ProductListWithFilters의 useSearchParams 때문에 정적 렌더링에서 목록이
 // Suspense fallback으로 비어 force-dynamic이었다. 이제 URL 파라미터는 브라우저에서 읽어 서버 HTML에 목록 전체가 들어간다.
@@ -22,7 +23,7 @@ export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const products = await getProductsByCategoryAsync("drink");
 
-  const title = `단백질 음료 추천 비교 ${products.length}종 — 저당·고단백·40g 기준 2026`;
+  const title = `단백질 음료 추천 비교 ${products.length}종 — 저당·고단백·40g 기준 ${SEO_YEAR}`;
   // 검색·AI 답변 요약에 바로 쓰이도록 첫 문장을 데이터로 계산한 답으로 시작한다(2026-11-15, 빙 AI 인용 상위 페이지).
 const description = `단백질 음료 ${products.length}종 성분표 기준 ${getCategoryAnswer(products, "1병", 20)} 셀렉스·하이뮨·뉴케어·테이크핏 등 단백질 함량·당류·칼로리·밀도를 비교합니다.`;
 

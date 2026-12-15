@@ -5,10 +5,11 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import GuideBuySection from "@/app/components/GuideBuySection";
 import CategoryDataSection from "@/app/components/CategoryDataSection";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 export const metadata = {
   alternates: { canonical: "https://proteinlab.kr/guides/product-selection-comparison/proteone-protein-shake" },
-  title: "프로티원 쉐이크 성분표·칼로리 | 초코·커피 맛별 비교 (2026)",
+  title: `프로티원 쉐이크 성분표·칼로리 | 초코·커피 맛별 비교 (${SEO_YEAR})`,
   description: "프로티원 단백쉐이크 초코맛과 커피맛을 단백질, 당류, 칼로리, 단백질 밀도 기준으로 직접 비교했습니다. 저칼로리와 고단백 중 어디에 더 강한지 빠르게 확인해보세요.",
 };
 
@@ -41,7 +42,7 @@ const faqItems = [
 export default function ProteoneProteinShakePage() {
   const dataFaqs = buildBrandDataFaqs({ brands: ["프로티원"], productType: "shake" });
   const jsonLd = buildGuideJsonLd({
-    title: "프로티원 쉐이크 성분표·칼로리 | 초코·커피 맛별 비교 (2026)",
+    title: `프로티원 쉐이크 성분표·칼로리 | 초코·커피 맛별 비교 (${SEO_YEAR})`,
     description: "프로티원 단백쉐이크 초코맛과 커피맛을 단백질, 당류, 칼로리, 단백질 밀도 기준으로 직접 비교했습니다. 저칼로리와 고단백 중 어디에 더 강한지 빠르게 확인해보세요.",
     url: "https://proteinlab.kr/guides/product-selection-comparison/proteone-protein-shake",
     faq: [...faqItems, ...dataFaqs],

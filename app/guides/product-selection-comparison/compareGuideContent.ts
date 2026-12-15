@@ -5,6 +5,7 @@ import { hasNoPurchasableCoupangLink } from "../../lib/purchaseLinks";
 import { getDrinkProducts } from "@/app/data/drinkProductsData";
 import { getStaticProductsByCategory, type ProductCategory } from "../../lib/productDataStatic";
 import { soymilkGuideConfigs } from "./soymilkGuideContent";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 const drinkProductCount = getDrinkProducts().length;
 
@@ -103,7 +104,7 @@ const commonRelated: RelatedGuideLink[] = [
 export const selexVsHimuneConfig: ComparePageConfig = {
   slug: "selex-vs-himune",
   dataSection: [{ category: "drink", brand: "셀렉스", limit: 10 }, { category: "drink", brand: "하이뮨", limit: 10 }],
-  title: "셀렉스 vs 하이뮨 | 뭐가 더 나을까? 단백질 음료 비교 2026",
+  title: `셀렉스 vs 하이뮨 | 뭐가 더 나을까? 단백질 음료 비교 ${SEO_YEAR}`,
   description: "셀렉스와 하이뮨 대표 RTD 단백질 음료를 단백질, 당류, 칼로리, 나트륨 기준으로 직접 비교했습니다. 운동 후, 다이어트, 일상용 중 어디에 더 맞는지 빠르게 정리합니다.",
   keywords: ["셀렉스 하이뮨 비교", "셀렉스 vs 하이뮨", "하이뮨 셀렉스 차이", "단백질 음료 비교"],
   badge: "브랜드 비교",
@@ -182,7 +183,7 @@ const drinkMaxProtein = Math.max(...getDrinkProducts().map((p) => p.proteinPerSe
 
 export const highProtein40gConfig: ComparePageConfig = {
   slug: "high-protein-40g-comparison",
-  title: `단백질 음료 40g 이상 ${drinks40PlusCount}개 비교 | 47g·${drinkMaxProtein}g 초고단백 RTD 2026`,
+  title: `단백질 음료 40g 이상 ${drinks40PlusCount}개 비교 | 47g·${drinkMaxProtein}g 초고단백 RTD ${SEO_YEAR}`,
   description: `1병 단백질 40g 이상 음료는 ${drinks40PlusBrandCount}개 브랜드 ${drinks40PlusCount}개입니다. 테이크핏 몬스터 47g, 뉴케어 올프로틴 41g, 닥터유 40g을 단백질·당류·칼로리·밀도로 비교하고 ${formatProductLabel(dryou62.brand, dryou62.name)} ${dryou62.proteinPerServing}g까지 초고단백 RTD를 함께 정리합니다.`,
   keywords: ["단백질 음료 40g", "단백질 음료 47g", "단백질 음료 52g", "단백질 음료 60g", "단백질 음료 62g", "고단백 단백질 음료 비교", "테이크핏 몬스터", "랩노쉬 프로틴 맥스", "뉴케어 올프로틴 41g", "닥터유 40g"],
   badge: "고단백 비교",
@@ -260,7 +261,7 @@ highProtein40gConfig.jsonLd = [articleJsonLd(highProtein40gConfig), faqJsonLd(hi
 
 export const proteinDensityRankingConfig: ComparePageConfig = {
   slug: "protein-density-ranking",
-  title: `단백질 음료 100mL당 단백질 순위 | ${drinkProductCount}개 전수 계산 2026`,
+  title: `단백질 음료 100mL당 단백질 순위 | ${drinkProductCount}개 전수 계산 ${SEO_YEAR}`,
   description: `ProteinLab DB 기준 ${drinkProductCount}개 단백질 음료의 100mL당 단백질 함량을 직접 계산했습니다. 고단백 RTD 상위권과 실제 밀도 해석까지 한 번에 확인할 수 있습니다.`,
   keywords: ["단백질 밀도", "단백질 음료 가성비", "단백질 음료 효율", "100mL당 단백질"],
   badge: "데이터 랭킹",
@@ -862,7 +863,7 @@ const takefitMonsterChocobanana = getDrinkProduct("takefit-monster-chocobanana-3
 export const selexsLineupConfig: ComparePageConfig = {
   slug: "selexs-lineup",
   dataSection: { category: "drink", brand: "셀렉스", limit: 20 },
-  title: "셀렉스 단백질음료 추천 (2026) | 프로핏·락토프리·당솔브 비교",
+  title: `셀렉스 단백질음료 추천 (${SEO_YEAR}) | 프로핏·락토프리·당솔브 비교`,
   description: "셀렉스 프로핏, 웨이프로핏, 락토프리, 로우슈거, 당솔브의 단백질·당류·칼로리를 비교해 운동 후·저당·유당 부담 목적별 추천을 정리했습니다.",
   keywords: ["셀렉스 종류", "셀렉스 라인업", "셀렉스 프로핏 차이", "셀렉스 코어프로틴", "셀렉스 제품 비교", "셀렉스 당솔브"],
   badge: "브랜드 라인업",

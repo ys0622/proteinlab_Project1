@@ -1,6 +1,7 @@
 import type { CategoryGuideConfig, CategoryMetricRow } from "./categoryGuideShared";
 import { getShakeProducts } from "@/app/data/shakeProductsData";
 import { formatProductLabel } from "@/app/lib/productLabel";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 첫 문단이 '추천' 검색에 바로 답하도록 상위 3개 제품명과 성분 수치를 쓴다(2026-10-31, ChatGPT·네이버 인용용).
 function topPickSentence(list: Array<{ brand: string; name: string; proteinPerServing?: number; sugar?: number; calories?: number }>) {
@@ -179,7 +180,7 @@ proteinCategoryGuideConfig.jsonLd = [articleJsonLd(proteinCategoryGuideConfig), 
 export const proteinShakeTop7Config: CategoryGuideConfig = {
   slug: "protein-shake-top7",
   compareListCta: { category: "shake" },
-  title: "단백질쉐이크 추천 TOP 7 (2026) | 다이어트·식사대용 순위",
+  title: `단백질쉐이크 추천 TOP 7 (${SEO_YEAR}) | 다이어트·식사대용 순위`,
   // 첫 문장을 1위 제품과 수치로 시작한다(2026-11-15, 빙 AI 인용 3위 페이지).
   description: `단백질쉐이크 추천 1위는 ${formatProductLabel(shakeTop7[0].brand, shakeTop7[0].name).replace(/\s*\(([^)]*)\)$/, " $1")}(단백질 ${shakeTop7[0].proteinPerServing}g·당류 ${shakeTop7[0].sugar}g·${shakeTop7[0].calories}kcal)입니다. 파우치형 쉐이크 ${shakeProducts.length}개를 단백질·칼로리·당류·식이섬유 성분표로 점수화해 다이어트·식사대용에 맞는 TOP 7을 정리했습니다.`,
   keywords: ["단백질 쉐이크 추천", "프로틴 쉐이크 추천", "다이어트 단백질 쉐이크", "식사대용 쉐이크", "여성 단백질 쉐이크", "파우치 단백질 쉐이크"],
@@ -416,7 +417,7 @@ labnoshLineupConfig.jsonLd = [articleJsonLd(labnoshLineupConfig), faqJsonLd(labn
 
 export const dietProteinShakeConfig: CategoryGuideConfig = {
   slug: "diet-protein-shake",
-  title: "다이어트 단백질쉐이크 추천 (2026) | 식단·간식·저당 비교",
+  title: `다이어트 단백질쉐이크 추천 (${SEO_YEAR}) | 식단·간식·저당 비교`,
   description: "다이어트 식단용 단백질쉐이크를 저칼로리·저당·단백질 20g 기준으로 비교하고 아침, 간식과 야식 대체에 맞는 활용법을 정리했습니다.",
   keywords: ["다이어트 단백질 쉐이크", "다이어트 단백질쉐이크 추천", "단백질 쉐이크 식단", "단백질 쉐이크 간식", "단백질 쉐이크 야식", "저칼로리 단백질 쉐이크", "식사대용 쉐이크 추천"],
   badge: "다이어트 쉐이크",
@@ -521,7 +522,7 @@ dietProteinShakeConfig.jsonLd = [articleJsonLd(dietProteinShakeConfig), faqJsonL
 
 export const proteinShakeCalorieRankingConfig: CategoryGuideConfig = {
   slug: "protein-shake-calorie-ranking",
-  title: "단백질쉐이크 칼로리 순위 TOP 20 (2026) | 저칼로리·저당 비교",
+  title: `단백질쉐이크 칼로리 순위 TOP 20 (${SEO_YEAR}) | 저칼로리·저당 비교`,
   description: `단백질쉐이크 칼로리는 1회분 ${shakeKcalStats.min}~${shakeKcalStats.max}kcal(중간값 ${shakeKcalStats.median}kcal)입니다. 등록 제품 ${shakeKcalStats.count}개를 성분표 기준 칼로리 낮은 순으로 정렬하고 단백질·당류를 함께 비교해 다이어트용 TOP 20을 정리했습니다.`,
   keywords: ["단백질쉐이크 칼로리", "단백질 쉐이크 칼로리", "저칼로리 단백질 쉐이크 순위", "칼로리 낮은 쉐이크", "다이어트 쉐이크 순위"],
   badge: "데이터 랭킹",

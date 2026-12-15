@@ -11,6 +11,7 @@ import { getCategoryProductsWithCountsAsync } from "../lib/productCounts";
 import { formatProductLabel } from "../lib/productLabel";
 import GoldboxStrip from "../components/GoldboxStrip";
 import { getActiveGoldboxCards } from "../lib/activeGoldbox";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 2026-10-21: 5분 캐시(ISR). 예전에는 ProductListWithFilters의 useSearchParams 때문에 정적 렌더링에서 목록이
 // Suspense fallback으로 비어 force-dynamic이었다. 이제 URL 파라미터는 브라우저에서 읽어 서버 HTML에 목록 전체가 들어간다.
@@ -33,14 +34,14 @@ export async function generateMetadata() {
   const products = await getProductsByCategoryAsync("bar");
 
   return {
-    title: `단백질바 추천 비교 ${products.length}종 — 고단백·저당 성분표 기준 2026`,
+    title: `단백질바 추천 비교 ${products.length}종 — 고단백·저당 성분표 기준 ${SEO_YEAR}`,
     description: `단백질바 ${products.length}종을 성분표 기준 단백질 함량·당류·칼로리·중량으로 비교합니다. ${getBarAnswer(products)}`,
     alternates: {
       canonical: "https://proteinlab.kr/bars",
     },
     openGraph: {
     images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
-      title: `단백질바 추천 비교 ${products.length}종 — 고단백·저당 성분표 기준 2026`,
+      title: `단백질바 추천 비교 ${products.length}종 — 고단백·저당 성분표 기준 ${SEO_YEAR}`,
       description: `단백질바 ${products.length}종을 성분표 기준 단백질 함량·당류·칼로리·중량으로 비교합니다. ${getBarAnswer(products)}`,
       url: "https://proteinlab.kr/bars",
       type: "website",
@@ -50,7 +51,7 @@ export async function generateMetadata() {
     twitter: {
     images: ["https://proteinlab.kr/og-image.jpg"],
       card: "summary",
-      title: `단백질바 추천 비교 ${products.length}종 — 고단백·저당 성분표 기준 2026`,
+      title: `단백질바 추천 비교 ${products.length}종 — 고단백·저당 성분표 기준 ${SEO_YEAR}`,
       description: `단백질바 ${products.length}종을 성분표 기준 단백질 함량·당류·칼로리·중량으로 비교합니다. ${getBarAnswer(products)}`,
     },
   };

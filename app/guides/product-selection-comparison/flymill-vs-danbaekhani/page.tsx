@@ -7,9 +7,10 @@ import Footer from "@/app/components/Footer";
 import GuideBuySection from "@/app/components/GuideBuySection";
 
 import GuideDataAnswer from "@/app/components/GuideDataAnswer";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 export const metadata = {
   alternates: { canonical: "https://proteinlab.kr/guides/product-selection-comparison/flymill-vs-danbaekhani" },
-  title: "플라이밀 vs 단백하니 쉐이크 비교 | 단백질·당류·칼로리 기준 2026",
+  title: `플라이밀 vs 단백하니 쉐이크 비교 | 단백질·당류·칼로리 기준 ${SEO_YEAR}`,
   description: "플라이밀 피넛버터와 단백하니 시그니처·초코·말차를 단백질, 당류, 칼로리, 단백질 밀도 기준으로 직접 비교했습니다. 고단백과 저칼로리 중 무엇이 더 맞는지 바로 확인해보세요.",
 };
 
@@ -47,7 +48,7 @@ const recommendCards = [
 export default function FlymillVsDanbaekhaniPage() {
   const dataFaqs = buildBrandDataFaqs({ brands: ["플라이밀", "단백하니"], productType: "shake" });
   const jsonLd = buildGuideJsonLd({
-    title: "플라이밀 vs 단백하니 쉐이크 비교 | 단백질·당류·칼로리 기준 2026",
+    title: `플라이밀 vs 단백하니 쉐이크 비교 | 단백질·당류·칼로리 기준 ${SEO_YEAR}`,
     description: "플라이밀 피넛버터와 단백하니 시그니처·초코·말차를 단백질, 당류, 칼로리, 단백질 밀도 기준으로 직접 비교했습니다. 고단백과 저칼로리 중 무엇이 더 맞는지 바로 확인해보세요.",
     url: "https://proteinlab.kr/guides/product-selection-comparison/flymill-vs-danbaekhani",
     faq: dataFaqs,

@@ -9,12 +9,13 @@ import { formatProductLabel } from "../lib/productLabel";
 import { isComparableServing } from "../lib/servingScope";
 import RankingClient from "./RankingClient";
 import { notFound } from "next/navigation";
+import { SEO_YEAR } from "@/app/lib/seoYear";
 
 type GradeMetric = "density" | "diet" | "performance";
 const PAGE_SIZE = 16;
 
 export const metadata = {
-  title: "단백질 랭킹 2026 — 밀도·다이어트·퍼포먼스 기준 순위",
+  title: `단백질 랭킹 ${SEO_YEAR} — 밀도·다이어트·퍼포먼스 기준 순위`,
   description:
     "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 단백질 과자를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
   alternates: {
@@ -22,7 +23,7 @@ export const metadata = {
   },
   openGraph: {
     images: [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }],
-    title: "단백질 랭킹 2026 — 밀도·다이어트·퍼포먼스 기준 순위",
+    title: `단백질 랭킹 ${SEO_YEAR} — 밀도·다이어트·퍼포먼스 기준 순위`,
     description:
       "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 단백질 과자를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
     url: "https://proteinlab.kr/ranking",
@@ -33,7 +34,7 @@ export const metadata = {
   twitter: {
     images: ["https://proteinlab.kr/og-image.jpg"],
     card: "summary",
-    title: "단백질 랭킹 2026 — 밀도·다이어트·퍼포먼스 기준 순위",
+    title: `단백질 랭킹 ${SEO_YEAR} — 밀도·다이어트·퍼포먼스 기준 순위`,
     description:
       "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 단백질 과자를 단백질 밀도, 다이어트 점수, 퍼포먼스 기준으로 계산한 순위입니다. 카테고리별로 상위 제품을 한눈에 확인하세요.",
   },
