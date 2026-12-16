@@ -1,10 +1,27 @@
 import { ComparisonGuidePage, buildGuideMetadata, type ComparePageConfig } from "../productCompareShared";
 
+import shakeProducts from "@/app/data/shakeProductsData.json";
+
+// 2026-12-16: 네이버 30일 평균 1위·노출 758인데 CTR 0.9% → 검색 설명에 데이터에서 계산한 수치(실험 1209-2·3에서 CTR이 오른 방식).
+const breadmeal = (shakeProducts as { slug: string; name: string; proteinPerServing: number; sugar: number; calories: number }[]).filter((p) =>
+  p.slug.startsWith("takefit-breadmeal-shake-"),
+);
+const flavorOf = (name: string) => name.match(/\(([^)]+)\)/)?.[1] ?? name;
+const span = (xs: number[]) => (Math.min(...xs) === Math.max(...xs) ? `${xs[0]}` : `${Math.min(...xs)}~${Math.max(...xs)}`);
+const maxProtein = Math.max(...breadmeal.map((p) => p.proteinPerServing));
+const sugars = breadmeal.map((p) => p.sugar);
+const breadmealDescription = `테이크핏 브레드밀 ${breadmeal.length}종 1포(45g) 단백질 ${span(breadmeal.map((p) => p.proteinPerServing))}g · 당류 ${
+  new Set(sugars).size === 1 ? `모두 ${sugars[0]}g` : `${span(sugars)}g`
+} · ${span(breadmeal.map((p) => p.calories))}kcal. 단백질 ${maxProtein}g은 ${breadmeal
+  .filter((p) => p.proteinPerServing === maxProtein)
+  .map((p) => flavorOf(p.name))
+  .join("·")}입니다. 맛별 성분표와 목적별 추천을 정리했습니다.`;
+
 const config: ComparePageConfig = {
   slug: "takefit-breadmeal-protein-shake",
   dataSection: [{category: "shake", brand: "테이크핏"}],
   title: "테이크핏 브레드밀 단백질 쉐이크 4종 비교 | 맛·단백질·당류",
-  description: "테이크핏 브레드밀 초코 브라우니, 바나나브륄레, 고소오트식빵, 고구마소보로 4종의 단백질·칼로리·당류를 비교하고 목적별 추천을 정리합니다.",
+  description: breadmealDescription,
   keywords: ["테이크핏 브레드밀", "테이크핏 쉐이크", "테이크핏 단백질 쉐이크", "브레드밀 맛 추천", "브레드밀 성분"],
   badge: "브랜드 비교",
   readingTime: "약 5분",
