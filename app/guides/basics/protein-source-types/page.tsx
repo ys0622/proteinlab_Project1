@@ -3,6 +3,7 @@ import GuideCompareListCta from "@/app/components/GuideCompareListCta";
 import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import MpiDrinkList from "@/app/components/MpiDrinkList";
+import mpiDrinks from "@/app/data/mpiDrinks.json";
 import GuideProductHeroCards, { resolveGuideHeroProducts } from "@/app/components/GuideProductHeroCards";
 import { buildGuideJsonLd } from "@/app/lib/guideJsonLd";
 import { getDrinkProducts } from "@/app/data/drinkProductsData";
@@ -10,7 +11,11 @@ import { getProductBySlug } from "@/app/data/products";
 import GuideProductPhotoCards, { type GuideProductCardGroup } from "@/app/components/GuideProductPhotoCards";
 
 const _pageTitle = "MPI 단백질이란? WPI·WPC·MPC 차이와 유당 비교";
-const _pageDesc = "MPI는 카제인과 유청을 함께 담은 분리우유단백입니다. WPI·WPC·MPC와 원료, 단백질 비율, 유당 함량이 어떻게 다른지 비교하고 제품 표시를 읽는 기준을 정리했습니다.";
+// 2026-12-16: 네이버 30일 노출 2,979·CTR 3.2%(평균 2.4위) → 설명에 MPI 음료 수·단백질 범위를 데이터로 계산해 넣음(설명 수치 실험 1209-2·3에서 CTR이 오름).
+const _mpiProducts = mpiDrinks.groups.flatMap((group) => group.items.map((item) => getProductBySlug(item.slug))).filter((p) => p != null);
+const _mpiBrands = new Set(mpiDrinks.groups.filter((group) => group.items.length > 0).map((group) => group.brand)).size;
+const _mpiProtein = _mpiProducts.map((p) => p.proteinPerServing);
+const _pageDesc = `MPI는 카제인 약 80%·유청 약 20%를 함께 담은 분리우유단백입니다. 원재료 신고로 MPI가 확인된 단백질 음료 ${_mpiProducts.length}종(${_mpiBrands}개 브랜드, 1병 단백질 ${Math.min(..._mpiProtein)}~${Math.max(..._mpiProtein)}g)과 WPI·WPC·MPC의 원료·유당 차이를 비교합니다.`;
 export const metadata = {
   title: _pageTitle,
   description: _pageDesc,
