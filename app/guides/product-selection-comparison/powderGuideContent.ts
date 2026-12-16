@@ -149,7 +149,8 @@ export const proteinPowderTop10Config: ComparePageConfig = {
   // 2026-11-18 빙 '단백질 보충제 추천' 1~8위에 없음('파우더 추천'은 2위) → 제목 앞에 '보충제'와 데이터 수치.
   title: "단백질 보충제·파우더 추천 TOP 10 | 함량·당류 비교",
   seoTitle: `단백질 보충제 추천 TOP 10 (${SEO_YEAR}) | 파우더 ${powder.length}종 중 함량 ${range(top10.map(pct), "%")}·당류 0g ${top10ZeroSugar}종`,
-  description: `단백질 보충제(파우더) 추천: ProteinLab 등록 단백질 파우더 ${powder.length}종 중 게이너·식사대용을 뺀 제품을 단백질 함량(1회 제공량 대비 단백질 %)이 높고 당류가 낮은 순으로 10종 골랐습니다. 1회 단백질·함량·당류·열량·원료를 성분표 수치로 비교합니다.`,
+  // 2026-12-16: 네이버 30일 노출 1,840·CTR 1.7% → 설명 앞에 1위 제품과 계산 수치(설명 수치 실험 1209-2·3에서 CTR이 오름).
+  description: `단백질 보충제 추천 1위는 ${label(top10[0])}(함량 ${pctText(top10[0])}·1회 단백질 ${fmt(top10[0].proteinPerServing ?? 0)}g·당류 ${fmt(top10[0].sugar ?? 0)}g). 등록 파우더 ${powder.length}종 중 게이너·식사대용을 빼고 단백질 함량이 높고 당류가 낮은 10종을 골랐습니다. TOP 10은 1회 단백질 ${range(top10.map((p) => p.proteinPerServing ?? 0), "g")}·당류 0g ${top10ZeroSugar}종이며 성분표 수치로 비교합니다.`,
   keywords: ["단백질 파우더 추천", "단백질 보충제 추천", "프로틴 파우더 추천", "단백질 함량 높은 보충제", "저당 단백질 파우더", "WPI 보충제 추천"],
   badge: "파우더 TOP 10",
   readingTime: "5분 읽기",
