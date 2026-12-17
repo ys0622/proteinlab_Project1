@@ -292,7 +292,8 @@ export const dietSoymilkConfig: ComparePageConfig = {
   dataSection: { category: "soymilk", mode: "lowCalorie", limit: 12 },
   title: "다이어트 두유 추천 | 100kcal 이하 두유 비교",
   seoTitle: `다이어트 두유 추천 | 100kcal 이하 두유 ${lowKcal.length}종 비교`,
-  description: `ProteinLab 등록 두유 ${soy.length}종 중 1팩 100kcal 이하 ${lowKcal.length}종을 단백질·당류와 함께 비교합니다. 열량이 낮아도 단백질이 낮을 수 있어, 열량 대비 단백질까지 읽는 법을 정리했습니다.`,
+  // 2026-12-17: 네이버 30일 노출 570·CTR 3.7% → 설명 앞에 1위 제품과 계산 수치(설명 수치 실험 1209-2·3에서 CTR이 오름).
+  description: `다이어트 두유는 1팩 100kcal 이하로 고르면 등록 두유 ${soy.length}종 중 ${lowKcal.length}종이고, 이 중 단백질이 가장 높은 제품은 ${label(lowKcalTop[0])}(${lowKcalTop[0].calories}kcal·단백질 ${fmt(proteinOf(lowKcalTop[0]))}g)입니다. 100kcal 이하 두유의 1팩 단백질은 ${fmt(Math.min(...lowKcal.map(proteinOf)))}~${fmt(Math.max(...lowKcal.map(proteinOf)))}g, 당류 2g 이하는 ${lowKcalLowSugar.length}종이며 성분표 수치로 비교합니다.`,
   keywords: ["다이어트 두유", "저칼로리 두유", "두유 칼로리", "100kcal 이하 두유", "두유 열량 비교"],
   badge: "다이어트 두유",
   readingTime: "4분 읽기",
