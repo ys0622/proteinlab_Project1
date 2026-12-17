@@ -340,7 +340,9 @@ export const proteinPowderByPurposeConfig: ComparePageConfig = {
   slug: "protein-powder-by-purpose",
   title: "목적별 단백질 파우더 비교 | 시니어·식사대용·게이너·운동용",
   seoTitle: "목적별 단백질 파우더 — 시니어·식사대용·게이너·운동용 비교",
-  description: `ProteinLab 등록 단백질 파우더 ${powder.length}종을 운동용·시니어·식사대용·게이너로 나눠 1회 제공량, 1회 열량, 단백질, 당류를 성분표 수치로 비교합니다. 게이너는 1회 ${range(gainer.map(serving), "g")}에 최대 ${fmt(Math.max(...gainer.map(kcal)))}kcal입니다.`,
+  // 2026-12-18: 네이버 7일 노출 262·CTR 0.4%(평균 1.7위). 다이마타이즈·옵티멈 브랜드 설명(라인별 1회 수치, 12/11)과
+  // 스쿱 가이드(중앙값·대표 수치) 실험에서 CTR이 오른 방식대로, 목적별 1회 단백질 평균·열량을 설명 앞에 둔다.
+  description: `단백질 파우더 ${powder.length}종 목적별 1회 기준: 운동용 단백질 평균 ${fmt(mean(workout.map((p) => p.proteinPerServing ?? 0)))}g·${range(workout.map(kcal), "kcal")}, 시니어 ${fmt(mean(senior.map((p) => p.proteinPerServing ?? 0)))}g·${range(senior.map(kcal), "kcal")}, 식사대용 ${fmt(mean(meal.map((p) => p.proteinPerServing ?? 0)))}g, 게이너는 1회 ${range(gainer.map(serving), "g")}에 최대 ${fmt(Math.max(...gainer.map(kcal)))}kcal. 성분표 수치로 비교합니다.`,
   keywords: ["목적별 단백질 파우더", "시니어 단백질 분말", "게이너 칼로리", "식사대용 쉐이크 파우더", "운동용 단백질 보충제", "단백질 파우더 종류"],
   badge: "목적별 비교",
   readingTime: "5분 읽기",
