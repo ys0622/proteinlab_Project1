@@ -241,7 +241,8 @@ function buildProductTitle(product: ProductDetailProps): string {
     const metrics = [protein, product.sugar != null ? `당류 ${formatSugar(product)}` : null, product.calories != null ? `${product.calories}kcal` : null].filter(Boolean).join(" · ");
     return `${labelWithSearchAlias(formatProductLabel(product.brand, product.name), product.brand)} ${metrics} — 단백질 과자·시리얼 성분 비교`;
   }
-  const protein = `단백질 ${product.proteinPerServing}g`;
+  // 이름이 '단백질'로 끝나면(예: 검은콩 저당 식물성 단백질) '단백질 단백질 9g'이 되지 않게 숫자만 붙인다(2026-12-17).
+  const protein = product.name.trim().endsWith("단백질") ? `${product.proteinPerServing}g` : `단백질 ${product.proteinPerServing}g`;
   // 네이버 자동완성에 "○○ 칼로리"가 많아(닥터유 단백질바·커클랜드 프로틴바·그릭요거트, 2026-10-20) 칼로리도 같이 넣는다.
   const metrics = [
     protein,

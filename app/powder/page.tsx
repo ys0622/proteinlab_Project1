@@ -19,7 +19,8 @@ export const revalidate = 300;
 export async function generateMetadata() {
   const products = await getProductsByCategoryAsync("powder");
   const title = `단백질 보충제 추천 비교 ${products.length}종 — 1회 단백질·함량 기준 ${SEO_YEAR}`;
-  const description = `단백질 파우더 ${products.length}종을 1회 제공량 단백질 g, 단백질 함량 %, 당류, 칼로리 기준으로 비교합니다.`;
+  // 2026-12-17: 설명이 56자로 다른 목록보다 짧아 첫 화면 답(계산값)을 앞에 둔다(음료·쉐이크·닭가슴살과 같은 형식).
+  const description = `단백질 파우더 ${products.length}종 성분표 기준 ${getCategoryAnswer(products.filter((p) => p.powderType !== "gainer"), "게이너를 뺀 1회 제공량", 25)} WPI·WPC·ISP 원료와 단백질 함량 %·당류·칼로리를 비교합니다.`;
   return {
     title,
     description,
