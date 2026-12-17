@@ -176,7 +176,8 @@ export default async function Home() {
 
       {/* ─── 1. Hero (베이직 톤 박스 + 검색창) ─── */}
       <section className="mx-auto max-w-[1180px] px-4 pt-1.5 md:px-5 md:pt-4">
-        <div className="md:mb-2 md:flex md:justify-end">
+        {/* 모바일은 헤더 안에 고정되는 특가 버튼. PC는 상단 메뉴의 골드박스 특가와 겹쳐 숨긴다(2026-12-17 Scott). */}
+        <div className="md:hidden">
           <GoldboxEntry />
         </div>
         <div className="relative overflow-hidden rounded-[16px]" style={{ background: "#F2ECDD" }}>

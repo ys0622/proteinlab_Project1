@@ -20,16 +20,16 @@ export const navigationItems: NavigationItem[] = [
       href: getCategoryHref(category),
     })),
   },
-  { label: "추천", href: "/recommend" },
   {
-    label: "랭킹과 등급",
+    label: "랭킹·추천",
     children: [
       { label: "실시간 인기", href: "/trending" },
       { label: "제품 랭킹", href: "/ranking" },
+      { label: "맞춤 추천", href: "/recommend" },
       { label: "등급 기준", href: "/grade-criteria" },
     ],
   },
   { label: "🔥 골드박스 특가", href: "/goldbox" },
+  { label: "편의점 행사", href: "/guides/product-selection-comparison/convenience-store-protein-guide#cvs-deals" },
   { label: "가이드", href: "/guides" },
-  { label: "문의", href: "/contact" },
 ];
