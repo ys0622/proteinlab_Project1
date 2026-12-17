@@ -16,6 +16,9 @@
  * never cached. Admin sessions, RSC/prefetch requests, /api, /admin and /_next are bypassed.
  * The cache key carries a per-build id, so every deploy starts with an empty cache.
  * Undo: remove this script from the "deploy" script in package.json.
+ *
+ * 2026-12-17 (Scott, Google index push): Googlebot requests get their own cache entry with no build id
+ * and a 24 h TTL, so a deploy no longer sends Googlebot back to cold renders. Undo: drop __plIsGooglebot.
  */
 
 import { readFileSync, writeFileSync } from "fs";
@@ -49,7 +52,15 @@ const __PL_TTL = 21600;
 // Category lists render today's goldbox deals into the HTML, so they keep the short TTL.
 const __PL_SHORT_TTL = 1800;
 const __PL_SHORT_PATHS = new Set(["/drinks", "/bars", "/shake", "/yogurt", "/soymilk", "/powder", "/chicken", "/snack"]);
+// Googlebot copy: kept across deploys for 24 h (key has no build id). Every deploy empties the normal
+// cache, so Googlebot met cache misses (renders that hit the free-plan CPU limit, 503) after each deploy.
+// Its HTML may name last build's JS chunks for up to a day; the text it indexes is server-rendered.
+const __PL_GB_TTL = 86400;
+function __plIsGooglebot(request) {
+    return /Googlebot|Google-InspectionTool/i.test(request.headers.get("user-agent") || "");
+}
 function __plTtl(request) {
+    if (__plIsGooglebot(request)) return __PL_GB_TTL;
     return __PL_SHORT_PATHS.has(new URL(request.url).pathname) ? __PL_SHORT_TTL : __PL_TTL;
 }
 function __plCacheKey(request) {
@@ -63,7 +74,7 @@ function __plCacheKey(request) {
         if (/^(utm_|gclid$|fbclid$|msclkid$)/.test(k)) url.searchParams.delete(k);
     }
     url.searchParams.sort();
-    url.searchParams.set("__plb", __PL_BUILD);
+    url.searchParams.set("__plb", __plIsGooglebot(request) ? "googlebot" : __PL_BUILD);
     return new Request(url.toString(), { method: "GET" });
 }
 function __plCacheable(response) {

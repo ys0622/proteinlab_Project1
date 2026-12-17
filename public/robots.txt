@@ -9,6 +9,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /compare?
+Disallow: /product/
 Disallow: /*?_rsc=
 Disallow: /*&_rsc=
 
