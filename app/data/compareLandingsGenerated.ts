@@ -118,7 +118,36 @@ type LineSpec = {
   lineName: string;
   itemWord?: string;
   byCapacity?: Record<string, string>;
+  // describe: 라인 전용 검색 설명(데이터로 계산). 없으면 기본 범위 문장.
+  describe?: (items: ProductDetailProps[]) => string;
 };
+
+// 2026-12-18 매일 바이오 그릭요거트: 80g 컵부터 800g 통·710mL까지 섞여 기본 설명(단백질 5~56g·열량 70~720kcal)이
+// 크기 차이만 보여 줬다(네이버 7일 노출 259·CTR 4.2%). 크기와 상관없는 100g당 단백질을 종류별로, 1컵·드링크 대표값을 붙인다.
+function maeilBioDescription(items: ProductDetailProps[]) {
+  const isDrink = (p: ProductDetailProps) => /Drink|드링크/.test(p.name);
+  const kinds: [string, (p: ProductDetailProps) => boolean][] = [
+    ["떠먹는 무가당", (p) => !isDrink(p) && p.name.includes("무가당")],
+    ["딜라이트", (p) => p.name.includes("Delight")],
+    ["투고", (p) => p.name.includes("to go")],
+    ["드링크", isDrink],
+  ];
+  const per100 = kinds
+    .map(([label, f]) => {
+      const g = items.filter(f);
+      return g.length ? `${label} ${range(g, (p) => p.proteinPer100g)}g` : null;
+    })
+    .filter(Boolean)
+    .join(", ");
+  const cup = items.find((p) => !isDrink(p) && p.name.includes("무가당") && p.capacity === "150g");
+  const drink = items
+    .filter(isDrink)
+    .sort((a, b) => (a.sugar ?? 99) - (b.sugar ?? 99) || (a.calories ?? 9999) - (b.calories ?? 9999))[0];
+  const parts = [`매일 바이오 그릭요거트 ${items.length}종 비교. 100g당 단백질은 ${per100}.`];
+  if (cup) parts.push(`한 컵 무가당 150g은 단백질 ${fmt(cup.proteinPerServing ?? 0)}g·당류 ${fmt(cup.sugar ?? 0)}g입니다.`);
+  if (drink) parts.push(`드링크 중 당류가 가장 낮은 건 ${drink.name.replace(/^매일 바이오 그릭요거트 /, "")}(${fmt(drink.sugar ?? 0)}g·${fmt(drink.calories ?? 0)}kcal)입니다.`);
+  return parts.join(" ");
+}
 
 const PAIRS: PairSpec[] = [
   { slug: "maeil-vs-yonsei-protein-soymilk", a: "maeil-soymilk-protein-plain-190", b: "yonsei-protein-plain-unsweetened-190", titleA: "매일두유 고단백", titleB: "연세두유 고단백" },
@@ -203,7 +232,7 @@ const LINES: LineSpec[] = [
   { slug: "myprotein-bar-comparison", title: "마이프로틴 프로틴바 종류별 비교", lineName: "마이프로틴 프로틴바", itemWord: "제품", filter: (p) => p.productType === "bar" && p.brand === "마이프로틴" },
   { slug: "ppaeba-proteinbar-flavor-comparison", title: "빼바 프로틴바 맛별 비교", lineName: "빼바 프로틴바", filter: (p) => p.productType === "bar" && p.brand === "빼바" },
   { slug: "kellogg-proteinbar-comparison", title: "켈로그 프로틴바 종류별 비교", lineName: "켈로그 프로틴바", itemWord: "제품", filter: (p) => p.productType === "bar" && p.brand === "켈로그" },
-  { slug: "maeilbio-greek-yogurt-lineup-comparison", title: "매일 바이오 그릭요거트 종류별 비교 (무가당·투고·드링크)", lineName: "매일 바이오 그릭요거트", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "매일 바이오" },
+  { slug: "maeilbio-greek-yogurt-lineup-comparison", title: "매일 바이오 그릭요거트 종류별 비교 (무가당·투고·드링크)", lineName: "매일 바이오 그릭요거트", itemWord: "제품", describe: maeilBioDescription, filter: (p) => p.productType === "yogurt" && p.brand === "매일 바이오" },
   { slug: "yoplait-protein-yogurt-comparison", title: "요플레 프로틴 종류별 비교 (떠먹는·드링크·MAX)", lineName: "요플레 프로틴", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "요플레" },
   { slug: "foodis-greek-yogurt-comparison", title: "후디스 그릭요거트 종류별 비교", lineName: "후디스 그릭요거트", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "후디스" },
   { slug: "sangha-greek-yogurt-comparison", title: "상하목장 그릭요거트 종류별 비교", lineName: "상하목장 그릭요거트", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "상하목장" },
@@ -332,7 +361,9 @@ function buildLine(spec: LineSpec, products: ProductDetailProps[]): CompareLandi
     title: capacityGroups
       ? `${spec.title} | 1개 단백질 ${range(items, (p) => p.proteinPerServing)}g·칼로리·당류`
       : `${spec.title} | 단백질·당류·칼로리`,
-    description: capacityGroups
+    description: spec.describe
+      ? spec.describe(items)
+      : capacityGroups
       ? `${spec.lineName} ${items.length}종을 1개 기준으로 비교합니다. ${capacityGroups.join(", ")}입니다.`
       : `등록된 ${spec.lineName} ${items.length}종을 비교합니다. 단백질 ${range(items, (p) => p.proteinPerServing)}g, 당류 ${range(items, (p) => p.sugar)}g, 열량 ${range(items, (p) => p.calories)}kcal 범위입니다.`,
     intro: `${spec.lineName} ${items.length}종의 표시 기준량 성분을 한 번에 비교합니다. ${word}마다 단백질·당류·칼로리가 어떻게 다른지 확인하고 제품 상세로 이어서 볼 수 있습니다.`,
