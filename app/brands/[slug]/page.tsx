@@ -293,7 +293,8 @@ function getMainLineNames(brand: string, items: ProductDetailProps[], category: 
 }
 
 // 검색 설명에 제품별 수치를 적는 브랜드(generateMetadata의 perItemFacts). 효과를 브랜드별로 재려고 하나씩 넣는다.
-const PER_ITEM_DESCRIPTION_BRANDS = new Set(["바디랩"]);
+// 2026-12-18 매일한끼 추가(네이버 7일 노출 417·순위 1.0인데 CTR 1.4%, 설명이 "단백질 20g·당류 1~4.8g" 범위뿐, 실험 proteinlab-1218-4).
+const PER_ITEM_DESCRIPTION_BRANDS = new Set(["바디랩", "매일한끼"]);
 
 const BRAND_MAIN_CATEGORY_OVERRIDE: Record<string, FullCatalogProductCategory> = {
   비에스엔: "powder",
@@ -412,7 +413,16 @@ export async function generateMetadata({ params }: PageProps) {
           })
           .filter((x): x is string => Boolean(x))
       : [];
-  const description = perItemFacts.length >= 2
+  // 모든 제품의 단백질·용량이 같으면(매일한끼 40g·20g 5맛) 단백질은 한 번만 쓰고 맛별 당류·열량만 나열한다.
+  const sameProtein = perItemFacts.length >= 2 && new Set(items.map((i) => i.proteinPerServing)).size === 1 && new Set(items.map((i) => i.capacity)).size === 1;
+  const flavorFacts = sameProtein
+    ? [...items]
+        .sort((a, b) => (a.sugar ?? 99) - (b.sugar ?? 99) || (a.calories ?? 9999) - (b.calories ?? 9999))
+        .map((i) => `${i.flavor || i.name.match(/\(([^)]+)\)/)?.[1] || i.name} ${typeof i.sugar === "number" ? `${i.sugar}g` : "-"}·${i.calories}kcal`)
+    : [];
+  const description = sameProtein
+    ? `${brand} ${mainLabel || "제품"} ${items.length}종 모두 1회(${items[0].capacity}) 단백질 ${items[0].proteinPerServing}g. 맛별 당류·열량(당류 낮은 순): ${flavorFacts.join(", ")}. 성분표를 표로 비교합니다.`
+    : perItemFacts.length >= 2
     ? `${brand} ${mainLabel || "제품"} ${items.length}종 1개 기준(당류 낮은 순): ${perItemFacts.join(", ")}. 성분표를 표로 비교합니다.`
     : powderLineFacts.length >= 2
     ? `${brand} 단백질 파우더 1회 기준 ${powderLineFacts.map((x) => x.text).join(", ")}${powderSugarRange ? `, 당류 ${powderSugarRange}` : ""}${gainerNote}. ${mainCount}종 성분표를 표로 비교합니다.`
