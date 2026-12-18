@@ -435,7 +435,14 @@ export const soymilkBrandCompareConfig: ComparePageConfig = {
   title: "두유 브랜드 비교 | 매일두유·베지밀·연세두유·이롬 단백질·당류",
   // 네이버 자동완성 "단백질 두유 비교"·"단백질두유 성분비교"(2026-10-20)에 맞춰 검색어를 제목 앞에 둔다.
   seoTitle: "단백질 두유 비교 | 매일두유·베지밀·연세두유·이롬 성분 차이",
-  description: "매일두유·베지밀·연세두유·이롬의 등록 두유를 1팩 단백질, 당류, 열량 범위로 비교합니다. 브랜드 안에서도 제품마다 수치가 크게 다르다는 점을 성분표 기준으로 정리했습니다.",
+  // 2026-12-18: 설명에 수치가 없었다(네이버 7일 노출 72·CTR 6.9%, 30일 221). 브랜드별 제품 수·1팩 단백질 범위와 최고 제품을 계산해 넣는다(실험 proteinlab-1218-5).
+  description: (() => {
+    const top = [...soy].filter((p) => brandNames.includes(p.brand)).sort((a, b) => proteinOf(b) - proteinOf(a) || sugarOf(a) - sugarOf(b))[0];
+    const perBrand = brandItems.map((b) => `${b.brand} ${b.list.length}종 ${range(b.list, proteinOf, "g")}`).join(", ");
+    const lowSugarCount = brandItems.reduce((n, b) => n + b.list.filter((p) => sugarOf(p) <= 2).length, 0);
+    const total = brandItems.reduce((n, b) => n + b.list.length, 0);
+    return `단백질 두유 4개 브랜드 1팩 단백질: ${perBrand}. 가장 높은 제품은 ${label(top)}${label(top).includes(`${fmt(proteinOf(top))}g`) ? "" : ` ${fmt(proteinOf(top))}g`}(당류 ${fmt(sugarOf(top))}g)이고, ${total}종 중 당류 2g 이하는 ${lowSugarCount}종입니다. 성분표 기준으로 당류·열량까지 비교했습니다.`;
+  })(),
   keywords: ["두유 브랜드 비교", "매일두유 베지밀 연세두유", "이롬 두유 비교", "고단백 두유 브랜드", "두유 브랜드 추천"],
   badge: "브랜드 비교",
   readingTime: "4분 읽기",
