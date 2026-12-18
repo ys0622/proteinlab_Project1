@@ -72,6 +72,28 @@ const oliveYoungShakeProducts = shakeProducts
   );
 const oliveYoungShakePicks = oliveYoungShakeProducts.slice(0, 6);
 
+function oliveYoungDescription(): string {
+  const ps = oliveYoungShakeProducts;
+  const span = (vals: number[], unit: string) => {
+    const lo = Math.min(...vals);
+    const hi = Math.max(...vals);
+    return lo === hi ? `${lo}${unit}` : `${lo}~${hi}${unit}`;
+  };
+  const brandCounts = Object.entries(
+    ps.reduce<Record<string, number>>((acc, p) => ({ ...acc, [p.brand]: (acc[p.brand] ?? 0) + 1 }), {}),
+  )
+    .sort((a, b) => b[1] - a[1])
+    .map(([brand, n]) => `${brand} ${n}`)
+    .join("·");
+  const label = (p: (typeof ps)[number]) => `${p.brand} ${p.name.replace(/^단백질 쉐이크\s*/, "").replace(/[()]/g, "")}`;
+  const lightest = ps[0];
+  const topProtein = [...ps].sort((a, b) => b.proteinPerServing - a.proteinPerServing || (a.calories ?? 999) - (b.calories ?? 999))[0];
+  const proteins = ps.map((p) => p.proteinPerServing);
+  const kcals = ps.map((p) => p.calories ?? 0);
+  const sugars = ps.map((p) => p.sugar ?? 0);
+  return `올리브영 단백질쉐이크 ${ps.length}종(${brandCounts}) 1회 기준 단백질 ${span(proteins, "g")}·${span(kcals, "kcal")}·당류 ${span(sugars, "g")}. 가장 가벼운 건 ${label(lightest)}(${lightest.calories}kcal·${lightest.proteinPerServing}g), 단백질 최고는 ${label(topProtein)} ${topProtein.proteinPerServing}g. 성분표 수치로 비교합니다.`;
+}
+
 export const proteinShakeForWomenConfig: CategoryGuideConfig = {
   slug: "protein-shake-for-women",
   dataSection: {category: "shake", mode: "lowCalorie"},
@@ -367,12 +389,12 @@ morningProteinShakeConfig.jsonLd = [articleJsonLd(morningProteinShakeConfig), fa
 export const oliveYoungProteinShakeConfig: CategoryGuideConfig = {
   slug: "oliveyoung-protein-shake",
   title: `올리브영 단백질쉐이크 추천 (${SEO_YEAR}) | 올더배러·프롬잇 성분 비교`,
-  description:
-    `올리브영 채널이 확인된 단백질쉐이크 ${oliveYoungShakeProducts.length}종 중 올더배러·프롬잇 대표 제품의 단백질·칼로리·당류를 비교하고 다이어트 식단과 식사대용 선택 기준을 정리했습니다.`,
+  // 2026-12-18: 네이버 30일 노출 1,152 → 최근 7일 0. CTR이 오른 '설명 앞에 계산 수치' 방식(12/11 실험)으로 첫 답을 바꾼다.
+  description: oliveYoungDescription(),
   keywords: ["올리브영 단백질 쉐이크", "올리브영 단백질쉐이크 추천", "올리브영 프로틴쉐이크", "다이어트 단백질 쉐이크", "식사대용 쉐이크"],
   badge: "올리브영 쉐이크",
   readingTime: "4분 읽기",
-  updatedAt: "2026-10-04",
+  updatedAt: "2026-12-18",
   methodologyNote: `ProteinLab DB ${oliveYoungShakeProducts.length}종 기준 · officialUrl에 올리브영 브랜드/채널이 확인되는 제품 중심`,
   intro:
     "올리브영 단백질쉐이크를 찾는 사람은 단순 고단백보다 다이어트 식단, 바쁜 아침 식사대용, 맛 테스트까지 함께 보는 경우가 많습니다. 올리브영 공식 자료에서도 2026년 1~7월 파우치형 단백질 쉐이크 매출이 전년 동기 대비 두 배 이상 성장했다고 설명합니다. 이 페이지는 올리브영 채널이 확인된 제품을 단백질·칼로리·당류로 좁히고, 단품 테스트 후 반복 구매로 넘어가는 기준을 정리했습니다.",
