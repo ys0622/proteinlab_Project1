@@ -3,6 +3,10 @@
   "main": ".open-next/worker.js",
   "name": "proteinlab-v2",
   "compatibility_date": "2025-09-27",
+  // 2026-12-18 Workers Paid 결제(Scott). 요청당 CPU 한도 30초(무료 10ms 때 exceededCpu로 503).
+  "limits": {
+    "cpu_ms": 30000
+  },
   "compatibility_flags": [
     "nodejs_compat",
     "nodejs_compat_populate_process_env"

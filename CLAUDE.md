@@ -35,6 +35,7 @@ proteinlab.kr — 단백질 음료·바·요거트·쉐이크 제품 비교 서�
 - 커밋은 파일을 하나씩 지정해서 `git add` 한다(`git add -A` 금지). 작업 트리에 내가 만들지 않은 변경(`.claude/settings.local.json`, `app/official-events/EventsClient.tsx`, `public/products.json`, `app/sitemap.ts`의 날짜 변경 등)이 있을 수 있다.
 - 커밋 전에 `git fetch origin master`로 어긋남을 확인한다.
 
+- **Cloudflare Workers Paid(월 $5, 2026-12-18 Scott 결제, 6개 사이트 공용 계정)**: 요청당 CPU 30초(`wrangler.jsonc` `limits.cpu_ms`), 요청 월 1천만·KV 읽기 월 1천만·쓰기 월 1백만 포함, 넘으면 종량 과금. 아래 캐시·KV 절약 규칙은 그대로 둔다(과금·속도 때문).
 - 엣지 캐시(2026-12-02): 무료 플랜의 요청당 처리 한도 때문에 무거운 페이지가 503(error code 1102)을 냈다. 그래서 `deploy` 스크립트가 `scripts/patch-worker-cache.mjs`로 `.open-next/worker.js` 앞에 Workers Cache API 캐시를 붙인다.
   - 대상: s-maxage/public인 200 HTML·XML. 6시간 캐시한다(12/2 30분→6시간). 골드박스 특가를 HTML에 담는 카테고리 목록 6개(/drinks /bars /shake /yogurt /soymilk /powder)만 30분.
   - 503의 원인은 렌더링(캐시 미스) 때 무료 플랜 CPU 한도 초과(`wrangler tail` outcome `exceededCpu`, 12/2 샘플 60건 중 6건)다. 확인은 `npx wrangler tail proteinlab-v2 --format json`. 요청 사이에 Promise를 공유하는 메모리 캐시를 만들지 않는다(만든 요청이 끊기면 다음 요청이 500).
@@ -43,7 +44,7 @@ proteinlab.kr — 단백질 음료·바·요거트·쉐이크 제품 비교 서�
   - 응답 헤더 `x-pl-cache: HIT/MISS`로 확인한다.
   - 캐시하지 않는 것: no-store 페이지(/goldbox), 관리자 쿠키가 있는 요청, RSC 요청.
   - KV override를 바꾸면 최대 6시간 늦게 보인다(배포하면 캐시가 비워진다). 월이 바뀔 때 편의점 행사 칸도 최대 6시간 지난달 것이 남을 수 있다.
-- KV 무료 한도(하루 읽기 10만·list 1,000·쓰기 1,000, 09:00 KST 초기화): 11/30·12/1·12/2~3에 읽기가 차서 골드박스·편의점 행사·인기 순위가 사라졌다(사이트는 200). 증상은 `npx wrangler kv key get ... --remote`가 429. 요청 경로에서 KV를 여러 번 읽는 코드를 넣지 않는다 — 12/4 네 번째 초과는 목록을 만들 때 제품 600개가 동시에 목록 키를 따로 읽은 것(새 인스턴스마다 약 800회)이라, 제품 override는 묶음 키 `product-index:override-bundle` 하나로 읽는다(`withProductOverrides`, 처음 만들기·재생성은 `node scripts/kv/build-override-bundle.mjs`, admin 저장·삭제가 함께 고침). 제품별 읽기는 목록 키(`product-index:*`, `review-index:v1`)로 거르고, 7일 인기 순위 재계산은 잠금 키 `popular:views:7d:lock`(2시간)으로 한 인스턴스만 한다(4ea3a691). 골드박스 스크립트는 읽기가 429면 오늘 특가만 쓴다.
+- KV 무료 한도(하루 읽기 10만·list 1,000·쓰기 1,000, 09:00 KST 초기화 — 12/18 유료 전환으로 월 한도로 바뀜, 아래는 그 전 기록): 11/30·12/1·12/2~3에 읽기가 차서 골드박스·편의점 행사·인기 순위가 사라졌다(사이트는 200). 증상은 `npx wrangler kv key get ... --remote`가 429. 요청 경로에서 KV를 여러 번 읽는 코드를 넣지 않는다 — 12/4 네 번째 초과는 목록을 만들 때 제품 600개가 동시에 목록 키를 따로 읽은 것(새 인스턴스마다 약 800회)이라, 제품 override는 묶음 키 `product-index:override-bundle` 하나로 읽는다(`withProductOverrides`, 처음 만들기·재생성은 `node scripts/kv/build-override-bundle.mjs`, admin 저장·삭제가 함께 고침). 제품별 읽기는 목록 키(`product-index:*`, `review-index:v1`)로 거르고, 7일 인기 순위 재계산은 잠금 키 `popular:views:7d:lock`(2시간)으로 한 인스턴스만 한다(4ea3a691). 골드박스 스크립트는 읽기가 429면 오늘 특가만 쓴다.
 
 ## 배포 후 회귀 검사 (이 사이트에서 실제로 터진 것)
 - `/drinks /bars /shake /yogurt /products`는 서버 렌더링 HTML에 상품 링크가 전부 있어야 한다: `grep -o 'href="/product/[a-zA-Z0-9-]*"' | sort -u | wc -l` 이 `productCategoryCounts.json`의 음료·바·쉐이크·요거트 수(12/8: 149/125/152/100)와 비슷해야 한다(과거에 정적 빌드가 Suspense fallback으로 빈 목록을 내보냈다). 2026-10-21부터 이 페이지들은 `revalidate = 300`이다. 목록 컴포넌트가 `useSearchParams`·`Suspense`를 쓰지 않게 바꿔(URL 파라미터는 브라우저에서 읽음) 정적 HTML에도 목록 전체가 들어간다. `next build` 후 `.next/server/app/<page>.html`의 제품 링크 수와 `<div hidden id="S:` 0개로 확인한다. 단, OpenNext 캐시 저장소(R2)가 없어 실제로는 매 요청 렌더링이다(`x-nextjs-cache: MISS`).
