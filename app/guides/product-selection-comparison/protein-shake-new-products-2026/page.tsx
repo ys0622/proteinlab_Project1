@@ -18,7 +18,7 @@ const config: ComparePageConfig = {
   comparisonTitle: "브랜드별 대표 신제품 비교",
   comparisonColumns: ["딜라이트", "한손한끼", "매일한끼", "테이크핏", "스포식스"],
   comparisonRows: [
-    { label: "대표 제품", values: ["멜론밀크", "곡물", "초코", "초코 브라우니", "고쇼율무"] },
+    { label: "대표 제품", values: ["멜론밀크", "곡물", "초코", "초코 브라우니", "고소율무"] },
     { label: "단백질", values: ["21g", "16.5g", "20g", "24g", "22g"] },
     { label: "당류", values: ["3g", "5.6g", "2g", "1.9g", "1g"] },
     { label: "칼로리", values: ["160kcal", "156kcal", "144kcal", "170kcal", "170kcal"] },
@@ -44,7 +44,7 @@ const config: ComparePageConfig = {
   ],
   faq: [
     { question: "신제품 중 단백질이 가장 높은 제품은 무엇인가요?", answer: "현재 등록 제품 기준 테이크핏 브레드밀 초코 브라우니와 고소오트식빵이 각각 24g입니다." },
-    { question: "당류가 가장 낮은 신제품은 무엇인가요?", answer: "매일한끼 곡물, 스포식스 너티초코와 고쇼율무가 각각 당류 1g입니다." },
+    { question: "당류가 가장 낮은 신제품은 무엇인가요?", answer: "매일한끼 곡물, 스포식스 너티초코와 고소율무가 각각 당류 1g입니다." },
   ],
   relatedGuides: [
     { title: "단백질 쉐이크 맛 추천", href: "/guides/product-selection-comparison/protein-shake-flavor-guide", description: "초코·곡물·과일·디저트 계열로 취향에 맞는 맛을 좁힙니다." },

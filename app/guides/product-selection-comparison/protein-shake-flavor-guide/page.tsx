@@ -20,7 +20,7 @@ const config: ComparePageConfig = {
   comparisonTitle: "맛 계열별 대표 후보",
   comparisonColumns: ["초코", "곡물·고소함", "과일·요거트", "고구마·옥수수", "디저트·빵"],
   comparisonRows: [
-    { label: "대표 제품", values: ["테이크핏 초코 브라우니", "스포식스 고쇼율무", "딜라이트 딸기요거트", "매일한끼 자색고구마", "테이크핏 바나나브륄레"] },
+    { label: "대표 제품", values: ["테이크핏 초코 브라우니", "스포식스 고소율무", "딜라이트 딸기요거트", "매일한끼 자색고구마", "테이크핏 바나나브륄레"] },
     { label: "단백질", values: ["24g", "22g", "20g", "20g", "20g"] },
     { label: "당류", values: ["1.9g", "1g", "6g", "4g", "1.9g"] },
     { label: "잘 맞는 취향", values: ["익숙한 단맛", "고소한 곡물", "상큼한 맛", "구수한 단맛", "디저트 풍미"] },
@@ -30,7 +30,7 @@ const config: ComparePageConfig = {
       title: "취향별로 고르는 순서",
       items: [
         { title: "처음이면 초코 계열", body: "초코는 브랜드 간 비교가 쉽고 가장 익숙한 계열입니다. 고단백·저당까지 함께 보면 테이크핏 초코 브라우니처럼 단백질 24g·당류 1.9g인 제품이 먼저 보입니다." },
-        { title: "덜 달고 고소한 맛", body: "매일한끼 곡물은 당류 1g·145kcal, 스포식스 고쇼율무는 단백질 22g·당류 1g입니다. 달콤한 디저트 맛이 부담스러운 사람에게 맞습니다." },
+        { title: "덜 달고 고소한 맛", body: "매일한끼 곡물은 당류 1g·145kcal, 스포식스 고소율무는 단백질 22g·당류 1g입니다. 달콤한 디저트 맛이 부담스러운 사람에게 맞습니다." },
         { title: "상큼하고 새로운 맛", body: "딜라이트 프로젝트는 딸기요거트·블루베리요거트·멜론밀크처럼 과일 계열 선택 폭이 넓습니다. 이 계열은 맛에 따라 당류 차이가 있으므로 성분표를 같이 봐야 합니다." },
       ],
     },
@@ -56,7 +56,7 @@ const config: ComparePageConfig = {
   ],
   purchaseLinks: [
     { label: "테이크핏 초코 브라우니", slug: "takefit-breadmeal-shake-choco-brownie-45" },
-    { label: "스포식스 고쇼율무", slug: "sportsix-protein-shake-savory-yulmu-45" },
+    { label: "스포식스 고소율무", slug: "sportsix-protein-shake-savory-yulmu-45" },
     { label: "딜라이트 멜론밀크", slug: "delight-project-shake-melon-milk-45" },
   ],
 };
