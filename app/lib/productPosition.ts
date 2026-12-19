@@ -10,6 +10,8 @@ export type ProductPosition = {
   rows: ProductPositionRow[];
   summary: string;
   alternative?: { slug: string; label: string; detail: string };
+  /** 검색 설명용 숫자 순위(공동 순위 포함, 1이 가장 좋음) */
+  ranks: { protein: number; sugar: number; efficiency: number; efficiencyValue: number };
 };
 
 const KIND_LABEL = { drink: "단백질 음료", bar: "단백질 바", yogurt: "단백질 요거트", shake: "단백질 쉐이크", soymilk: "두유", powder: "단백질 파우더(게이너 제외)", chicken: "닭가슴살", snack: "단백질 과자·시리얼" } as const;
@@ -97,6 +99,7 @@ export function getProductPosition(
     lead: `${sentences[0]} ${sentences[1]}`,
     summary: sentences.join(" "),
     alternative,
+    ranks: { protein: pRank.rank, sugar: sRank.rank, efficiency: effBetter + 1, efficiencyValue: eff },
     rows: [
       { label: "단백질", value: `${protein}g`, note: rankText(pRank) },
       { label: "열량", value: `${calories}kcal`, note: `낮은 순 ${rankText(cRank)}` },

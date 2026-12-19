@@ -196,6 +196,39 @@ const PRODUCT_SEO_OVERRIDES: Record<string, { title: string; description: string
 // '제품명 + 성분표' 검색어 시험(2026-11-07): 성분표 원본이 있는 조회 상위 30개만 제목·설명에 '성분표'를 넣는다.
 const SPEC_SEARCH_TITLE_SLUGS = new Set<string>(specSearchTitleSlugs.slugs);
 
+// 같은 카테고리 안 위치(화면 '카테고리 내 위치'와 검색 설명이 같은 값을 쓴다). 파우더는 게이너를 빼고, 닭가슴살·과자는 내지 않는다.
+function getPositionFor(product: ProductDetailProps) {
+  const category = (product.productType ?? "drink") as "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
+  if (category === "chicken" || category === "snack") return null;
+  const pool = getStaticProductsByCategory(category);
+  if (category === "powder") {
+    return product.powderType === "gainer" ? null : getProductPosition(product, pool.filter((p) => p.powderType !== "gainer"));
+  }
+  return getProductPosition(product, pool);
+}
+
+const POSITION_KIND_LABEL: Record<string, string> = {
+  drink: "단백질 음료",
+  bar: "단백질 바",
+  yogurt: "단백질 요거트",
+  shake: "단백질 쉐이크",
+  soymilk: "두유",
+  powder: "단백질 파우더",
+};
+
+// 검색 설명에 넣을 순위(2026-12-19 실험 1219-2): 상위 20% 안에 드는 것만, 최대 2개.
+function buildPositionFacts(product: ProductDetailProps): string | null {
+  const position = getPositionFor(product);
+  if (!position) return null;
+  const top = (rank: number) => rank <= Math.max(3, Math.floor(position.total * 0.2));
+  const facts: string[] = [];
+  if (top(position.ranks.protein)) facts.push(`단백질 ${position.ranks.protein}위`);
+  if (product.sugar !== 0 && top(position.ranks.sugar)) facts.push(`당류 낮은 순 ${position.ranks.sugar}위`);
+  if (facts.length < 2 && top(position.ranks.efficiency)) facts.push(`100kcal당 단백질 ${position.ranks.efficiency}위(${position.ranks.efficiencyValue}g)`);
+  if (facts.length === 0) return null;
+  return `${POSITION_KIND_LABEL[product.productType ?? "drink"] ?? getProductKindLabel(product.productType)} ${position.total}종 중 ${facts.slice(0, 2).join("·")}.`;
+}
+
 function buildProductDescription(product: ProductDetailProps): string {
   const override = PRODUCT_SEO_OVERRIDES[product.slug];
   if (override) return override.description;
@@ -221,10 +254,12 @@ function buildProductDescription(product: ProductDetailProps): string {
                 : product.productType === "snack"
                   ? "1봉 단백질·100g당 단백질·당류·열량 기준으로 다른 단백질 과자·시리얼과 비교하세요."
               : "당류·단백질 기준으로 비슷한 요거트와 한눈에 비교하세요.";
+  const facts = buildPositionFacts(product);
+  const rest = facts ? `${facts} ${tail}` : tail;
   if (SPEC_SEARCH_TITLE_SLUGS.has(product.slug)) {
-    return `${formatProductLabel(product.brand, product.name)} 성분표 원본으로 확인한 영양성분 — ${metrics.join(" · ")}. ${tail}`;
+    return `${formatProductLabel(product.brand, product.name)} 성분표 원본으로 확인한 영양성분 — ${metrics.join(" · ")}. ${rest}`;
   }
-  return `${formatProductLabel(product.brand, product.name)} — ${metrics.join(" · ")}. ${tail}`;
+  return `${formatProductLabel(product.brand, product.name)} — ${metrics.join(" · ")}. ${rest}`;
 }
 
 function buildProductTitle(product: ProductDetailProps): string {
@@ -764,11 +799,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       ].slice(0, 3)
     : [];
   // 파우더는 게이너(1회 400kcal 이상)를 빼고 비교한다. 게이너 자체는 비교할 제품이 적어 위치를 내지 않는다.
-  const position = isChicken || isSnack ? null : isPowder
-    ? product.powderType === "gainer"
-      ? null
-      : getProductPosition(product, categoryProducts.filter((p) => p.powderType !== "gainer"))
-    : getProductPosition(product, categoryProducts);
+  const position = getPositionFor(product);
   // 첫 FAQ 답을 일반론 대신 같은 카테고리 순위로(2026-11-15, AI 답변 인용용). 화면 첫 줄 답과 같은 문장.
   if (position && faqItems[0]) {
     faqItems[0].answer = `${position.lead} 자세한 순위와 비슷한 제품은 이 페이지의 '카테고리 내 위치'에서 볼 수 있습니다.`;
