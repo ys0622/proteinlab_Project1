@@ -6,6 +6,7 @@ import CategoryDataSection from "@/app/components/CategoryDataSection";
 import { buildGuideJsonLd } from "@/app/lib/guideJsonLd";
 import { soymilkProducts } from "@/app/data/products";
 import { getCapacityMl } from "@/app/lib/productFilters";
+import { hasNoPurchasableCoupangLink } from "@/app/lib/purchaseLinks";
 
 import GuideDataAnswer from "@/app/components/GuideDataAnswer";
 
@@ -27,6 +28,21 @@ const hp190LowestSugarLabel = hp190
   .filter((p) => (p.sugar ?? 999) === hp190MinSugar)
   .map((p) => `${p.brand} ${p.name}(${p.calories}kcal)`)
   .join("·");
+
+// 2026-12-20: 첫 답이 이름을 드는 제품(단백질 1위·190mL 당류 최저)과 구매 카드가 달랐다(매일·베지밀 플레인 고정).
+// ChatGPT 진입 4주 8세션·쿠팡 클릭 0. 카드는 데이터에서 고른다: 단백질 1위 · 190mL 당류 최저 · 190mL 단백질 최고.
+const buyable = (p: (typeof highProteinAll)[number]) => !hasNoPurchasableCoupangLink(p.coupangUrl, p.slug);
+const hp190Buyable = hp190.filter(buyable);
+const hp190MaxProtein = Math.max(...hp190Buyable.map((p) => p.proteinPerServing));
+const buyPickSlugs = [
+  highProteinAll.find(buyable),
+  [...hp190Buyable].sort((a, b) => (a.sugar ?? 999) - (b.sugar ?? 999) || (a.calories ?? 999) - (b.calories ?? 999))[0],
+  [...hp190Buyable].filter((p) => p.proteinPerServing === hp190MaxProtein).sort((a, b) => (a.sugar ?? 999) - (b.sugar ?? 999))[0],
+]
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  .map((p) => p.slug)
+  .filter((slug, i, arr) => arr.indexOf(slug) === i);
+const buyPickCaption = "단백질이 가장 높은 제품, 190mL 중 당류가 가장 낮은 제품, 190mL 중 단백질이 가장 높은 제품입니다(성분표 기준).";
 
 const TITLE = `고단백 두유 추천 ${highProteinAll.length}종 | 1팩 단백질 11g 이상 당류·열량 비교`;
 const DESCRIPTION = `고단백 두유는 1팩 단백질 11g 이상 두유입니다. 등록 두유 ${soymilkProducts.length}종 중 ${highProteinAll.length}종(${hpBrands.length}개 브랜드)이고, 가장 높은 제품은 ${hpTopLabel}입니다. 190mL 고단백 두유 ${hp190.length}종 중 ${hp190ModeCount}종이 ${hp190Mode}g이고, 당류 3g 미만은 ${hpLowSugar.length}종입니다. 성분표 기준으로 비교했습니다.`;
@@ -185,7 +201,7 @@ export default function HighProteinSoymilkGuidePage() {
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">
             고단백 두유는 1팩 단백질과 당류부터 봅니다
           </h1>
-          <GuideDataAnswer slugs={["maeil-soymilk-protein-plain-190", "vegemil-protein-plain-190", "nam-gt-protein-190"]} />
+          <GuideDataAnswer slugs={buyPickSlugs} />
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
             고단백 두유(1팩 단백질 11g 이상)는 등록 두유 {soymilkProducts.length}종 중 {highProteinAll.length}종입니다.
             단백질이 가장 높은 제품은 {hpTopLabel}이고,
@@ -208,7 +224,7 @@ export default function HighProteinSoymilkGuidePage() {
               ))}
             </div>
           </section>
-          <GuideBuySection slugs={["maeil-soymilk-protein-plain-190", "vegemil-protein-plain-190", "nam-gt-protein-190"]} variant="top" />
+          <GuideBuySection slugs={buyPickSlugs} variant="top" caption={buyPickCaption} />
 
           <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
             <h2 className="text-xl font-bold text-[var(--foreground)]">고단백 두유 전 제품</h2>
@@ -349,7 +365,7 @@ export default function HighProteinSoymilkGuidePage() {
         </div>
       </main>
       <CategoryDataSection category="soymilk" mode="lowSugar" />
-      <GuideBuySection slugs={["maeil-soymilk-protein-plain-190", "vegemil-protein-plain-190", "nam-gt-protein-190"]} />
+      <GuideBuySection slugs={buyPickSlugs} caption={buyPickCaption} />
       <Footer />
     </div>
   );
