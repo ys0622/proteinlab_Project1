@@ -202,6 +202,11 @@ const plantAnimalRows = [
 ];
 
 const faqItems = [
+  // 2026-12-20: AI 브리핑 'mpi wpi 차이' 인용이 12/19 측정에서 빠짐 → 질문에 바로 답하는 FAQ를 맨 앞에.
+  {
+    q: "MPI와 WPI 차이는 무엇인가요?",
+    a: `MPI(분리우유단백)는 우유 단백질을 카제인 약 80%·유청 약 20% 비율 그대로 분리한 원료이고, WPI(분리유청단백)는 유청만 분리한 원료입니다. 원료의 단백질 비율은 둘 다 약 90% 이상입니다. 흡수는 WPI가 빠른 편이고, 카제인이 많은 MPI는 상대적으로 느린 편입니다. 유당은 둘 다 0이 아닐 수 있어 완제품 표시를 확인하세요. 프로틴랩에 등록된 음료 중 원재료 신고로 MPI가 확인된 제품은 ${_mpiProducts.length}종(1병 단백질 ${Math.min(..._mpiProtein)}~${Math.max(..._mpiProtein)}g)입니다.`,
+  },
   {
     q: "WPI와 WPC 중 뭘 먼저 골라야 하나요?",
     a: "WPI는 일반적으로 WPC보다 단백질 비율이 높고 유당 함량이 낮습니다. 다만 어느 쪽도 이름만으로 완제품의 유당이 0이라고 단정할 수 없으니, 원재료명과 영양표를 함께 확인하세요.",
@@ -254,7 +259,7 @@ export default function ProteinSourceTypesGuidePage() {
     title: (metadata as { title: string; description: string }).title,
     description: (metadata as { title: string; description: string }).description,
     url: "https://proteinlab.kr/guides/basics/protein-source-types",
-    dateModified: "2026-11-02",
+    dateModified: "2026-12-20",
     faq: faqItems.map((item) => ({ question: item.q, answer: item.a })),
   });
 
@@ -293,6 +298,12 @@ export default function ProteinSourceTypesGuidePage() {
           <section className="rounded-2xl border border-[#cddfd2] bg-[#f5faf6] px-5 py-5" aria-labelledby="mpi-answer-title">
             <h2 id="mpi-answer-title" className="text-lg font-bold text-[#16412D]">MPI 단백질, 핵심만 먼저</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-[var(--foreground-muted)]">
+              <li>
+                <strong className="text-[var(--foreground)]">MPI와 WPI 차이:</strong> 둘 다 원료 단백질 비율이 약 90% 이상이지만,
+                MPI(분리우유단백)는 우유 단백질 전체(카제인 약 80%·유청 약 20%)를, WPI(분리유청단백)는 유청만 담습니다.
+                그래서 흡수는 WPI가 빠른 편, MPI는 상대적으로 느린 편입니다. 원재료명에 &lsquo;분리우유단백&rsquo;이면 MPI,
+                &lsquo;분리유청단백&rsquo;이면 WPI입니다.
+              </li>
               <li>MPI는 카제인 약 80%와 유청 약 20%라는 우유의 단백질 비율을 유지한 원료입니다.</li>
               <li>원료의 단백질 비율은 약 90% 이상이지만, 유당이 반드시 0인 것은 아닙니다.</li>
               <li>WPI는 분리유청단백입니다. 유당 부담이 있다면 MPI·WPI라는 약어보다 완제품의 유당·원재료 표시를 확인하세요.</li>
