@@ -276,8 +276,29 @@ const BRAND_TITLE_CATEGORY_LABEL: Record<FullCatalogProductCategory, string> = {
 };
 
 // 요거트 400~907g 통·1회분 미확인 제품은 용기 전체 수치라 "1회 기준" 범위에서 뺀다(커클랜드 907g 90.7g이 1회 최고로 나오던 문제, 2026-11-04).
+// 시리얼·그래놀라처럼 100g당으로만 적힌 제품도 뺀다(켈로그가 "1회 기준 8~20.5g·165~412kcal"로 나가던 문제, 2026-12-23).
+function isPer100g(item: ProductDetailProps) {
+  return item.nutritionBasis === "per_100g";
+}
 function isOneServing(item: ProductDetailProps) {
-  return isComparableServing(item) && !item.needsServingCheck;
+  return isComparableServing(item) && !item.needsServingCheck && !isPer100g(item);
+}
+
+function flavorLabel(item: ProductDetailProps) {
+  return item.name.match(/\(([^)]+)\)\s*$/)?.[1] || item.flavor || item.name;
+}
+// 한 라인이면 맛 이름만, 라인이 여럿이거나 맛 이름이 겹치면 브랜드를 뺀 제품명으로 부른다.
+function shortLabels(items: ProductDetailProps[]) {
+  const flavors = items.map(flavorLabel);
+  const oneLine = items.length > 0 && getBrandLines(items[0].brand, items).length === 1;
+  return oneLine && new Set(flavors).size === flavors.length ? flavors : items.map((i) => i.name.replace(i.brand, "").trim() || i.name);
+}
+function allSame<T>(values: T[]) {
+  return values.length > 0 && values[0] != null && new Set(values).size === 1;
+}
+// 단백질·당류가 전 제품 같으면 제목에서 "차이" 대신 같은 수치를 적는다(퓨어틴·오트몬드, 2026-12-23).
+function hasSameProteinAndSugar(items: ProductDetailProps[]) {
+  return items.length >= 2 && items.every((i) => isOneServing(i) && i.productType !== "powder") && allSame(items.map((i) => i.proteinPerServing)) && allSame(items.map((i) => i.sugar)) && allSame(items.map((i) => i.productType ?? "drink"));
 }
 
 // 주력 제품군 안의 라인 이름(맥스·몬스터·프로 등)을 단백질 많은 순으로. 2개 미만이면 빈 배열(2026-11-11 브랜드명 검색 시안).
@@ -294,7 +315,12 @@ function getMainLineNames(brand: string, items: ProductDetailProps[], category: 
 
 // 검색 설명에 제품별 수치를 적는 브랜드(generateMetadata의 perItemFacts). 효과를 브랜드별로 재려고 하나씩 넣는다.
 // 2026-12-18 매일한끼 추가(네이버 7일 노출 417·순위 1.0인데 CTR 1.4%, 설명이 "단백질 20g·당류 1~4.8g" 범위뿐, 실험 proteinlab-1218-4).
-const PER_ITEM_DESCRIPTION_BRANDS = new Set(["바디랩", "매일한끼"]);
+// 2026-12-23 퓨어틴(네이버 30일 노출 608·CTR 0.5%)·오트몬드(277·1.4%)·오뚜기("오뚜기 데이프로틴" 120·2.5%) 추가.
+const PER_ITEM_DESCRIPTION_BRANDS = new Set(["바디랩", "매일한끼", "퓨어틴", "오트몬드", "오뚜기"]);
+// 설명 실험을 재는 중인 브랜드는 첫 문단도 그대로 둔다.
+const ANSWER_FROZEN_BRANDS = new Set(["바디랩", "매일한끼"]);
+// 검색어가 라인 이름으로 들어오는 브랜드(네이버 "오뚜기 데이프로틴").
+const BRAND_TITLE_LINE_NAME: Record<string, string> = { 오뚜기: "데이프로틴" };
 
 const BRAND_MAIN_CATEGORY_OVERRIDE: Record<string, FullCatalogProductCategory> = {
   비에스엔: "powder",
@@ -359,6 +385,13 @@ export async function generateMetadata({ params }: PageProps) {
     sugarRange && `당류 ${sugarRange}`,
     calorieRange && `${calorieRange}`,
   ].filter(Boolean);
+  const per100Facts = items.every(isPer100g)
+    ? [
+        `단백질 ${range(items.map((i) => i.proteinPerServing), "g")}`,
+        range(items.map((i) => i.sugar), "g") && `당류 ${range(items.map((i) => i.sugar), "g")}`,
+        range(items.map((i) => i.calories), "kcal"),
+      ].filter(Boolean)
+    : [];
   // 검색어가 "○○ 성분"·"○○ 성분표" 형태라 제목 맨 앞에 "브랜드 + 성분표"를 둔다. 제품군 이름은 브랜드에서 가장 많은
   // 카테고리를 쓴다(테이크핏·랩노쉬처럼 음료가 많은 브랜드가 쉐이크 몇 개 때문에 "쉐이크 성분 비교"로 잡히던 문제, 2026-10-15).
   const { label: mainLabel, count: mainCount } = getBrandMainCategory(brand, items);
@@ -371,7 +404,25 @@ export async function generateMetadata({ params }: PageProps) {
     ? getBrandLines(brand, items).filter((line) => line.category === BRAND_MAIN_CATEGORY_OVERRIDE[brand])
     : [];
   const forcedLineName = forcedLines.length === 1 ? forcedLines[0].shortName : "";
-  const title = single
+  const sameNumbers = !single && !ANSWER_FROZEN_BRANDS.has(brand) && hasSameProteinAndSugar(items);
+  const titleLine = BRAND_TITLE_LINE_NAME[brand];
+  // 두 제품군 수가 같으면(노브랜드 바 1·음료 1, 곰곰 바 2·두유 2) 한쪽만 제목에 쓰지 않는다.
+  const categoryCounts = new Map<string, number>();
+  for (const item of items) categoryCounts.set(item.productType ?? "drink", (categoryCounts.get(item.productType ?? "drink") ?? 0) + 1);
+  const evenSplitLabel =
+    !BRAND_MAIN_CATEGORY_OVERRIDE[brand] && categoryCounts.size === 2 && new Set(categoryCounts.values()).size === 1
+      ? [...categoryCounts.keys()]
+          .sort((a, b) => Number(b === "bar") - Number(a === "bar"))
+          .map((key) => BRAND_TITLE_CATEGORY_LABEL[key as FullCatalogProductCategory])
+          .join("·")
+      : "";
+  const title = titleLine
+    ? `${brandWithSearchAlias(brand)} ${titleLine} 성분표 — ${items.length <= 4 ? `${shortLabels(items).join(items.some((i) => i.name.includes("·") || flavorLabel(i).includes("·")) ? ", " : "·")} ` : ""}${items.length}종 단백질·당류·칼로리 비교`
+    : sameNumbers
+    ? `${brandWithSearchAlias(brand)}${mainLabel ? ` ${mainLabel}` : ""} 성분표 — ${items.length <= 3 ? `${shortLabels(items).join(items.some((i) => i.name.includes("·") || flavorLabel(i).includes("·")) ? ", " : "·")} ` : ""}${items.length}종 모두 단백질 ${items[0].proteinPerServing}g·당류 ${items[0].sugar}g`
+    : evenSplitLabel && lineNames.length < 2
+    ? `${brandWithSearchAlias(brand)} ${evenSplitLabel} 성분표 — ${items.length}종 단백질·당류·칼로리 비교`
+    : single
     ? `${brandWithSearchAlias(brand)}${mainLabel ? ` ${mainLabel}` : ""} 성분표 — ${single.name}${facts.length ? ` ${facts.join("·")}` : ""}`
     : lineNames.length >= 2
     ? `${brandWithSearchAlias(brand)} 성분표 — ${lineNames.join("·")} 차이, ${mainLabel ? `${mainLabel} ` : ""}${isSingleCategory ? `${items.length}종` : `${mainCount}종 포함 전체 ${items.length}종`} 비교`
@@ -420,7 +471,13 @@ export async function generateMetadata({ params }: PageProps) {
         .sort((a, b) => (a.sugar ?? 99) - (b.sugar ?? 99) || (a.calories ?? 9999) - (b.calories ?? 9999))
         .map((i) => `${i.flavor || i.name.match(/\(([^)]+)\)/)?.[1] || i.name} ${typeof i.sugar === "number" ? `${i.sugar}g` : "-"}·${i.calories}kcal`)
     : [];
-  const description = sameProtein
+  const description = sameNumbers && sameProtein
+    ? `${brand} ${mainLabel || "제품"} ${items.length}종은 모두 1회(${items[0].capacity}) 단백질 ${items[0].proteinPerServing}g·당류 ${items[0].sugar}g입니다. ${
+        allSame(items.map((i) => i.calories))
+          ? `열량도 ${items[0].calories}kcal로 같아 맛(${shortLabels(items).join(", ")})만 다릅니다.`
+          : `열량: ${[...items].sort((a, b) => (a.calories ?? 9999) - (b.calories ?? 9999)).map((i) => `${lineNames.length >= 2 ? i.name : flavorLabel(i)} ${i.calories}kcal`).join(", ")}.`
+      } 성분표를 표로 비교합니다.`
+    : sameProtein
     ? `${brand} ${mainLabel || "제품"} ${items.length}종 모두 1회(${items[0].capacity}) 단백질 ${items[0].proteinPerServing}g. 맛별 당류·열량(당류 낮은 순): ${flavorFacts.join(", ")}. 성분표를 표로 비교합니다.`
     : perItemFacts.length >= 2
     ? `${brand} ${mainLabel || "제품"} ${items.length}종 1개 기준(당류 낮은 순): ${perItemFacts.join(", ")}. 성분표를 표로 비교합니다.`
@@ -439,7 +496,9 @@ export async function generateMetadata({ params }: PageProps) {
             ? `(${gainerNote.slice(2)})`
             : ""
         }.`
-      : "") +
+      : per100Facts.length
+        ? ` 100g당 ${per100Facts.join(" · ")}.`
+        : "") +
     ` 어떤 제품부터 봐야 할지 바로 확인하세요.`;
   return {
     title,
@@ -500,18 +559,57 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
   const gainerSentence = separateGainers.length > 0
     ? `체중 증가용 게이너 ${separateGainers.map((item) => `${formatProductLabel(item.brand, item.name)}(1회 ${item.servingSizeG ?? "?"}g, 단백질 ${item.proteinPerServing}g·${item.calories}kcal)`).join(", ")}는 1회 제공량이 커서 따로 봅니다.`
     : null;
+  // 100g당으로만 적힌 시리얼·그래놀라는 1회 범위와 섞지 않고 한 문장으로 따로 적는다.
+  const per100 = items.filter(isPer100g);
+  const per100Sentence = per100.length > 0
+    ? `시리얼·그래놀라 ${per100.length}종은 100g당 단백질 ${span(per100.map((i) => i.proteinPerServing), "g")} · 당류 ${span(per100.map((i) => i.sugar), "g") ?? "미표시"} · ${span(per100.map((i) => i.calories), "kcal")}입니다.`
+    : null;
+  // 제품이 적은 브랜드는 첫 문단에서 제품별 수치까지 답한다("퓨어틴 커피쉐이크"·"곰곰 단백질바" 검색, 2026-12-23).
+  const canList = !ANSWER_FROZEN_BRANDS.has(brandName) && main.category !== "powder" && items.length >= 2 && items.length <= 5 && servingItems.length >= 2;
+  // 전 제품이 같은 값은 앞 문장에 있으니 달라지는 값만 짧게 나열한다.
+  const varying = ([
+    ["단백질", (i: ProductDetailProps) => i.proteinPerServing, "g"],
+    ["당류", (i: ProductDetailProps) => i.sugar, "g"],
+    ["열량", (i: ProductDetailProps) => i.calories, "kcal"],
+  ] as const).filter(([, get]) => servingItems.every((i) => typeof get(i) === "number") && !allSame(servingItems.map((i) => get(i))));
+  const labels = shortLabels(servingItems);
+  const itemSentence = !canList
+    ? null
+    : varying.length === 0
+      ? `${labels.join(", ")}의 1회 수치가 같아 맛으로 고르면 됩니다.`
+      : `제품별 ${varying.map(([name]) => name).join("·")}: ${servingItems
+          .map((item, index) => ({ item, label: labels[index] }))
+          .sort((x, y) => (y.item.proteinPerServing ?? 0) - (x.item.proteinPerServing ?? 0) || (x.item.sugar ?? 99) - (y.item.sugar ?? 99))
+          .map(({ item, label }) => `${label}(${varying.map(([, get, unit]) => `${get(item)}${unit}`).join("·")})`)
+          .join(", ")}.`;
+  // 제품이 6~12종인 단일 제품군 브랜드는 당류가 가장 낮은 제품을 이름으로 답한다(당류 0g 제품이 있으면 위 문장이 대신한다).
+  const withSugar = servingItems.filter((item) => typeof item.sugar === "number");
+  const minSugar = Math.min(...withSugar.map((item) => item.sugar as number));
+  const lowest = withSugar.filter((item) => item.sugar === minSugar);
+  const lowSugarSentence =
+    !ANSWER_FROZEN_BRANDS.has(brandName) && !isMultiCategory && main.category !== "powder" && !itemSentence && zeroSugar === 0 && items.length <= 12 && withSugar.length >= 3 && lowest.length === 1
+      ? `당류가 가장 낮은 제품은 ${formatProductLabel(lowest[0].brand, lowest[0].name)}(${minSugar}g)입니다.`
+      : null;
+  // 바 1개 무게를 확인하지 못한 노브랜드 미니바는 성분표 그대로 100g당으로 적는다(public/bar-spec/노브랜드 단백질바 미니.png).
+  const labelNote = brandName === "노브랜드" ? "단백질바 미니(총 224g)는 성분표가 100g당 표기로 단백질 20g·당류 19g·470kcal입니다." : null;
   const sentences = [
     facts.length > 0 ? `${brandName} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandName} 제품 ${total}종을 한 번에 볼 수 있게 정리했습니다.`,
     top && topTies > 1
       ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}${
           topTies === withProtein.length
             ? `${topTies}종 모두 1회 단백질 ${top.proteinPerServing}g으로 같습니다.`
-            : `${topTies}종이 1회 단백질 ${top.proteinPerServing}g으로 가장 많습니다.`
+            : topTies <= 3 && main.category !== "powder" && !itemSentence
+              ? `${withProtein.filter((item) => item.proteinPerServing === top.proteinPerServing).map((item) => item.name).join(", ")} ${topTies}종이 1회 단백질 ${top.proteinPerServing}g으로 가장 많습니다.`
+              : `${topTies}종이 1회 단백질 ${top.proteinPerServing}g으로 가장 많습니다.`
         }${zeroSugar > 0 ? ` 당류 0g 제품은 ${zeroSugar}종입니다.` : ""}`
       : top
         ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}단백질이 가장 많은 제품은 ${formatProductLabel(top.brand, top.name)}(${top.proteinPerServing}g)${zeroSugar > 0 ? `이고, 당류 0g 제품은 ${zeroSugar}종` : ""}입니다.`
         : null,
     gainerSentence,
+    itemSentence,
+    lowSugarSentence,
+    per100Sentence,
+    labelNote,
     "라인업 차이와 대표 비교 페이지를 먼저 보고 제품 상세로 이어서 확인하세요.",
   ];
   return sentences.filter(Boolean).join(" ");
@@ -613,6 +711,8 @@ export default async function BrandPage({ params }: PageProps) {
           <h1 className="text-2xl font-bold leading-[1.25] text-[#16412D] md:text-3xl">
             {brand.total === 1 && brand.items[0]
               ? `${brand.brand} 성분표 · ${brand.items[0].name}`
+              : !ANSWER_FROZEN_BRANDS.has(brand.brand) && hasSameProteinAndSugar(brand.items)
+              ? `${brand.brand} 성분표 — ${brand.total}종 모두 단백질 ${brand.items[0].proteinPerServing}g·당류 ${brand.items[0].sugar}g`
               : mainLineNames.length >= 2
               ? `${brand.brand} 라인업·성분표 — ${mainLineNames.join("·")} 차이`
               : `${brand.brand} 성분표 · 제품 ${brand.total}종 비교`}
@@ -807,13 +907,14 @@ export default async function BrandPage({ params }: PageProps) {
               <tbody>
                 {brand.items
                   .slice()
-                  .sort((a: ProductDetailProps, b: ProductDetailProps) => b.proteinPerServing - a.proteinPerServing)
+                  .sort((a: ProductDetailProps, b: ProductDetailProps) => Number(isPer100g(a)) - Number(isPer100g(b)) || b.proteinPerServing - a.proteinPerServing)
                   .map((p: ProductDetailProps) => (
                     <tr key={p.slug} className="border-t border-[#e8e6e3] hover:bg-[#fdfaf5]">
                       <td className="px-4 py-3">
                         <Link href={`/product/${p.slug}`} className="font-medium text-[var(--foreground)] hover:text-[var(--accent)] hover:underline">
                           {p.name}
                         </Link>
+                        {isPer100g(p) ? <span className="ml-1 text-xs text-[var(--foreground-muted)]">(100g당)</span> : null}
                       </td>
                       <td className="px-3 py-3 text-right font-bold text-[var(--accent)]">{p.proteinPerServing}g</td>
                       {hasPowder ? (
