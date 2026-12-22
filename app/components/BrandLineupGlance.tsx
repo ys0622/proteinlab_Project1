@@ -82,6 +82,7 @@ export default function BrandLineupGlance({ brand, items, mainCategory }: { bran
   // 게이너(1회 300g 안팎)는 일반 파우더와 1회 제공량이 달라 순서·배지 비교에서 뺀다(뉴욕웨이 몬스터 122g이 '단백질 최다'로 맨 위에 서던 문제).
   const isGainerLine = (line: BrandLine) => line.items.every((i) => i.powderType === "gainer");
   const isPer100gLine = (line: BrandLine) => line.items.every((i) => i.nutritionBasis === "per_100g");
+  const isBuyableLine = (line: BrandLine) => line.items.some((i) => !hasNoPurchasableCoupangLink(i.coupangUrl, i.slug));
   const ordered = [...lines].sort((a, b) => {
     if (a.category !== b.category) {
       if (a.category === mainCategory) return -1;
@@ -89,6 +90,8 @@ export default function BrandLineupGlance({ brand, items, mainCategory }: { bran
       return a.category.localeCompare(b.category);
     }
     if (isGainerLine(a) !== isGainerLine(b)) return isGainerLine(a) ? 1 : -1;
+    // 구매 링크가 아직 없는 라인은 같은 카테고리 안에서 뒤로 보낸다(칼로바이 새 라인이 구매 버튼을 밀어내지 않게, 2026-12-23).
+    if (isBuyableLine(a) !== isBuyableLine(b)) return isBuyableLine(a) ? -1 : 1;
     return maxProtein(b) - maxProtein(a);
   });
   const shown = ordered.slice(0, 8);

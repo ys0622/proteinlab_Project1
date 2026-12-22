@@ -1670,5 +1670,49 @@
   {
     "slug": "bowlb-soy-greek-classic-100",
     "addedAt": "2026-12-08"
+  },
+  {
+    "slug": "calobye-perfect-powershake-choco-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-perfect-powershake-strawberry-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-perfect-powershake-banana-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-perfect-powershake-mix-choco-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-perfect-powershake-mix-strawberry-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-balance-powershake-isolate-choco-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-balance-powershake-isolate-strawberry-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-perfect-powershake-wheypack-choco-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-perfect-powershake-wheypack-choco-banana-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-perfect-powershake-wheypack-matcha-latte-2000",
+    "addedAt": "2026-12-22"
+  },
+  {
+    "slug": "calobye-perfect-powershake-wheypack-cookiecream-2000",
+    "addedAt": "2026-12-22"
   }
 ]

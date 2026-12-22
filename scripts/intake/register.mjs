@@ -545,10 +545,11 @@ for (const item of items) {
   for (const key of ["sugar_g", "fat_g", "sodium_mg", "carbs_g", "sat_fat_g", "trans_fat_g", "cholesterol_mg", "fiber_g"]) {
     if (typeof nutrition[key] === "number" && nutrition[key] < 0) errors.push(`${where}: ${key}는 0 이상이어야 함`);
   }
-  if (!meta.productId || !meta.itemId || !meta.vendorItemId) errors.push(`${where}: 쿠팡 productId/itemId/vendorItemId 누락`);
+  // meta.json noCoupangLink: 공식몰 라벨만 확인되고 쿠팡 상품 번호를 못 읽은 제품은 링크 없이 등록한다(링크는 운영실 사진 표로 받음, 2026-12-23).
+  if (!meta.noCoupangLink && (!meta.productId || !meta.itemId || !meta.vendorItemId)) errors.push(`${where}: 쿠팡 productId/itemId/vendorItemId 누락`);
   if (errors.length > errorStart) continue;
 
-  const coupangUrl = `https://www.coupang.com/vp/products/${meta.productId}?itemId=${meta.itemId}&vendorItemId=${meta.vendorItemId}`;
+  const coupangUrl = meta.noCoupangLink ? undefined : `https://www.coupang.com/vp/products/${meta.productId}?itemId=${meta.itemId}&vendorItemId=${meta.vendorItemId}`;
   prepared.push({
     item,
     intakeDir,

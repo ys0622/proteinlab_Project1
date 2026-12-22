@@ -185,3 +185,7 @@ date,query,found,section,rank_in_section,url,note
 2026-12-19,커클랜드 프로틴바 칼로리,Y,-,1,https://proteinlab.kr/,chrome repl DOM
 2026-12-19,랩노쉬 프로틴,N,-,-,-,chrome repl DOM
 2026-12-19,단백질 쉐이크 추천,N,-,-,-,chrome repl DOM
+2026-12-22,단백질 음료 40g,N,-,-,-,chrome repl DOM
+2026-12-22,단백질 40g 음료,N,-,-,-,chrome repl DOM
+2026-12-22,단백질 음료 50g,Y,AI 브리핑,1,https://proteinlab.kr/guides/product-selection-comparison/protein-drink-by-content,chrome repl DOM · AI 브리핑 출처
+2026-12-22,단백질 음료 트렌드,N,-,-,-,chrome repl DOM
