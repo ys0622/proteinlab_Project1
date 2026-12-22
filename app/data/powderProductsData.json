@@ -3265,5 +3265,75 @@
       "sodiumMg": 150
     },
     "productUrl": "#"
+  },
+  {
+    "slug": "on-goldstandard-isolate-chocolatebliss-744",
+    "brand": "옵티멈뉴트리션",
+    "name": "골드스탠다드 100% 아이솔레이트 (초콜릿 블리스)",
+    "capacity": "744g",
+    "variant": "통",
+    "tags": [
+      "아이솔레이트",
+      "해외 직구"
+    ],
+    "flavor": "초콜릿 블리스",
+    "productType": "powder",
+    "nutritionBasis": "per_serving",
+    "servingSizeG": 31,
+    "servingsPerContainer": 24,
+    "proteinSource": "가수분해분리유청단백(HWPI)·분리유청단백(WPI)",
+    "powderType": "isolate",
+    "origin": "overseas",
+    "proteinPerServing": 25,
+    "calories": 110,
+    "fat": 0.5,
+    "sodium": 190,
+    "density": "22.7g/100kcal",
+    "nutritionPerBottle": {
+      "caloriesKcal": 110,
+      "proteinG": 25,
+      "carbsG": 1,
+      "fatG": 0.5,
+      "sodiumMg": 190
+    },
+    "productUrl": "#"
+  },
+  {
+    "slug": "syntha6-isolate-choco-1820",
+    "brand": "비에스엔",
+    "name": "신타6 아이솔레이트 (초콜릿 밀크쉐이크)",
+    "capacity": "1.82kg",
+    "variant": "통",
+    "tags": [
+      "혼합",
+      "해외 직구"
+    ],
+    "flavor": "초콜릿 밀크쉐이크",
+    "productType": "powder",
+    "nutritionBasis": "per_serving",
+    "servingSizeG": 38,
+    "servingsPerContainer": 48,
+    "proteinSource": "분리유청단백(WPI)·분리우유단백(MPI)",
+    "powderType": "blend",
+    "origin": "overseas",
+    "proteinPerServing": 25,
+    "calories": 140,
+    "sugar": 1,
+    "fat": 1.5,
+    "sodium": 190,
+    "density": "17.9g/100kcal",
+    "nutritionPerBottle": {
+      "caloriesKcal": 140,
+      "proteinG": 25,
+      "carbsG": 7,
+      "sugarsG": 1,
+      "fatG": 1.5,
+      "satFatG": 0.5,
+      "transFatG": 0,
+      "cholesterolMg": 15,
+      "sodiumMg": 190,
+      "fiberG": 2
+    },
+    "productUrl": "#"
   }
 ]

@@ -6,6 +6,7 @@ import CommercialAdSection from "../../components/CommercialAdSection";
 import ProductCard from "../../components/ProductCard";
 import TrackedLink from "../../components/TrackedLink";
 import GuideBuySection from "../../components/GuideBuySection";
+import { hasNoPurchasableCoupangLink } from "@/app/lib/purchaseLinks";
 import BrandLineupGlance, { getBrandLines } from "../../components/BrandLineupGlance";
 import BrandAlternatives from "../../components/BrandAlternatives";
 import { getAllProducts } from "../../data/products";
@@ -305,8 +306,10 @@ function hasSameProteinAndSugar(items: ProductDetailProps[]) {
 function getMainLineNames(brand: string, items: ProductDetailProps[], category: string) {
   const lines = getBrandLines(brand, items).filter((line) => line.category === category);
   if (lines.length < 2) return [];
+  // 구매 링크가 아직 없는 라인은 제목에서 뒤로 보낸다(옵티멈 '골드스탠다드 웨이'가 제목에서 빠지던 문제, 2026-12-23).
+  const buyable = (line: { items: ProductDetailProps[] }) => Number(line.items.some((i) => !hasNoPurchasableCoupangLink(i.coupangUrl, i.slug)));
   return lines
-    .sort((a, b) => Math.max(...b.items.map((i) => i.proteinPerServing ?? 0)) - Math.max(...a.items.map((i) => i.proteinPerServing ?? 0)))
+    .sort((a, b) => buyable(b) - buyable(a) || Math.max(...b.items.map((i) => i.proteinPerServing ?? 0)) - Math.max(...a.items.map((i) => i.proteinPerServing ?? 0)))
     .map((line) => line.shortName)
     .slice(0, 4)
     // 라인 이름이 긴 브랜드(하이뮨·셀렉스·랩노쉬)는 제목이 검색 결과에서 잘려 이름 합 24자 안에서 끊는다(최소 2개).

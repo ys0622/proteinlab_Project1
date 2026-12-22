@@ -28,6 +28,8 @@
 | 쉐이크 | 베러밀 프로틴 밸런스 쉐이크 (피넛버터) 45g | bettermeal-protein-balance-shake-peanut-butter-45 | https://www.coupang.com/vp/products/9281825162?itemId=27633789399&vendorItemId=95587767605 | public/shake-image/bettermeal-protein-balance-shake-peanut-butter-45.webp |
 | 쉐이크 | 베러밀 프로틴 밸런스 쉐이크 (솔티드초코) 45g | bettermeal-protein-balance-shake-salted-choco-45 | https://www.coupang.com/vp/products/9174098687?itemId=27688475944&vendorItemId=95587767604 | public/shake-image/bettermeal-protein-balance-shake-salted-choco-45.webp |
 | 쉐이크 | 베러밀 프로틴 밸런스 쉐이크 (런던포그밀크티) 45g | bettermeal-protein-balance-shake-london-fog-milk-tea-45 | https://www.coupang.com/vp/products/9323091557?itemId=27634144662&vendorItemId=95593840681 | public/shake-image/bettermeal-protein-balance-shake-london-fog-milk-tea-45.webp |
+| 쉐이크 | 카인다바이트 카인다 프로틴 쉐이크 (초코볼케이노) 40g | kindabite-protein-shake-choco-volcano-40 |  | public/shake-image/kindabite-protein-shake-choco-volcano-40.webp |
+| 쉐이크 | 카인다바이트 카인다 프로틴 쉐이크 (19그레인캐년) 40g | kindabite-protein-shake-19-grain-canyon-40 |  | public/shake-image/kindabite-protein-shake-19-grain-canyon-40.webp |
 | 두유 | 베지밀 담백한 에이 검은콩 두유 190mL | vegemil-a-blackbean-190 | https://www.coupang.com/vp/products/8987564963?itemId=645313233&vendorItemId=4680096823 | public/soymilk-image/vegemil-a-blackbean-190.webp |
 | 두유 | 베지밀 달콤한 비 검은콩 두유 190mL | vegemil-b-blackbean-190 | https://www.coupang.com/vp/products/6572413939?itemId=19256308201&vendorItemId=4680094884 | public/soymilk-image/vegemil-b-blackbean-190.webp |
 | 두유 | 김구원선생 유기농 국산 서리태 두유 190mL | kimguwon-organic-seoritae-soymilk-190 | https://www.coupang.com/vp/products/9707326702?itemId=29042247346&vendorItemId=95969349223 | public/soymilk-image/kimguwon-organic-seoritae-soymilk-190.webp |
@@ -45,6 +47,8 @@
 | 파우더 | 칼로바이 퍼펙트 파워쉐이크 포대유청 (초코바나나) 2kg | calobye-perfect-powershake-wheypack-choco-banana-2000 |  | public/powder-image/calobye-perfect-powershake-wheypack-choco-banana-2000.webp |
 | 파우더 | 칼로바이 퍼펙트 파워쉐이크 포대유청 (말차라떼) 2kg | calobye-perfect-powershake-wheypack-matcha-latte-2000 |  | public/powder-image/calobye-perfect-powershake-wheypack-matcha-latte-2000.webp |
 | 파우더 | 칼로바이 퍼펙트 파워쉐이크 포대유청 (쿠키앤크림) 2kg | calobye-perfect-powershake-wheypack-cookiecream-2000 |  | public/powder-image/calobye-perfect-powershake-wheypack-cookiecream-2000.webp |
+| 파우더 | 옵티멈뉴트리션 골드스탠다드 100% 아이솔레이트 (초콜릿 블리스) 744g | on-goldstandard-isolate-chocolatebliss-744 |  | public/powder-image/on-goldstandard-isolate-chocolatebliss-744.webp |
+| 파우더 | 비에스엔 신타6 아이솔레이트 (초콜릿 밀크쉐이크) 1.82kg | syntha6-isolate-choco-1820 |  | public/powder-image/syntha6-isolate-choco-1820.webp |
 | 과자·시리얼 | 단백질과자점 고단백 누네띠네 칩 55g | protein-snack-shop-nunettine-chip-55 | https://www.coupang.com/vp/products/6614576304?itemId=15013573578&vendorItemId=96289461130 | public/snack-image/protein-snack-shop-nunettine-chip-55.webp |
 
 ## 사진 교체 필요(리뉴얼 등)
