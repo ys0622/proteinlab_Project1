@@ -302,14 +302,22 @@ function hasSameProteinAndSugar(items: ProductDetailProps[]) {
   return items.length >= 2 && items.every((i) => isOneServing(i) && i.productType !== "powder") && allSame(items.map((i) => i.proteinPerServing)) && allSame(items.map((i) => i.sugar)) && allSame(items.map((i) => i.productType ?? "drink"));
 }
 
+// 제목은 라인 이름을 앞에서부터 24자까지만 쓴다. 검색이 적은 라인은 뒤로 보내 '골드스탠다드 웨이' 같은 대표 라인이 남게 한다.
+// 구매 버튼 유무로만 정렬하면 버튼을 다는 순간 제목이 바뀐다(2026-12-23 옵티멈).
+const BRAND_TITLE_LAST_LINES: Record<string, string[]> = {
+  옵티멈뉴트리션: ["골드스탠다드 100% 아이솔레이트"],
+  비에스엔: ["신타6 아이솔레이트"],
+};
+
 // 주력 제품군 안의 라인 이름(맥스·몬스터·프로 등)을 단백질 많은 순으로. 2개 미만이면 빈 배열(2026-11-11 브랜드명 검색 시안).
 function getMainLineNames(brand: string, items: ProductDetailProps[], category: string) {
   const lines = getBrandLines(brand, items).filter((line) => line.category === category);
   if (lines.length < 2) return [];
   // 구매 링크가 아직 없는 라인은 제목에서 뒤로 보낸다(옵티멈 '골드스탠다드 웨이'가 제목에서 빠지던 문제, 2026-12-23).
   const buyable = (line: { items: ProductDetailProps[] }) => Number(line.items.some((i) => !hasNoPurchasableCoupangLink(i.coupangUrl, i.slug)));
+  const last = (line: { shortName: string }) => Number(BRAND_TITLE_LAST_LINES[brand]?.includes(line.shortName) ?? false);
   return lines
-    .sort((a, b) => buyable(b) - buyable(a) || Math.max(...b.items.map((i) => i.proteinPerServing ?? 0)) - Math.max(...a.items.map((i) => i.proteinPerServing ?? 0)))
+    .sort((a, b) => last(a) - last(b) || buyable(b) - buyable(a) || Math.max(...b.items.map((i) => i.proteinPerServing ?? 0)) - Math.max(...a.items.map((i) => i.proteinPerServing ?? 0)))
     .map((line) => line.shortName)
     .slice(0, 4)
     // 라인 이름이 긴 브랜드(하이뮨·셀렉스·랩노쉬)는 제목이 검색 결과에서 잘려 이름 합 24자 안에서 끊는다(최소 2개).
