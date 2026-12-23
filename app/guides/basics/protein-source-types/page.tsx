@@ -521,6 +521,18 @@ export default function ProteinSourceTypesGuidePage() {
           <section className="rounded-2xl border border-[#e8e6e3] bg-white px-5 py-5">
             <h2 className="text-xl font-bold text-[var(--foreground)]">📖 이어서 보면 좋은 가이드</h2>
             <div className="mt-5 grid gap-3 md:grid-cols-3">
+              <Link href="/guides/product-selection-comparison/protein-powder-top10" className="rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4 transition-colors hover:bg-white">
+                <h3 className="text-sm font-semibold text-[#24543d]">단백질 파우더 추천 TOP 10</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">단백질 함량(%)이 높고 당류가 낮은 순으로 고른 보충제 10종입니다.</p>
+              </Link>
+              <Link href="/guides/product-selection-comparison/wpi-wpc-isp-powder-guide" className="rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4 transition-colors hover:bg-white">
+                <h3 className="text-sm font-semibold text-[#24543d]">WPI·WPC·분리대두 파우더 차이</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">원료 유형별 평균 단백질 함량과 당류를 등록 제품으로 비교합니다.</p>
+              </Link>
+              <Link href="/guides/product-selection-comparison/protein-powder-scoop-guide" className="rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4 transition-colors hover:bg-white">
+                <h3 className="text-sm font-semibold text-[#24543d]">단백질 보충제 1스쿱 비교</h3>
+                <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">브랜드별 1회 제공량(g)과 그 안에 든 단백질을 봅니다.</p>
+              </Link>
               <Link href="/guides/product-selection-comparison/wpi-protein-guide" className="rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4 transition-colors hover:bg-white">
                 <h3 className="text-sm font-semibold text-[#24543d]">분리유청단백질(WPI)이란</h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">WPI만 쓴 프로틴 함량 순위와 &lsquo;WPI 함유&rsquo; 제품의 원료 순서를 봅니다.</p>

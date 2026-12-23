@@ -453,6 +453,27 @@ const scoopExamples = [
     return items.length ? `${line} ${range(items.map(serving), "g")}에 ${range(items.map((p) => p.proteinPerServing), "g")}` : null;
   })
   .filter((x): x is string => Boolean(x));
+// 브랜드별 1스쿱(2026-12-23): 네이버 검색 "마이프로틴 스쿱 용량"·"ns 프로틴 스쿱 그람수"처럼 브랜드로 묻는데 표는 단백질 순이라 답을 찾기 어려웠다.
+const scoopBrands = [...new Set(scoopPool.map((p) => p.brand))]
+  .map((brand) => {
+    const items = scoopPool.filter((p) => p.brand === brand);
+    const lines = new Map<string, ProductDetailProps[]>();
+    for (const p of items) {
+      const line = p.name.replace(/\s*\([^)]*\)/g, "").trim();
+      lines.set(line, [...(lines.get(line) ?? []), p]);
+    }
+    return {
+      brand,
+      count: items.length,
+      text: [...lines].map(([line, list]) => `${line} ${range(list.map(serving), "g")}(단백질 ${range(list.map((p) => p.proteinPerServing), "g")})`).join(", "),
+      short: `${brand} ${range(items.map(serving), "g")}`,
+    };
+  })
+  .sort((a, b) => b.count - a.count || a.brand.localeCompare(b.brand, "ko"));
+const scoopBrandText = (brand: string) => scoopBrands.find((b) => b.brand === brand)?.text ?? "";
+const scoopBrandShort = ["마이프로틴", "NS", "뉴욕웨이", "옵티멈뉴트리션", "다이마타이즈", "셀렉스", "하이뮨"]
+  .map((brand) => scoopBrands.find((b) => b.brand === brand)?.short)
+  .filter((x): x is string => Boolean(x));
 const dailyLink: RelatedGuideLink = {
   title: "하루 단백질 권장량",
   href: "/guides/basics/daily-requirement",
@@ -467,10 +488,11 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
   keywords: ["단백질 보충제 1스쿱 단백질", "프로틴 1스쿱 몇 g", "단백질 파우더 1회 제공량", "보충제 1스쿱 칼로리", "단백질 보충제 한 통 몇 회분", "단백질 20g 보충제"],
   badge: "1스쿱 비교",
   readingTime: "4분 읽기",
-  updatedAt: "2026-11-04",
+  updatedAt: "2026-12-23",
   methodologyNote: `ProteinLab 파우더 ${powder.length}종 중 게이너 ${ofType("gainer").length}종 제외 ${scoopPool.length}종 · 제조사 표기 1회 제공량 기준`,
-  intro: `보충제 통에 들어 있는 스쿱 1개가 곧 1회 제공량인 제품이 많지만, 성분표에 적히는 것은 '1스쿱'이 아니라 1회 제공량(g)입니다. 그래서 이 페이지는 성분표의 1회 제공량을 1스쿱 기준으로 봅니다. 등록 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량은 ${range(scoopPool.map(serving), "g")}, 1회 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}으로 제품마다 꽤 다릅니다.`,
+  intro: `단백질 보충제 1스쿱(1회 제공량)은 30~40g인 제품이 가장 많고(${scoopPool.length}종 중 ${scoopPool.filter((p) => serving(p) >= 30 && serving(p) <= 40).length}종), 그 안에 든 단백질은 중앙값 ${fmt(median(scoopPool.map((p) => p.proteinPerServing)))}g입니다. 보충제 통에 들어 있는 스쿱 1개가 곧 1회 제공량인 제품이 많지만, 성분표에 적히는 것은 '1스쿱'이 아니라 1회 제공량(g)입니다. 그래서 이 페이지는 성분표의 1회 제공량을 1스쿱 기준으로 봅니다. 등록 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량은 ${range(scoopPool.map(serving), "g")}, 1회 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}으로 제품마다 꽤 다릅니다.`,
   summary: [
+    `브랜드별 1회 제공량(1스쿱 기준): ${scoopBrandShort.join(", ")}입니다.`,
     `1회 단백질이 가장 많은 제품은 ${label(scoopSorted[0])}(1회 ${fmt(serving(scoopSorted[0]))}g에 ${fmt(scoopSorted[0].proteinPerServing)}g)입니다.`,
     `${scoopPool.length}종 중 1회 단백질 20g 이상은 ${scoopOver20.length}종, 25g 이상은 ${scoopOver25.length}종입니다.`,
     `단백질 함량(1회 제공량 대비 %)은 ${label(scoopMinPct)} ${pctText(scoopMinPct)}부터 ${scoopMaxPctAll.map(label).join("·")} ${pctText(scoopMaxPct)}까지입니다. 같은 1스쿱이라도 단백질 비율이 다릅니다.`,
@@ -499,6 +521,10 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
   ],
   sections: [
     {
+      title: "브랜드별 1스쿱 용량(1회 제공량)과 단백질",
+      items: scoopBrands.filter((b) => b.count >= 2).map((b) => ({ title: b.brand, body: b.text })),
+    },
+    {
       title: "1스쿱과 1회 제공량",
       items: [
         { title: "성분표의 기준은 1회 제공량(g)", body: "영양정보 표는 '1회 제공량 ○○g당'으로 적힙니다. 동봉 스쿱 1개와 1회 제공량이 같은지는 제품마다 다를 수 있으니 통의 섭취 방법 문구를 함께 확인하세요." },
@@ -526,6 +552,8 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
   ],
   faq: [
     { question: "단백질 보충제 1스쿱에는 단백질이 몇 g 들어 있나요?", answer: `등록 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량 기준 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}, 평균 ${fmt(mean(scoopPool.map((p) => p.proteinPerServing)))}g입니다. 1회 제공량은 ${range(scoopPool.map(serving), "g")}입니다.` },
+    { question: "마이프로틴·NS 프로틴 1스쿱은 몇 g인가요?", answer: `성분표 1회 제공량 기준으로 마이프로틴은 ${scoopBrandText("마이프로틴")}, NS는 ${scoopBrandText("NS")}입니다.` },
+    { question: "스쿱에 적힌 mL와 g은 같은가요?", answer: "다릅니다. mL는 스쿱의 부피이고 성분표의 1회 제공량은 무게(g)입니다. 분말은 입자와 눌러 담은 정도에 따라 같은 부피라도 무게가 달라지니, 정확히 맞추려면 주방 저울로 1회 제공량(g)을 재는 편이 확실합니다." },
     { question: "1스쿱 칼로리는 얼마인가요?", answer: `같은 ${scoopPool.length}종의 1회 열량은 ${range(scoopPool.map(kcal), "kcal")}, 평균 ${fmt(mean(scoopPool.map(kcal)))}kcal입니다. 게이너는 1회 ${range(ofType("gainer").map(kcal), "kcal")}로 따로 봐야 합니다.` },
     { question: "1회 단백질 20g 이상인 보충제는 몇 종인가요?", answer: `${scoopPool.length}종 중 ${scoopOver20.length}종입니다. 1회 제공량이 큰 혼합·식사대용 제품도 포함되니 단백질 함량(%)과 열량을 함께 보세요.` },
     { question: "단백질 보충제 한 통은 몇 회분인가요?", answer: `제조사 표기 기준 ${range(withServings.map((p) => p.servingsPerContainer as number), "회")}입니다. 같은 2kg 통이라도 1회 제공량이 다르면 회분이 달라집니다.` },
