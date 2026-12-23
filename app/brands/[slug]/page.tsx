@@ -317,9 +317,9 @@ function getMainLineNames(brand: string, items: ProductDetailProps[], category: 
 }
 
 // 검색 설명에 제품별 수치를 적는 브랜드(generateMetadata의 perItemFacts). 효과를 브랜드별로 재려고 하나씩 넣는다.
-// 2026-12-18 매일한끼 추가(네이버 7일 노출 417·순위 1.0인데 CTR 1.4%, 설명이 "단백질 20g·당류 1~4.8g" 범위뿐, 실험 proteinlab-1218-4).
+// 2026-12-18 매일한끼 추가(네이버 7일 노출 417·순위 1.0인데 CTR 1.4%, 설명이 "단백질 20g·당류 1~4.8g" 범위뿐, 실험 proteinlab-1218-4) → 2026-12-23 되돌림(7일 노출 216에 클릭 0, Scott 승인).
 // 2026-12-23 퓨어틴(네이버 30일 노출 608·CTR 0.5%)·오트몬드(277·1.4%)·오뚜기("오뚜기 데이프로틴" 120·2.5%) 추가.
-const PER_ITEM_DESCRIPTION_BRANDS = new Set(["바디랩", "매일한끼", "퓨어틴", "오트몬드", "오뚜기"]);
+const PER_ITEM_DESCRIPTION_BRANDS = new Set(["바디랩", "퓨어틴", "오트몬드", "오뚜기"]);
 // 설명 실험을 재는 중인 브랜드는 첫 문단도 그대로 둔다.
 const ANSWER_FROZEN_BRANDS = new Set(["바디랩", "매일한끼"]);
 // 검색어가 라인 이름으로 들어오는 브랜드(네이버 "오뚜기 데이프로틴").
