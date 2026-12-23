@@ -160,7 +160,9 @@ const quickAnswer = [
   `편의점에서 바로 살 수 있는 것 중에는 훈제 닭가슴살(100g당 ${chickenSmoked.protein}g, 나트륨 ${chickenSmoked.sodium}mg)과 단백질 음료(350mL 이하 한 병에 최대 ${drinkPicks[0]?.proteinPerServing ?? "-"}g, ProteinLab 등록 성분표 기준)가 단백질이 가장 많습니다. 열량 대비로는 달걀흰자·황태포·닭가슴살·새우가 앞섭니다.`,
 ];
 
-const faqItems = [
+// 라면 질문(2026-12-23 Scott 승인): 수치는 k-ramenlab.kr/report/ramen-protein(라면 388개 표시값 집계)에서 확인.
+// 답 글자는 구조화 데이터에도 들어가므로 링크는 link로 따로 둔다.
+const faqItems: { question: string; answer: string; link?: { href: string; label: string } }[] = [
   {
     question: "단백질이 가장 많은 음식은 무엇인가요?",
     answer: `100g당으로는 황태포(${pollock.protein}g)와 건멸치(${anchovy.protein}g) 같은 말린 수산물이 가장 많습니다(식약처 식품영양성분 DB). 물기를 뺀 만큼 농축된 값이라 한 번에 먹는 양은 적습니다. 식사로 먹는 음식 중에서는 익힌 돼지 안심·소고기·닭가슴살이 100g당 28~30g입니다.`,
@@ -180,6 +182,14 @@ const faqItems = [
   {
     question: "견과류는 단백질 공급원으로 좋은가요?",
     answer: `볶은 땅콩은 100g당 단백질 ${peanut.protein}g으로 많지만 열량이 ${peanut.kcal}kcal, 지방이 ${peanut.fat}g입니다. 30g을 먹으면 단백질 약 ${portionProtein(peanut)}g에 열량 약 ${portionKcal(peanut)}kcal입니다. 열량 대비 단백질은 고기·생선·달걀보다 낮아 주된 단백질원보다는 곁들이는 용도에 맞습니다.`,
+  },
+  {
+    question: "라면으로도 단백질을 채울 수 있나요?",
+    answer: `라면만으로는 부족합니다. K-RamenLab이 라면 388개의 표시값을 집계한 결과 1개의 단백질은 평균 8.8g으로 하루 기준치(55g)의 16%였습니다. 라면을 먹는다면 달걀이나 두부를 더하는 편이 단백질을 늘리기 쉽습니다.`,
+    link: {
+      href: "https://k-ramenlab.kr/report/ramen-protein?utm_source=proteinlab&utm_medium=referral&utm_campaign=sister",
+      label: "라면 단백질 비교 보기 (K-RamenLab, 같은 운영자의 사이트)",
+    },
   },
 ];
 
@@ -225,8 +235,8 @@ export default function HighProteinFoodsPage() {
     description: pageDescription,
     url: canonical,
     datePublished: "2026-11-03",
-    dateModified: "2026-11-03",
-    faq: faqItems,
+    dateModified: "2026-12-23",
+    faq: faqItems.map(({ question, answer }) => ({ question, answer })),
   });
 
   const heroProducts = resolveGuideHeroProducts(
@@ -253,7 +263,7 @@ export default function HighProteinFoodsPage() {
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[#f5f0ea] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#7a5230]">음식 질문</span>
-            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-11-03</span>
+            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-12-23</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">단백질 많은 음식 순위 25가지</h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
@@ -534,6 +544,11 @@ export default function HighProteinFoodsPage() {
                 <details key={item.question} className="rounded-xl border border-[#e2ebe4] bg-[#f7fbf8] px-4 py-3">
                   <summary className="cursor-pointer text-sm font-semibold text-[var(--foreground)]">{item.question}</summary>
                   <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">{item.answer}</p>
+                  {item.link ? (
+                    <a href={item.link.href} target="_blank" rel="noopener" className={`mt-2 inline-block text-sm ${linkClass}`}>
+                      {item.link.label}
+                    </a>
+                  ) : null}
                 </details>
               ))}
             </div>
