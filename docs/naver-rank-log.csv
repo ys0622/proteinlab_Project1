@@ -200,3 +200,15 @@ date,query,found,section,rank_in_section,url,note
 2026-12-23,단백질 파우더 1스푼 몇 그램,Y,AI 브리핑,2,https://proteinlab.kr/guides/product-selection-comparison/protein-powder-scoop-guide,chrome repl DOM · AI 브리핑 출처
 2026-12-23,프로틴 한스쿱 몇그램,Y,AI 브리핑,2,https://proteinlab.kr/guides/product-selection-comparison/protein-powder-scoop-guide,chrome repl DOM · AI 브리핑 출처
 2026-12-23,셀렉스 한스쿱 몇그램,N,-,-,-,chrome repl DOM
+2026-12-23,테이크핏 맥스 몬스터 차이,Y,AI 브리핑,1,https://proteinlab.kr/compare/takefit-max-vs-takefit-monster,chrome repl DOM · AI 브리핑 출처
+2026-12-23,셀렉스 프로핏 코어프로틴 차이,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-23,하이뮨 프로틴 밸런스 액티브 차이,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-23,더단백 종류,N,-,-,-,chrome repl DOM
+2026-12-23,닥터유 단백질바 종류,N,-,-,-,chrome repl DOM
+2026-12-23,랩노쉬 종류,N,-,-,-,chrome repl DOM
+2026-12-23,하이뮨 프로틴 종류,N,-,-,-,chrome repl DOM
+2026-12-23,셀렉스 종류,N,-,-,-,chrome repl DOM
+2026-12-23,테이크핏 종류,N,-,-,-,chrome repl DOM
+2026-12-23,뉴케어 올프로틴 종류,N,-,-,-,chrome repl DOM
+2026-12-23,베노프 단백질바 종류,N,-,-,-,chrome repl DOM
+2026-12-23,매일바이오 그릭요거트 종류,Y,-,1,https://proteinlab.kr/,chrome repl DOM

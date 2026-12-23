@@ -58,6 +58,13 @@ export function getBrandLines(brand: string, items: ProductDetailProps[]): Brand
     line.items.push(item);
     groups.set(groupKey, line);
   }
+  // 혼자 남은 제품은 잘린 이름 대신 제 이름을 쓴다(베지밀 '달콤한 비'가 '달콤한'으로 나오던 문제, 2026-12-23).
+  for (const line of groups.values()) {
+    if (line.items.length === 1) {
+      line.key = stripFlavor(line.items[0].name);
+      line.shortName = line.key.replace(brand, "").trim() || line.key;
+    }
+  }
   return [...groups.values()];
 }
 
