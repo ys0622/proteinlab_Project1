@@ -168,7 +168,8 @@ export default function BrandLineupGlance({ brand, items, mainCategory }: { bran
                     ["당류", span(line.items.map((i) => i.sugar), "g"), false],
                     // 범위(195~204kcal)가 모바일 칸을 넘쳐 단위는 이름 쪽에 둔다.
                     ["열량(kcal)", span(line.items.map((i) => i.calories), ""), false],
-                    ["용량", capacities.join("·") || "-", false],
+                    // 용량이 여러 개면 칸 안에서 줄이 바뀌게 쉼표+공백으로 잇는다("899g·2.27kg·2.29kg"이 칸을 넘쳐 잘림, 12/23).
+                    ["용량", capacities.join(", ") || "-", false],
                   ].map(([label, value, strong]) => (
                     <div key={label as string} className="rounded-lg bg-[#f7f9f7] px-1 py-1.5">
                       <dt className="text-[10px] text-[var(--foreground-muted)]">{label}</dt>

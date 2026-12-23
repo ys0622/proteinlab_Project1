@@ -526,6 +526,85 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
+// 네이버 30일 검색어(12/22)가 "뉴욕웨이 올에이지 라이트 차이"·"다이마타이즈 엘리트 iso 차이"처럼 같은 브랜드 안의 라인 차이를 묻는데
+// 페이지에 원료와 차이 문장이 없었다(2026-12-23). 라인이 2개면 자동으로, 많은 브랜드는 실제 검색된 짝만 넣는다.
+const POWDER_LINE_PAIRS: Record<string, Array<[string, string]>> = {
+  뉴욕웨이: [["올에이지 단백질 보충제", "라이트 단백질 보충제"], ["골드 WPI 함유 단백질 보충제", "알파 WPI 함유 단백질 보충제"]],
+  옵티멈뉴트리션: [["골드스탠다드 웨이", "플래티넘 하이드로웨이"], ["골드스탠다드 100% 아이솔레이트", "골드스탠다드 웨이"]],
+};
+const SOURCE_CODE: Record<string, string> = { 농축유청단백: "WPC", 분리유청단백: "WPI" };
+// 같은 원료의 표기 차이(분리우유단백·분리유단백 = MPI)를 하나로 본다.
+const sourceKeys = (source?: string) =>
+  (source ?? "").split("·").map((part) => part.trim()).filter(Boolean).map((part) => ({ part, key: part.match(/\(([A-Z]+)\)/)?.[1] ?? SOURCE_CODE[part] ?? part }));
+
+function getPowderLineNotes(brand: string, items: ProductDetailProps[]) {
+  const range = (values: Array<number | undefined>, unit: string) => {
+    const nums = values.filter((v): v is number => typeof v === "number" && Number.isFinite(v));
+    if (nums.length === 0) return null;
+    const [min, max] = [Math.min(...nums), Math.max(...nums)];
+    return min === max ? `${min}${unit}` : `${min}~${max}${unit}`;
+  };
+  const lines = getBrandLines(brand, items)
+    .filter((line) => line.category === "powder" && line.items.every((i) => typeof i.servingSizeG === "number" && i.servingSizeG > 0))
+    .map((line) => {
+      const variants = new Set(line.items.map((i) => sourceKeys(i.proteinSource).map((s) => s.key).sort().join()));
+      return {
+        name: line.shortName,
+        gainer: line.items.every((i) => i.powderType === "gainer"),
+        top: Math.max(...line.items.map((i) => i.proteinPerServing ?? 0)),
+        serving: range(line.items.map((i) => i.servingSizeG), "g"),
+        protein: range(line.items.map((i) => i.proteinPerServing), "g"),
+        share: range(line.items.map((i) => Math.round(((i.proteinPerServing ?? 0) / (i.servingSizeG as number)) * 100)), "%"),
+        sugar: line.items.every((i) => typeof i.sugar === "number") ? range(line.items.map((i) => i.sugar), "g") : null,
+        kcal: range(line.items.map((i) => i.calories), "kcal"),
+        source: variants.size === 1 ? line.items[0].proteinSource : undefined,
+        sourceVaries: variants.size > 1,
+      };
+    })
+    .sort((a, b) => Number(a.gainer) - Number(b.gainer) || b.top - a.top);
+  if (lines.length < 2) return null;
+  // 당류·열량은 바로 위 라인업 카드에 있다. 라인이 5개 이상이면 원료를 약어로 적어 구매 칸이 밀리지 않게 한다.
+  const sourceText = (source: string) => (lines.length > 4 ? sourceKeys(source).map((s) => s.key).join("·") : source);
+  const rows = lines.map((line) => ({
+    name: line.name,
+    text: `1회 ${line.serving} 중 단백질 ${line.protein}(${line.share})${line.source ? `. 원료: ${sourceText(line.source)}` : line.sourceVaries ? ". 원료는 맛에 따라 표기가 다름" : ""}`,
+  }));
+  const wanted = POWDER_LINE_PAIRS[brand] ?? (lines.length === 2 && !lines.some((l) => l.gainer) ? [[lines[0].name, lines[1].name]] : []);
+  const pairs = wanted.flatMap(([x, y]) => {
+    const a = lines.find((l) => l.name === x);
+    const b = lines.find((l) => l.name === y);
+    if (!a || !b) return [];
+    const both = (label: string, p: string | null, q: string | null, particle: string) =>
+      !p || !q ? null : p === q ? `${label} 둘 다 ${p}` : `${label} ${p}${particle} ${q}`;
+    const facts = [
+      both("1회 제공량은", a.serving, b.serving, "과"),
+      both("단백질은", a.protein, b.protein, "과"),
+      both("제공량 중 단백질 비율은", a.share, b.share, "와"),
+      both("당류는", a.sugar, b.sugar, "과"),
+      both("열량은", a.kcal, b.kcal, "과"),
+    ].filter(Boolean);
+    const only = (p: typeof a, q: typeof a) => {
+      if (!p.source || !q.source) return null;
+      const other = new Set(sourceKeys(q.source).map((s) => s.key));
+      const extra = sourceKeys(p.source).filter((s) => !other.has(s.key)).map((s) => s.part);
+      return extra.length > 0 ? `${extra.join("·")} 원료는 ${p.name}에만 있습니다.` : null;
+    };
+    const same = a.source && b.source && !only(a, b) && !only(b, a) ? "단백질 원료 종류는 같습니다." : null;
+    return [`${a.name} vs ${b.name} 차이: ${facts.join(", ")}입니다. ${[only(a, b), only(b, a), same].filter(Boolean).join(" ")}`.trim()];
+  });
+  // 맨 위 첫 문단용 짧은 답(원료·제공량은 아래 '라인 차이' 칸에 있다). 두 라인의 값이 다른 항목만 쓴다.
+  const [first] = wanted;
+  const a = first && lines.find((l) => l.name === first[0]);
+  const b = first && lines.find((l) => l.name === first[1]);
+  const brief = (l: NonNullable<typeof a>, other: NonNullable<typeof a>) =>
+    ([["단백질", "protein"], ["제공량 중 단백질", "share"], ["당류", "sugar"], ["", "kcal"]] as const)
+      .filter(([, key]) => l[key] && other[key] && l[key] !== other[key])
+      .map(([label, key]) => `${label} ${l[key]}`.trim())
+      .join("·");
+  const short = a && b ? `${a.name}(${brief(a, b)})와 ${b.name}(${brief(b, a)})의 차이는 아래에 라인별로 정리했습니다.` : null;
+  return { rows, pairs, short };
+}
+
 // 브랜드 검색(네이버·ChatGPT)에 첫 문단이 바로 답하도록 성분 범위와 대표 제품 수치를 먼저 쓴다(2026-10-31).
 function getBrandAnswer(brandName: string, total: number, items: ProductDetailProps[]) {
   const nums = (values: Array<number | undefined>) => values.filter((v): v is number => typeof v === "number" && Number.isFinite(v));
@@ -595,6 +674,8 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
       : null;
   // 바 1개 무게를 확인하지 못한 노브랜드 미니바는 성분표 그대로 100g당으로 적는다(public/bar-spec/노브랜드 단백질바 미니.png).
   const labelNote = brandName === "노브랜드" ? "단백질바 미니(총 224g)는 성분표가 100g당 표기로 단백질 20g·당류 19g·470kcal입니다." : null;
+  // 파우더가 주력인 브랜드는 마지막 안내 문장 대신 라인 차이를 답한다. 뉴욕웨이는 CTR 5.2%·1위라 첫 문단을 그대로 둔다.
+  const linePair = main.category === "powder" && brandName !== "뉴욕웨이" ? getPowderLineNotes(brandName, items)?.short : null;
   const sentences = [
     facts.length > 0 ? `${brandName} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandName} 제품 ${total}종을 한 번에 볼 수 있게 정리했습니다.`,
     top && topTies > 1
@@ -613,7 +694,7 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
     lowSugarSentence,
     per100Sentence,
     labelNote,
-    "라인업 차이와 대표 비교 페이지를 먼저 보고 제품 상세로 이어서 확인하세요.",
+    linePair ?? "라인업 차이와 대표 비교 페이지를 먼저 보고 제품 상세로 이어서 확인하세요.",
   ];
   return sentences.filter(Boolean).join(" ");
 }
@@ -665,6 +746,7 @@ export default async function BrandPage({ params }: PageProps) {
       ? `${Math.round((item.proteinPerServing / item.servingSizeG) * 100)}%`
       : "-";
   const mainLineNames = getMainLineNames(brand.brand, brand.items, brandMain.category);
+  const powderNotes = brandMain.category === "powder" ? getPowderLineNotes(brand.brand, brand.items) : null;
 
   const shakeItems = brand.items.filter((item) => item.productType === "shake");
   const shakeHighlights = getShakeHighlights(shakeItems);
@@ -763,25 +845,40 @@ export default async function BrandPage({ params }: PageProps) {
           <BrandLineupGlance brand={brand.brand} items={brand.items} mainCategory={brandMain.category} />
         </div>
         <section className="rounded-2xl border border-[#e8e6e3] bg-[#FFFDF8] p-5">
-          <h2 className="text-base font-semibold text-[var(--foreground)]">브랜드 요약</h2>
+          <h2 className="text-base font-semibold text-[var(--foreground)]">{powderNotes ? `${brand.brand} 파우더 라인 차이` : "브랜드 요약"}</h2>
           <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
             카테고리:{" "}
             {brand.categories.map((category) => getCategoryLabel(category as FullCatalogProductCategory)).join(", ")} / 총
             제품 수: {brand.total}개
           </p>
-          <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-            제품 수가 많은 브랜드일수록 라인별 포지션 차이가 큽니다. 제품 목록만 보기보다 라인업
-            가이드와 대표 비교 페이지를 같이 보면 후보를 더 빨리 좁힐 수 있습니다.
-          </p>
+          {powderNotes ? (
+            <>
+              {powderNotes.pairs.map((pair) => (
+                <p key={pair} className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">{pair}</p>
+              ))}
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-[var(--foreground-muted)]">
+                {powderNotes.rows.map((row) => (
+                  <li key={row.name}>
+                    <strong className="font-semibold text-[var(--foreground)]">{row.name}</strong>: {row.text}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
+              제품 수가 많은 브랜드일수록 라인별 포지션 차이가 큽니다. 제품 목록만 보기보다 라인업
+              가이드와 대표 비교 페이지를 같이 보면 후보를 더 빨리 좁힐 수 있습니다.
+            </p>
+          )}
         </section>
 
         {/* 브랜드 페이지는 구매 버튼이 3.5~4.8화면 아래 제품 목록에만 있었다(2026-10-28). 단백질 많은 순 대표 3개를 요약 바로 아래에 둔다. */}
         <div className="mt-6">
           <GuideBuySection
-            slugs={brand.items.slice().sort((a: ProductDetailProps, b: ProductDetailProps) => b.proteinPerServing - a.proteinPerServing).map((p: ProductDetailProps) => p.slug)}
+            slugs={brand.items.slice().sort((a: ProductDetailProps, b: ProductDetailProps) => Number(a.powderType === "gainer") - Number(b.powderType === "gainer") || b.proteinPerServing - a.proteinPerServing).map((p: ProductDetailProps) => p.slug)}
             variant="top"
             title={`${brand.brand} 대표 제품 가격 보기`}
-            caption="이 브랜드 제품 중 1회 단백질이 많은 순서입니다(쿠팡 판매 확인된 제품만)."
+            caption={`이 브랜드 제품 중 1회 단백질이 많은 순서입니다(${brand.items.some((item: ProductDetailProps) => item.powderType === "gainer") ? "체중 증가용 게이너는 뒤에 둠, " : ""}쿠팡 판매 확인된 제품만).`}
           />
         </div>
 
