@@ -325,6 +325,14 @@ const ANSWER_FROZEN_BRANDS = new Set(["바디랩", "매일한끼"]);
 // 검색어가 라인 이름으로 들어오는 브랜드(네이버 "오뚜기 데이프로틴").
 const BRAND_TITLE_LINE_NAME: Record<string, string> = { 오뚜기: "데이프로틴" };
 
+// 파우더 라인이 2개 이상이어도 "신타6 성분표"처럼 시리즈 이름으로 검색하는 브랜드. 제목·H1에서 시리즈와 '성분표'를 붙여 쓴다.
+// 2026-12-23: 신타6 아이솔레이트를 등록해 라인이 2개가 되자 제목이 "비에스엔(BSN) 성분표 — …"로 바뀌어, 11/28에 맞춘
+// '신타6 성분표'(빙 순위 밖 → 3위)가 풀렸다. spelling은 검색에서 쓰는 다른 표기.
+const BRAND_TITLE_SERIES: Record<string, { name: string; spelling: string }> = {
+  비에스엔: { name: "신타6", spelling: "신타-6, SYNTHA-6" },
+  머슬팜: { name: "컴뱃", spelling: "Combat" },
+};
+
 const BRAND_MAIN_CATEGORY_OVERRIDE: Record<string, FullCatalogProductCategory> = {
   비에스엔: "powder",
   마이프로틴: "powder",
@@ -419,7 +427,10 @@ export async function generateMetadata({ params }: PageProps) {
           .map((key) => BRAND_TITLE_CATEGORY_LABEL[key as FullCatalogProductCategory])
           .join("·")
       : "";
-  const title = titleLine
+  const series = lineNames.length >= 2 ? BRAND_TITLE_SERIES[brand] : undefined;
+  const title = series
+    ? `${brandWithSearchAlias(brand)} ${series.name} 성분표 — ${lineNames.join("·")} 차이, ${mainLabel ? `${mainLabel} ` : ""}${mainCount}종 비교`
+    : titleLine
     ? `${brandWithSearchAlias(brand)} ${titleLine} 성분표 — ${items.length <= 4 ? `${shortLabels(items).join(items.some((i) => i.name.includes("·") || flavorLabel(i).includes("·")) ? ", " : "·")} ` : ""}${items.length}종 단백질·당류·칼로리 비교`
     : sameNumbers
     ? `${brandWithSearchAlias(brand)}${mainLabel ? ` ${mainLabel}` : ""} 성분표 — ${items.length <= 3 ? `${shortLabels(items).join(items.some((i) => i.name.includes("·") || flavorLabel(i).includes("·")) ? ", " : "·")} ` : ""}${items.length}종 모두 단백질 ${items[0].proteinPerServing}g·당류 ${items[0].sugar}g`
@@ -735,7 +746,10 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
   // 파우더가 주력인 브랜드는 마지막 안내 문장 대신 라인 차이를 답한다. 뉴욕웨이는 CTR 5.2%·1위라 첫 문단을 그대로 둔다.
   const linePair = main.category === "powder" && brandName !== "뉴욕웨이" ? getPowderLineNotes(brandName, items)?.short : null;
   const kinds = main.category === "powder" || itemSentence || ANSWER_FROZEN_BRANDS.has(brandName) ? null : getBrandKindNotes(brandName, items, main.category)?.short;
+  // 시리즈 이름으로 검색하는 브랜드는 바까지 섞인 전체 범위보다 라인 차이를 먼저 답한다.
+  const series = linePair ? BRAND_TITLE_SERIES[brandName] : undefined;
   const sentences = [
+    series ? `${series.name}(${series.spelling})의 1회 성분은 ${linePair?.replace("의 차이는 아래에 라인별로 정리했습니다.", "로 나뉩니다.")}` : null,
     facts.length > 0 ? `${brandName} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandName} 제품 ${total}종을 한 번에 볼 수 있게 정리했습니다.`,
     top && topTies > 1
       ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}${
@@ -753,7 +767,7 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
     lowSugarSentence,
     per100Sentence,
     labelNote,
-    linePair ?? kinds ?? "라인업 차이와 대표 비교 페이지를 먼저 보고 제품 상세로 이어서 확인하세요.",
+    series ? null : linePair ?? kinds ?? "라인업 차이와 대표 비교 페이지를 먼저 보고 제품 상세로 이어서 확인하세요.",
   ];
   return sentences.filter(Boolean).join(" ");
 }
@@ -858,6 +872,8 @@ export default async function BrandPage({ params }: PageProps) {
               ? `${brand.brand} 성분표 · ${brand.items[0].name}`
               : !ANSWER_FROZEN_BRANDS.has(brand.brand) && hasSameProteinAndSugar(brand.items)
               ? `${brand.brand} 성분표 — ${brand.total}종 모두 단백질 ${brand.items[0].proteinPerServing}g·당류 ${brand.items[0].sugar}g`
+              : mainLineNames.length >= 2 && BRAND_TITLE_SERIES[brand.brand]
+              ? `${brand.brand} ${BRAND_TITLE_SERIES[brand.brand].name} 성분표 — ${mainLineNames.join("·")} 차이`
               : mainLineNames.length >= 2
               ? `${brand.brand} 라인업·성분표 — ${mainLineNames.join("·")} 차이`
               : `${brand.brand} 성분표 · 제품 ${brand.total}종 비교`}
