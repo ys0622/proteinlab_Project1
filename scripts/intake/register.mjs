@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import { dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
+import { checkLinkTitle, optionIndex } from "../coupang/link-guard.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -480,6 +481,7 @@ const items = rawItems.map((item) => ({ ...item, category: item.category ?? defa
 const prepared = [];
 const errors = [];
 const inputSlugs = new Set();
+const linkedOptions = optionIndex();
 
 for (const item of items) {
   const where = item.id ?? item.slug ?? "(항목 식별자 없음)";
@@ -547,6 +549,15 @@ for (const item of items) {
   }
   // meta.json noCoupangLink: 공식몰 라벨만 확인되고 쿠팡 상품 번호를 못 읽은 제품은 링크 없이 등록한다(링크는 운영실 사진 표로 받음, 2026-12-23).
   if (!meta.noCoupangLink && (!meta.productId || !meta.itemId || !meta.vendorItemId)) errors.push(`${where}: 쿠팡 productId/itemId/vendorItemId 누락`);
+  // 상품명에 용량이 없거나 다르면 등록하지 않는다. 상세 사진 등으로 확인했으면 meta.json capacityConfirmed에 근거를 적는다(2026-12-23, 다른 용량이 열린 링크 9개).
+  if (!meta.noCoupangLink && meta.itemId) {
+    const titleProblem = checkLinkTitle(meta.title, item.capacity);
+    if (titleProblem && !meta.capacityConfirmed) errors.push(`${where}: ${titleProblem} — 확인했으면 meta.json capacityConfirmed에 근거, 아니면 noCoupangLink`);
+    const option = `${meta.productId}/${meta.itemId}`;
+    const sameOption = [...(linkedOptions.get(option) ?? [])].map((product) => product.slug);
+    if (sameOption.length && !item.setOnly) errors.push(`${where}: 같은 쿠팡 옵션(${option})을 이미 쓰는 제품 ${sameOption.join(", ")}`);
+    linkedOptions.set(option, [...(linkedOptions.get(option) ?? []), item]);
+  }
   if (errors.length > errorStart) continue;
 
   const coupangUrl = meta.noCoupangLink ? undefined : `https://www.coupang.com/vp/products/${meta.productId}?itemId=${meta.itemId}&vendorItemId=${meta.vendorItemId}`;

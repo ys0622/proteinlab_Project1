@@ -103,7 +103,7 @@ function capacityMatch(title, p) {
   const cap = capacityOf(p);
   if (!cap) return null;
   const unit = cap.unit === "ml" ? "m[lL]" : cap.unit;
-  if (new RegExp(`(^|[^\d.])${cap.n.replace(".", "\.")}\s*${unit}(?![a-zA-Z])`, "i").test(title)) return "exact";
+  if (new RegExp(`(^|[^\\d.])${cap.n.replace(".", "\\.")}\\s*${unit}(?![a-zA-Z])`, "i").test(title)) return "exact";
   if (!CATEGORY_WORD[p.category]?.test(title)) return null;
   for (const m of title.matchAll(/(\d+(?:\.\d+)?)\s*(ml|g|l)(?![a-zA-Z])/gi)) {
     if (m[2].toLowerCase() !== cap.unit) continue;
@@ -189,6 +189,9 @@ function match(items, products) {
     // 이때는 제목에 맛·이름 단어가 모두 들어간 제품 하나만 고르고, 못 고르면 확인 필요로 둔다.
     const titleHasCap0 = /\d\s*(ml|g|l)(?![a-zA-Z])/i.test(title);
     const idCands = products.filter((p) => pidOf(p) && pidOf(p) === it.pid && (!titleHasCap0 || capacityMatch(title, p)));
+    // 묶음 배수(630g = 45g × 14)보다 용량이 똑같은 제품이 먼저다. 플라이밀 630g 봉지 특가가 45g 파우치 제품에 붙었다(2026-12-23).
+    const exact = titleHasCap0 ? idCands.filter((p) => capacityMatch(title, p) === "exact") : [];
+    if (exact.length === 1) { matched.push({ item: it, title, product: exact[0], via: "coupang-product-id" }); continue; }
     if (idCands.length > 1) {
       const named = idCands.filter((p) => { const toks = tokensOf(p); return toks.length && toks.every((t) => nt.includes(t) || (t.endsWith("맛") && nt.includes(t.slice(0, -1)))); });
       if (named.length === 1) matched.push({ item: it, title, product: named[0], via: "coupang-product-id+name" });
