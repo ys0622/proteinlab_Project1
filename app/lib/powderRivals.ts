@@ -3,7 +3,8 @@ import type { ProductDetailProps } from "@/app/data/productTypes";
 // 2026-12-23 네이버 실측: "하이뮨 부작용" 같은 브랜드+질문 검색 16개에는 우리 페이지가 0개인데,
 // 파우더 "브랜드 vs 브랜드" 검색은 13개 중 8개에 나왔다(AI 브리핑 출처 5). 답을 써 둔 적이 없던 짝을
 // 새 페이지 없이 두 브랜드 페이지에 넣는다. 수치는 모두 등록된 성분표 값에서 계산한다.
-type RivalLine = { brand: string; line: string; label: string };
+// 2026-12-24 바·요거트·두유·쉐이크·음료·파우더 비교 검색 37개 중 31개는 이미 나온다. 안 나온 짝 중 두 브랜드가 다 등록된 것만 더한다.
+type RivalLine = { brand: string; line: string; label: string; type?: "shake" };
 
 const LINES = {
   goldstandard: { brand: "옵티멈뉴트리션", line: "골드스탠다드 웨이", label: "옵티멈 골드스탠다드 웨이" },
@@ -14,12 +15,15 @@ const LINES = {
   combat: { brand: "머슬팜", line: "컴뱃 프로틴 파우더", label: "머슬팜 컴뱃 프로틴" },
   newyork: { brand: "뉴욕웨이", line: "WPC 단백질 보충제", label: "뉴욕웨이 WPC" },
   calobye: { brand: "칼로바이", line: "퍼펙트 파워쉐이크", label: "칼로바이 퍼펙트 파워쉐이크" },
+  flymill: { brand: "플라이밀", line: "단백질 쉐이크", label: "플라이밀 쉐이크", type: "shake" },
+  milit: { brand: "밀잇", line: "단백질 쉐이크", label: "밀잇 쉐이크", type: "shake" },
 } satisfies Record<string, RivalLine>;
 
 const PAIRS: Array<[keyof typeof LINES, keyof typeof LINES]> = [
   ["syntha6", "goldstandard"],
   ["syntha6", "combat"],
   ["syntha6", "iso100"],
+  ["syntha6", "calobye"],
   ["impact", "goldstandard"],
   ["impact", "newyork"],
   ["impact", "calobye"],
@@ -28,6 +32,7 @@ const PAIRS: Array<[keyof typeof LINES, keyof typeof LINES]> = [
   ["combat", "goldstandard"],
   ["goldstandard", "iso100"],
   ["goldstandard", "elite"],
+  ["flymill", "milit"],
 ];
 
 type Range = [number, number];
@@ -40,16 +45,21 @@ function rangeOf(items: ProductDetailProps[], pick: (item: ProductDetailProps) =
 
 const show = ([min, max]: Range, unit: string) => (min === max ? `${min}${unit}` : `${min}~${max}${unit}`);
 
+// 쉐이크는 1포 용량(45g)이 곧 1회 제공량이다.
+const servingOf = (item: ProductDetailProps) =>
+  item.productType === "shake" ? Number(/^(\d+(?:\.\d+)?)g$/.exec(item.capacity ?? "")?.[1] ?? NaN) : item.servingSizeG;
+
 function summarize(target: RivalLine, products: ProductDetailProps[]) {
   const items = products.filter(
-    (item) => item.productType === "powder" && item.brand === target.brand && item.name.replace(/\s*\(.*$/, "") === target.line,
+    (item) => item.productType === (target.type ?? "powder") && item.brand === target.brand && item.name.replace(/\s*\(.*$/, "") === target.line,
   );
-  const serving = rangeOf(items, (item) => item.servingSizeG);
+  const serving = rangeOf(items, servingOf);
   const protein = rangeOf(items, (item) => item.proteinPerServing);
   const kcal = rangeOf(items, (item) => item.calories);
-  const share = rangeOf(items, (item) =>
-    item.servingSizeG && typeof item.proteinPerServing === "number" ? Math.round((item.proteinPerServing / item.servingSizeG) * 100) : undefined,
-  );
+  const share = rangeOf(items, (item) => {
+    const grams = servingOf(item);
+    return grams && typeof item.proteinPerServing === "number" ? Math.round((item.proteinPerServing / grams) * 100) : undefined;
+  });
   if (!serving || !protein || !kcal || !share) return null;
   const sugar = rangeOf(items, (item) => item.sugar);
   return {
@@ -64,8 +74,8 @@ function summarize(target: RivalLine, products: ProductDetailProps[]) {
 /** 이 브랜드의 대표 파우더와 다른 브랜드 대표 파우더를 1회 성분으로 비교한 문장. 짝이 없으면 빈 배열. */
 export function getPowderRivalNotes(brand: string, products: ProductDetailProps[]) {
   return PAIRS.flatMap(([x, y]) => {
-    if (LINES[x].brand === LINES[y].brand) return [];
-    const [own, other] = LINES[x].brand === brand ? [LINES[x], LINES[y]] : LINES[y].brand === brand ? [LINES[y], LINES[x]] : [null, null];
+    if ((LINES[x] as RivalLine).brand === LINES[y].brand) return [];
+    const [own, other]: [RivalLine, RivalLine] | [null, null] = LINES[x].brand === brand ? [LINES[x], LINES[y]] : LINES[y].brand === brand ? [LINES[y], LINES[x]] : [null, null];
     if (!own || !other) return [];
     const a = summarize(own, products);
     const b = summarize(other, products);
@@ -86,6 +96,6 @@ export function getPowderRivalNotes(brand: string, products: ProductDetailProps[
       })
       .filter(Boolean)
       .join(" ");
-    return [{ title: `${a.label} vs ${b.label}`, otherBrand: b.brand, text: `${a.text}, ${b.text}입니다.${verdict ? ` ${verdict}` : ""}` }];
+    return [{ title: `${a.label} vs ${b.label}`, otherBrand: b.brand, kind: own.type === "shake" ? "쉐이크" : "파우더", text: `${a.text}, ${b.text}입니다.${verdict ? ` ${verdict}` : ""}` }];
   });
 }

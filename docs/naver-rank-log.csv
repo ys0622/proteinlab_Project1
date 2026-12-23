@@ -253,3 +253,51 @@ date,query,found,section,rank_in_section,url,note
 2026-12-23,셀렉스 하이뮨 분말 비교,Y,AI 브리핑,4,https://proteinlab.kr/guides/product-selection-comparison/selex-vs-himune,chrome repl DOM · AI 브리핑 출처
 2026-12-23,신타6 iso100 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
 2026-12-23,마이프로틴 iso100 비교,Y,AI 브리핑,5,https://proteinlab.kr/guides/product-selection-comparison/protein-powder-top10,chrome repl DOM · AI 브리핑 출처
+2026-12-24,셀렉스 하이뮨 음료 비교,Y,AI 브리핑,1,https://proteinlab.kr/guides/product-selection-comparison/selex-vs-takefit-vs-himune,chrome repl DOM · AI 브리핑 출처
+2026-12-24,테이크핏 더단백 비교,Y,AI 브리핑,2,https://proteinlab.kr/compare/danbaek-vs-takefit,chrome repl DOM · AI 브리핑 출처
+2026-12-24,테이크핏 셀렉스 비교,Y,AI 브리핑,2,https://proteinlab.kr/guides/product-selection-comparison/selex-vs-takefit-vs-himune,chrome repl DOM · AI 브리핑 출처
+2026-12-24,하이뮨 더단백 비교,Y,AI 브리핑,1,https://proteinlab.kr/compare/danbaek-vs-hymune-choco-drink,chrome repl DOM · AI 브리핑 출처
+2026-12-24,랩노쉬 테이크핏 비교,Y,AI 브리핑,1,https://proteinlab.kr/compare/labnosh-max-vs-takefit-monster,chrome repl DOM · AI 브리핑 출처
+2026-12-24,얼티브 테이크핏 비교,Y,AI 브리핑,2,https://proteinlab.kr/guides/product-selection-comparison/takefit-lineup,chrome repl DOM · AI 브리핑 출처
+2026-12-24,닥터유 더단백 드링크 비교,Y,AI 브리핑,4,https://blog.naver.com/proteinlab2026/224401218645,chrome repl DOM · AI 브리핑 출처 · 블로그
+2026-12-24,뉴케어 하이뮨 비교,Y,AI 브리핑,3,https://proteinlab.kr/compare/newcare-vs-hymune,chrome repl DOM · AI 브리핑 출처
+2026-12-24,마이밀 하이뮨 비교,Y,AI 브리핑,2,https://proteinlab.kr/compare/mymil-vs-hymune-balance-drink,chrome repl DOM · AI 브리핑 출처
+2026-12-24,얼티브 오트몬드 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,셀렉스 더단백 비교,Y,AI 브리핑,4,https://proteinlab.kr/compare/sellex-profit-vs-lactosefree,chrome repl DOM · AI 브리핑 출처
+2026-12-24,뉴케어 셀렉스 비교,Y,AI 브리핑,1,https://proteinlab.kr/guides/product-selection-comparison/newcare-plant-vs-lactosefree,chrome repl DOM · AI 브리핑 출처
+2026-12-24,랩노쉬 플라이밀 비교,Y,AI 브리핑,5,https://proteinlab.kr/compare/labnosh-vs-flymill-shake,chrome repl DOM · AI 브리핑 출처
+2026-12-24,랩노쉬 밀잇 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,플라이밀 잇더핏 비교,Y,AI 브리핑,2,https://proteinlab.kr/compare/flymill-vs-itthefit-shake,chrome repl DOM · AI 브리핑 출처
+2026-12-24,랩노쉬 잇더핏 비교,Y,AI 브리핑,1,https://proteinlab.kr/compare/labnosh-vs-itthefit-shake,chrome repl DOM · AI 브리핑 출처
+2026-12-24,꼬박꼬밥 랩노쉬 비교,Y,AI 브리핑,2,https://proteinlab.kr/compare/kkobak-shake-flavor-comparison,chrome repl DOM · AI 브리핑 출처
+2026-12-24,바지오 플라이밀 비교,Y,AI 브리핑,1,https://proteinlab.kr/product/flymill-proteinshake-corn-cereal-45,chrome repl DOM · AI 브리핑 출처
+2026-12-24,매일한끼 랩노쉬 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,프로티원 랩노쉬 비교,Y,AI 브리핑,1,https://proteinlab.kr/compare/proteone-vs-labnosh-shake,chrome repl DOM · AI 브리핑 출처
+2026-12-24,플라이밀 딜라이트프로젝트 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,룩트 플라이밀 비교,Y,AI 브리핑,1,https://proteinlab.kr/product/lookat-proteinshake-roasted-soy-soboro-45,chrome repl DOM · AI 브리핑 출처
+2026-12-24,한손한끼 랩노쉬 비교,Y,AI 브리핑,1,https://proteinlab.kr/compare/hansonhankki-shake-flavor-comparison,chrome repl DOM · AI 브리핑 출처
+2026-12-24,플라이밀 밀잇 비교,N,-,-,-,chrome repl DOM
+2026-12-24,닥터유 베노프 단백질바 비교,Y,AI 브리핑,2,https://proteinlab.kr/compare/doctoru-vs-benof-bar,chrome repl DOM · AI 브리핑 출처
+2026-12-24,닥터유 랩노쉬 단백질바 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,퀘스트 베어벨스 단백질바 비교,Y,AI 브리핑,1,https://proteinlab.kr/compare/barebells-vs-quest-proteinbar,chrome repl DOM · AI 브리핑 출처
+2026-12-24,닥터유 노브랜드 단백질바 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,그릭데이 요즘 그릭요거트 비교,N,-,-,-,chrome repl DOM
+2026-12-24,매일바이오 요즘 그릭요거트 비교,N,-,-,-,chrome repl DOM
+2026-12-24,베지밀 매일두유 단백질 비교,Y,AI 브리핑,1,https://proteinlab.kr/compare/maeil-vs-vegemil-soymilk,chrome repl DOM · AI 브리핑 출처
+2026-12-24,매일두유 황성주 두유 비교,N,-,-,-,chrome repl DOM
+2026-12-24,칼로바이 퍼펙트 파워쉐이크 신타6 비교,N,-,-,-,chrome repl DOM
+2026-12-24,NS 프로틴 뉴욕웨이 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,바디랩 칼로바이 비교,Y,AI 브리핑,1,https://proteinlab.kr/brands,chrome repl DOM · AI 브리핑 출처
+2026-12-24,셀렉스 뉴케어 분말 비교,N,-,-,-,chrome repl DOM
+2026-12-24,머슬팜 컴뱃 뉴욕웨이 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,플라이밀 맛 순위,N,-,-,-,chrome repl DOM
+2026-12-24,랩노쉬 슬림쉐이크 맛 순위,Y,AI 브리핑,6,https://proteinlab.kr/guides/product-selection-comparison/labnosh-lineup,chrome repl DOM · AI 브리핑 출처
+2026-12-24,밀잇 맛 순위,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,신타6 맛 순위,N,-,-,-,chrome repl DOM
+2026-12-24,골드스탠다드 맛 순위,Y,AI 브리핑,4,https://proteinlab.kr/brands/optimum-nutrition,chrome repl DOM · AI 브리핑 출처
+2026-12-24,마이프로틴 임팩트 웨이 맛 순위,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,칼로바이 퍼펙트 파워쉐이크 맛 순위,Y,AI 브리핑,1,https://proteinlab.kr/product/calobye-perfect-powershake-strawberry-250,chrome repl DOM · AI 브리핑 출처
+2026-12-24,테이크핏 맥스 맛 순위,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,하이뮨 액티브 맛 순위,Y,AI 브리핑,4,https://proteinlab.kr/guides/product-selection-comparison/himune-lineup,chrome repl DOM · AI 브리핑 출처
+2026-12-24,더단백 맛 순위,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-24,닥터유 단백질바 맛 순위,Y,AI 브리핑,3,https://proteinlab.kr/product/dryou-proteinbar-bite-crunch,chrome repl DOM · AI 브리핑 출처

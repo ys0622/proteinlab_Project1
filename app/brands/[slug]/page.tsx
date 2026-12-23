@@ -994,7 +994,7 @@ export default async function BrandPage({ params }: PageProps) {
 
         {rivalNotes.length > 0 ? (
           <section className="mt-6 rounded-2xl border border-[#e8e6e3] bg-[#FFFDF8] p-5">
-            <h2 className="text-base font-semibold text-[var(--foreground)]">{brand.brand} vs 다른 브랜드 파우더 비교</h2>
+            <h2 className="text-base font-semibold text-[var(--foreground)]">{brand.brand} vs 다른 브랜드 {rivalNotes[0].kind} 비교</h2>
             {rivalNotes.map((note) => (
               <div key={note.title} className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
                 <h3 className="font-semibold text-[var(--foreground)]">{note.title}</h3>
