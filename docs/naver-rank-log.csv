@@ -224,3 +224,32 @@ date,query,found,section,rank_in_section,url,note
 2026-12-23,셀렉스 파우더 성분표,Y,-,1,https://proteinlab.kr/,chrome repl DOM
 2026-12-23,하이뮨 파우더 성분표,Y,-,1,https://proteinlab.kr/,chrome repl DOM
 2026-12-23,BSN 신타6 영양성분,N,-,-,-,chrome repl DOM
+2026-12-23,하이뮨 부작용,N,-,-,-,chrome repl DOM
+2026-12-23,셀렉스 부작용,N,-,-,-,chrome repl DOM
+2026-12-23,셀렉스 하루 몇번,N,-,-,-,chrome repl DOM
+2026-12-23,하이뮨 하루 몇번,N,-,-,-,chrome repl DOM
+2026-12-23,테이크핏 부작용,N,-,-,-,chrome repl DOM
+2026-12-23,테이크핏 언제 먹나요,N,-,-,-,chrome repl DOM
+2026-12-23,닥터유 단백질바 하루 몇개,N,-,-,-,chrome repl DOM
+2026-12-23,더단백 칼로리,N,-,-,-,chrome repl DOM
+2026-12-23,마이프로틴 임팩트 웨이 먹는법,N,-,-,-,chrome repl DOM
+2026-12-23,옵티멈 골드스탠다드 먹는법,N,-,-,-,chrome repl DOM
+2026-12-23,신타6 살찌나요,N,-,-,-,chrome repl DOM
+2026-12-23,뉴욕웨이 유당불내증,N,-,-,-,chrome repl DOM
+2026-12-23,하이뮨 당뇨,N,-,-,-,chrome repl DOM
+2026-12-23,셀렉스 유당불내증,N,-,-,-,chrome repl DOM
+2026-12-23,랩노쉬 식사대용,N,-,-,-,chrome repl DOM
+2026-12-23,잇더핏 칼로리,N,-,-,-,chrome repl DOM
+2026-12-23,신타6 골드스탠다드 비교,N,-,-,-,chrome repl DOM
+2026-12-23,마이프로틴 골드스탠다드 비교,N,-,-,-,chrome repl DOM
+2026-12-23,뉴욕웨이 골드스탠다드 비교,N,-,-,-,chrome repl DOM
+2026-12-23,신타6 컴뱃 비교,N,-,-,-,chrome repl DOM
+2026-12-23,칼로바이 마이프로틴 비교,N,-,-,-,chrome repl DOM
+2026-12-23,골드스탠다드 iso100 차이,Y,AI 브리핑,3,https://proteinlab.kr/brands/optimum-nutrition,chrome repl DOM · AI 브리핑 출처
+2026-12-23,뉴욕웨이 마이프로틴 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-23,컴뱃 골드스탠다드 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-23,골드스탠다드 엘리트웨이 비교,Y,AI 브리핑,1,https://proteinlab.kr/product/on-goldstandard-whey-doublerich-899,chrome repl DOM · AI 브리핑 출처
+2026-12-23,바디랩 뉴욕웨이 비교,Y,AI 브리핑,3,https://proteinlab.kr/brands,chrome repl DOM · AI 브리핑 출처
+2026-12-23,셀렉스 하이뮨 분말 비교,Y,AI 브리핑,4,https://proteinlab.kr/guides/product-selection-comparison/selex-vs-himune,chrome repl DOM · AI 브리핑 출처
+2026-12-23,신타6 iso100 비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-23,마이프로틴 iso100 비교,Y,AI 브리핑,5,https://proteinlab.kr/guides/product-selection-comparison/protein-powder-top10,chrome repl DOM · AI 브리핑 출처

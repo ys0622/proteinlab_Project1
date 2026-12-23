@@ -15,6 +15,7 @@ import { brandToSlug, getBrandSummary, slugToBrand } from "../../lib/brandHubs";
 import { formatProductLabel } from "../../lib/productLabel";
 import { isComparableServing } from "../../lib/servingScope";
 import { getBrandProfile } from "@/app/lib/brandProfile";
+import { getPowderRivalNotes } from "@/app/lib/powderRivals";
 import { brandWithSearchAlias } from "@/app/lib/brandSearchAliases";
 import { getAllCompareLandings } from "@/app/data/compareLandings";
 import { compareLandingHref, compareNoindexSlugs } from "@/app/data/compareCanonicalOverrides";
@@ -829,6 +830,7 @@ export default async function BrandPage({ params }: PageProps) {
   const mainLineNames = getMainLineNames(brand.brand, brand.items, brandMain.category);
   const powderNotes = brandMain.category === "powder" ? getPowderLineNotes(brand.brand, brand.items) : null;
   const kindNotes = powderNotes ? null : getBrandKindNotes(brand.brand, brand.items, brandMain.category);
+  const rivalNotes = getPowderRivalNotes(brand.brand, products);
 
   const shakeItems = brand.items.filter((item) => item.productType === "shake");
   const shakeHighlights = getShakeHighlights(shakeItems);
@@ -985,6 +987,23 @@ export default async function BrandPage({ params }: PageProps) {
                     </li>
                   ))}
                 </ul>
+              </div>
+            ))}
+          </section>
+        ) : null}
+
+        {rivalNotes.length > 0 ? (
+          <section className="mt-6 rounded-2xl border border-[#e8e6e3] bg-[#FFFDF8] p-5">
+            <h2 className="text-base font-semibold text-[var(--foreground)]">{brand.brand} vs 다른 브랜드 파우더 비교</h2>
+            {rivalNotes.map((note) => (
+              <div key={note.title} className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
+                <h3 className="font-semibold text-[var(--foreground)]">{note.title}</h3>
+                <p>
+                  {note.text}{" "}
+                  <Link href={`/brands/${brandToSlug(note.otherBrand)}`} className="underline underline-offset-2 hover:text-[var(--accent)]">
+                    {note.otherBrand} 제품 보기
+                  </Link>
+                </p>
               </div>
             ))}
           </section>
