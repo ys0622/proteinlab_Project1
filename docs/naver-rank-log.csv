@@ -195,3 +195,8 @@ date,query,found,section,rank_in_section,url,note
 2026-12-23,옵티멈 골드스탠다드 하이드로웨이 차이,Y,-,1,https://proteinlab.kr/,chrome repl DOM
 2026-12-23,신타6 아이솔레이트 차이,N,-,-,-,chrome repl DOM
 2026-12-23,마이프로틴 임팩트웨이 아이솔레이트 차이,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-23,마이프로틴 스쿱 용량,N,-,-,-,chrome repl DOM
+2026-12-23,ns 프로틴 스쿱 그람수,Y,AI 브리핑,4,https://proteinlab.kr/guides/product-selection-comparison/protein-powder-scoop-guide,chrome repl DOM · AI 브리핑 출처
+2026-12-23,단백질 파우더 1스푼 몇 그램,Y,AI 브리핑,2,https://proteinlab.kr/guides/product-selection-comparison/protein-powder-scoop-guide,chrome repl DOM · AI 브리핑 출처
+2026-12-23,프로틴 한스쿱 몇그램,Y,AI 브리핑,2,https://proteinlab.kr/guides/product-selection-comparison/protein-powder-scoop-guide,chrome repl DOM · AI 브리핑 출처
+2026-12-23,셀렉스 한스쿱 몇그램,N,-,-,-,chrome repl DOM
