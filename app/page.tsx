@@ -20,6 +20,7 @@ import { getCategoryProductCounts } from "./lib/productCounts";
 import { getRecentPopularity } from "./lib/recentPopularity";
 import { getCoupangCategoryBest, matchCoupangCategoryBest } from "./lib/coupangCategoryBest";
 import { selectHomeDiscovery } from "./lib/homeDiscovery";
+import { isPlaceholderImage } from "./lib/productImage";
 
 export const revalidate = 300; // 5분마다 재생성 (조회수 반영)
 
@@ -40,6 +41,14 @@ const websiteJsonLd = {
       description: HOME_DESCRIPTION,
       inLanguage: "ko",
       potentialAction: { "@type": "SearchAction", target: "https://proteinlab.kr/search?q={search_term_string}", "query-input": "required name=search_term_string" },
+    },
+    {
+      // 구글 검색 결과에 뜨는 대표 사진 지정(글자 적은 히어로 사진). 최종 선택은 구글이 한다.
+      "@type": "WebPage",
+      "@id": "https://proteinlab.kr/#webpage",
+      url: "https://proteinlab.kr",
+      isPartOf: { "@id": "https://proteinlab.kr/#website" },
+      primaryImageOfPage: { "@type": "ImageObject", url: "https://proteinlab.kr/category-icons/hero-image.png", width: 1732, height: 908 },
     },
     {
       "@type": "Organization",
@@ -118,6 +127,9 @@ function toCarouselProduct(p: ProductDetailProps): CarouselProduct {
   };
 }
 
+// 사진 없이 먼저 등록한 제품은 홈에 올리지 않는다(2026-12-24 Scott: 구글 검색 결과에 '사진 준비 중' 그림이 홈 사진으로 뜸). 사진을 넣으면 자동으로 나온다.
+const withPhoto = (list: ProductDetailProps[]) => list.filter((p) => !isPlaceholderImage(p.slug ?? ""));
+
 export default async function Home() {
   const [drinks, bars, yogurts, shakes, soymilks, powders, chickens, snacks, popularRes, bestSnapshot] = await Promise.all([
     getProductsByCategoryAsync("drink"),
@@ -139,22 +151,29 @@ export default async function Home() {
   const categoryCounts = getCategoryProductCounts({ drink: drinks, bar: bars, yogurt: yogurts, shake: shakes, soymilk: soymilks, powder: powders, chicken: chickens, snack: snacks } as Parameters<typeof getCategoryProductCounts>[0]) as ReturnType<typeof getCategoryProductCounts> & { chicken: number; snack: number };
 
   const coupangRanks = matchCoupangCategoryBest([...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders, ...chickens, ...snacks], bestSnapshot);
-  const topDrinks = selectHomeDiscovery(drinks, views.drink ?? {}, coupangRanks);
-  const topBars = selectHomeDiscovery(bars, views.bar ?? {}, coupangRanks);
-  const topYogurts = selectHomeDiscovery(yogurts, views.yogurt ?? {}, coupangRanks);
-  const topShakes = selectHomeDiscovery(shakes, views.shake ?? {}, coupangRanks);
-  const topSoymilks = selectHomeDiscovery(soymilks, views.soymilk ?? {}, coupangRanks);
-  const topPowders = selectHomeDiscovery(powders, views.powder ?? {}, coupangRanks);
-  const topChickens = selectHomeDiscovery(chickens, views.chicken ?? {}, coupangRanks);
-  const topSnacks = selectHomeDiscovery(snacks, views.snack ?? {}, coupangRanks);
+  const topDrinks = selectHomeDiscovery(withPhoto(drinks), views.drink ?? {}, coupangRanks);
+  const topBars = selectHomeDiscovery(withPhoto(bars), views.bar ?? {}, coupangRanks);
+  const topYogurts = selectHomeDiscovery(withPhoto(yogurts), views.yogurt ?? {}, coupangRanks);
+  const topShakes = selectHomeDiscovery(withPhoto(shakes), views.shake ?? {}, coupangRanks);
+  const topSoymilks = selectHomeDiscovery(withPhoto(soymilks), views.soymilk ?? {}, coupangRanks);
+  const topPowders = selectHomeDiscovery(withPhoto(powders), views.powder ?? {}, coupangRanks);
+  const topChickens = selectHomeDiscovery(withPhoto(chickens), views.chicken ?? {}, coupangRanks);
+  const topSnacks = selectHomeDiscovery(withPhoto(snacks), views.snack ?? {}, coupangRanks);
 
   const productBySlug = new Map(
     [...drinks, ...bars, ...yogurts, ...shakes, ...soymilks, ...powders, ...chickens, ...snacks].map((p) => [p.slug ?? "", p] as const),
   );
+  // 한 브랜드를 몰아 등록한 날에도 칸이 한 브랜드로 차지 않게 최대 2개(인기 제품 칸과 같은 규칙).
+  const newBrandCounts = new Map<string, number>();
   const newlyAdded = [...(newProductsRaw as { slug: string; addedAt: string }[])]
     .sort((a, b) => b.addedAt.localeCompare(a.addedAt))
     .map((entry) => ({ entry, product: productBySlug.get(entry.slug) }))
-    .filter((item): item is { entry: { slug: string; addedAt: string }; product: ProductDetailProps } => item.product != null)
+    .filter((item): item is { entry: { slug: string; addedAt: string }; product: ProductDetailProps } => item.product != null && !isPlaceholderImage(item.entry.slug))
+    .filter(({ product }) => {
+      const used = newBrandCounts.get(product.brand) ?? 0;
+      newBrandCounts.set(product.brand, used + 1);
+      return used < 2;
+    })
     .slice(0, 12);
 
   const carouselProducts = {
@@ -254,7 +273,7 @@ export default async function Home() {
       </section>
 
       {/* ─── 2. 카테고리 (센터 정렬 아이콘 카드) — 12/4 Scott: 모바일은 2행 유지하고 아이콘 왼쪽·글자 오른쪽 가로형으로 세로 공간을 줄인다. PC(lg)는 아이콘+글자를 칸 가운데로 모아 좌우 여백을 같게. 12/7: 8칸이 되면서 PC 가로형은 글자가 칸 밖으로 넘쳐 PC도 세로형(아이콘 위·글자 아래), 모바일 과자·시리얼은 두 줄 ─── */}
-      <section className="mx-auto max-w-[1180px] px-2.5 pt-2 md:px-5 md:pt-4">
+      <section data-nosnippet className="mx-auto max-w-[1180px] px-2.5 pt-2 md:px-5 md:pt-4">
         <div className="grid grid-cols-4 gap-1 md:grid-cols-8 md:gap-2 lg:gap-3">
           {([
             { label: "단백질 음료", icon: "drink", href: "/drinks", countKey: "drink" as const },
@@ -291,7 +310,7 @@ export default async function Home() {
 
 
       {/* ─── 4. 이번 주 인기 제품 ─── */}
-      <section className="mx-auto max-w-[1180px] px-4 pt-3 md:px-5 md:pt-4">
+      <section data-nosnippet className="mx-auto max-w-[1180px] px-4 pt-3 md:px-5 md:pt-4">
         <HomePopularCarousel products={carouselProducts} available={available} />
         <div className="mt-2 hidden justify-end md:flex">
           <Link href="/trending" className="text-[12px] font-semibold text-[#1F5A3D] hover:underline">
@@ -301,7 +320,7 @@ export default async function Home() {
       </section>
 
       {newlyAdded.length > 0 ? (
-        <section className="mx-auto hidden max-w-[1180px] px-4 pt-4 md:block md:px-5 md:pt-6">
+        <section data-nosnippet className="mx-auto hidden max-w-[1180px] px-4 pt-4 md:block md:px-5 md:pt-6">
           <div className="mb-3 flex items-baseline justify-between">
             <h2 className="font-extrabold text-[24px]" style={{ color: "#1A2B1E", letterSpacing: "-0.02em" }}>
               새로 등록된 제품
