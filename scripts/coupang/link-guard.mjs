@@ -57,10 +57,28 @@ export function optionIndex() {
   return index;
 }
 
+/**
+ * productOverrideLocal.json과 제품 데이터의 쿠팡 링크가 다른 제품.
+ * 제품 페이지만 override를 적용하고 큐레이션·브랜드·비교·가이드는 데이터를 바로 읽어서, 링크를 override에만 고치면
+ * 옛 링크가 계속 나간다(2026-12-24: 51개 제품, 103개 페이지). 링크를 바꿀 때는 두 곳을 같이 고친다.
+ */
+export function overrideMismatches() {
+  const overrides = load("productOverrideLocal.json");
+  const shortTargets = load("coupangShortLinkTargets.json");
+  const key = (url) => optionOf(url, shortTargets) ?? url;
+  return CATEGORIES.flatMap((category) => load(`${category}ProductsData.json`)).filter((product) => {
+    const override = overrides[product.slug]?.coupangUrl;
+    return override && key(override) !== key(product.coupangUrl);
+  });
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const stale = overrideMismatches();
+  for (const p of stale) console.error(`데이터와 productOverrideLocal.json의 쿠팡 링크가 다름: ${p.slug}`);
   // 여러 맛을 섞은 세트로만 파는 제품(setOnly)은 같은 옵션을 함께 쓰는 것이 맞다.
   const shared = [...optionIndex()].filter(([, list]) => list.length > 1 && !list.every((p) => p.setOnly));
   for (const [option, list] of shared) console.error(`같은 쿠팡 옵션 ${option}: ${list.map((p) => `${p.slug}(${p.capacity ?? "?"})`).join(" ↔ ")}`);
   console.log(shared.length ? `같은 옵션을 쓰는 제품 묶음 ${shared.length}개 — 한쪽은 다른 용량·맛이 열린다` : "쿠팡 옵션 중복 없음");
-  process.exitCode = shared.length ? 1 : 0;
+  console.log(stale.length ? `옛 링크가 남은 제품 ${stale.length}개 — 데이터의 coupangUrl도 같이 고친다` : "교체 링크와 데이터 일치");
+  process.exitCode = shared.length || stale.length ? 1 : 0;
 }
