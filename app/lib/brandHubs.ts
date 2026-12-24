@@ -90,6 +90,7 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   // 2026-11-03 파우더 카테고리 브랜드(한글 slug는 Workers 정적 내보내기에서 깨진다)
   "BPI 스포츠": "bpi-sports",
   SP스포츠: "sp-sports",
+  에버뉴트리: "evernutri",
   "EVL뉴트리션": "evl-nutrition",
   경성포유틴: "kyungsung-foutin",
   나우푸드: "now-foods",

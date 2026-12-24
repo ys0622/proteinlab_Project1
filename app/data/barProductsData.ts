@@ -669,6 +669,18 @@ const exactNutritionBySlug: Record<string, NutritionPatch> = {
     sodiumMg: 232,
     fiberG: 2.6,
   },
+  "quest-nutrition-overload-bar-chocolate-explosion-61": {
+    caloriesKcal: 210,
+    proteinG: 20,
+    carbsG: 22,
+    sugarsG: 1,
+    fatG: 10,
+    satFatG: 7,
+    transFatG: 0,
+    cholesterolMg: 5,
+    sodiumMg: 230,
+    fiberG: 11,
+  },
   "simpleat-protein-bar-50": {
     caloriesKcal: 254,
     proteinG: 14,
