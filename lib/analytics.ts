@@ -28,6 +28,8 @@ export type LinkPosition =
   | "mid_content"
   | "bottom_cta"
   | "sticky_mobile"
+  | "product_label_row"
+  | "product_compare_self"
   | "related_product"
   | "quick_alternative"
   | "comparison_result"

@@ -774,6 +774,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
       item.slug,
     ),
   });
+  // '같은 제품 다른 맛'은 괄호 안 맛 이름을 뺀 제품명이 같을 때만 쓴다. 이름이 다르면 '같은 브랜드'(2026-12-24, ISO 100처럼 다른 라인이 잡히던 것).
+  const lineName = (name: string) => name.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+  const isSameLine = (item: ProductDetailProps) => lineName(item.name) === lineName(product.name);
   const flavorSibling = resolvedCoupangHref
     ? categoryProducts
         .filter(
@@ -783,12 +786,13 @@ export default async function ProductDetailPage({ params }: PageProps) {
             item.capacity === product.capacity &&
             Math.abs((item.proteinPerServing ?? 0) - (product.proteinPerServing ?? 0)) <= 2,
         )
+        .sort((a, b) => Number(isSameLine(b)) - Number(isSameLine(a)))
         .map(withCoupangHref)
         .find((entry) => Boolean(entry.href))
     : undefined;
   const quickAlternatives = resolvedCoupangHref
     ? [
-        ...(flavorSibling ? [{ ...flavorSibling, reason: "같은 제품 다른 맛" }] : []),
+        ...(flavorSibling ? [{ ...flavorSibling, reason: isSameLine(flavorSibling.item) ? "같은 제품 다른 맛" : "같은 브랜드" }] : []),
         ...[
           ...similarProducts.filter((item) => item.brand !== product.brand),
           ...similarProducts.filter((item) => item.brand === product.brand && item.slug !== flavorSibling?.item.slug),
@@ -1494,6 +1498,33 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </div>
               </section>
             ) : null}
+            {resolvedCoupangHref ? (
+              <section className="mt-6 rounded-[20px] border bg-white p-4 md:p-5" style={{ borderColor: "#E6DDCC" }}>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <div className="min-w-0">
+                    <p className="break-keep text-[14px] font-bold leading-snug" style={{ color: "#1E2A22" }}>{formatProductLabel(product.brand, product.name)}</p>
+                    {product.capacity ? <p className="mt-0.5 text-[13px]" style={{ color: "#5F6B61" }}>{product.capacity}</p> : null}
+                  </div>
+                  <div className="sm:w-[240px] sm:shrink-0">
+                    <PurchaseLinkButton
+                      href={resolvedCoupangHref}
+                      label="쿠팡에서 가격·옵션 보기"
+                      tone="coupang"
+                      size="md"
+                      tracking={{
+                        productId: product.slug,
+                        productName: product.name,
+                        productBrand: product.brand,
+                        productCategory: category,
+                        linkPosition: "product_label_row",
+                        contentId: "product_label_row",
+                      }}
+                    />
+                  </div>
+                </div>
+                <p className="mt-3 break-keep text-[12px] leading-5" style={{ color: "#5F6B61" }}>쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+              </section>
+            ) : null}
           </div>
 
           <div className="mt-6">
@@ -1544,7 +1575,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   <span className="flex h-16 w-14 shrink-0 items-center justify-center rounded-lg bg-white">
                     {productImageUrl ? <Image src={productImageUrl} alt={formatProductLabel(product.brand, product.name)} width={56} height={64} className="h-full w-full object-contain p-1" /> : null}
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <span className="mb-1 inline-block rounded-full px-1.5 py-0.5 text-[10px] font-bold text-white" style={{ background: "#1F5A3D" }}>지금 보는 제품</span>
                     <p className="text-[13px] font-bold leading-snug" style={{ color: "#1E2A22" }}>{formatProductLabel(product.brand, product.name)}</p>
                     <p className="mt-0.5 text-[12px]" style={{ color: "#5F6B61" }}>
@@ -1553,6 +1584,24 @@ export default async function ProductDetailPage({ params }: PageProps) {
                       {product.calories != null ? ` · ${product.calories}kcal` : ""}
                     </p>
                   </div>
+                  {resolvedCoupangHref ? (
+                    <div className="shrink-0">
+                      <PurchaseLinkButton
+                        href={resolvedCoupangHref}
+                        label="쿠팡 가격"
+                        tone="coupang"
+                        size="sm"
+                        tracking={{
+                          productId: product.slug,
+                          productName: product.name,
+                          productBrand: product.brand,
+                          productCategory: category,
+                          linkPosition: "product_compare_self",
+                          contentId: "product_compare_self",
+                        }}
+                      />
+                    </div>
+                  ) : null}
                 </li>
                 {similarProducts.map((candidate) => {
                   const candidateCoupangHref = getCoupangRedirectHref(
@@ -1606,6 +1655,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   );
                 })}
               </ul>
+              <p className="mt-3 break-keep text-[12px] leading-5" style={{ color: "#5F6B61" }}>쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
             </section>
           ) : null}
 

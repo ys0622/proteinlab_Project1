@@ -90,8 +90,8 @@ export default function Footer() {
           <p className="mt-1">
             ProteinLab은 개인이 운영하는 단백질 음료 정보 사이트이며, 특정 기업 또는 브랜드와 공식적인 관계가 없습니다.
           </p>
-          <p className="mt-6 text-center text-[11px] text-[#9ca3af]">
-            본 사이트는 쿠팡 파트너스 활동을 통해 일정액의 수수료를 제공받을 수 있습니다.
+          <p className="mt-6 text-center text-[12px] text-[#6b7280]">
+            본 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
           </p>
           <p className="mt-3 text-xs">
             © 2026 프로틴 비교. 본 사이트의 정보는 참고용이며 의학적 조언을 대체하지 않습니다.

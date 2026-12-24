@@ -147,6 +147,7 @@ export default function BrandAlternatives({ product, all }: { product: ProductDe
                       productBrand={p.brand}
                       productCategory={p.productType}
                       linkPosition="mid_content"
+                      contentId="brand_alternatives"
                       className="inline-flex min-h-8 items-center rounded-full bg-[#1F5A3D] px-3.5 text-xs font-bold text-white"
                     >
                       가격 보기

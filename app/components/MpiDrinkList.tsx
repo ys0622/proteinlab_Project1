@@ -50,6 +50,7 @@ export default function MpiDrinkList({ variant = "full" }: { variant?: "full" | 
             productBrand={product.brand}
             productCategory={product.productType}
             linkPosition="mid_content"
+            contentId="mpi_drink_cards"
             className="flex flex-col rounded-2xl border border-[#e8e6e3] bg-white p-3 transition-colors hover:bg-[#fffdf8]"
           >
             {imageUrl ? (

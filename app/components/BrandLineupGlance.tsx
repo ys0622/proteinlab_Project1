@@ -207,6 +207,7 @@ export default function BrandLineupGlance({ brand, items, mainCategory }: { bran
                       productBrand={rep.brand}
                       productCategory={rep.productType}
                       linkPosition="mid_content"
+                      contentId="brand_lineup"
                       className="inline-flex min-h-9 items-center rounded-full bg-[#1F5A3D] px-3.5 text-xs font-bold text-white"
                     >
                       가격 보기

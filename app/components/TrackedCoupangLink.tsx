@@ -10,6 +10,8 @@ type TrackedCoupangLinkProps = {
   productBrand?: string;
   productCategory?: string;
   linkPosition: LinkPosition;
+  /** 같은 linkPosition 안에서 버튼 자리를 나누는 값(GA4 content_id). */
+  contentId?: string;
   className?: string;
   children: ReactNode;
   "aria-label"?: string;
@@ -22,6 +24,7 @@ export default function TrackedCoupangLink({
   productBrand,
   productCategory,
   linkPosition,
+  contentId,
   className,
   children,
   "aria-label": ariaLabel,
@@ -45,6 +48,7 @@ export default function TrackedCoupangLink({
           retailer: "coupang",
           destinationUrl: safeHref,
           linkPosition,
+          contentId,
         });
         observer.disconnect();
       },
@@ -52,7 +56,7 @@ export default function TrackedCoupangLink({
     );
     observer.observe(element);
     return () => observer.disconnect();
-  }, [safeHref, productId, productName, productBrand, productCategory, linkPosition]);
+  }, [safeHref, productId, productName, productBrand, productCategory, linkPosition, contentId]);
 
   const handleClick = () => {
     if (!safeHref) return;
@@ -64,6 +68,7 @@ export default function TrackedCoupangLink({
       retailer: "coupang",
       destinationUrl: safeHref,
       linkPosition,
+      contentId,
     });
   };
 

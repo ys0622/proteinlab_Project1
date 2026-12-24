@@ -81,6 +81,7 @@ function ExampleBuyLink({ slug }: { slug?: string }) {
       productBrand={product.brand}
       productCategory={product.productType}
       linkPosition="mid_content"
+      contentId="shake_guide"
       className="mt-3 inline-flex min-h-10 items-center rounded-full bg-[#1F5A3D] px-4 text-xs font-bold text-white hover:bg-[#16412D]"
     >
       쿠팡 가격 보기 →

@@ -52,7 +52,7 @@ export default function ProductDetailPurchaseActions({
 }: ProductDetailPurchaseActionsProps) {
   const placement = "product_detail_hero_purchase";
   const hasPurchaseLink = Boolean(coupangHref);
-  const coupangCta = "쿠팡에서 최저가 확인하기 →";
+  const coupangCta = "쿠팡에서 가격·옵션 보기 →";
   const categoryHref = { drink: "/drinks", bar: "/bars", yogurt: "/yogurt", shake: "/shake", soymilk: "/soymilk", powder: "/powder", chicken: "/chicken", snack: "/snack" }[productType ?? "drink"];
 
   const trackPurchase = (
@@ -142,10 +142,9 @@ export default function ProductDetailPurchaseActions({
                 </div>
               ))}
             </div>
-            <p className="mt-2 break-keep rounded-lg bg-[#f1efe9] px-2 py-1 text-center text-[10px] text-[#7a7468] md:hidden">
-              쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+            <p className="mt-2 break-keep text-[12px] leading-5 text-[#5f6b61]">
+              쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
             </p>
-            <p className="mt-1.5 text-[10px] text-[#9b9287]">쿠팡 파트너스 링크가 포함될 수 있습니다.</p>
           </div>
         ) : null}
         <Link
@@ -175,9 +174,6 @@ export default function ProductDetailPurchaseActions({
           </div>
           {headerAction}
         </div>
-        <p className="text-[10px] leading-4 text-[#9b9287]">
-          쿠팡 파트너스 링크가 포함될 수 있습니다.
-        </p>
       </div>
 
       {quickFacts && quickFacts.length > 0 ? (
@@ -211,9 +207,9 @@ export default function ProductDetailPurchaseActions({
         }}
         onCoupangClick={() => trackPurchase("coupang", coupangHref, coupangCta)}
       />
-      {/* 모바일 하단 고정 바에 있던 제휴 고지. 바에서 쿠팡 링크를 빼면서 구매 버튼 바로 아래로 옮겼다(2026-12-24). */}
-      <p className="mt-2 break-keep rounded-lg bg-[#f1efe9] px-2 py-1 text-center text-[10px] text-[#7a7468] md:hidden">
-        쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      {/* 모바일 하단 고정 바에 있던 제휴 고지. 바에서 쿠팡 링크를 빼면서 구매 버튼 바로 아래로 옮겼다(2026-12-24). 모든 폭에서 이 한 줄만 보인다. */}
+      <p className="mt-2 break-keep text-[12px] leading-5 text-[#5f6b61]">
+        쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
       </p>
       <p className="mt-2 text-xs leading-5 text-[var(--foreground-muted)]">
         할인·묶음 옵션은 쿠팡 페이지에서 바뀔 수 있어요.

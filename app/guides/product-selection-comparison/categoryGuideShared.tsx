@@ -208,6 +208,7 @@ function PurchaseCards({ links, linkPosition = "mid_content" }: { links: Categor
                   productBrand={product.brand}
                   productCategory={product.productType}
                   linkPosition={linkPosition}
+                  contentId="category_guide_buy"
                   className="ml-auto rounded-full bg-[#fee500] px-3 py-1 text-xs font-bold text-[#1a1a1a]"
                 >
                   가격·옵션 확인

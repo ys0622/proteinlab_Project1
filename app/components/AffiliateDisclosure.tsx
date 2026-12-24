@@ -6,8 +6,8 @@ export default function AffiliateDisclosure({
   className = "",
 }: AffiliateDisclosureProps) {
   return (
-    <p className={`mb-1.5 text-[9px] leading-3 text-gray-400 md:mb-2 md:text-[10px] md:leading-4 ${className}`.trim()}>
-      이 페이지에는 쿠팡 파트너스 링크가 포함되며, 구매 시 수수료가 발생할 수 있습니다.
+    <p className={`mb-1.5 break-keep text-[12px] leading-5 text-[#5f6b61] md:mb-2 ${className}`.trim()}>
+      이 페이지에는 쿠팡 파트너스 링크가 있으며, 구매 시 이에 따른 일정액의 수수료를 제공받습니다.
     </p>
   );
 }

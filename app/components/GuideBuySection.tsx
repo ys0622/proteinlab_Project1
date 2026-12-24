@@ -75,6 +75,7 @@ export default function GuideBuySection({
                   productBrand={product.brand}
                   productCategory={product.productType}
                   linkPosition="mid_content"
+                  contentId="guide_buy_section"
                   className="mt-auto rounded-full bg-[#1F5A3D] px-2 py-1.5 text-center text-[11px] font-bold text-white"
                 >
                   가격 보기

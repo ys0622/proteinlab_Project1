@@ -154,6 +154,7 @@ function PurchaseLinks({ links, linkPosition = "mid_content", compactMobile = fa
             productBrand={product.brand}
             productCategory={product.productType ?? "drink"}
             linkPosition={linkPosition}
+            contentId="compare_guide_buy"
             className={compactMobile ? "flex min-h-12 min-w-0 items-center justify-between gap-2 rounded-xl border border-[#d9e4f0] bg-[#f7f9fc] px-3 py-2.5 transition-colors hover:bg-[#eef3f9] md:block md:p-4" : "min-w-[74vw] shrink-0 rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] px-4 py-4 transition-colors hover:bg-[#eef3f9] md:min-w-0"}
           >
             {compactMobile ? (
@@ -232,6 +233,7 @@ function InlinePurchaseLinks({ links }: { links: PurchaseGuideLink[] }) {
             productBrand={product.brand}
             productCategory={product.productType ?? "drink"}
             linkPosition="mid_content"
+            contentId="compare_guide_quick"
             className="inline-flex min-h-10 items-center gap-1 rounded-full bg-[#24543d] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#1b4330]"
           >
             {item.label.replace(" 박스 보기", "")} 가격 보기 →

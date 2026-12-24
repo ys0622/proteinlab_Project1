@@ -122,7 +122,7 @@ export default function GoldboxStrip({ category, currentSlug, placement, classNa
           </TrackedCoupangLink>
         ))}
       </div>
-      <p className="mt-1.5 text-[9px] leading-tight text-[#8A8068]">쿠팡 파트너스 활동을 통해 구매 시 일정액의 수수료를 제공받을 수 있습니다.</p>
+      <p className="mt-1.5 break-keep text-[12px] leading-5 text-[#6B6250]">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
   );
 }

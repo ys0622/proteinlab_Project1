@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useCompare } from "../context/CompareContext";
 import { useFavorites } from "../context/FavoritesContext";
 import useVisualViewportBox from "../lib/useVisualViewportBox";
+import { internalCtaClick } from "@/lib/analytics";
 
 type Props = {
   slug: string;
@@ -101,7 +102,11 @@ export default function MobileStickyBuyButton({ slug, targetId, hasPurchaseLink,
           </button>
           <button
             type="button"
-            onClick={() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+            onClick={() => {
+              // 쿠팡 클릭(affiliate_click)과 섞이지 않게 페이지 안 이동으로 기록한다.
+              internalCtaClick({ destinationUrl: `#${targetId}`, contentId: "product_sticky_buy_scroll", linkPosition: "sticky_mobile", productId: slug });
+              document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}
             className="flex min-h-[52px] flex-1 flex-col items-center justify-center rounded-xl px-2 text-white shadow-[0_2px_8px_rgba(31,90,61,0.28)]"
             style={{ background: "#3f7a5a" }}
           >
