@@ -4,6 +4,8 @@ import KakaoShareButton from "./KakaoShareButton";
 import MobileStickyBuyButton from "./MobileStickyBuyButton";
 import ProductDetailPurchaseActions, { type DiscontinuedAlternative } from "./ProductDetailPurchaseActions";
 
+const BUY_CARD_ID = "product-buy";
+
 type Props = {
   brand: string;
   coupangHref: string | null;
@@ -26,8 +28,8 @@ export default function ProductDetailBuyWrapper(props: Props) {
 
   return (
     <>
-      {/* 모바일은 하단 고정 바(MobileStickyBuyButton)가 쿠팡 버튼을 맡으므로 구매 카드를 숨겨 중복을 없앤다. 링크 없는 단종 제품은 대체 상품 안내 때문에 그대로 보인다. */}
-      <div className={props.coupangHref ? "hidden md:block" : undefined}>
+      {/* 구매 카드는 모든 폭에서 보인다. 모바일 하단 바에는 쿠팡 링크가 없고 이 카드로 스크롤만 한다(쿠팡 파트너스 플로팅 배너 금지, 2026-12-24). */}
+      <div id={BUY_CARD_ID}>
         <ProductDetailPurchaseActions
           {...props}
           headerAction={
@@ -44,11 +46,9 @@ export default function ProductDetailBuyWrapper(props: Props) {
       </div>
 
       <MobileStickyBuyButton
-        coupangHref={props.coupangHref}
-        brand={props.brand}
-        productName={props.productName}
         slug={props.slug}
-        productType={props.productType}
+        targetId={BUY_CARD_ID}
+        hasPurchaseLink={Boolean(props.coupangHref)}
         quickFacts={props.quickFacts}
       />
     </>

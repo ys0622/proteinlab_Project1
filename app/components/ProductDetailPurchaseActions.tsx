@@ -142,6 +142,9 @@ export default function ProductDetailPurchaseActions({
                 </div>
               ))}
             </div>
+            <p className="mt-2 break-keep rounded-lg bg-[#f1efe9] px-2 py-1 text-center text-[10px] text-[#7a7468] md:hidden">
+              쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+            </p>
             <p className="mt-1.5 text-[10px] text-[#9b9287]">쿠팡 파트너스 링크가 포함될 수 있습니다.</p>
           </div>
         ) : null}
@@ -208,6 +211,10 @@ export default function ProductDetailPurchaseActions({
         }}
         onCoupangClick={() => trackPurchase("coupang", coupangHref, coupangCta)}
       />
+      {/* 모바일 하단 고정 바에 있던 제휴 고지. 바에서 쿠팡 링크를 빼면서 구매 버튼 바로 아래로 옮겼다(2026-12-24). */}
+      <p className="mt-2 break-keep rounded-lg bg-[#f1efe9] px-2 py-1 text-center text-[10px] text-[#7a7468] md:hidden">
+        쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </p>
       <p className="mt-2 text-xs leading-5 text-[var(--foreground-muted)]">
         할인·묶음 옵션은 쿠팡 페이지에서 바뀔 수 있어요.
       </p>

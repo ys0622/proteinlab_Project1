@@ -1,53 +1,50 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { affiliateImpression, purchaseClick } from "@/lib/analytics";
+import { useEffect, useState } from "react";
 import { useCompare } from "../context/CompareContext";
 import { useFavorites } from "../context/FavoritesContext";
 import useVisualViewportBox from "../lib/useVisualViewportBox";
 
 type Props = {
-  coupangHref: string | null;
-  brand: string;
-  productName: string;
   slug: string;
-  productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
+  /** 본문 구매 카드의 id. 이 카드로 스크롤하고, 카드의 구매 버튼이 화면에 보이면 바를 숨긴다. */
+  targetId: string;
+  hasPurchaseLink: boolean;
   /** 버튼 아래에 보여 줄 핵심 수치(예: "단백질 20g", "당류 1g"). */
   quickFacts?: string[];
 };
 
 /**
- * 모바일 상품 상세 하단 고정 바(케어맵 방식): 처음부터 항상 보인다.
- * [찜] [비교] + 큰 쿠팡 버튼(아래 줄에 핵심 수치). 비교에 제품이 담기면 비교 트레이가 하단을 쓰므로 숨긴다.
+ * 모바일 상품 상세 하단 고정 바: [찜] [비교] + 본문 구매 버튼으로 스크롤하는 버튼.
+ * 쿠팡 링크·이동 코드를 넣지 않는다. 쿠팡 파트너스는 스크롤을 따라다니며 본문을 가리는 광고(플로팅 배너)를
+ * 이용약관 제16조로 금지한다(2026-12-24 쿠팡 답변, 공지 118). 비교에 제품이 담기면 비교 트레이가 하단을 쓰므로 숨긴다.
  */
-export default function MobileStickyBuyButton({ coupangHref, brand, productName, slug, productType, quickFacts = [] }: Props) {
-  const impressionSent = useRef(false);
+export default function MobileStickyBuyButton({ slug, targetId, hasPurchaseLink, quickFacts = [] }: Props) {
   const { selectedSlugs, isSelected, toggle: toggleCompare } = useCompare();
   const { isFavorited, toggle: toggleFavorite } = useFavorites();
-  const hidden = selectedSlugs.length > 0;
+  // 관찰 결과가 오기 전에는 숨겨 둔다(구매 카드가 첫 화면에 보일 때 바가 깜빡이지 않게).
+  const [targetVisible, setTargetVisible] = useState(true);
+  const comparingAny = selectedSlugs.length > 0;
   const viewport = useVisualViewportBox();
 
   useEffect(() => {
-    if (hidden || !coupangHref || impressionSent.current) return;
-    impressionSent.current = true;
-    affiliateImpression({
-      productId: slug,
-      productName,
-      productBrand: brand,
-      productCategory: productType,
-      retailer: "coupang",
-      destinationUrl: coupangHref,
-      linkPosition: "sticky_mobile",
-      contentId: "product_detail_mobile_sticky",
+    const card = document.getElementById(targetId);
+    if (!card) return;
+    // 카드 윗부분만 보이고 버튼은 화면 아래에 있을 수 있어, 구매 버튼이 있으면 버튼을 기준으로 본다.
+    const buyButton = hasPurchaseLink ? card.querySelector('a[rel*="sponsored"]') : null;
+    const observer = new IntersectionObserver(([entry]) => setTargetVisible(entry.isIntersecting), {
+      threshold: buyButton ? 0.5 : 0,
     });
-  }, [brand, coupangHref, hidden, productName, productType, slug]);
+    observer.observe(buyButton ?? card);
+    return () => observer.disconnect();
+  }, [targetId, hasPurchaseLink]);
 
-  // 고정 바가 페이지 맨 아래 내용(푸터)을 가리지 않도록, 바가 보이는 동안 모바일에서만 body 아래 여백을 준다.
+  // 고정 바가 페이지 맨 아래 내용(푸터)을 가리지 않도록 모바일에서만 body 아래 여백을 준다.
   useEffect(() => {
-    if (hidden) return;
+    if (comparingAny) return;
     const media = window.matchMedia("(max-width: 767px)");
     const apply = () => {
-      document.body.style.paddingBottom = media.matches ? "110px" : "";
+      document.body.style.paddingBottom = media.matches ? "80px" : "";
     };
     apply();
     media.addEventListener("change", apply);
@@ -55,9 +52,9 @@ export default function MobileStickyBuyButton({ coupangHref, brand, productName,
       media.removeEventListener("change", apply);
       document.body.style.paddingBottom = "";
     };
-  }, [hidden]);
+  }, [comparingAny]);
 
-  if (hidden) return null;
+  if (comparingAny || targetVisible) return null;
   const favorited = isFavorited(slug);
   const comparing = isSelected(slug);
   const facts = quickFacts.slice(0, 2).join(" · ");
@@ -77,9 +74,6 @@ export default function MobileStickyBuyButton({ coupangHref, brand, productName,
           boxShadow: "0 -4px 16px rgba(0,0,0,0.06)",
         }}
       >
-        <p className="mb-1.5 rounded-full bg-[#f1efe9] px-3 py-1 text-center text-[10px] text-[#7a7468]">
-          쿠팡파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-        </p>
         <div className="flex items-stretch gap-2">
           <button
             type="button"
@@ -105,35 +99,15 @@ export default function MobileStickyBuyButton({ coupangHref, brand, productName,
             </svg>
             비교
           </button>
-          {coupangHref ? (
-            <a
-              href={coupangHref}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              onClick={() =>
-                purchaseClick({
-                  productId: slug,
-                  productName,
-                  brand,
-                  store: "coupang",
-                  destinationUrl: coupangHref,
-                  placement: "mobile_sticky_bar",
-                  ctaText: "쿠팡에서 확인하기",
-                  category: productType,
-                  source: "product_detail_mobile_sticky",
-                })
-              }
-              className="flex min-h-[52px] flex-1 flex-col items-center justify-center rounded-xl px-2 text-white shadow-[0_2px_8px_rgba(31,90,61,0.28)]"
-              style={{ background: "#3f7a5a" }}
-            >
-              <span className="text-[15px] font-bold">쿠팡에서 확인하기 →</span>
-              {facts ? <span className="text-[11px] font-medium opacity-90">{facts}</span> : null}
-            </a>
-          ) : (
-            <span className="flex min-h-[52px] flex-1 items-center justify-center rounded-xl bg-[#ecebe6] text-[13px] font-semibold text-[#8a8f8b]">
-              판매처 확인 중
-            </span>
-          )}
+          <button
+            type="button"
+            onClick={() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "center" })}
+            className="flex min-h-[52px] flex-1 flex-col items-center justify-center rounded-xl px-2 text-white shadow-[0_2px_8px_rgba(31,90,61,0.28)]"
+            style={{ background: "#3f7a5a" }}
+          >
+            <span className="text-[15px] font-bold">{hasPurchaseLink ? "구매 버튼 보기" : "판매 정보 보기"}</span>
+            {facts ? <span className="text-[11px] font-medium opacity-90">{facts}</span> : null}
+          </button>
         </div>
       </div>
     </div>
