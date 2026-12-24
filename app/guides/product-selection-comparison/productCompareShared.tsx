@@ -10,6 +10,7 @@ import TrackedCoupangLink from "@/app/components/TrackedCoupangLink";
 import GuideProductHeroCards, { resolveGuideHeroProducts } from "@/app/components/GuideProductHeroCards";
 import GuideProductPhotoCards, { type GuideProductCardGroup } from "@/app/components/GuideProductPhotoCards";
 import GuideBrowseMore from "@/app/components/GuideBrowseMore";
+import { buildGuideRankingList } from "@/app/components/GuideRankingList";
 import { getDrinkProducts } from "@/app/data/drinkProductsData";
 import { chickenProducts, powderProducts, shakeProducts, snackProducts, soymilkProducts, type ProductDetailProps } from "@/app/data/products";
 import { getCoupangRedirectHref } from "@/app/lib/purchaseLinks";
@@ -155,11 +156,11 @@ function PurchaseLinks({ links, linkPosition = "mid_content", compactMobile = fa
             productCategory={product.productType ?? "drink"}
             linkPosition={linkPosition}
             contentId="compare_guide_buy"
-            className={compactMobile ? "flex min-h-12 min-w-0 items-center justify-between gap-2 rounded-xl border border-[#d9e4f0] bg-[#f7f9fc] px-3 py-2.5 transition-colors hover:bg-[#eef3f9] md:block md:p-4" : "min-w-[74vw] shrink-0 rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] px-4 py-4 transition-colors hover:bg-[#eef3f9] md:min-w-0"}
+            className={compactMobile ? "flex min-h-12 min-w-0 items-center justify-between gap-2 rounded-xl border border-[#d9e4f0] bg-[#f7f9fc] px-3 py-2.5 transition-colors hover:bg-[#eef3f9] md:p-4" : "min-w-[74vw] shrink-0 rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] px-4 py-4 transition-colors hover:bg-[#eef3f9] md:min-w-0"}
           >
             {compactMobile ? (
               <>
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--foreground)]">{item.label.replace(" 박스 보기", "")}</span>
+                <span className="min-w-0 flex-1 break-keep text-sm font-semibold leading-5 text-[var(--foreground)]">{item.label.replace(/( 박스)? 보기$/, "")}</span>
                 <span className="shrink-0 text-xs font-bold text-[#24543d]">가격 보기 →</span>
               </>
             ) : (
@@ -298,6 +299,7 @@ export function ComparisonGuidePage({ config }: { config: ComparePageConfig }) {
   const columnCount = (config.comparisonColumns ?? []).length;
   const longestValue = Math.max(0, ...config.comparisonRows.flatMap((row) => row.values.map((value) => value.length)));
   const compactMobileTable = columnCount > 0 && columnCount <= 3 && longestValue <= 16;
+  const mobileRankingList = buildGuideRankingList({ columns: config.comparisonColumns ?? [], rows: config.comparisonRows });
   const columnSlugs = matchColumnSlugs(config.comparisonColumns ?? [], config.purchaseLinks);
   const compactPriorityMobile = config.slug === "selex-vs-takefit-vs-himune";
   const heroProducts = resolveGuideHeroProducts(config.purchaseLinks);
@@ -359,33 +361,33 @@ export function ComparisonGuidePage({ config }: { config: ComparePageConfig }) {
           ) : null}
           {earlyCards ? <GuideProductPhotoCards group={earlyCards} contentId={`guide:${config.slug}`} /> : null}
           <section className="rounded-[28px] border border-[#d9e4f0] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(32,46,68,0.05)]">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-xl font-bold text-[var(--foreground)]">{config.comparisonTitle}</h2>
-              <span className="text-xs text-[var(--foreground-muted)]">{config.methodologyNote ?? "ProteinLab DB 기준"}</span>
+            <div className="flex flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
+              <h2 className="break-keep text-xl font-bold text-[var(--foreground)]">{config.comparisonTitle}</h2>
+              <span className="break-keep text-xs leading-5 text-[var(--foreground-muted)]">{config.methodologyNote ?? "ProteinLab DB 기준"}</span>
             </div>
-            {/* Mobile: compact scroll table */}
-            <div className={`mt-4 rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] md:hidden ${compactMobileTable ? "" : "overflow-x-auto"}`}>
-              <table className={`border-collapse text-left text-xs ${compactMobileTable ? "w-full table-fixed" : "min-w-[640px]"}`}>
+            {/* Mobile: 행이 모두 제품이면 사진·수치 목록, 아니면 표 */}
+            {mobileRankingList ?? (<div className={`mt-4 rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] md:hidden ${compactMobileTable ? "" : "overflow-x-auto"}`}>
+              <table className={`border-collapse text-left text-xs ${compactMobileTable ? "w-full table-fixed" : "w-max min-w-full"}`}>
                 <thead>
                   <tr className="border-b border-[#e8edf3] text-[var(--foreground)]">
-                    <th className={`px-2 py-2 font-semibold ${compactMobileTable ? "w-[64px]" : "whitespace-nowrap px-3"}`}>항목</th>
+                    <th className={`px-2 py-2 font-semibold ${compactMobileTable ? "w-[64px]" : "sticky left-0 z-10 w-[84px] min-w-[84px]! bg-[#eef3f9]"}`}>항목</th>
                     {(config.comparisonColumns ?? []).map((column, index) => (
-                      <th key={column} className={`px-2 py-2 font-semibold ${compactMobileTable ? "break-keep leading-4" : "whitespace-nowrap px-3"}`}><ColumnHeading column={column} slug={columnSlugs[index]} /></th>
+                      <th key={column} className={`px-2 py-2 font-semibold ${compactMobileTable ? "break-keep leading-4" : "min-w-[92px] max-w-[132px] break-keep px-3 leading-4"}`}><ColumnHeading column={column} slug={columnSlugs[index]} /></th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {config.comparisonRows.map((row) => (
                     <tr key={row.label} className="border-b border-[#eef2f6] last:border-b-0">
-                      <td className={`px-2 py-2 font-medium text-[var(--foreground)] ${compactMobileTable ? "break-keep" : "whitespace-nowrap px-3"}`}>{row.label}</td>
+                      <td className={`px-2 py-2 font-medium text-[var(--foreground)] ${compactMobileTable ? "break-keep" : "sticky left-0 z-10 w-[84px] min-w-[84px]! break-keep bg-[#eef3f9]"}`}>{row.label}</td>
                       {row.values.map((value, index) => (
-                        <td key={`${row.label}-${index}`} className={`px-2 py-2 leading-5 text-[var(--foreground-muted)] ${compactMobileTable ? "break-keep" : "px-3"}`}>{value}</td>
+                        <td key={`${row.label}-${index}`} className={`px-2 py-2 leading-5 text-[var(--foreground-muted)] ${compactMobileTable ? "break-keep" : "min-w-[92px] max-w-[132px] break-keep px-3"}`}>{value}</td>
                       ))}
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
+            </div>)}
             {/* Desktop: table */}
             <div className="mt-5 hidden overflow-x-auto md:block">
               <table className="min-w-full border-collapse text-left text-sm">

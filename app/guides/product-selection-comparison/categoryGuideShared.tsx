@@ -9,6 +9,7 @@ import CommercialAdSection from "@/app/components/CommercialAdSection";
 import CategoryDataSection from "@/app/components/CategoryDataSection";
 import TrackedLink from "@/app/components/TrackedLink";
 import TrackedCoupangLink from "@/app/components/TrackedCoupangLink";
+import { buildGuideRankingList } from "@/app/components/GuideRankingList";
 import GuideProductHeroCards, { resolveGuideHeroProducts } from "@/app/components/GuideProductHeroCards";
 import HeroRankList, { type HeroRankListConfig } from "@/app/components/HeroRankList";
 import GuideProductPhotoCards, { type GuideProductCardGroup } from "@/app/components/GuideProductPhotoCards";
@@ -391,25 +392,25 @@ export function CategoryGuidePage({ config }: { config: CategoryGuideConfig }) {
           </section>
 
           <section id="ranking-table" className="scroll-mt-20 rounded-[28px] border border-[#d9e4f0] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(32,46,68,0.05)]">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-xl font-bold text-[var(--foreground)]">{config.comparisonTitle}</h2>
-              <span className="text-xs text-[var(--foreground-muted)]">{config.methodologyNote ?? "ProteinLab DB 기준"}</span>
+            <div className="flex flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
+              <h2 className="break-keep text-xl font-bold text-[var(--foreground)]">{config.comparisonTitle}</h2>
+              <span className="break-keep text-xs leading-5 text-[var(--foreground-muted)]">{config.methodologyNote ?? "ProteinLab DB 기준"}</span>
             </div>
-            {/* Mobile: compact scroll table */}
-            <div className="mt-4 overflow-x-auto rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] md:hidden">
-              <table className="min-w-[640px] border-collapse text-left text-xs">
+            {/* Mobile: 행이 모두 제품이면 사진·수치 목록, 아니면 표 */}
+            {buildGuideRankingList({ columns: config.comparisonColumns, rows: config.comparisonRows }) ?? (<div className="mt-4 overflow-x-auto rounded-2xl border border-[#d9e4f0] bg-[#f7f9fc] md:hidden">
+              <table className="w-max min-w-full border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#e8edf3] text-[var(--foreground)]">
-                    <th className="whitespace-nowrap px-3 py-2 font-semibold">항목</th>
+                    <th className="sticky left-0 z-10 w-[84px] min-w-[84px]! bg-[#eef3f9] px-2 py-2 font-semibold">항목</th>
                     {config.comparisonColumns.map((column) => (
-                      <th key={column} className="whitespace-nowrap px-3 py-2 font-semibold">{column}</th>
+                      <th key={column} className="min-w-[92px] max-w-[132px] break-keep px-3 py-2 font-semibold leading-4">{column}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {config.comparisonRows.map((row) => (
                     <tr key={row.label} className="border-b border-[#eef2f6] last:border-b-0">
-                      <td className="whitespace-nowrap px-3 py-2 font-medium text-[var(--foreground)]">{row.label}</td>
+                      <td className="sticky left-0 z-10 w-[84px] min-w-[84px]! break-keep bg-[#eef3f9] px-2 py-2 font-medium text-[var(--foreground)]">{row.label}</td>
                       {row.values.map((value, index) =>
                         index === 0 && row.slug ? (
                           <td key={`${row.label}-${index}`} className="px-3 py-2 leading-5">
@@ -428,14 +429,14 @@ export function CategoryGuidePage({ config }: { config: CategoryGuideConfig }) {
                             <div><RowBuyLink slug={row.slug} /></div>
                           </td>
                         ) : (
-                          <td key={`${row.label}-${index}`} className="px-3 py-2 leading-5 text-[var(--foreground-muted)]">{value}</td>
+                          <td key={`${row.label}-${index}`} className="min-w-[92px] max-w-[132px] break-keep px-3 py-2 leading-5 text-[var(--foreground-muted)]">{value}</td>
                         ),
                       )}
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
+            </div>)}
             {/* Desktop: table */}
             <div className="mt-5 hidden overflow-x-auto md:block">
               <table className="min-w-full border-collapse text-left text-sm">
