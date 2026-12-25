@@ -563,7 +563,8 @@ export const pregnancySoymilkConfig: ComparePageConfig = {
   slug: "pregnancy-soymilk-guide",
   dataSection: { category: "soymilk", mode: "lowSugar", limit: 12 },
   title: "임산부 두유 추천 검색 가이드 | 원재료·당류 비교",
-  seoTitle: `임산부 두유 추천 — 플레인 두유 ${pregnancyPlainSoy.length}종 당류·단백질 성분표 비교`,
+  // 네이버에서는 AI 브리핑 출처 목록에 제목만 보인다(2026-12-25 확인, 7일 노출 768·클릭 1). 브리핑이 답하지 않는 '당류 1g 이하 몇 종'을 제목에 둔다.
+  seoTitle: `임산부 두유 추천 — 당류 1g 이하 ${pregnancyLowSugarCount}종, 플레인 두유 ${pregnancyPlainSoy.length}종 성분표 비교`,
   description: `플레인 두유 ${pregnancyPlainSoy.length}종 중 ${pregnancyLowSugarCount}종이 한 팩 당류 1g 이하입니다. 당류가 낮은 순으로 ${pregnancyExampleText}. 단백질 ${pregnancyPlainRange(pregnancyPlainProtein, "g")}·대두 알레르기 표시·원재료를 성분표로 비교했고, 섭취 여부와 양은 담당 의료진 안내를 따르세요.`,
   keywords: ["임산부 두유 추천", "임신 중 두유", "임산부 두유 성분", "무가당 두유", "두유 원재료"],
   badge: "성분표 확인",

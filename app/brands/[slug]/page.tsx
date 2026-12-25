@@ -310,16 +310,40 @@ const BRAND_TITLE_LAST_LINES: Record<string, string[]> = {
   비에스엔: ["신타6 아이솔레이트"],
 };
 
+// 제목·H1에 쓸 라인 이름을 직접 정하는 브랜드(2026-12-25). 제품명에서 자동으로 뽑으면 "몬스터 단백질 보충제·골드 WPI 함유 단백질 보충제 차이"
+// (뉴욕웨이, 실제 검색어는 "알파 골드 차이"·"올에이지 라이트 차이")나 "딸기 그릭요거트 100g·블루베리 그릭요거트 100g 차이"처럼
+// 맛·용량이 라인 이름으로 나왔다. 빈 배열은 라인이 하나이고 맛만 다른 브랜드라 "맛별 … 비교" 제목을 쓴다.
+const BRAND_TITLE_LINES: Record<string, string[]> = {
+  뉴욕웨이: ["골드", "알파", "올에이지", "라이트", "WPI"],
+  "매일 바이오": ["무가당 플레인", "Delight", "to go", "드링크"],
+  후디스: ["고단백 무가당", "유기농", "다이어트 무지방"],
+  불가리스: ["프로틴 락토프리", "알룰로스 락토프리", "설탕무첨가"],
+  요플레: ["프로틴 MAX", "프로틴 드링크", "떠먹는 요구르트"],
+  셀렉스: ["프로핏", "프로핏 스포츠", "웨이프로핏"],
+  상하목장: [],
+  풀무원다논: [],
+  디어파인: [],
+  유얼거트: [],
+  그릭오: [],
+  빼바: [],
+  소이조이: [],
+  커클랜드: [],
+  오늘단백: [],
+};
+
 // 주력 제품군 안의 라인 이름(맥스·몬스터·프로 등)을 단백질 많은 순으로. 2개 미만이면 빈 배열(2026-11-11 브랜드명 검색 시안).
 function getMainLineNames(brand: string, items: ProductDetailProps[], category: string) {
   const lines = getBrandLines(brand, items).filter((line) => line.category === category);
   if (lines.length < 2) return [];
+  if (BRAND_TITLE_LINES[brand]) return BRAND_TITLE_LINES[brand];
   // 구매 링크가 아직 없는 라인은 제목에서 뒤로 보낸다(옵티멈 '골드스탠다드 웨이'가 제목에서 빠지던 문제, 2026-12-23).
   const buyable = (line: { items: ProductDetailProps[] }) => Number(line.items.some((i) => !hasNoPurchasableCoupangLink(i.coupangUrl, i.slug)));
   const last = (line: { shortName: string }) => Number(BRAND_TITLE_LAST_LINES[brand]?.includes(line.shortName) ?? false);
   return lines
     .sort((a, b) => last(a) - last(b) || buyable(b) - buyable(a) || Math.max(...b.items.map((i) => i.proteinPerServing ?? 0)) - Math.max(...a.items.map((i) => i.proteinPerServing ?? 0)))
-    .map((line) => line.shortName)
+    // 용량은 라인 이름이 아니라 뺀다(요거트 "소프트 플레인 500g"). 음료·두유의 g은 단백질 양("올프로틴 41g")이라 그대로 둔다.
+    .map((line) => (category !== "yogurt" ? line.shortName : line.shortName.replace(/\s+\d+(?:\.\d+)?\s?(?:g|kg|mL|L)$/i, "")))
+    .filter((name, i, all) => all.indexOf(name) === i)
     .slice(0, 4)
     // 라인 이름이 긴 브랜드(하이뮨·셀렉스·랩노쉬)는 제목이 검색 결과에서 잘려 이름 합 24자 안에서 끊는다(최소 2개).
     .filter((_, i, all) => i < 2 || all.slice(0, i + 1).join("·").length <= 24);
