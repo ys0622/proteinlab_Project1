@@ -45,7 +45,7 @@ const soyCandidates = (soymilkProducts as SoyRow[])
 const soyTable = soyCandidates.filter((d, i, arr) => arr.findIndex((x) => x.brand === d.brand) === i).slice(0, 8);
 
 const quickAnswer = [
-  "2020 한국인 영양소 섭취기준은 임신 전 권장량에 임신 2분기 하루 15g, 3분기 30g을 더하도록 정했습니다. 1분기에는 추가량이 없습니다. 수유기에는 하루 25g을 더합니다.",
+  "2020 한국인 영양소 섭취기준은 임신 전 권장량에 임신 2분기 하루 15g, 3분기 30g을 더하도록 정했습니다. 1분기에는 추가량이 없습니다. 수유기에는 하루 25g을 더합니다. 2025년 12월 개정에서 임신 2분기 권장량은 이보다 소폭 낮아졌고(보건복지부), 3분기와 수유기는 그대로입니다.",
   "임신 전 권장량이 여성 19~29세 55g, 30~49세 50g이므로, 30대 임신부라면 2분기 65g, 3분기 80g, 수유기 75g입니다. 20대라면 각각 70g, 85g, 80g입니다.",
   "안정 동위원소로 잰 연구(Stephens 2015)는 임신 초기 체중 1kg당 1.22g, 후기 1.52g으로 이보다 높게 추정했지만 공식 기준은 아닙니다. 반대로 고단백 보충제(열량의 25% 넘게 단백질)는 WHO가 권하지 않습니다. 식사로 채우고, 모자라면 당류 낮은 우유·두유·요거트로 보충하는 것이 기본입니다.",
 ];
@@ -81,7 +81,7 @@ const faqItems = [
   {
     question: "임산부 단백질 하루 권장량은 얼마인가요?",
     answer:
-      "2020 한국인 영양소 섭취기준은 임신 전 권장량(19~29세 55g, 30~49세 50g)에 임신 2분기 15g, 3분기 30g을 더합니다. 30대라면 2분기 65g, 3분기 80g입니다. 1분기에는 추가량이 없습니다.",
+      "2020 한국인 영양소 섭취기준은 임신 전 권장량(19~29세 55g, 30~49세 50g)에 임신 2분기 15g, 3분기 30g을 더합니다. 30대라면 2분기 65g, 3분기 80g입니다. 1분기에는 추가량이 없습니다. 2025년 12월 개정에서 임신 2분기 권장량은 이보다 소폭 낮아졌고(보건복지부), 3분기와 수유기는 그대로입니다.",
   },
   {
     question: "임신 초기(1분기)에도 단백질을 더 먹어야 하나요?",
@@ -114,6 +114,7 @@ const relatedLinks = [
 ];
 
 const sources = [
+  "보건복지부, 「2025 한국인 영양소 섭취기준」 개정 보도자료(2025년 12월 31일, 임신 2분기 단백질 평균필요량·권장섭취량 하향)",
   "보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준 (요약표: 임신부 단백질 권장섭취량 2·3분기 부가량 +15·+30g, 수유부 +25g)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29",
   "Stephens TV et al., Protein requirements of healthy pregnant women during early and late gestation are higher than current recommendations. J Nutr 2015;145(1):73-78",
@@ -132,7 +133,7 @@ export default function PregnancyProteinPage() {
     description: pageDescription,
     url: canonical,
     datePublished: "2026-11-03",
-    dateModified: "2026-11-03",
+    dateModified: "2026-12-25",
     faq: faqItems,
   });
 
@@ -158,14 +159,14 @@ export default function PregnancyProteinPage() {
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[#f5f0ea] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#7a5230]">대상별 질문</span>
-            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-11-03</span>
+            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-12-25</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">
             임산부 단백질, 하루 얼마나 먹어야 할까
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
             임산부 단백질은 임신 전 권장량에 2분기 하루 15g, 3분기 30g을 더하며 1분기 추가량은 없습니다(2020 한국인
-            영양소 섭취기준). 임신 중 식사와 보충제는 다니는 산부인과·영양 상담의 안내가 우선입니다.
+            영양소 섭취기준). 2025년 12월 개정에서 2분기 권장량은 이보다 소폭 낮아졌습니다. 임신 중 식사와 보충제는 다니는 산부인과·영양 상담의 안내가 우선입니다.
           </p>
         </div>
       </section>

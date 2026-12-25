@@ -74,7 +74,7 @@ const actualIntake: Array<[string, string, string]> = [
 ];
 
 const pageTitle = `두유 하루 몇 개? 1팩·2팩·3팩 단백질·당류·열량 계산`;
-const pageDescription = `두유는 하루 몇 개 마셔야 할까요? 등록 두유 ${soy.length}종(1팩 단백질 5g 이상) 성분표로 1팩 단백질 중앙값 ${packProtein}g·열량 ${packKcal}kcal·당류 ${packSugar}g을 구하고, 2020 한국인 영양소 섭취기준 권장섭취량과 비교해 1팩·2팩·3팩이 하루의 몇 %인지, 일반·고단백 두유별로 계산했습니다.`;
+const pageDescription = `두유는 하루 몇 개 마셔야 할까요? 등록 두유 ${soy.length}종(1팩 단백질 5g 이상) 성분표로 1팩 단백질 중앙값 ${packProtein}g·열량 ${packKcal}kcal·당류 ${packSugar}g을 구하고, 2025 한국인 영양소 섭취기준 권장섭취량과 비교해 1팩·2팩·3팩이 하루의 몇 %인지, 일반·고단백 두유별로 계산했습니다.`;
 
 export const metadata = {
   title: pageTitle,
@@ -98,7 +98,7 @@ export const metadata = {
 };
 
 const quickAnswer = [
-  `두유 1팩(대부분 190mL, 등록 ${soy.length}종 중 ${ml190}종)의 단백질은 보통 ${packProtein}g입니다(중앙값). 2020 한국인 영양소 섭취기준 권장섭취량으로 보면 남자 19~49세(65g)의 ${pct(packProtein, 65)}%, 여자 30세 이상(50g)의 ${pct(packProtein, 50)}%입니다. 고단백 두유(11g 이상 ${high.count}종)는 1팩 보통 ${high.protein}g으로 ${pct(high.protein, 65)}~${pct(high.protein, 50)}%입니다.`,
+  `두유 1팩(대부분 190mL, 등록 ${soy.length}종 중 ${ml190}종)의 단백질은 보통 ${packProtein}g입니다(중앙값). 2025 한국인 영양소 섭취기준 권장섭취량으로 보면 남자 19~49세(65g)의 ${pct(packProtein, 65)}%, 여자 30세 이상(50g)의 ${pct(packProtein, 50)}%입니다. 고단백 두유(11g 이상 ${high.count}종)는 1팩 보통 ${high.protein}g으로 ${pct(high.protein, 65)}~${pct(high.protein, 50)}%입니다.`,
   "정해진 하루 개수는 없습니다. 국민건강영양조사(2013~2017)에서 19~49세 성인은 식사로 이미 권장섭취량보다 많이 먹고 있었으므로(남자 136~137%, 여자 117~126%), 두유는 하루 1~2팩을 우유·간식 대신 마시는 정도가 흔한 선택입니다.",
   `3팩을 마시면 단백질 약 ${packProtein * 3}g, 열량 약 ${packKcal * 3}kcal, 당류 약 ${round1(packSugar * 3)}g입니다(중앙값 기준). 당류는 제품마다 0~${maxSugar}g으로 차이가 커서, 여러 팩을 마신다면 개수보다 '당류 몇 g짜리인지'를 먼저 보세요.`,
 ];
@@ -114,7 +114,7 @@ const faqItems = [
   },
   {
     question: "두유 하루 적정량은 얼마인가요?",
-    answer: "두유만의 공식 적정량은 없습니다. 2020 한국인 영양소 섭취기준은 음식 전체에서 먹는 단백질의 권장섭취량(남자 19~49세 65g, 여자 19~29세 55g·30세 이상 50g)을 정하고 있고, 두유는 그중 일부를 채우는 식품입니다.",
+    answer: "두유만의 공식 적정량은 없습니다. 2025 한국인 영양소 섭취기준은 음식 전체에서 먹는 단백질의 권장섭취량(남자 19~49세 65g, 여자 19~29세 55g·30세 이상 50g)을 정하고 있고, 두유는 그중 일부를 채우는 식품입니다.",
   },
   {
     question: "단백질 보충이 목적이면 어떤 두유가 좋나요?",
@@ -136,7 +136,7 @@ const relatedLinks = [
 ];
 
 const sources = [
-  "보건복지부·한국영양학회, 「2020 한국인 영양소 섭취기준」",
+  "보건복지부·한국영양학회, 「2025 한국인 영양소 섭취기준」(2025년 12월 31일 공개, 권장섭취량은 2020과 같은 값)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (연령별 권장섭취량, 국민건강영양조사 2013~2017 섭취량)",
   "WHO, Guideline: Sugars intake for adults and children, 2015 (유리당 총열량의 10% 미만)",
   `ProteinLab 등록 두유 ${soy.length}종(소포장, 1팩 단백질 5g 이상) 성분표(제조사 표기), 2026-11-09 집계`,
@@ -236,7 +236,7 @@ export default function SoymilkPerDayPage() {
           <section className={cardClass}>
             <h2 className="text-xl font-bold text-[var(--foreground)]">나이·성별 권장량 대비 1팩</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-              일반 두유 1팩 = 전체 중앙값 {packProtein}g, 고단백 두유 1팩 = 고단백 중앙값 {high.protein}g. 권장섭취량은 2020 한국인 영양소 섭취기준입니다.
+              일반 두유 1팩 = 전체 중앙값 {packProtein}g, 고단백 두유 1팩 = 고단백 중앙값 {high.protein}g. 권장섭취량은 2025 한국인 영양소 섭취기준입니다.
             </p>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
               <table className="min-w-full border-collapse text-left text-sm">

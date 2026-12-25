@@ -11,7 +11,7 @@ import drinkProducts from "@/app/data/drinkProductsData.json";
 // 2026-11-03 질문 허브 A-2: '청소년 단백질 섭취량' 질문형 새 페이지. 기준·섭취량은 김은정 외 J Nutr Health 2022 Table 1·3에서 옮겼다.
 const pageTitle = "청소년 단백질 섭취량 — 중학생·고등학생 하루 얼마나? 남 60~65g·여 55g, 실제 섭취량까지";
 const pageDescription =
-  "청소년 단백질 하루 권장량(2020 한국인 영양소 섭취기준 12~14세 남 60g·여 55g, 15~18세 남 65g·여 55g)과 성장 몫이 더해진 이유, 국민건강영양조사로 본 실제 섭취량(15~18세 여자 4명 중 1명 이상이 평균필요량 미만), 열량 대비 적정 비율, 운동하는 청소년, 카페인·당류 주의와 간식용 단백질 음료 성분표까지 정리했습니다.";
+  "청소년 단백질 하루 권장량(2025 한국인 영양소 섭취기준 12~14세 남 60g·여 55g, 15~18세 남 65g·여 55g)과 성장 몫이 더해진 이유, 국민건강영양조사로 본 실제 섭취량(15~18세 여자 4명 중 1명 이상이 평균필요량 미만), 열량 대비 적정 비율, 운동하는 청소년, 카페인·당류 주의와 간식용 단백질 음료 성분표까지 정리했습니다.";
 const canonical = "https://proteinlab.kr/guides/intake-strategy-health/teen-protein";
 
 export const metadata = {
@@ -54,7 +54,7 @@ const teenDrinks = (drinkProducts as DrinkRow[])
 const teenDrinkTable = teenDrinks.filter((d, i, arr) => arr.findIndex((x) => x.brand === d.brand) === i).slice(0, 8);
 
 const quickAnswer = [
-  "2020 한국인 영양소 섭취기준의 청소년 단백질 권장섭취량은 12~14세(중학생) 남자 60g·여자 55g, 15~18세(고등학생) 남자 65g·여자 55g입니다. 몸이 자라는 데 쓰이는 '성장 몫'이 성인 기준에 더해진 값이라, 고등학생 남자는 성인 남자와 같은 65g입니다.",
+  "2025 한국인 영양소 섭취기준의 청소년 단백질 권장섭취량은 12~14세(중학생) 남자 60g·여자 55g, 15~18세(고등학생) 남자 65g·여자 55g입니다. 몸이 자라는 데 쓰이는 '성장 몫'이 성인 기준에 더해진 값이라, 고등학생 남자는 성인 남자와 같은 65g입니다.",
   "국민건강영양조사(2013~2017)에서 청소년 평균 섭취량은 남자 89~96g, 여자 63~66g으로 권장량을 넘었습니다. 다만 평균일 뿐이고, 15~18세 여자는 하위 25%가 하루 42.7g으로 평균필요량(45g)에도 못 미쳤습니다.",
   "대부분은 식사로 충분하고, 끼니를 거르거나 다이어트로 식사량을 줄인 경우에 부족해지기 쉽습니다. 간식으로 단백질 음료를 고른다면 당류가 낮고 커피맛이 아닌 제품(식약처 청소년 카페인 체중 1kg당 하루 2.5mg 이하)이 맞습니다.",
 ];
@@ -69,7 +69,7 @@ const teenRows: Array<[string, number, number, number, string, string, string]> 
 
 const pointRows: Array<[string, string]> = [
   ["성장 몫", "청소년 기준은 성인 필요량(체중 1kg당 0.73g 평균필요량)에 몸이 자라며 쌓이는 단백질을 더해 정합니다. 2020 개정에서 이 몫을 이용효율까지 반영해 다시 계산해 2015년보다 기준이 올라갔습니다."],
-  ["열량 대비 비율", "2020 기준의 단백질 에너지적정비율은 열량의 7~20%입니다. 하루 2,000kcal라면 단백질 35~100g 범위입니다."],
+  ["열량 대비 비율", "2025 기준의 단백질 에너지적정비율은 열량의 10~20%입니다(2020년 7~20%). 하루 2,000kcal라면 단백질 50~100g 범위입니다."],
   ["다이어트 중", "식사량을 줄이면 단백질도 같이 줄어 권장량 아래로 내려가기 쉽습니다. 끼니마다 단백질 반찬(고기·생선·달걀·두부·우유)을 먼저 챙깁니다."],
   ["운동하는 청소년", "청소년 선수만을 위한 별도 공식 기준은 없습니다. 운동 시 1.4~2.0g/kg(ISSN 2017)은 주로 성인 연구에서 나온 값이라, 식사로 권장량 이상을 고르게 먹는 것이 먼저입니다."],
   ["키·성장", "권장량을 넘는 단백질 보충이 키를 더 크게 한다는 내용은 섭취기준에 제시돼 있지 않습니다. 권장량을 꾸준히 채우는 것이 기준입니다."],
@@ -79,7 +79,7 @@ const faqItems = [
   {
     question: "청소년 단백질 하루 권장량은 얼마인가요?",
     answer:
-      "2020 한국인 영양소 섭취기준에서 12~14세는 남자 60g·여자 55g, 15~18세는 남자 65g·여자 55g입니다. 성인 기준에 성장에 필요한 몫이 더해진 값입니다.",
+      "2025 한국인 영양소 섭취기준에서 12~14세는 남자 60g·여자 55g, 15~18세는 남자 65g·여자 55g입니다. 성인 기준에 성장에 필요한 몫이 더해진 값입니다.",
   },
   {
     question: "중학생·고등학생이 단백질 음료를 마셔도 되나요?",
@@ -113,7 +113,7 @@ const relatedLinks = [
 ];
 
 const sources = [
-  "보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준",
+  "보건복지부·한국영양학회, 2025 한국인 영양소 섭취기준(2025년 12월 31일 공개)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (Table 1 국민건강영양조사 2013~2017 연령별 섭취량·백분위, Table 2 성장 필요량, Table 3 연령별 기준·에너지적정비율)",
   "Jäger R et al., International Society of Sports Nutrition Position Stand: protein and exercise. J Int Soc Sports Nutr 2017;14:20",
   "식품의약품안전처, 카페인 일일 최대 섭취 권고량(어린이·청소년 체중 1kg당 2.5mg 이하)",
@@ -130,7 +130,7 @@ export default function TeenProteinPage() {
     description: pageDescription,
     url: canonical,
     datePublished: "2026-11-03",
-    dateModified: "2026-11-03",
+    dateModified: "2026-12-25",
     faq: faqItems,
   });
 
@@ -156,13 +156,13 @@ export default function TeenProteinPage() {
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[#f5f0ea] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#7a5230]">대상별 질문</span>
-            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-11-03</span>
+            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-12-25</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">
             청소년 단백질, 하루 얼마나 먹어야 할까
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            청소년 단백질 섭취량은 12~14세 남자 60g·여자 55g, 15~18세 남자 65g·여자 55g이 하루 권장량입니다(2020
+            청소년 단백질 섭취량은 12~14세 남자 60g·여자 55g, 15~18세 남자 65g·여자 55g이 하루 권장량입니다(2025
             한국인 영양소 섭취기준). 다이어트·운동할 때의 기준도 함께 정리했습니다.
           </p>
         </div>
@@ -220,14 +220,14 @@ export default function TeenProteinPage() {
           </section>
 
           <section className={cardClass}>
-            <h2 className="text-xl font-bold text-[var(--foreground)]">열량으로 본 적정 범위 (에너지의 7~20%)</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">열량으로 본 적정 범위 (에너지의 10~20%)</h2>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
               <table className="min-w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-[#e2ebe4] text-[var(--foreground)]">
                     <th className={thClass}>구분</th>
                     <th className={thClass}>에너지필요추정량</th>
-                    <th className={thClass}>단백질 7%</th>
+                    <th className={thClass}>단백질 10%</th>
                     <th className={thClass}>단백질 20%</th>
                     <th className={thClass}>권장섭취량은 열량의</th>
                   </tr>
@@ -237,7 +237,7 @@ export default function TeenProteinPage() {
                     <tr key={group} className="border-b border-[#eef3ef] last:border-b-0">
                       <td className={`${tdClass} font-semibold text-[var(--foreground)]`}>{group}</td>
                       <td className={tdClass}>{kcal.toLocaleString()}kcal</td>
-                      <td className={tdClass}>{Math.round((kcal * 0.07) / 4)}g</td>
+                      <td className={tdClass}>{Math.round((kcal * 0.1) / 4)}g</td>
                       <td className={tdClass}>{Math.round((kcal * 0.2) / 4)}g</td>
                       <td className={tdClass}>{(((rni * 4) / kcal) * 100).toFixed(1)}%</td>
                     </tr>
@@ -246,8 +246,8 @@ export default function TeenProteinPage() {
               </table>
             </div>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              단백질 1g = 4kcal로 계산했습니다. 권장섭취량은 열량의 약 10~11%라, 보통 식사에서 단백질 반찬을 챙기면 채워지는
-              양입니다.
+              단백질 1g = 4kcal로 계산했습니다. 권장섭취량은 열량의 약 10~11%로 적정 범위의 아래쪽입니다. 보통 식사에서 단백질
+              반찬을 챙기면 채워지는 양입니다.
             </p>
           </section>
 

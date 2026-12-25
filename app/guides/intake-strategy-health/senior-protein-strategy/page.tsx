@@ -11,7 +11,7 @@ import drinkProducts from "@/app/data/drinkProductsData.json";
 // 2026-11-02 질문 허브 A-2: '노인 단백질 섭취량' 질문형으로 같은 주소를 다시 썼다(기존 제목 "어르신 단백질 보충 | 노인 단백질 음료·두유 성분 비교").
 const pageTitle = "노인 단백질 섭취량 — 65세 이상 하루 얼마나? 권장량·체중별 표와 근감소증 기준";
 const pageDescription =
-  "65세 이상 단백질 하루 권장량(2020 한국인 영양소 섭취기준 남 60g·여 50g), 유럽 PROT-AGE·ESPEN 권고(체중 1kg당 1.0~1.2g), 한국 노인이 실제로 먹는 양(75세 이상 여성 권장량의 75%), 한 끼 양, 근감소증 자가 점검과 신장 질환 주의점, 작은 용량 단백질 음료 성분표까지 정리했습니다.";
+  "65세 이상 단백질 하루 권장량(2025 한국인 영양소 섭취기준 남 60g·여 50g), 유럽 PROT-AGE·ESPEN 권고(체중 1kg당 1.0~1.2g), 한국 노인이 실제로 먹는 양(75세 이상 여성 권장량의 75%), 한 끼 양, 근감소증 자가 점검과 신장 질환 주의점, 작은 용량 단백질 음료 성분표까지 정리했습니다.";
 const canonical = "https://proteinlab.kr/guides/intake-strategy-health/senior-protein-strategy";
 
 export const metadata = {
@@ -54,7 +54,7 @@ const seniorDrinkTable = seniorDrinks.filter((d, i, arr) => arr.findIndex((x) =>
 const smallBottleCount = seniorDrinks.filter((d) => d.ml <= 200).length;
 
 const quickAnswer = [
-  "2020 한국인 영양소 섭취기준의 65세 이상 단백질 권장섭취량은 남자 하루 60g, 여자 50g입니다. 근감소증과 노쇠를 막기 위해 50~64세와 같은 수준으로 정했습니다. 체중으로 보면 1kg당 약 0.91g입니다.",
+  "2025 한국인 영양소 섭취기준의 65세 이상 단백질 권장섭취량은 남자 하루 60g, 여자 50g입니다. 2020년 개정 때 근감소증과 노쇠를 막기 위해 50~64세와 같은 수준으로 올린 값이 그대로 이어졌습니다. 체중으로 보면 1kg당 약 0.91g입니다.",
   "유럽 노인 단백질 연구그룹(PROT-AGE 2013)과 유럽임상영양대사학회(ESPEN 2014)는 건강한 65세 이상에게 이보다 높은 체중 1kg당 1.0~1.2g, 급성·만성 질환이 있으면 1.2~1.5g을 권합니다. 60kg이면 하루 60~72g입니다.",
   "실제로는 나이가 들수록 덜 먹습니다. 국민건강영양조사(2013~2017)에서 75세 이상 여성의 하루 평균 섭취량은 37.7g으로 권장량의 75%였습니다. 한 끼에 체중 1kg당 약 0.4g(60kg이면 24g)을 3끼에 고르게 먹고, 근력 운동을 같이 하는 것이 연구에서 확인된 방법입니다. 신장 질환이 있으면 먼저 의료진과 상담하세요.",
 ];
@@ -106,7 +106,7 @@ const faqItems = [
   {
     question: "65세 이상 노인 단백질 하루 권장량은 얼마인가요?",
     answer:
-      "2020 한국인 영양소 섭취기준에서 65세 이상 권장섭취량은 남자 60g, 여자 50g입니다(체중 1kg당 약 0.91g). 유럽 PROT-AGE·ESPEN은 건강한 노인에게 체중 1kg당 1.0~1.2g을 권합니다.",
+      "2025 한국인 영양소 섭취기준에서 65세 이상 권장섭취량은 남자 60g, 여자 50g입니다(체중 1kg당 약 0.91g). 유럽 PROT-AGE·ESPEN은 건강한 노인에게 체중 1kg당 1.0~1.2g을 권합니다.",
   },
   {
     question: "노인은 젊은 사람보다 단백질을 더 먹어야 하나요?",
@@ -140,7 +140,7 @@ const relatedLinks = [
 ];
 
 const sources = [
-  "보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준",
+  "보건복지부·한국영양학회, 2025 한국인 영양소 섭취기준(2025년 12월 31일 공개)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (연령별 기준·국민건강영양조사 2013~2017 섭취량)",
   "Bauer J et al., Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group. J Am Med Dir Assoc 2013;14(8):542-559",
   "Deutz NEP et al., Protein intake and exercise for optimal muscle function with aging: recommendations from the ESPEN Expert Group. Clin Nutr 2014;33(6):929-936",
@@ -161,7 +161,7 @@ export default function SeniorProteinStrategyPage() {
     title: pageTitle,
     description: pageDescription,
     url: canonical,
-    dateModified: "2026-11-02",
+    dateModified: "2026-12-25",
     faq: faqItems,
   });
 
@@ -187,13 +187,13 @@ export default function SeniorProteinStrategyPage() {
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[#f5f0ea] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#7a5230]">대상별 질문</span>
-            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-11-02</span>
+            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-12-25</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">
             노인 단백질, 하루 얼마나 먹어야 할까
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            노인 단백질 섭취량은 65세 이상 남자 하루 60g, 여자 50g이 권장됩니다(2020 한국인 영양소 섭취기준). 질환이
+            노인 단백질 섭취량은 65세 이상 남자 하루 60g, 여자 50g이 권장됩니다(2025 한국인 영양소 섭취기준). 질환이
             있거나 약을 먹고 있다면 이 글보다 담당 의료진의 안내가 우선입니다.
           </p>
         </div>

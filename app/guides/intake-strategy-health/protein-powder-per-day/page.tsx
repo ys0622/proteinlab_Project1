@@ -49,7 +49,7 @@ const actualIntake: Array<[string, string, string]> = [
 const exerciseWeights = [50, 60, 70, 80];
 
 const pageTitle = `단백질 보충제 하루 섭취량: 1스쿱·2스쿱은 권장량의 몇 %?`;
-const pageDescription = `단백질 보충제(프로틴)는 하루에 얼마나 먹어야 할까요? 등록 단백질 파우더 ${powders.length}종의 1스쿱 단백질 중앙값 ${scoopProtein}g을 2020 한국인 영양소 섭취기준 권장섭취량(남 60~65g, 여 50~55g)과 비교해 1스쿱·2스쿱이 하루 권장량의 몇 %인지, 운동할 때 체중별 기준과 함께 계산했습니다.`;
+const pageDescription = `단백질 보충제(프로틴)는 하루에 얼마나 먹어야 할까요? 등록 단백질 파우더 ${powders.length}종의 1스쿱 단백질 중앙값 ${scoopProtein}g을 2025 한국인 영양소 섭취기준 권장섭취량(남 60~65g, 여 50~55g)과 비교해 1스쿱·2스쿱이 하루 권장량의 몇 %인지, 운동할 때 체중별 기준과 함께 계산했습니다.`;
 
 export const metadata = {
   title: pageTitle,
@@ -73,7 +73,7 @@ export const metadata = {
 };
 
 const quickAnswer = [
-  `단백질 보충제 1스쿱의 단백질은 보통 ${scoopProtein}g입니다(등록 파우더 ${powders.length}종 중앙값, 게이너 제외). 2020 한국인 영양소 섭취기준 권장섭취량으로 보면 남자 19~49세(65g)의 ${pct(scoopProtein, 65)}%, 여자 30세 이상(50g)의 ${pct(scoopProtein, 50)}%입니다.`,
+  `단백질 보충제 1스쿱의 단백질은 보통 ${scoopProtein}g입니다(등록 파우더 ${powders.length}종 중앙값, 게이너 제외). 2025 한국인 영양소 섭취기준 권장섭취량으로 보면 남자 19~49세(65g)의 ${pct(scoopProtein, 65)}%, 여자 30세 이상(50g)의 ${pct(scoopProtein, 50)}%입니다.`,
   "보충제만의 하루 권장량은 따로 없습니다. 권장섭취량은 음식 전체에서 먹는 단백질 기준이고, 국민건강영양조사(2013~2017)에서 19~49세 성인은 식사로 이미 권장섭취량보다 많이 먹고 있었습니다(남자 136~137%, 여자 117~126%).",
   `근력 운동을 한다면 국제스포츠영양학회(ISSN)의 체중 1kg당 1.4~2.0g이 기준이 됩니다. 70kg이면 하루 ${Math.round(70 * 1.4)}~${Math.round(70 * 2)}g이고, 1스쿱(${scoopProtein}g)은 그중 ${pct(scoopProtein, 140)}~${pct(scoopProtein, 98)}%입니다. 2스쿱을 먹으면 열량도 약 ${scoopKcal * 2}kcal(물에 탄 기준) 더해집니다.`,
 ];
@@ -85,7 +85,7 @@ const faqItems = [
   },
   {
     question: "단백질 보충제 하루 권장량이 따로 있나요?",
-    answer: "보충제만의 권장량은 없습니다. 2020 한국인 영양소 섭취기준은 음식 전체에서 먹는 단백질의 권장섭취량(남자 19~49세 65g, 여자 19~29세 55g·30세 이상 50g)을 정하고 있고, 보충제는 그중 일부를 채우는 식품입니다.",
+    answer: "보충제만의 권장량은 없습니다. 2025 한국인 영양소 섭취기준은 음식 전체에서 먹는 단백질의 권장섭취량(남자 19~49세 65g, 여자 19~29세 55g·30세 이상 50g)을 정하고 있고, 보충제는 그중 일부를 채우는 식품입니다.",
   },
   {
     question: "운동하는 사람은 하루에 얼마나 먹나요?",
@@ -111,7 +111,7 @@ const relatedLinks = [
 ];
 
 const sources = [
-  "보건복지부·한국영양학회, 「2020 한국인 영양소 섭취기준」",
+  "보건복지부·한국영양학회, 「2025 한국인 영양소 섭취기준」(2025년 12월 31일 공개, 권장섭취량은 2020과 같은 값)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (연령별 권장섭취량, 국민건강영양조사 2013~2017 섭취량)",
   "Jäger R. et al., ISSN Position Stand: Protein and Exercise. J Int Soc Sports Nutr 2017;14:20",
   `ProteinLab 등록 단백질 파우더 ${powders.length}종(게이너 제외) 성분표(제조사 표기 1회 제공량), 2026-11-12 집계`,
@@ -176,7 +176,7 @@ export default function ProteinPowderPerDayPage() {
           <section className={cardClass}>
             <h2 className="text-xl font-bold text-[var(--foreground)]">1스쿱·2스쿱은 하루 권장량의 몇 %인가</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-              1스쿱 = 등록 파우더 {powders.length}종의 단백질 중앙값 {scoopProtein}g. 권장섭취량은 2020 한국인 영양소 섭취기준입니다.
+              1스쿱 = 등록 파우더 {powders.length}종의 단백질 중앙값 {scoopProtein}g. 권장섭취량은 2025 한국인 영양소 섭취기준입니다.
             </p>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
               <table className="min-w-full border-collapse text-left text-sm">

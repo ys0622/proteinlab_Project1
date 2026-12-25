@@ -206,7 +206,7 @@ const relatedLinks = [
 
 const sources = [
   "식품의약품안전처 식품영양성분 데이터베이스(various.foodsafetykorea.go.kr/nutrient), 원재료성 식품 상세 화면 100g당 함량. 자료원 표기: 국립식량과학원(참치통조림·건멸치는 국립수산과학원). 2026-11-03 확인, 식품코드는 각 표에 표기",
-  "보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준(성인 단백질 권장섭취량)",
+  "보건복지부·한국영양학회, 2025 한국인 영양소 섭취기준(2025년 12월 31일 공개) 성인 단백질 권장섭취량",
   `ProteinLab 등록 성분표: 단백질 음료 ${drinkProducts.length}개·바 ${barProducts.length}개·요거트 ${yogurtProducts.length}개 중 한 번 먹는 단위 제품, 2026-11-03 집계`,
 ];
 
@@ -369,7 +369,7 @@ export default function HighProteinFoodsPage() {
               </table>
             </div>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              성인 하루 권장량은 2020 한국인 영양소 섭취기준으로 50~65g입니다(성별·나이별 표는{" "}
+              성인 하루 권장량은 2025 한국인 영양소 섭취기준으로 50~65g입니다(성별·나이별 표는{" "}
               <Link href="/guides/basics/daily-requirement" className={linkClass}>
                 단백질 하루 섭취량
               </Link>

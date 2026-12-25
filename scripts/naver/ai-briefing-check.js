@@ -10,10 +10,13 @@ await page.setViewportSize({ width: 390, height: 844 });
 // 2026-11-02 수리: 10/31 측정에서 브리핑 17개 중 14개가 출처 0으로 읽혔다. 링크가 늦게 그려지고(3.5초에 빈 블록),
 // 조상 노드를 거슬러 오르며 링크 수로 블록을 찾다 보니 광고(ader.naver.com)까지 섞였다.
 // 이제 브리핑 고정 클래스(fds-aib-expandable-container)를 기다렸다가 '펼쳐서 더보기'를 누르고 그 안의 링크만 읽는다.
+// 2026-12-25 수리: 출처 목록은 답이 다 그려진 뒤 'OO 출처 N건 전체보기'와 함께 나오는데, 링크 수가 두 번 같으면 끝내서 우리 인용을 놓쳤다
+// ('셀렉스 하이뮨 비교'는 우리 글 2개가 인용되는데 0으로 기록). 이제 출처 건수를 읽은 뒤에만 끝낸다. 끝까지 못 읽으면 count:null(확인 필요).
+// 탭을 여러 개로 나눠 재지 않는다: 뒤에 있는 탭은 출처가 그려지지 않는다(12/25 같은 날 7개가 2개로 읽힘).
 for (const q of qs) {
   await page.goto("https://m.search.naver.com/search.naver?query=" + encodeURIComponent(q), { waitUntil: "domcontentloaded" });
-  let r = { brief: false }, prev = -1, count = null, clicked = false;
-  for (let t = 0; t < 12; t++) {
+  let r = { brief: false }, prev = -1, count = null;
+  for (let t = 0; t < 16; t++) {
     await new Promise(res => setTimeout(res, 1000));
     r = await page.evaluate((doClick) => {
       const head = document.querySelector('.fds-aib-header-title-text');
@@ -25,13 +28,13 @@ for (const q of qs) {
         .filter(h => !/ader\.naver\.com|search\.naver\.com|help\.naver\.com/.test(h));
       const keys = [...new Set(hrefs.map(h => { try { const u = new URL(h); return u.hostname.includes('proteinlab') || u.hostname.includes('blog.naver') ? u.hostname + u.pathname : u.hostname; } catch { return ''; } }).filter(Boolean))];
       return { brief: true, count: m ? +m[1] : null, ours: keys.filter(h => h.includes('proteinlab')), sources: keys.slice(0, 10), top: +(head.getBoundingClientRect().top / innerHeight).toFixed(1) };
-    }, r.brief && !clicked);
+    }, r.brief && count == null);
     if (!r.brief) { if (t >= 5) break; continue; }
     if (r.count != null) count = r.count;
-    if (!clicked) { clicked = true; prev = -1; continue; }
-    if (r.sources.length && r.sources.length === prev) break; // 두 번 연속 같으면 다 그려진 것
+    if (count != null && r.sources.length && r.sources.length === prev) break; // 출처 건수가 나온 뒤 두 번 연속 같으면 다 그려진 것
     prev = r.sources.length;
   }
   if (r.brief) r.count = count;
   console.log("NAVER " + q + " => " + JSON.stringify(r));
 }
+await page.close();

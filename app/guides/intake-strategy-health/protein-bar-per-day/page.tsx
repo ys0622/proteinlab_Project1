@@ -69,7 +69,7 @@ const actualIntake: Array<[string, string, string]> = [
 const exerciseWeights = [50, 60, 70, 80];
 
 const pageTitle = `단백질바 하루 몇 개? 권장량·열량으로 계산한 1개·2개 기준`;
-const pageDescription = `단백질바는 하루 몇 개 먹어야 할까요? 등록 단백질바 ${bars.length}종의 1개 단백질 중앙값 ${barProtein}g·열량 ${barKcal}kcal를 2020 한국인 영양소 섭취기준 권장섭취량(남 60~65g, 여 50~55g)과 비교해 1개·2개가 하루 권장량의 몇 %인지, 열량은 얼마나 더해지는지 계산했습니다.`;
+const pageDescription = `단백질바는 하루 몇 개 먹어야 할까요? 등록 단백질바 ${bars.length}종의 1개 단백질 중앙값 ${barProtein}g·열량 ${barKcal}kcal를 2025 한국인 영양소 섭취기준 권장섭취량(남 60~65g, 여 50~55g)과 비교해 1개·2개가 하루 권장량의 몇 %인지, 열량은 얼마나 더해지는지 계산했습니다.`;
 
 export const metadata = {
   title: pageTitle,
@@ -93,7 +93,7 @@ export const metadata = {
 };
 
 const quickAnswer = [
-  `단백질바 1개의 단백질은 보통 ${barProtein}g입니다(등록 ${bars.length}종 중앙값, 1개 ${barWeight}g 안팎). 2020 한국인 영양소 섭취기준 권장섭취량으로 보면 남자 19~49세(65g)의 ${pct(barProtein, 65)}%, 여자 30세 이상(50g)의 ${pct(barProtein, 50)}%입니다.`,
+  `단백질바 1개의 단백질은 보통 ${barProtein}g입니다(등록 ${bars.length}종 중앙값, 1개 ${barWeight}g 안팎). 2025 한국인 영양소 섭취기준 권장섭취량으로 보면 남자 19~49세(65g)의 ${pct(barProtein, 65)}%, 여자 30세 이상(50g)의 ${pct(barProtein, 50)}%입니다.`,
   "국민건강영양조사(2013~2017)에서 19~49세 성인은 식사로 이미 권장섭취량보다 많이 먹고 있었습니다(남자 136~137%, 여자 117~126%). 식사가 고른 날이라면 단백질바는 하루 1개를 간식 대신 먹는 정도로 충분한 경우가 많습니다.",
   `2개를 먹으면 단백질 약 ${barProtein * 2}g과 함께 열량 약 ${barKcal * 2}kcal가 더해집니다. 열량 100kcal당 단백질은 단백질바 ${barPer100kcal}g, 쉐이크 ${shakePer100kcal}g(각 등록 제품 중앙값)이라 같은 단백질이면 바 쪽 열량이 더 큽니다. 살이 걱정된다면 개수보다 '무엇을 대신해 먹는지'를 먼저 정하세요.`,
 ];
@@ -113,7 +113,7 @@ const faqItems = [
   },
   {
     question: "단백질바 하루 권장 섭취량이 따로 있나요?",
-    answer: "단백질바만의 권장량은 없습니다. 2020 한국인 영양소 섭취기준은 음식 전체에서 먹는 단백질의 권장섭취량(남자 19~49세 65g, 여자 19~29세 55g·30세 이상 50g)을 정하고 있고, 단백질바는 그중 일부를 채우는 간식입니다. 제품 포장의 '1일 영양성분 기준치 대비 %'도 참고할 수 있습니다.",
+    answer: "단백질바만의 권장량은 없습니다. 2025 한국인 영양소 섭취기준은 음식 전체에서 먹는 단백질의 권장섭취량(남자 19~49세 65g, 여자 19~29세 55g·30세 이상 50g)을 정하고 있고, 단백질바는 그중 일부를 채우는 간식입니다. 제품 포장의 '1일 영양성분 기준치 대비 %'도 참고할 수 있습니다.",
   },
   {
     question: "운동하는 사람은 단백질바를 더 먹어야 하나요?",
@@ -132,7 +132,7 @@ const relatedLinks = [
 ];
 
 const sources = [
-  "보건복지부·한국영양학회, 「2020 한국인 영양소 섭취기준」",
+  "보건복지부·한국영양학회, 「2025 한국인 영양소 섭취기준」(2025년 12월 31일 공개, 권장섭취량은 2020과 같은 값)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (연령별 권장섭취량, 국민건강영양조사 2013~2017 섭취량)",
   "Jäger R. et al., ISSN Position Stand: Protein and Exercise. J Int Soc Sports Nutr 2017;14:20",
   `ProteinLab 등록 단백질바 ${bars.length}종(1개 단백질 ${BAR_MIN_PROTEIN_G}g 이상) 성분표(제조사 표기), 2026-11-09 집계`,
@@ -197,7 +197,7 @@ export default function ProteinBarPerDayPage() {
           <section className={cardClass}>
             <h2 className="text-xl font-bold text-[var(--foreground)]">단백질바 1개·2개는 하루 권장량의 몇 %인가</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-              1개 = 등록 단백질바 {bars.length}종의 단백질 중앙값 {barProtein}g. 권장섭취량은 2020 한국인 영양소 섭취기준입니다.
+              1개 = 등록 단백질바 {bars.length}종의 단백질 중앙값 {barProtein}g. 권장섭취량은 2025 한국인 영양소 섭취기준입니다.
             </p>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
               <table className="min-w-full border-collapse text-left text-sm">

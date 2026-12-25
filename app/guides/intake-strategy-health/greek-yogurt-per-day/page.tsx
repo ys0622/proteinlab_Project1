@@ -109,7 +109,7 @@ const actualIntake: Array<[string, string, string]> = [
 ];
 
 const pageTitle = `그릭요거트 하루 권장량은? 하루 몇 개·몇 g 단백질·당류 계산`;
-const pageDescription = `그릭요거트는 하루 몇 개, 몇 g 먹어야 할까요? 등록 떠먹는 요거트 성분표로 1컵(보통 ${cupGrams}g) 단백질 중앙값 ${cupProtein}g·열량 ${cupKcal}kcal·당류 ${cupSugar}g, 대용량 100g당 단백질 ${tubProtein100}g을 구하고, 2020 한국인 영양소 섭취기준 권장섭취량과 비교해 1개·2개, 100~300g이 하루의 몇 %인지 계산했습니다.`;
+const pageDescription = `그릭요거트는 하루 몇 개, 몇 g 먹어야 할까요? 등록 떠먹는 요거트 성분표로 1컵(보통 ${cupGrams}g) 단백질 중앙값 ${cupProtein}g·열량 ${cupKcal}kcal·당류 ${cupSugar}g, 대용량 100g당 단백질 ${tubProtein100}g을 구하고, 2025 한국인 영양소 섭취기준 권장섭취량과 비교해 1개·2개, 100~300g이 하루의 몇 %인지 계산했습니다.`;
 
 export const metadata = {
   title: pageTitle,
@@ -133,7 +133,7 @@ export const metadata = {
 };
 
 const quickAnswer = [
-  `그릭요거트만의 하루 권장량은 정해져 있지 않습니다. 기준이 되는 것은 음식 전체의 단백질 권장섭취량(2020 한국인 영양소 섭취기준: 남자 19~49세 65g, 여자 30세 이상 50g)이고, 그릭요거트는 그중 일부를 채웁니다.`,
+  `그릭요거트만의 하루 권장량은 정해져 있지 않습니다. 기준이 되는 것은 음식 전체의 단백질 권장섭취량(2025 한국인 영양소 섭취기준: 남자 19~49세 65g, 여자 30세 이상 50g)이고, 그릭요거트는 그중 일부를 채웁니다.`,
   `1컵(200g 이하 소포장 ${cups.length}종, 보통 ${cupGrams}g)의 단백질은 보통 ${cupProtein}g입니다(중앙값). 권장섭취량의 ${pct(cupProtein, 65)}~${pct(cupProtein, 50)}%이고, 2개면 ${pct(cupProtein * 2, 65)}~${pct(cupProtein * 2, 50)}%입니다.`,
   `대용량(400g 이상 ${tubs.length}종)을 덜어 먹는다면 100g당 단백질 보통 ${tubProtein100}g(제품별 ${tubProteinMin}~${tubProteinMax}g)입니다. 200g을 먹으면 약 ${round1(tubProtein100 * 2)}g, 열량 약 ${tubKcal100 * 2}kcal입니다.`,
   `여러 개를 먹는다면 개수보다 당류를 먼저 보세요. 1컵 당류는 플레인이 보통 ${plainCup.sugar}g, 과일·그래놀라 등 맛 첨가 제품이 ${flavorCup.sugar}g입니다(중앙값).`,
@@ -142,7 +142,7 @@ const quickAnswer = [
 const faqItems = [
   {
     question: "그릭요거트 하루 권장량은 얼마인가요?",
-    answer: `그릭요거트만의 공식 권장량은 없습니다. 2020 한국인 영양소 섭취기준은 음식 전체에서 먹는 단백질의 권장섭취량(남자 19~49세 65g, 여자 19~29세 55g·30세 이상 50g)을 정하고 있습니다. 1컵(보통 ${cupGrams}g)에 단백질 ${cupProtein}g이면 그 ${pct(cupProtein, 65)}~${pct(cupProtein, 50)}%입니다.`,
+    answer: `그릭요거트만의 공식 권장량은 없습니다. 2025 한국인 영양소 섭취기준은 음식 전체에서 먹는 단백질의 권장섭취량(남자 19~49세 65g, 여자 19~29세 55g·30세 이상 50g)을 정하고 있습니다. 1컵(보통 ${cupGrams}g)에 단백질 ${cupProtein}g이면 그 ${pct(cupProtein, 65)}~${pct(cupProtein, 50)}%입니다.`,
   },
   {
     question: "그릭요거트 하루에 몇 개 먹어도 되나요?",
@@ -172,7 +172,7 @@ const relatedLinks = [
 ];
 
 const sources = [
-  "보건복지부·한국영양학회, 「2020 한국인 영양소 섭취기준」",
+  "보건복지부·한국영양학회, 「2025 한국인 영양소 섭취기준」(2025년 12월 31일 공개, 권장섭취량은 2020과 같은 값)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (연령별 권장섭취량, 국민건강영양조사 2013~2017 섭취량)",
   "WHO, Guideline: Sugars intake for adults and children, 2015 (유리당 총열량의 10% 미만)",
   `ProteinLab 등록 떠먹는 요거트 ${spoonable.length}종(그릭·아이슬란딕·프로틴 요거트) 성분표(제조사 표기), 2026-11-09 집계`,
@@ -304,7 +304,7 @@ export default function GreekYogurtPerDayPage() {
           <section className={cardClass}>
             <h2 className="text-xl font-bold text-[var(--foreground)]">나이·성별 권장량 대비 1컵</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-              1컵 = 1컵 제품 중앙값 {cupProtein}g. 권장섭취량은 2020 한국인 영양소 섭취기준입니다.
+              1컵 = 1컵 제품 중앙값 {cupProtein}g. 권장섭취량은 2025 한국인 영양소 섭취기준입니다.
             </p>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
               <table className="min-w-full border-collapse text-left text-sm">

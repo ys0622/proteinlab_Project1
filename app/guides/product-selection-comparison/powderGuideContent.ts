@@ -186,7 +186,7 @@ export const proteinPowderTop10Config: ComparePageConfig = {
         { title: "한 번에 많이 먹으려면(운동 후): 1회 단백질 최대", body: `${pickLine(pickMaxProtein)}. 1회 제공량이 ${fmt(serving(pickMaxProtein))}g으로 커서 열량도 함께 높습니다. 한 끼 단백질 목표는 체중 1kg당 약 0.25g(ISSN 2017)이라 60kg이면 15g, 80kg이면 20g입니다.` },
         { title: "우유 단백질을 피하려면: 식물성(완두·대두)", body: `${pickLine(pickPlant)}. 등록 식물성 파우더 ${ofType("plant").length}종 중 단백질 함량이 가장 높습니다.` },
         { title: "무난한 일반 웨이(WPC 혼합)", body: pickWhey ? `${pickLine(pickWhey)}. 분리·농축 유청을 섞은 일반 웨이 ${ofType("whey").length}종 중 함량 1위입니다. 농축유청(WPC)이 들어가 WPI 단독보다 유당·지방이 조금 더 남아 있습니다.` : "등록된 일반 웨이 제품이 없습니다." },
-        { title: "50대 이상: 시니어용 단백질", body: pickSenior ? `${label(pickSenior)}(1회 ${fmt(pickSenior.proteinPerServing)}g · 함량 ${pctText(pickSenior)})이 시니어용 ${ofType("senior").length}종 중 단백질 함량이 가장 높습니다. 시니어용은 단백질 외 성분 비중이 커서 TOP 10(함량 ${range(top10.map(pct), "%")})과 따로 봅니다. 65세 이상 권장섭취량은 남자 60g·여자 50g입니다(2020 한국인 영양소 섭취기준). 시니어 제품 비교 가이드에서 정리했습니다.` : "시니어용 제품은 목적별 가이드에서 비교합니다." },
+        { title: "50대 이상: 시니어용 단백질", body: pickSenior ? `${label(pickSenior)}(1회 ${fmt(pickSenior.proteinPerServing)}g · 함량 ${pctText(pickSenior)})이 시니어용 ${ofType("senior").length}종 중 단백질 함량이 가장 높습니다. 시니어용은 단백질 외 성분 비중이 커서 TOP 10(함량 ${range(top10.map(pct), "%")})과 따로 봅니다. 65세 이상 권장섭취량은 남자 60g·여자 50g입니다(2025 한국인 영양소 섭취기준). 시니어 제품 비교 가이드에서 정리했습니다.` : "시니어용 제품은 목적별 가이드에서 비교합니다." },
       ],
     },
     {

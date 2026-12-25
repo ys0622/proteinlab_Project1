@@ -6,7 +6,7 @@ import { buildGuideJsonLd } from "@/app/lib/guideJsonLd";
 
 const pageTitle = "단백질 과다섭취 부작용 — 얼마부터 많은지, 신장에 무리가 가는지";
 const pageDescription =
-  "단백질 과다섭취 부작용은 소화 불편과 열량 초과가 흔하며, 공식 상한섭취량은 없습니다. 2020 한국인 영양소 섭취기준의 하루 열량 20%(2,000kcal면 100g)를 참고 기준으로 정리했습니다.";
+  "단백질 과다섭취 부작용은 소화 불편과 열량 초과가 흔하며, 공식 상한섭취량은 없습니다. 2025 한국인 영양소 섭취기준의 하루 열량 20%(2,000kcal면 100g)를 참고 기준으로 정리했습니다.";
 const canonical = "https://proteinlab.kr/guides/intake-strategy-health/high-protein-side-effects";
 
 export const metadata = {
@@ -31,15 +31,15 @@ export const metadata = {
 };
 
 const quickAnswer = [
-  "단백질에는 공식 상한섭취량이 없습니다. 2020 한국인 영양소 섭취기준은 보충제·고단백 식사의 장기 영향에 대한 근거가 부족해 상한을 정하지 못했다고 밝혔습니다.",
+  "단백질에는 공식 상한섭취량이 없습니다. 2020 한국인 영양소 섭취기준은 보충제·고단백 식사의 장기 영향에 대한 근거가 부족해 상한을 정하지 못했고, 2025 개정 때도 같은 이유로 정하지 못했습니다.",
   "신장 기능이 정상인 성인은 고단백 식사로 신장 기능이 나빠진다는 근거가 약합니다(28개 연구 메타분석, 2018). 반대로 만성 신장 질환이 있으면 단백질을 줄이는 것이 표준 치료입니다.",
   "건강한 사람에게 실제로 흔한 문제는 소화 불편(더부룩함·가스·묽은 변)과 열량 초과입니다. 한 번에 먹는 양을 줄이고 하루 목표량 안에서 먹으면 대부분 피할 수 있습니다.",
 ];
 
 const thresholdRows: Array<[string, string, string]> = [
-  ["권장섭취량", "체중 1kg당 0.91g (성인 남 60~65g, 여 50~55g)", "2020 한국인 영양소 섭취기준"],
+  ["권장섭취량", "체중 1kg당 0.91g (성인 남 60~65g, 여 50~55g)", "2025 한국인 영양소 섭취기준(2020과 같은 값)"],
   ["운동하는 사람 권장 범위", "체중 1kg당 1.4~2.0g", "ISSN 입장문 2017"],
-  ["열량 비율 상단", "하루 섭취 열량의 20% (2,000kcal면 100g)", "2020 기준 에너지적정비율 7~20%"],
+  ["열량 비율 상단", "하루 섭취 열량의 20% (2,000kcal면 100g)", "2025 기준 에너지적정비율 10~20%"],
   ["메타분석의 '고단백' 기준", "1kg당 1.5g 이상, 열량의 20% 이상 또는 하루 100g 이상", "Devries 외 2018"],
   ["만성 신장 질환(투석 전 3~5기)", "체중 1kg당 0.55~0.6g으로 제한", "KDOQI 영양 지침 2020"],
 ];
@@ -149,6 +149,8 @@ const relatedLinks = [
 ];
 
 const sources = [
+  "보건복지부·한국영양학회, 2025 한국인 영양소 섭취기준(2025년 12월 31일 공개)",
+  "Protein supplementation in South Korea: balancing physiological benefits and metabolic risks for evidence-based guidelines. J Nutr Health 2026;59(2):159 (2025 개정에서 상한섭취량을 정하지 못한 배경)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (상한섭취량 미설정 사유, 에너지적정비율, 국민건강영양조사 섭취량)",
   "Devries MC et al., Changes in Kidney Function Do Not Differ between Healthy Adults Consuming Higher- Compared with Lower- or Normal-Protein Diets: A Systematic Review and Meta-Analysis. J Nutr 2018;148(11):1760-1775",
   "Ikizler TA et al., KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update. Am J Kidney Dis 2020;76(3 Suppl 1):S1-S107",
@@ -162,7 +164,7 @@ export default function HighProteinSideEffectsPage() {
     title: pageTitle,
     description: pageDescription,
     url: canonical,
-    dateModified: "2026-11-02",
+    dateModified: "2026-12-25",
     faq: faqItems.map((item) => ({ question: item.question, answer: item.answer })),
   });
 
@@ -183,14 +185,14 @@ export default function HighProteinSideEffectsPage() {
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[#fbf7f1] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#7a5230]">섭취량 질문</span>
-            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-11-02</span>
+            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-12-25</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">
             단백질 과다섭취 부작용, 얼마부터 많고 신장에는 괜찮을까
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
             단백질 과다섭취 부작용은 소화 불편과 열량 초과가 흔하며, 공식 상한섭취량은 없습니다. 참고 기준은 하루 열량의
-            20%(2,000kcal면 100g)입니다(2020 한국인 영양소 섭취기준).
+            20%(2,000kcal면 100g)입니다(2025 한국인 영양소 섭취기준).
           </p>
         </div>
       </section>
@@ -277,7 +279,7 @@ export default function HighProteinSideEffectsPage() {
               </p>
               <p>
                 <strong className="text-[var(--foreground)]">한계:</strong> 포함된 연구 대부분이 수주~수개월 단위입니다. 수십 년
-                고단백 식사의 영향은 아직 충분히 확인되지 않았고, 2020 한국인 영양소 섭취기준이 상한섭취량을 정하지 못한
+                고단백 식사의 영향은 아직 충분히 확인되지 않았고, 한국인 영양소 섭취기준이 2020년과 2025년 모두 상한섭취량을 정하지 못한
                 이유도 이 근거 부족입니다.
               </p>
               <p>

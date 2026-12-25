@@ -10,9 +10,9 @@ import DailyProteinCalc, { type CalcCategory } from "./DailyProteinCalc";
 import { mockProducts, mockBarProducts, shakeProducts, yogurtProducts, soymilkProducts } from "@/app/data/products";
 
 const PAGE_URL = "https://proteinlab.kr/guides/basics/daily-requirement";
-const _pageTitle = "단백질 하루 섭취량 계산기 | 체중·나이·운동별 권장량(2020 섭취기준)";
+const _pageTitle = "단백질 하루 섭취량 계산기 | 체중·나이·운동별 권장량(2025 섭취기준)";
 const _pageDesc =
-  "체중만 넣으면 단백질 하루 섭취량을 바로 계산합니다. 2020 한국인 영양소 섭취기준 권장량은 체중 1kg당 0.91g(성인 남자 60~65g, 여자 50~55g), 근력 운동 1.4~2.0g, 65세 이상 1.0~1.2g. 한 끼 목표와 그 양을 1개로 채우는 등록 제품 수도 함께 보여줍니다.";
+  "체중만 넣으면 단백질 하루 섭취량을 바로 계산합니다. 2025 한국인 영양소 섭취기준 권장량은 성인 남자 60~65g, 여자 50~55g(체중 1kg당 약 0.91g), 근력 운동 1.4~2.0g, 65세 이상 1.0~1.2g. 한 끼 목표와 그 양을 1개로 채우는 등록 제품 수도 함께 보여줍니다.";
 
 const calcCategories: CalcCategory[] = [
   { key: "drink", label: "단백질 음료", href: "/drinks", proteins: mockProducts.map((p) => p.proteinPerServing) },
@@ -46,7 +46,8 @@ export const metadata = {
   },
 };
 
-// 2020 한국인 영양소 섭취기준(보건복지부·한국영양학회). 수치는 김은정 외, J Nutr Health 2022;55(1):10 Table 3에서 옮겼다.
+// 수치는 김은정 외, J Nutr Health 2022;55(1):10 Table 3(2020 기준)에서 옮겼다. 2025 개정(보건복지부 2025-12-31 보도자료 변동표)에서
+// 단백질 권장섭취량이 바뀐 것은 임신 2분기뿐이라 아래 권장섭취량은 2025 기준과 같다. 평균필요량은 남자 19~29세만 상향(값은 원문 표 확인 전).
 // [연령, 남자 평균필요량, 남자 권장섭취량, 여자 평균필요량, 여자 권장섭취량]
 const kdriRows: Array<[string, number, number, number, number]> = [
   ["12~14세", 50, 60, 45, 55],
@@ -82,7 +83,7 @@ const faqs = [
   {
     question: "단백질 하루 섭취량은 성인 기준 몇 g인가요?",
     answer:
-      "2020 한국인 영양소 섭취기준의 권장섭취량은 남자 19~49세 65g, 50세 이상 60g, 여자 19~29세 55g, 30세 이상 50g입니다. 체중으로 계산하면 1kg당 0.91g입니다.",
+      "2025 한국인 영양소 섭취기준의 권장섭취량은 남자 19~49세 65g, 50세 이상 60g, 여자 19~29세 55g, 30세 이상 50g입니다. 2020 기준과 같은 값이고, 체중으로 계산하면 1kg당 약 0.91g입니다.",
   },
   {
     question: "단백질 하루 섭취량은 어떻게 계산하나요?",
@@ -125,7 +126,7 @@ const faqs = [
 ];
 
 const sources = [
-  "보건복지부·한국영양학회, 「2020 한국인 영양소 섭취기준」",
+  "보건복지부·한국영양학회, 「2025 한국인 영양소 섭취기준」(2025년 12월 31일 공개, 에너지적정비율 10~20%·2020년 대비 변동표)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (연령별 기준·국민건강영양조사 2013~2017 섭취량·에너지적정비율·상한섭취량 미설정 사유)",
   "Jäger R. et al., ISSN Position Stand: Protein and Exercise. J Int Soc Sports Nutr 2017;14:20",
   "Bauer J. et al., PROT-AGE Study Group. J Am Med Dir Assoc 2013;14(8):542-559",
@@ -148,7 +149,7 @@ export default function DailyRequirementPage() {
     description: _pageDesc,
     url: PAGE_URL,
     datePublished: "2026-03-01",
-    dateModified: "2026-11-18",
+    dateModified: "2026-12-25",
   });
 
   const faqJsonLd = {
@@ -188,9 +189,9 @@ export default function DailyRequirementPage() {
             단백질 하루 섭취량, 나는 몇 g 먹어야 할까?
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            성인의 단백질 하루 섭취량 권장 기준은 체중 1kg당 0.91g이며, 남자 19~49세는 65g, 여자 19~29세는
-            55g입니다(2020 한국인 영양소 섭취기준). 아래 계산기에 체중을 넣으면 운동·나이 기준별 하루 섭취량과 한 끼
-            목표를 바로 볼 수 있습니다. 기준일 2026-11-18.
+            성인의 단백질 하루 섭취량은 남자 19~49세 65g·50세 이상 60g, 여자 19~29세 55g·30세 이상 50g이
+            권장됩니다(2025 한국인 영양소 섭취기준). 체중으로는 1kg당 약 0.91g입니다. 아래 계산기에 체중을 넣으면 운동·나이 기준별 하루 섭취량과 한 끼
+            목표를 바로 볼 수 있습니다. 기준일 2026-12-25.
           </p>
         </div>
       </section>
@@ -211,7 +212,7 @@ export default function DailyRequirementPage() {
             </h2>
             <ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--foreground)]">
               <li>
-                · <strong>성인 권장섭취량은 체중 1kg당 0.91g</strong>입니다(2020 한국인 영양소 섭취기준). 남자 19~49세{" "}
+                · <strong>성인 권장섭취량은 체중 1kg당 약 0.91g</strong>입니다(2025 한국인 영양소 섭취기준). 남자 19~49세{" "}
                 <strong>65g</strong>, 50세 이상 <strong>60g</strong>, 여자 19~29세 <strong>55g</strong>, 30세 이상{" "}
                 <strong>50g</strong>.
               </li>
@@ -239,7 +240,8 @@ export default function DailyRequirementPage() {
             <h2 className="text-xl font-bold text-[var(--foreground)]">단백질 하루 섭취량은 얼마인가요?</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
               평균필요량은 그 나이대 사람 절반이 충분한 양이고, 권장섭취량은 대부분(97~98%)이 충분한 양입니다. 목표로 삼을
-              숫자는 권장섭취량입니다.
+              숫자는 권장섭취량입니다. 권장섭취량은 2025 한국인 영양소 섭취기준에서도 2020년과 같습니다. 평균필요량은 2020
+              기준 값이며, 2025 개정에서 남자 19~29세만 올랐습니다.
             </p>
             <div className="mt-4 overflow-x-auto">
               <table className="min-w-full border-collapse text-left text-sm">
@@ -399,11 +401,11 @@ export default function DailyRequirementPage() {
           </section>
 
           <section className="rounded-2xl border border-[#e8e6e3] bg-[#fffdf8] px-5 py-5">
-            <h2 className="text-xl font-bold text-[var(--foreground)]">칼로리로 보면: 하루 열량의 7~20%</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">칼로리로 보면: 하루 열량의 10~20%</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-              2020 기준은 단백질에서 얻는 열량을 하루 섭취 열량의 <strong>7~20%</strong>(에너지적정비율)로 둡니다. 단백질 1g은
-              약 4kcal이므로 하루 2,000kcal를 먹는 사람이라면 35~100g입니다. 다이어트로 열량을 1,500kcal로 줄이면 같은
-              비율이라도 26~75g으로 내려가, 열량을 줄일 때 단백질 비중을 일부러 지키는 이유가 됩니다.
+              2025 기준은 단백질에서 얻는 열량을 하루 섭취 열량의 <strong>10~20%</strong>(에너지적정비율)로 둡니다. 2020년의
+              7~20%에서 아래쪽이 올라갔습니다. 단백질 1g은 약 4kcal이므로 하루 2,000kcal를 먹는 사람이라면 50~100g입니다.
+              다이어트로 열량을 1,500kcal로 줄이면 같은 비율이라도 38~75g으로 내려가, 열량을 줄일 때 단백질 비중을 일부러 지키는 이유가 됩니다.
             </p>
           </section>
 
