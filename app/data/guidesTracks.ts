@@ -620,8 +620,8 @@ export const guideTracks: GuideTrack[] = [
       },
       {
         slug: "lean-massup-protein-intake",
-        title: "린매스업 단백질 섭취량 계산",
-        description: "체중별로 린매스업 목적일 때 하루 몇 g의 단백질이 필요한지 계산 기준을 정리합니다.",
+        title: "린매스업 탄수화물·단백질 섭취량",
+        description: "린매스업 때 하루 탄수화물·단백질·지방을 몇 g 먹는지 체중별 표로 정리합니다.",
         searchIntent: "린매스업 단백질 섭취량",
         futureFocus: ["체중별 계산", "벌크업 연결", "제품 추천"],
         internalLinkTargets: [

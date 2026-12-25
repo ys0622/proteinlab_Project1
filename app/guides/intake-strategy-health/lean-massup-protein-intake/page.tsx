@@ -3,9 +3,10 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import GuideBuySection from "@/app/components/GuideBuySection";
 import { buildGuideJsonLd } from "@/app/lib/guideJsonLd";
+import powderProducts from "@/app/data/powderProductsData.json";
 
-const _pageTitle = "린매스업 단백질 섭취량 계산 | 체중별로 몇 g 먹어야 할까";
-const _pageDesc = "린매스업 단백질 섭취량을 체중별로 계산하는 기준을 정리했습니다. 체중 60kg·70kg·80kg 예시, 쉬는 날 운영, 끼니별 배분, 쉐이크 활용법까지 한 번에 확인할 수 있습니다.";
+const _pageTitle = "린매스업 탄수화물·단백질 섭취량 | 체중별 탄단지 g 표";
+const _pageDesc = "린매스업은 하루 탄수화물을 체중 1kg당 3~5g 이상, 단백질을 1.6~2.2g, 지방을 0.5~1.5g으로 잡습니다. 70kg이면 탄수화물 210~350g·단백질 112~154g입니다. 60~90kg 표와 게이너 탄수화물 비교를 정리했습니다.";
 export const metadata = {
   title: _pageTitle,
   description: _pageDesc,
@@ -27,12 +28,28 @@ export const metadata = {
   },
 };
 
-const intakeRows = [
-  ["60kg", "108~132g", "식사 3~4회로 나누면 끼니당 27~33g 수준"],
-  ["70kg", "126~154g", "린매스업 입문자가 가장 많이 참고하는 구간"],
-  ["80kg", "144~176g", "운동 빈도가 높다면 상단 범위를 보기 쉬움"],
-  ["90kg", "162~198g", "총량보다 매일 비슷하게 유지하는 것이 더 중요"],
-];
+// 체중 1kg당 단백질 1.6~2.2g, 탄수화물 3~5g 이상, 지방 0.5~1.5g (Iraki 외 2019, Sports 7(7):154)
+const intakeRows = [60, 70, 80, 90].map((kg) => [
+  `${kg}kg`,
+  `${kg * 3}~${kg * 5}g`,
+  `${Math.round(kg * 1.6)}~${Math.round(kg * 2.2)}g`,
+  `${kg * 0.5}~${kg * 1.5}g`,
+]);
+
+// 게이너 1회분 수치는 등록된 성분표 데이터에서 그대로 읽는다
+const gainerRows = powderProducts
+  .filter((p) => p.powderType === "gainer")
+  .map((p) => ({
+    slug: p.slug,
+    label: `${p.brand} ${p.name}`,
+    serving: p.servingSizeG,
+    kcal: Math.round(p.calories),
+    carbs: Math.round(p.nutritionPerBottle.carbsG ?? 0),
+    protein: Math.round(p.proteinPerServing),
+  }))
+  .sort((a, b) => a.kcal - b.kcal);
+const gainerCarbs = gainerRows.map((row) => row.carbs);
+const gainerKcals = gainerRows.map((row) => row.kcal);
 
 const examplePlanRows = [
   ["아침", "그릭요거트 + 달걀 + 우유", "25~30g", "공복 시간이 길다면 가장 먼저 보완할 구간"],
@@ -42,9 +59,9 @@ const examplePlanRows = [
 ];
 
 const keyPoints = [
-  "린매스업은 많이 먹는 벌크업보다 단백질 총량과 칼로리 균형을 더 정교하게 맞추는 방식에 가깝습니다.",
-  "하루 단백질은 체중 1kg당 1.6~2.2g 범위에서 보고, 실전 출발점은 1.8~2.0g/kg 전후가 무난합니다.",
-  "운동하는 날에만 몰아먹기보다 쉬는 날에도 비슷한 총량을 유지하는 편이 회복과 식단 유지에 유리합니다.",
+  "탄수화물: 하루 체중 1kg당 3~5g 이상이 권고 범위입니다. 60kg은 180~300g, 70kg은 210~350g, 80kg은 240~400g입니다.",
+  "단백질: 하루 체중 1kg당 1.6~2.2g입니다. 70kg이면 112~154g이고, 한 끼에 체중 1kg당 0.4~0.55g(28~39g)씩 3~6번으로 나눕니다.",
+  "칼로리: 체중이 유지되는 양보다 10~20%만 더 먹고, 체중은 일주일에 0.25~0.5%(70kg이면 약 175~350g) 느는 속도로 맞춥니다.",
 ];
 
 const audienceCards = [
@@ -79,34 +96,36 @@ const routineCards = [
 
 const faqItems = [
   {
+    question: "린매스업 탄수화물은 하루에 몇 g 먹어야 하나요?",
+    answer:
+      "체중 1kg당 3~5g 이상이 권고 범위입니다. 60kg은 180~300g, 70kg은 210~350g, 80kg은 240~400g입니다. 낮은 쪽에서 시작해 2주 정도 체중과 운동 수행을 보고 조금씩 올리면 됩니다.",
+  },
+  {
+    question: "린매스업 탄단지 비율은 어떻게 잡나요?",
+    answer:
+      "비율보다 체중당 g으로 잡는 편이 정확합니다. 단백질 1.6~2.2g, 지방 0.5~1.5g을 먼저 정하고 남은 칼로리를 탄수화물로 채웁니다. 70kg이 중간값(단백질 133g·지방 70g·탄수화물 280g)으로 먹으면 약 2,280kcal이고, 칼로리 비율은 탄수화물 49%·단백질 23%·지방 28%입니다.",
+  },
+  {
     question: "린매스업이면 체중 1kg당 단백질을 몇 g 먹어야 하나요?",
     answer:
-      "보통 하루 1.6~2.2g/kg 범위에서 잡고, 실전 시작점은 1.8~2.0g/kg 전후가 무난합니다.",
+      "하루 1.6~2.2g/kg 범위입니다. 49개 연구를 모은 메타분석에서는 하루 약 1.6g/kg을 넘기면 근육량(제지방량)이 더 늘지 않았으므로, 1.6g/kg부터 채우고 남는 칼로리는 탄수화물에 쓰는 편이 효율적입니다.",
   },
   {
     question: "운동 안 하는 날에도 단백질을 비슷하게 먹어야 하나요?",
     answer:
-      "네. 쉬는 날에도 근육 회복은 이어지기 때문에 총량을 크게 낮추지 않는 편이 더 안정적입니다.",
+      "네. 권고량은 하루 기준이라 쉬는 날에도 비슷하게 유지하는 편이 좋습니다. 칼로리를 조절하고 싶다면 단백질보다 탄수화물을 줄이는 쪽이 맞습니다.",
   },
   {
-    question: "단백질을 한 번에 많이 먹으면 더 좋은가요?",
+    question: "린매스업에 게이너를 먹어도 되나요?",
     answer:
-      "하루 총량이 가장 중요하지만, 실제 생활에서는 끼니별로 나눠 먹는 편이 더 유지하기 쉽습니다.",
+      "먹을 수 있지만 양을 줄여야 합니다. 등록된 게이너는 1회분이 " +
+      `${Math.min(...gainerKcals).toLocaleString("en-US")}~${Math.max(...gainerKcals).toLocaleString("en-US")}kcal, 탄수화물 ${Math.min(...gainerCarbs)}~${Math.max(...gainerCarbs)}g입니다. ` +
+      "2,500kcal로 체중이 유지되는 사람의 린매스업 추가분은 하루 250~500kcal이라, 1회분을 그대로 더하면 대부분 넘칩니다.",
   },
   {
-    question: "린매스업 때 쉐이크는 꼭 필요한가요?",
+    question: "린매스업 때 단백질 보충제는 꼭 필요한가요?",
     answer:
-      "필수는 아닙니다. 식사만으로 충분히 채워지면 괜찮고, 식사 간격이 길거나 운동 직후 식사가 어려울 때 보완용으로 쓰면 됩니다.",
-  },
-  {
-    question: "린매스업이면 탄수화물보다 단백질을 더 우선해야 하나요?",
-    answer:
-      "단백질 기준을 먼저 잡는 것이 편하지만, 실제 린매스업은 단백질만으로 완성되지 않습니다. 단백질을 안정적으로 맞춘 뒤 운동 강도와 체중 변화를 보며 탄수화물과 총칼로리를 같이 조정해야 합니다.",
-  },
-  {
-    question: "단백질바나 요거트도 린매스업용 보완 식품으로 쓸 수 있나요?",
-    answer:
-      "가능합니다. 다만 운동 직후처럼 빠르게 보완해야 하는 상황엔 쉐이크나 RTD가 더 편하고, 간식형 보완이나 오전·오후 공백을 메우는 용도라면 바나 요거트가 더 잘 맞을 수 있습니다.",
+      "필수는 아닙니다. 식사로 하루 목표량이 채워지면 필요 없고, 식사 간격이 길거나 운동 직후 식사가 어려울 때 부족한 만큼만 쓰면 됩니다.",
   },
 ];
 
@@ -171,14 +190,14 @@ export default function LeanMassupProteinIntakePage() {
             </span>
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">
-            린매스업 단백질 섭취량,
+            린매스업 탄수화물·단백질 섭취량,
             <br />
             체중별로 몇 g 먹어야 할까
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            린매스업은 많이 먹는 벌크업보다 단백질 총량과 식사 구조를 더 정교하게 맞추는 방식에 가깝습니다. 이
-            초안에서는 체중별 기준, 쉬는 날 운영, 끼니별 분배, 실제 제품 탐색까지 한 흐름으로 정리합니다. 먼저 기준을
-            잡고, 그다음 내 루틴에 맞는 제품군으로 바로 넘어가는 순서가 가장 편합니다.
+            린매스업은 하루에 탄수화물을 체중 1kg당 3~5g 이상, 단백질을 1.6~2.2g, 지방을 0.5~1.5g 먹는 것이 기준입니다.
+            체중 70kg이면 탄수화물 210~350g, 단백질 112~154g, 지방 35~105g입니다. 칼로리는 체중이 유지되는 양보다
+            10~20%만 더 먹습니다.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
@@ -201,10 +220,10 @@ export default function LeanMassupProteinIntakePage() {
         <div className="space-y-6">
           <section className="rounded-[28px] border border-[#e2ebe4] bg-[#f7fbf8] px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
             <div className="rounded-2xl border border-[#dce8df] bg-white px-4 py-4">
-              <p className="text-[11px] font-semibold tracking-[0.08em] text-[#7a5230]">LEAN MASSUP SNAPSHOT</p>
+              <p className="text-[11px] font-semibold tracking-[0.08em] text-[#7a5230]">핵심 요약</p>
               <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-                린매스업은 칼로리를 무작정 올리는 방식보다, 단백질 총량과 식사 구조를 안정적으로 가져가는 접근에 더
-                가깝습니다. 먼저 체중 기준 목표 범위를 잡고, 그다음 끼니별 배분과 제품 활용을 조정하는 순서가 편합니다.
+                린매스업은 체지방을 덜 늘리면서 근육을 늘리는 식사입니다. 단백질과 지방을 체중에 맞춰 먼저 정하고, 남은
+                칼로리를 탄수화물로 채우는 순서로 계산합니다.
               </p>
             </div>
             <ul className="mt-5 space-y-3 text-sm leading-6 text-[var(--foreground-muted)]">
@@ -231,25 +250,26 @@ export default function LeanMassupProteinIntakePage() {
           </section>
 
           <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
-            <h2 className="text-xl font-bold text-[var(--foreground)]">체중 60kg, 70kg, 80kg이면 단백질을 얼마나 먹어야 할까</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">체중별 하루 탄수화물·단백질·지방은 몇 g일까</h2>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              실전에서는 하루 단백질을 체중 1kg당 1.6~2.2g 범위에서 보고, 대부분은 1.8~2.0g/kg 전후에서 출발하면
-              무난합니다. 아래 표는 페이지 초안 기준으로 바로 적용할 수 있는 시작점입니다.
+              보디빌더의 비시즌(근육을 늘리는 시기) 영양 권고를 체중별 g으로 계산했습니다. 운동 횟수가 적으면 탄수화물은
+              낮은 쪽에서 시작하고, 주 4회 이상 무겁게 운동하면 높은 쪽으로 올려 봅니다.
             </p>
             <div className="mt-5 overflow-x-auto rounded-2xl border border-[#ece9e2] bg-[#fdfdfd]">
-              <table className="min-w-full border-collapse text-left text-sm">
+              <table className="min-w-full border-collapse text-left text-[13px] md:text-sm [&_td:first-child]:!min-w-0 [&_th:first-child]:!min-w-0">
                 <thead>
                   <tr className="border-b border-[#e8e6e3] text-[var(--foreground)]">
-                    <th className="px-3 py-3 font-semibold">체중</th>
-                    <th className="px-3 py-3 font-semibold">하루 권장 범위</th>
-                    <th className="px-3 py-3 font-semibold">실전 해석</th>
+                    <th className="px-1.5 py-3 md:px-3 font-semibold">체중</th>
+                    <th className="px-1.5 py-3 md:px-3 font-semibold">탄수화물</th>
+                    <th className="px-1.5 py-3 md:px-3 font-semibold">단백질</th>
+                    <th className="px-1.5 py-3 md:px-3 font-semibold">지방</th>
                   </tr>
                 </thead>
                 <tbody>
                   {intakeRows.map((row) => (
                     <tr key={row[0]} className="border-b border-[#f0eeeb] last:border-b-0">
                       {row.map((cell) => (
-                        <td key={cell} className="px-3 py-3 text-[var(--foreground-muted)]">
+                        <td key={cell} className="px-1.5 py-3 md:px-3 text-[var(--foreground-muted)]">
                           {cell}
                         </td>
                       ))}
@@ -258,6 +278,17 @@ export default function LeanMassupProteinIntakePage() {
                 </tbody>
               </table>
             </div>
+            <p className="mt-3 text-xs leading-5 text-[var(--foreground-muted)]">
+              근거:{" "}
+              <a href="https://doi.org/10.3390/sports7070154" target="_blank" rel="noopener noreferrer" className="underline">
+                Iraki 외, 보디빌더 비시즌 영양 권고(Sports, 2019)
+              </a>
+              {" · "}
+              <a href="https://doi.org/10.1136/bjsports-2017-097608" target="_blank" rel="noopener noreferrer" className="underline">
+                Morton 외, 단백질 보충 메타분석(BJSM, 2018)
+              </a>
+              . 건강한 성인의 근력 운동 기준이며, 신장 질환이나 당뇨가 있으면 의료진과 먼저 상의하세요.
+            </p>
             <div className="mt-5 rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4">
               <p className="text-sm font-semibold text-[#24543d]">표에서 본 숫자를 바로 제품 선택으로 연결하려면</p>
               <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
@@ -282,6 +313,42 @@ export default function LeanMassupProteinIntakePage() {
           </section>
 
           <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
+            <h2 className="text-xl font-bold text-[var(--foreground)]">게이너로 탄수화물을 채워도 될까</h2>
+            <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
+              1회분 그대로는 많습니다. 2,500kcal로 체중이 유지되는 사람이라면 린매스업에서 더 먹을 양은 하루 250~500kcal인데,
+              게이너 1회분은 {Math.min(...gainerKcals).toLocaleString("en-US")}~{Math.max(...gainerKcals).toLocaleString("en-US")}kcal입니다.
+              쓴다면 1회분을 나눠 먹고, 밥으로 탄수화물이 채워지면 일반 단백질 파우더로 충분합니다.
+            </p>
+            <div className="mt-5 overflow-x-auto rounded-2xl border border-[#ece9e2] bg-[#fdfdfd]">
+              <table className="min-w-full border-collapse text-left text-[13px] md:text-sm [&_td:first-child]:!min-w-24 [&_th:first-child]:!min-w-24">
+                <thead>
+                  <tr className="border-b border-[#e8e6e3] text-[var(--foreground)]">
+                    <th className="px-1.5 py-3 md:px-3 font-semibold">게이너(1회분)</th>
+                    <th className="px-1.5 py-3 md:px-3 font-semibold">탄수화물</th>
+                    <th className="px-1.5 py-3 md:px-3 font-semibold">단백질</th>
+                    <th className="px-1.5 py-3 md:px-3 font-semibold">칼로리</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {gainerRows.map((row) => (
+                    <tr key={row.slug} className="border-b border-[#f0eeeb] last:border-b-0">
+                      <td className="px-1.5 py-3 md:px-3 text-[var(--foreground-muted)]">
+                        <Link href={`/product/${row.slug}`} className="font-semibold text-[#24543d] underline">
+                          {row.label}
+                        </Link>{" "}
+                        {row.serving}g
+                      </td>
+                      <td className="whitespace-nowrap px-1.5 py-3 md:px-3 text-[var(--foreground-muted)]">{row.carbs}g</td>
+                      <td className="whitespace-nowrap px-1.5 py-3 md:px-3 text-[var(--foreground-muted)]">{row.protein}g</td>
+                      <td className="whitespace-nowrap px-1.5 py-3 md:px-3 text-[var(--foreground-muted)]">{row.kcal.toLocaleString("en-US")}kcal</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
             <h2 className="text-xl font-bold text-[var(--foreground)]">린매스업 단백질 섭취량은 어떤 순서로 맞추면 쉬울까</h2>
             <div className="mt-5 grid gap-3 md:grid-cols-3">
               {routineCards.map((item) => (
@@ -296,7 +363,7 @@ export default function LeanMassupProteinIntakePage() {
           <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
             <h2 className="text-xl font-bold text-[var(--foreground)]">린매스업 식단에 넣으면 단백질 배분이 어떻게 달라질까</h2>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              예를 들어 70kg 기준으로 하루 130~140g 전후를 목표로 잡았다면, 한 번에 몰아넣기보다 아래처럼 식사와 보완
+              예를 들어 70kg 기준으로 하루 110~140g을 목표로 잡았다면, 한 번에 몰아넣기보다 아래처럼 식사와 보완
               타이밍을 나눠서 채우는 편이 현실적입니다. 이 표는 정확한 식단표라기보다 배분 감각을 잡기 위한 실전 예시입니다.
             </p>
             <div className="mt-5 overflow-x-auto rounded-2xl border border-[#ece9e2] bg-[#fdfdfd]">
@@ -325,12 +392,7 @@ export default function LeanMassupProteinIntakePage() {
           </section>
 
           <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-xl font-bold text-[var(--foreground)]">린매스업 단백질 섭취량, 실전에서는 어떻게 적용할까</h2>
-              <span className="rounded-full border border-[#d7dfda] bg-[#f7fbf8] px-3 py-1 text-[11px] font-semibold text-[#24543d]">
-                초안 검토용
-              </span>
-            </div>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">린매스업 단백질 섭취량, 실전에서는 어떻게 적용할까</h2>
             <div className="mt-4 space-y-4 text-sm leading-7 text-[var(--foreground-muted)]">
               <p>
                 린매스업은 근육 증가를 목표로 하지만, 일반 벌크업처럼 칼로리를 크게 남기는 방식과는 결이 다릅니다.
@@ -338,10 +400,9 @@ export default function LeanMassupProteinIntakePage() {
                 단백질은 근육 합성의 재료 역할을 하기 때문에 가장 먼저 기준을 잡아야 하는 영양소입니다.
               </p>
               <p>
-                실전에서는 하루 단백질을 체중 1kg당 1.6~2.2g 범위에서 보고, 대부분은 1.8~2.0g/kg 전후에서 시작하면
-                무난합니다. 예를 들어 70kg라면 하루 126~154g 정도가 기준선이고, 처음에는 130~140g 수준을 안정적으로
-                유지하는 것부터 시작해도 충분합니다. 린매스업은 하루만 많이 먹는 방식보다 비슷한 수준을 꾸준히 유지하는
-                방식이 훨씬 중요합니다.
+                하루 단백질은 체중 1kg당 1.6~2.2g 범위에서 잡습니다. 70kg이라면 112~154g이고, 1.6g/kg인 112g부터 안정적으로
+                채우면 됩니다. 메타분석에서는 하루 약 1.6g/kg을 넘겨도 근육량이 더 늘지 않았으므로, 단백질을 상단까지
+                올리기보다 탄수화물로 운동할 힘을 확보하는 편이 낫습니다.
               </p>
               <p>
                 운동하는 날에는 단백질을 더 신경 쓰게 되지만, 쉬는 날이라고 해서 총량을 크게 줄일 필요는 없습니다.
@@ -364,18 +425,12 @@ export default function LeanMassupProteinIntakePage() {
                 씹는 제품이 필요한지에 따라 적합한 카테고리가 달라집니다. 린매스업의 핵심은 많이 사는 것이 아니라,
                 끊기지 않는 루틴을 만드는 쪽에 있습니다.
               </p>
-              <p>
-                그래서 이 콘텐츠의 다음 단계는 단순히 숫자를 외우는 것이 아니라, 내 체중 기준 목표량을 잡은 뒤 그 양을
-                어떤 식사와 제품으로 메울지 연결하는 것입니다. 숫자만 알아도 실행이 안 되면 의미가 없고, 반대로 기준이
-                없이 제품만 늘리면 과하게 먹기 쉽습니다. 기준과 실행 순서를 같이 보는 것이 린매스업 쪽 콘텐츠에서 가장
-                중요합니다.
-              </p>
             </div>
             <div className="mt-6 rounded-2xl border border-[#e6ddd0] bg-[#fffaf3] p-4">
               <p className="text-sm font-semibold text-[#7a5230]">다음 행동으로 넘어가기</p>
               <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-                이 초안에서 숫자 감이 잡혔다면, 다음은 내 루틴에서 가장 자주 비는 시간을 메울 제품을 고르는 단계입니다.
-                운동 직후인지, 식사 사이인지, 계산부터 다시 필요한지에 따라 바로 아래에서 갈라서 보면 됩니다.
+                목표량이 정해졌다면 내 하루에서 가장 자주 비는 시간을 메울 제품을 고르면 됩니다. 운동 직후인지, 식사
+                사이인지에 따라 아래에서 골라 보세요.
               </p>
               <div className="mt-4 grid gap-3 md:grid-cols-3">
                 {actionLinks.map((item) => (
