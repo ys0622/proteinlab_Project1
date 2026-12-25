@@ -3,10 +3,11 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import GuideBuySection from "@/app/components/GuideBuySection";
 import { buildGuideJsonLd } from "@/app/lib/guideJsonLd";
+import drinkProducts from "@/app/data/drinkProductsData.json";
 
 const pageTitle = "단백질 한 번에 흡수량 — 30g 넘으면 버려질까? 50g 한 번에 먹어도 될까";
 const pageDescription =
-  "\"단백질은 한 번에 30g까지만 흡수된다\"는 말이 맞는지 연구(Moore 2009, Areta 2013, Macnaughton 2016, Trommelen 2023)로 확인하고, 체중별 한 끼 단백질 양(1kg당 0.4g)과 50g 고단백 음료를 한 번에 마셔도 되는지 정리했습니다.";
+  "단백질 50g을 한 번에 먹어도 대부분 흡수되고 버려지지 않습니다. 다만 한 끼 근육 합성 반응은 20~40g 근처에서 둔해져, 체중 60kg이면 한 끼 약 24g, 70kg이면 28g씩 나누는 편이 효율적입니다. 연구 4개와 체중별 1회 섭취량 표로 정리했습니다.";
 const canonical = "https://proteinlab.kr/guides/intake-strategy-health/protein-50g-at-once";
 
 export const metadata = {
@@ -30,7 +31,12 @@ export const metadata = {
   },
 };
 
+const drinkCount = drinkProducts.length;
+const drinksOver50 = drinkProducts.filter((p) => p.proteinPerServing >= 50).length;
+const drinks20to30 = drinkProducts.filter((p) => p.proteinPerServing >= 20 && p.proteinPerServing <= 30).length;
+
 const quickAnswer = [
+  "한 끼에 단백질 50g을 먹어도 버려지지 않습니다. 소화에 시간이 더 걸릴 뿐 대부분 흡수됩니다. 다만 체중 60kg의 한 끼 기준은 약 24g, 70kg은 28g이라 50g은 두 끼에 가까운 양이고, 25g씩 두 번이 더 효율적입니다.",
   "먹은 단백질은 양이 많아도 대부분 장에서 흡수됩니다. \"30g 넘으면 버려진다\"는 말은 흡수가 아니라 '한 끼 근육 합성 반응이 20~40g 근처에서 둔해진다'는 연구를 줄여 말한 것입니다.",
   "최근 연구(Trommelen 2023)에서는 운동 후 100g을 먹었을 때 25g보다 근육 합성 반응이 더 크고 12시간 넘게 이어졌습니다. 많이 먹은 만큼 더 오래 쓰일 수 있다는 뜻입니다.",
   "그래도 하루 총량이 같다면 여러 끼에 나눠 먹는 편이 유리하다는 결과가 있습니다(Areta 2013, 20g × 4회 > 40g × 2회). 실전 기준은 한 끼 체중 1kg당 약 0.4g, 하루 4끼 이상입니다.",
@@ -81,9 +87,9 @@ const faqItems = [
       "버려지지 않습니다. 근육 합성에 바로 쓰이지 않은 아미노산도 다른 단백질을 만드는 데 쓰이거나 에너지로 쓰입니다. 2023년 연구에서는 100g을 먹었을 때 25g보다 근육 합성이 더 크고 오래 지속됐습니다.",
   },
   {
-    question: "프로틴 50g을 한 번에 마셔도 되나요?",
+    question: "단백질 50g을 한 번에 먹어도 되나요?",
     answer:
-      "신장 기능이 정상인 성인이라면 위험하지 않습니다. 체중이 많이 나가거나 전신 운동 직후라면 의미도 있습니다. 하지만 하루 총량이 같다면 두 번에 나눠 마시는 편이 근육 합성과 소화 모두에 유리하다는 결과가 있어, 꼭 한 번에 마실 이유가 없다면 나누는 쪽을 권합니다.",
+      "신장 기능이 정상인 성인이라면 위험하지 않습니다. 체중이 많이 나가거나 전신 운동 직후라면 의미도 있습니다. 하지만 하루 총량이 같다면 두 번에 나눠 먹는 편이 근육 합성과 소화 모두에 유리하다는 결과가 있어, 꼭 한 번에 먹을 이유가 없다면 나누는 쪽을 권합니다.",
   },
   {
     question: "한 끼에 단백질 얼마나 먹어야 하나요?",
@@ -148,7 +154,7 @@ export default function Protein50gAtOncePage() {
     title: pageTitle,
     description: pageDescription,
     url: canonical,
-    dateModified: "2026-11-02",
+    dateModified: "2026-12-25",
     faq: faqItems,
   });
 
@@ -169,14 +175,15 @@ export default function Protein50gAtOncePage() {
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[#fbf7f1] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#7a5230]">섭취량 질문</span>
-            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-11-02</span>
+            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-12-25</span>
           </div>
           <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">
             단백질 한 번에 흡수량, 30g 넘으면 정말 버려질까?
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            단백질 한 번에 흡수량에는 정해진 상한이 없으며, 근육 합성을 위한 실전 기준은 한 끼 체중 1kg당 약
-            0.4g입니다(Schoenfeld·Aragon 2018). 50g을 먹어도 대부분 흡수되지만 하루 여러 끼로 나누는 편이 효율적입니다.
+            단백질 50g을 한 번에 먹어도 대부분 흡수되며, 1회 흡수량에 정해진 상한은 없습니다. 다만 한 끼 근육 합성 반응은
+            20~40g 근처에서 둔해진다는 연구가 많아, 한 끼 체중 1kg당 약 0.4g(60kg이면 24g, 70kg이면 28g)씩 나눠 먹는 편이
+            효율적입니다(Schoenfeld·Aragon 2018).
           </p>
         </div>
       </section>
@@ -287,7 +294,7 @@ export default function Protein50gAtOncePage() {
           </section>
 
           <section className={cardClass}>
-            <h2 className="text-xl font-bold text-[var(--foreground)]">50g 음료를 한 번에 마셔도 될까 — 상황별</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">단백질 50g, 한 번에 먹어도 될까 — 상황별</h2>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e8e3da] bg-[#fdfaf5]">
               <table className="min-w-full border-collapse text-left text-sm">
                 <thead>
@@ -309,7 +316,8 @@ export default function Protein50gAtOncePage() {
               </table>
             </div>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              고함량 제품일수록 열량·당류·나트륨도 같이 확인하세요. 같은 50g이라도 제품마다 열량 차이가 큽니다.
+              등록된 단백질 음료 {drinkCount}개 중 1병에 50g 이상은 {drinksOver50}개뿐이고, 한 끼 기준에 가까운 20~30g은{" "}
+              {drinks20to30}개입니다. 고함량 제품일수록 열량·당류·나트륨도 같이 확인하세요. 같은 50g이라도 제품마다 열량 차이가 큽니다.
             </p>
           </section>
 
