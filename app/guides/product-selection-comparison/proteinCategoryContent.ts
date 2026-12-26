@@ -240,9 +240,9 @@ export const proteinShakeTop7Config: CategoryGuideConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "아침 식사 대용", body: "식이섬유가 높은 랩노쉬 슬림쉐이크 계열이 안정적입니다. 공복 허기를 다루기 쉽고 맛 선택 폭도 넓습니다." },
-        { title: "칼로리 우선 다이어트", body: "프로티원 커피, 더단백 파우더처럼 110kcal 전후 제품이 유리합니다. 다만 포만감은 식이섬유 높은 제품보다 약할 수 있습니다." },
-        { title: "단백질도 놓치고 싶지 않을 때", body: "잇더핏, 단백하니 같은 21~22g 구간이 무난합니다. 쉐이크치고 단백질이 높은 편이라 운동 병행 루틴과도 연결됩니다." },
+        { title: "아침 식사 대용", body: "식이섬유가 높은 랩노쉬 슬림쉐이크 계열이 안정적입니다. 공복 허기를 다루기 쉽고 맛 선택 폭도 넓습니다.", slugs: ["labnosh-slimshake-strawberry-cookie-crumble-45", "labnosh-slimshake-jeju-matcha-45"] },
+        { title: "칼로리 우선 다이어트", body: "프로티원 커피, 더단백 파우더처럼 110kcal 전후 제품이 유리합니다. 다만 포만감은 식이섬유 높은 제품보다 약할 수 있습니다.", slugs: ["proteone-proteinshake-coffee-40", "thedanbaek-proteinshake-powder-choco-32"] },
+        { title: "단백질도 놓치고 싶지 않을 때", body: "잇더핏, 단백하니 같은 21~22g 구간이 무난합니다. 쉐이크치고 단백질이 높은 편이라 운동 병행 루틴과도 연결됩니다.", slugs: ["itthefit-proteinshake-double-choco-40", "danbaekhani-proteinshake-choco-40"] },
       ],
     },
     {
@@ -359,8 +359,8 @@ export const labnoshLineupConfig: CategoryGuideConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "처음 시도", body: "더블초코나 얼그레이 밀크티가 가장 무난합니다. 쉐이크 특유의 텁텁함을 덜 느끼는 편이라 첫 진입에 유리합니다." },
-        { title: "포만감 우선", body: "제주말차, 딸기쿠키크럼블처럼 식이섬유가 높은 맛이 유리합니다. 칼로리만 낮은 제품보다 아침 대용 체감이 낫습니다." },
+        { title: "처음 시도", body: "더블초코나 얼그레이 밀크티가 가장 무난합니다. 쉐이크 특유의 텁텁함을 덜 느끼는 편이라 첫 진입에 유리합니다.", slugs: ["labnosh-slimshake-double-choco-45", "labnosh-slimshake-earl-grey-milk-tea-45"] },
+        { title: "포만감 우선", body: "제주말차, 딸기쿠키크럼블처럼 식이섬유가 높은 맛이 유리합니다. 칼로리만 낮은 제품보다 아침 대용 체감이 낫습니다.", slugs: ["labnosh-slimshake-jeju-matcha-45", "labnosh-slimshake-strawberry-cookie-crumble-45"] },
         { title: "맛있게 꾸준히", body: "랩노쉬는 맛 로테이션이 쉽다는 점이 핵심입니다. 한 맛만 오래 먹기 어려운 사람에게 특히 맞습니다." },
       ],
     },

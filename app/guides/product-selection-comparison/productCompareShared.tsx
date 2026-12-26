@@ -10,6 +10,7 @@ import TrackedCoupangLink from "@/app/components/TrackedCoupangLink";
 import GuideProductHeroCards, { resolveGuideHeroProducts } from "@/app/components/GuideProductHeroCards";
 import GuideProductPhotoCards, { type GuideProductCardGroup } from "@/app/components/GuideProductPhotoCards";
 import GuideBrowseMore from "@/app/components/GuideBrowseMore";
+import GuidePickLinks from "@/app/components/GuidePickLinks";
 import { buildGuideRankingList } from "@/app/components/GuideRankingList";
 import { getDrinkProducts } from "@/app/data/drinkProductsData";
 import { chickenProducts, powderProducts, shakeProducts, snackProducts, soymilkProducts, type ProductDetailProps } from "@/app/data/products";
@@ -66,6 +67,8 @@ export interface ComparePageConfig {
     items: {
       title: string;
       body: string;
+      /** 이 칸이 말하는 제품. 있으면 그 제품의 구매 버튼을 칸 안에 둔다. */
+      slugs?: string[];
     }[];
   }[];
   faq?: {
@@ -439,7 +442,9 @@ export function ComparisonGuidePage({ config }: { config: ComparePageConfig }) {
                       <h3 className="text-sm font-semibold leading-5 text-[#4a6178]">{item.title}</h3>
                     </div>
                     <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">{item.body}</p>
-                    {section.title.includes("추천") ? (
+                    {item.slugs ? (
+                      <GuidePickLinks slugs={item.slugs} />
+                    ) : section.title.includes("추천") ? (
                       <InlinePurchaseLinks links={findMentionedLinks(config.purchaseLinks, `${item.title} ${item.body}`)} />
                     ) : null}
                   </article>

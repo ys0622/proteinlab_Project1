@@ -7,6 +7,7 @@ import Footer from "@/app/components/Footer";
 import AffiliateDisclosure from "@/app/components/AffiliateDisclosure";
 import CommercialAdSection from "@/app/components/CommercialAdSection";
 import CategoryDataSection from "@/app/components/CategoryDataSection";
+import GuidePickLinks from "@/app/components/GuidePickLinks";
 import TrackedLink from "@/app/components/TrackedLink";
 import TrackedCoupangLink from "@/app/components/TrackedCoupangLink";
 import { buildGuideRankingList } from "@/app/components/GuideRankingList";
@@ -48,6 +49,8 @@ export interface CategoryGuideSection {
   items: {
     title: string;
     body: string;
+    /** 이 칸이 말하는 제품. 있으면 그 제품의 구매 버튼을 칸 안에 둔다. */
+    slugs?: string[];
   }[];
 }
 
@@ -502,6 +505,7 @@ export function CategoryGuidePage({ config }: { config: CategoryGuideConfig }) {
                       <h3 className="text-sm font-semibold leading-5 text-[#4a6178]">{item.title}</h3>
                     </div>
                     <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">{item.body}</p>
+                    {item.slugs ? <GuidePickLinks slugs={item.slugs} /> : null}
                   </article>
                 ))}
               </div>

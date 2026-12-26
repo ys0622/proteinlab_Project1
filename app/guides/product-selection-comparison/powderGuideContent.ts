@@ -181,12 +181,12 @@ export const proteinPowderTop10Config: ComparePageConfig = {
     {
       title: "목적별 단백질 보충제 추천",
       items: [
-        { title: "유당이 신경 쓰이면: WPI 단독 제품", body: `${pickLine(pickWpi)}. 분리유청단백(WPI)은 유청을 한 번 더 걸러 유당·지방이 적고 단백질 비율이 높은 원료입니다. 유당이 아예 없다는 뜻은 아니니 유당불내증이 심하면 식물성 제품이나 성분표의 '유당' 표시를 먼저 확인하세요.` },
-        { title: "열량을 줄이려면(다이어트): 1회 단백질 20g 이상 중 열량 최저", body: `${pickLine(pickLowKcal)}. 단백질은 20g 넘게 채우면서 1회 열량이 가장 낮은 제품입니다.` },
-        { title: "한 번에 많이 먹으려면(운동 후): 1회 단백질 최대", body: `${pickLine(pickMaxProtein)}. 1회 제공량이 ${fmt(serving(pickMaxProtein))}g으로 커서 열량도 함께 높습니다. 한 끼 단백질 목표는 체중 1kg당 약 0.25g(ISSN 2017)이라 60kg이면 15g, 80kg이면 20g입니다.` },
-        { title: "우유 단백질을 피하려면: 식물성(완두·대두)", body: `${pickLine(pickPlant)}. 등록 식물성 파우더 ${ofType("plant").length}종 중 단백질 함량이 가장 높습니다.` },
-        { title: "무난한 일반 웨이(WPC 혼합)", body: pickWhey ? `${pickLine(pickWhey)}. 분리·농축 유청을 섞은 일반 웨이 ${ofType("whey").length}종 중 함량 1위입니다. 농축유청(WPC)이 들어가 WPI 단독보다 유당·지방이 조금 더 남아 있습니다.` : "등록된 일반 웨이 제품이 없습니다." },
-        { title: "50대 이상: 시니어용 단백질", body: pickSenior ? `${label(pickSenior)}(1회 ${fmt(pickSenior.proteinPerServing)}g · 함량 ${pctText(pickSenior)})이 시니어용 ${ofType("senior").length}종 중 단백질 함량이 가장 높습니다. 시니어용은 단백질 외 성분 비중이 커서 TOP 10(함량 ${range(top10.map(pct), "%")})과 따로 봅니다. 65세 이상 권장섭취량은 남자 60g·여자 50g입니다(2025 한국인 영양소 섭취기준). 시니어 제품 비교 가이드에서 정리했습니다.` : "시니어용 제품은 목적별 가이드에서 비교합니다." },
+        { title: "유당이 신경 쓰이면: WPI 단독 제품", body: `${pickLine(pickWpi)}. 분리유청단백(WPI)은 유청을 한 번 더 걸러 유당·지방이 적고 단백질 비율이 높은 원료입니다. 유당이 아예 없다는 뜻은 아니니 유당불내증이 심하면 식물성 제품이나 성분표의 '유당' 표시를 먼저 확인하세요.`, slugs: [pickWpi.slug] },
+        { title: "열량을 줄이려면(다이어트): 1회 단백질 20g 이상 중 열량 최저", body: `${pickLine(pickLowKcal)}. 단백질은 20g 넘게 채우면서 1회 열량이 가장 낮은 제품입니다.`, slugs: [pickLowKcal.slug] },
+        { title: "한 번에 많이 먹으려면(운동 후): 1회 단백질 최대", body: `${pickLine(pickMaxProtein)}. 1회 제공량이 ${fmt(serving(pickMaxProtein))}g으로 커서 열량도 함께 높습니다. 한 끼 단백질 목표는 체중 1kg당 약 0.25g(ISSN 2017)이라 60kg이면 15g, 80kg이면 20g입니다.`, slugs: [pickMaxProtein.slug] },
+        { title: "우유 단백질을 피하려면: 식물성(완두·대두)", body: `${pickLine(pickPlant)}. 등록 식물성 파우더 ${ofType("plant").length}종 중 단백질 함량이 가장 높습니다.`, slugs: [pickPlant.slug] },
+        { title: "무난한 일반 웨이(WPC 혼합)", body: pickWhey ? `${pickLine(pickWhey)}. 분리·농축 유청을 섞은 일반 웨이 ${ofType("whey").length}종 중 함량 1위입니다. 농축유청(WPC)이 들어가 WPI 단독보다 유당·지방이 조금 더 남아 있습니다.` : "등록된 일반 웨이 제품이 없습니다.", slugs: pickWhey ? [pickWhey.slug] : [] },
+        { title: "50대 이상: 시니어용 단백질", body: pickSenior ? `${label(pickSenior)}(1회 ${fmt(pickSenior.proteinPerServing)}g · 함량 ${pctText(pickSenior)})이 시니어용 ${ofType("senior").length}종 중 단백질 함량이 가장 높습니다. 시니어용은 단백질 외 성분 비중이 커서 TOP 10(함량 ${range(top10.map(pct), "%")})과 따로 봅니다. 65세 이상 권장섭취량은 남자 60g·여자 50g입니다(2025 한국인 영양소 섭취기준). 시니어 제품 비교 가이드에서 정리했습니다.` : "시니어용 제품은 목적별 가이드에서 비교합니다.", slugs: pickSenior ? [pickSenior.slug] : [] },
       ],
     },
     {

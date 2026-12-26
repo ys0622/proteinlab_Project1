@@ -134,14 +134,17 @@ export const proteinYogurtTop5Config: CategoryGuideConfig = {
         {
           title: "아침 간편 식사",
           body: "요프로 플레인(단백질 15g·84kcal)처럼 단백질이 충분하면서 과하게 무겁지 않은 제품이 좋습니다. 토핑을 추가하더라도 기본이 가벼워야 조절이 쉽습니다.",
+          slugs: ["yopro-plain-150"],
         },
         {
           title: "운동 후 간식",
           body: "요프로 플레인처럼 단백질 수치가 확실한 제품이 직관적입니다. 요거트는 RTD 음료보다 천천히 먹게 돼서 간식 만족감도 더 큽니다.",
+          slugs: ["yopro-plain-150"],
         },
         {
           title: "다이어트 중 가벼운 보완",
           body: "룩트 아이슬란딕 마일드, 그릭데이 라이트처럼 100kcal 전후 구간 제품이 관리가 쉽습니다. 다만 토핑을 많이 넣으면 장점이 빠르게 줄어듭니다.",
+          slugs: ["lookt-icelandic-mild-100", "greekday-light-100"],
         },
       ],
     },

@@ -939,10 +939,10 @@ export const selexsLineupConfig: ComparePageConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "운동 후 고단백", body: "프로핏 웨이프로틴이 1순위입니다. 20g, 99kcal, 당류 0g이라 목적이 가장 분명합니다." },
-        { title: "출근길·외출 중 간편하게", body: "웨이프로핏 아메리카노나 복숭아 아이스티가 편합니다. 단백질은 20g으로 유지하면서 음용감이 훨씬 가볍습니다." },
-        { title: "유당 부담이 걱정될 때", body: "프로틴 락토프리부터 보는 편이 안전합니다. 셀렉스 안에서도 일반 프로핏보다 우선순위가 올라갑니다." },
-        { title: "당류를 최대한 줄이고 싶을 때", body: "프로틴 당솔브가 가장 확실합니다. 당류 1g 미만이면서 단백질 14g은 유지해 당류를 우선 낮추고 싶은 상황에서 선택지가 됩니다." },
+        { title: "운동 후 고단백", body: "프로핏 웨이프로틴이 1순위입니다. 20g, 99kcal, 당류 0g이라 목적이 가장 분명합니다.", slugs: ["sellex-profit-sports-choco-330"] },
+        { title: "출근길·외출 중 간편하게", body: "웨이프로핏 아메리카노나 복숭아 아이스티가 편합니다. 단백질은 20g으로 유지하면서 음용감이 훨씬 가볍습니다.", slugs: ["sellex-profit-whey-protein-americano-330", "sellex-profit-peach-icedtea-330"] },
+        { title: "유당 부담이 걱정될 때", body: "프로틴 락토프리부터 보는 편이 안전합니다. 셀렉스 안에서도 일반 프로핏보다 우선순위가 올라갑니다.", slugs: ["sellex-protein-lactosefree-original-190"] },
+        { title: "당류를 최대한 줄이고 싶을 때", body: "프로틴 당솔브가 가장 확실합니다. 당류 1g 미만이면서 단백질 14g은 유지해 당류를 우선 낮추고 싶은 상황에서 선택지가 됩니다.", slugs: ["sellex-protein-dangsolve-corn-190", "sellex-protein-dangsolve-fivegrain-190"] },
       ],
     },
     {
@@ -1196,9 +1196,9 @@ export const himuneLineupConfig: ComparePageConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "일상에서 간편하게", body: "프로틴 밸런스 플러스가 무난합니다. 용량이 작고 단백질도 기본형보다 조금 높아 일상 보완용으로 쓰기 좋습니다." },
-        { title: "운동 후 빠른 보충", body: "액티브 오리지널이나 딥초코가 기준점입니다. 하이뮨 안에서 가장 표준적인 20g급 RTD입니다." },
-        { title: "당류를 낮추고 싶을 때", body: "액티브 제로가 1순위입니다. 22g, 99kcal, 당류 0g이라 하이뮨 안에서 가장 가볍게 읽힙니다." },
+        { title: "일상에서 간편하게", body: "프로틴 밸런스 플러스가 무난합니다. 용량이 작고 단백질도 기본형보다 조금 높아 일상 보완용으로 쓰기 좋습니다.", slugs: ["hymune-protein-balance-plus-190"] },
+        { title: "운동 후 빠른 보충", body: "액티브 오리지널이나 딥초코가 기준점입니다. 하이뮨 안에서 가장 표준적인 20g급 RTD입니다.", slugs: ["hymune-balance-active-original-250", "hymune-balance-active-deepchoco-250"] },
+        { title: "당류를 낮추고 싶을 때", body: "액티브 제로가 1순위입니다. 22g, 99kcal, 당류 0g이라 하이뮨 안에서 가장 가볍게 읽힙니다.", slugs: ["hymune-balance-active-vanilla-bonbon-zero-250", "hymune-balance-active-night-tiramisu-zero-250"] },
       ],
     },
     {
@@ -1285,10 +1285,10 @@ export const takefitLineupConfig: ComparePageConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "처음 시작", body: "맥스가 가장 무난합니다. 과하지 않고, 저당·저칼로리 축에 있어서 실패 확률이 낮습니다." },
-        { title: "단백질 함량 극대화", body: "몬스터가 답입니다. 딸기맛 기준 47g, 당류 1.2g, 204kcal라 고단백 보충 목적이 분명합니다." },
-        { title: "가볍게 마시고 싶을 때", body: "프로가 가장 편합니다. 워터형이라 밀크형 RTD가 무거운 사람에게 특히 잘 맞습니다." },
-        { title: "총량을 최대로 채우고 싶을 때", body: `익스트림이 가장 위입니다. 단백질 ${takefitExtreme.proteinPerServing}g까지 올라가지만 고강도 운동이나 하루 목표량이 큰 경우로 용도를 좁혀서 보는 편이 좋습니다.` },
+        { title: "처음 시작", body: "맥스가 가장 무난합니다. 과하지 않고, 저당·저칼로리 축에 있어서 실패 확률이 낮습니다.", slugs: ["takefit-max-choco-250", "takefit-max-goso-250"] },
+        { title: "단백질 함량 극대화", body: "몬스터가 답입니다. 딸기맛 기준 47g, 당류 1.2g, 204kcal라 고단백 보충 목적이 분명합니다.", slugs: ["takefit-monster-strawberry-350"] },
+        { title: "가볍게 마시고 싶을 때", body: "프로가 가장 편합니다. 워터형이라 밀크형 RTD가 무거운 사람에게 특히 잘 맞습니다.", slugs: ["takefit-pro-lemon-500", "takefit-pro-shinemuscato-500"] },
+        { title: "총량을 최대로 채우고 싶을 때", body: `익스트림이 가장 위입니다. 단백질 ${takefitExtreme.proteinPerServing}g까지 올라가지만 고강도 운동이나 하루 목표량이 큰 경우로 용도를 좁혀서 보는 편이 좋습니다.`, slugs: ["takefit-extreme-450"] },
       ],
     },
     {
@@ -2614,9 +2614,9 @@ export const dryouLineupConfig: ComparePageConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "맛있게 시작하고 싶을 때", body: "24g 초콜릿 라인이 가장 무난합니다. 단백질 함량은 충분하면서 40g대보다 부담이 적습니다." },
-        { title: "한 병으로 크게 채우고 싶을 때", body: "62g 말차가 가장 확실합니다. 40g 초코보다도 단백질 총량이 크게 앞섭니다." },
-        { title: "40g대에서 맛 변화를 주고 싶을 때", body: "딸기 40g이 대안입니다. 초코에 피로가 올 때 비교적 자연스럽게 이동할 수 있습니다." },
+        { title: "맛있게 시작하고 싶을 때", body: "24g 초콜릿 라인이 가장 무난합니다. 단백질 함량은 충분하면서 40g대보다 부담이 적습니다.", slugs: ["dryou-protein-drink-choco-250"] },
+        { title: "한 병으로 크게 채우고 싶을 때", body: "62g 말차가 가장 확실합니다. 40g 초코보다도 단백질 총량이 크게 앞섭니다.", slugs: ["dryou-protein-62g-matcha-450"] },
+        { title: "40g대에서 맛 변화를 주고 싶을 때", body: "딸기 40g이 대안입니다. 초코에 피로가 올 때 비교적 자연스럽게 이동할 수 있습니다.", slugs: ["dryou-protein-40g-strawberry-350"] },
       ],
     },
     {
@@ -2689,9 +2689,9 @@ export const danbaekLineupConfig: ComparePageConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "나트륨 신경 쓰는 사람", body: "20g 드링크부터 워터 프로틴까지는 우선순위가 높습니다. 다만 밸런스는 상대적으로 나트륨이 높아 이 기준에서는 제외하는 편이 낫습니다." },
-        { title: "일반 보충", body: "20g 드링크가 가장 무난합니다. 숫자와 음용감 균형이 좋습니다." },
-        { title: "고단백 원할 때", body: "더블초코 40g이 답입니다. 다크초코 35g은 그 중간 단계로 보기 좋습니다." },
+        { title: "나트륨 신경 쓰는 사람", body: "20g 드링크부터 워터 프로틴까지는 우선순위가 높습니다. 다만 밸런스는 상대적으로 나트륨이 높아 이 기준에서는 제외하는 편이 낫습니다.", slugs: ["danbaek-drink-banana-250", "danbaek-water-apple-400"] },
+        { title: "일반 보충", body: "20g 드링크가 가장 무난합니다. 숫자와 음용감 균형이 좋습니다.", slugs: ["danbaek-drink-chocolate-250"] },
+        { title: "고단백 원할 때", body: "더블초코 40g이 답입니다. 다크초코 35g은 그 중간 단계로 보기 좋습니다.", slugs: ["danbaek-drink-doublechoco-350", "danbaek-drink-darkchoco-330"] },
       ],
     },
     {

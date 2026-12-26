@@ -46,9 +46,9 @@ const config: ComparePageConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "단백질 총량 우선", body: "초코 브라우니와 고소오트식빵이 각각 24g입니다. 운동을 병행하거나 한 팩의 단백질 효율을 먼저 보면 이 두 맛이 유리합니다." },
-        { title: "처음 먹는 초코 취향", body: "익숙한 디저트 계열을 원하면 초코 브라우니가 가장 직관적입니다. 170kcal로 네 제품 중 칼로리도 가장 낮습니다." },
-        { title: "곡물·빵 계열 취향", body: "고소오트식빵은 단백질 24g, 고구마소보로는 20g입니다. 단백질을 우선하면 오트식빵, 맛 변화를 원하면 고구마소보로가 맞습니다." },
+        { title: "단백질 총량 우선", body: "초코 브라우니와 고소오트식빵이 각각 24g입니다. 운동을 병행하거나 한 팩의 단백질 효율을 먼저 보면 이 두 맛이 유리합니다.", slugs: ["takefit-breadmeal-shake-choco-brownie-45", "takefit-breadmeal-shake-savory-oat-bread-45"] },
+        { title: "처음 먹는 초코 취향", body: "익숙한 디저트 계열을 원하면 초코 브라우니가 가장 직관적입니다. 170kcal로 네 제품 중 칼로리도 가장 낮습니다.", slugs: ["takefit-breadmeal-shake-choco-brownie-45"] },
+        { title: "곡물·빵 계열 취향", body: "고소오트식빵은 단백질 24g, 고구마소보로는 20g입니다. 단백질을 우선하면 오트식빵, 맛 변화를 원하면 고구마소보로가 맞습니다.", slugs: ["takefit-breadmeal-shake-savory-oat-bread-45", "takefit-breadmeal-shake-sweet-potato-soboro-45"] },
       ],
     },
     {
