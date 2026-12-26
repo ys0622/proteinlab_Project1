@@ -120,7 +120,85 @@ type LineSpec = {
   byCapacity?: Record<string, string>;
   // describe: 라인 전용 검색 설명(데이터로 계산). 없으면 기본 범위 문장.
   describe?: (items: ProductDetailProps[]) => string;
+  // slugs: 표에 넣을 제품과 순서를 직접 정한다(첫 두 제품이 첫 화면 사진·차이 카드에 나온다).
+  slugs?: string[];
+  // 파우더 전용: 어떤 제품을 고를지 답하는 결론과 추가 질문(데이터로 계산).
+  verdictOf?: (items: ProductDetailProps[]) => string;
+  faqOf?: (items: ProductDetailProps[]) => { question: string; answer: string }[];
 };
+
+// 2026-12-26 파우더 종류별 비교 3개(다이마타이즈·칼로바이·마이프로틴, Scott 승인).
+// 네이버에서 "뉴욕웨이 종류별 비교"처럼 종류 차이를 묻는 검색이 많이 눌려, 종류마다 원료와 1회 수치를 답한다.
+const kindFacts = (list: ProductDetailProps[]) =>
+  `1회 ${range(list, (p) => p.servingSizeG)}g에 단백질 ${range(list, (p) => p.proteinPerServing)}g·당류 ${range(list, (p) => p.sugar)}g·지방 ${range(list, (p) => p.fat)}g·${range(list, (p) => p.calories)}kcal`;
+const byName = (items: ProductDetailProps[], word: string) => items.filter((p) => p.name.startsWith(word));
+
+function dymatizeDescription(items: ProductDetailProps[]) {
+  return `다이마타이즈 엘리트 웨이는 ${kindFacts(byName(items, "엘리트 웨이"))}, ISO 100은 ${kindFacts(byName(items, "ISO 100"))}입니다(성분표 기준, 등록 ${items.length}종).`;
+}
+function dymatizeVerdict(items: ProductDetailProps[]) {
+  const elite = byName(items, "엘리트 웨이");
+  const iso = byName(items, "ISO 100");
+  return `지방과 열량을 줄이려면 ISO 100(지방 ${range(iso, (p) => p.fat)}g·${range(iso, (p) => p.calories)}kcal), 농축유청이 섞인 웨이도 괜찮다면 엘리트 웨이(지방 ${range(elite, (p) => p.fat)}g·${range(elite, (p) => p.calories)}kcal)를 보세요. 1회 단백질은 엘리트 웨이 ${range(elite, (p) => p.proteinPerServing)}g, ISO 100 ${range(iso, (p) => p.proteinPerServing)}g입니다.`;
+}
+function dymatizeFaq(items: ProductDetailProps[]) {
+  const elite = byName(items, "엘리트 웨이");
+  const iso = byName(items, "ISO 100");
+  const chol = (list: ProductDetailProps[]) => range(list, (p) => p.nutritionPerBottle?.cholesterolMg);
+  return [
+    {
+      question: "다이마타이즈 엘리트 웨이와 ISO 100의 차이는 무엇인가요?",
+      answer: `원료가 다릅니다. 엘리트 웨이는 ${elite[0].proteinSource}을 섞었고, ISO 100은 ${iso[0].proteinSource}을 씁니다. 1회 기준 지방은 엘리트 웨이 ${range(elite, (p) => p.fat)}g·ISO 100 ${range(iso, (p) => p.fat)}g, 콜레스테롤은 ${chol(elite)}mg·${chol(iso)}mg입니다.`,
+    },
+    {
+      question: "ISO 100은 맛에 따라 성분이 다른가요?",
+      answer: `등록한 ${iso.length}가지 맛은 단백질 ${range(iso, (p) => p.proteinPerServing)}g·당류 ${range(iso, (p) => p.sugar)}g으로 차이가 거의 없고, 나트륨은 ${range(iso, (p) => p.sodium)}mg으로 다릅니다. 나트륨이 가장 적은 맛은 ${iso.filter((p) => p.sodium === Math.min(...iso.map((x) => x.sodium ?? Infinity))).map((p) => p.flavor).join("·")}입니다.`,
+    },
+  ];
+}
+
+function myproteinDescription(items: ProductDetailProps[]) {
+  return `마이프로틴 임팩트 웨이 프로틴은 ${kindFacts(byName(items, "임팩트 웨이 프로틴"))}, 임팩트 웨이 아이솔레이트는 ${kindFacts(byName(items, "임팩트 웨이 아이솔레이트"))}입니다(성분표 기준).`;
+}
+function myproteinVerdict(items: ProductDetailProps[]) {
+  const whey = byName(items, "임팩트 웨이 프로틴");
+  const iso = byName(items, "임팩트 웨이 아이솔레이트");
+  return `당류와 지방을 더 줄이려면 아이솔레이트(당류 ${range(iso, (p) => p.sugar)}g·단백질 ${range(iso, (p) => p.proteinPerServing)}g), 맛을 고르고 싶으면 임팩트 웨이 프로틴(등록 ${whey.length}가지 맛, 당류 ${range(whey, (p) => p.sugar)}g·단백질 ${range(whey, (p) => p.proteinPerServing)}g)을 보세요.`;
+}
+function myproteinFaq(items: ProductDetailProps[]) {
+  const whey = byName(items, "임팩트 웨이 프로틴");
+  const iso = byName(items, "임팩트 웨이 아이솔레이트");
+  return [
+    {
+      question: "마이프로틴 임팩트 웨이와 아이솔레이트의 차이는 무엇인가요?",
+      answer: `원료가 다릅니다. 임팩트 웨이 프로틴은 ${whey[0].proteinSource}, 아이솔레이트는 ${iso[0].proteinSource}입니다. 같은 초콜릿맛 ${iso[0].servingSizeG}g으로 비교하면 단백질은 ${fmt(whey[0].proteinPerServing)}g·${fmt(iso[0].proteinPerServing)}g, 당류는 ${fmt(whey[0].sugar)}g·${fmt(iso[0].sugar)}g, 열량은 ${fmt(whey[0].calories)}kcal·${fmt(iso[0].calories)}kcal입니다.`,
+    },
+  ];
+}
+
+const calobyeKind = (p: ProductDetailProps) => p.name.replace(/\s*\([^)]*\)$/, "");
+function calobyeDescription(items: ProductDetailProps[]) {
+  return `칼로바이 파워쉐이크 초코맛 ${items.length}종류는 1회 ${range(items, (p) => p.servingSizeG)}g에 단백질 ${range(items, (p) => p.proteinPerServing)}g·당류 ${range(items, (p) => p.sugar)}g·${range(items, (p) => p.calories)}kcal입니다. 이름마다 원료가 달라 퍼펙트 아이솔레이트는 WPI, 포대유청은 WPC, 소이 프로틴은 대두 단백을 씁니다.`;
+}
+function calobyeVerdict(items: ProductDetailProps[]) {
+  const pct = (p: ProductDetailProps) => powderPct(p) ?? 0;
+  const top = [...items].sort((a, b) => pct(b) - pct(a))[0];
+  const lowSugar = [...items].sort((a, b) => (a.sugar ?? Infinity) - (b.sugar ?? Infinity))[0];
+  const soy = items.find((p) => p.powderType === "plant");
+  return `같은 무게에 단백질이 가장 많은 것은 ${calobyeKind(top)}(함량 ${fmt(pct(top))}%), 1회 당류가 가장 적은 것은 ${calobyeKind(lowSugar)}(${fmt(lowSugar.sugar)}g)입니다.${soy ? ` 단백질 원료가 대두뿐인 제품은 ${calobyeKind(soy)}입니다.` : ""}`;
+}
+function calobyeFaq(items: ProductDetailProps[]) {
+  return [
+    {
+      question: "칼로바이 파워쉐이크 종류별 단백질 원료는 무엇인가요?",
+      answer: `${items.map((p) => `${calobyeKind(p)}: ${p.proteinSource}`).join(" / ")}.`,
+    },
+    {
+      question: "초코맛 말고 다른 맛도 같은 수치인가요?",
+      answer: "같지 않은 경우가 있습니다. 예를 들어 퍼펙트 파워쉐이크 포대유청은 맛에 따라 1회 단백질이 다릅니다. 다른 맛의 수치는 칼로바이 브랜드 페이지 표에서 제품별로 확인하세요.",
+    },
+  ];
+}
 
 // 2026-12-18 매일 바이오 그릭요거트: 80g 컵부터 800g 통·710mL까지 섞여 기본 설명(단백질 5~56g·열량 70~720kcal)이
 // 크기 차이만 보여 줬다(네이버 7일 노출 259·CTR 4.2%). 크기와 상관없는 100g당 단백질을 종류별로, 1컵·드링크 대표값을 붙인다.
@@ -245,6 +323,10 @@ const LINES: LineSpec[] = [
   { slug: "newyorkwhey-protein-powder-lineup-comparison", title: "뉴욕웨이 단백질 보충제 종류별 비교 (라이트·WPI·올에이지·몬스터)", lineName: "뉴욕웨이 단백질 보충제", itemWord: "제품", filter: (p) => p.productType === "powder" && p.brand === "뉴욕웨이" },
   { slug: "selex-protein-powder-lineup-comparison", title: "셀렉스 단백질 분말 종류별 비교 (프로틴·락토프리·프로핏)", lineName: "셀렉스 단백질 분말", itemWord: "제품", filter: (p) => p.productType === "powder" && p.brand === "셀렉스" },
   { slug: "optimum-nutrition-protein-powder-lineup-comparison", title: "옵티멈 뉴트리션 단백질 보충제 비교 (골드스탠다드·하이드로웨이)", lineName: "옵티멈 뉴트리션 단백질 보충제", itemWord: "제품", filter: (p) => p.productType === "powder" && p.brand === "옵티멈뉴트리션" },
+  { slug: "dymatize-protein-powder-lineup-comparison", title: "다이마타이즈 종류별 비교 (엘리트 웨이·ISO 100 차이)", lineName: "다이마타이즈 단백질 보충제", itemWord: "제품", describe: dymatizeDescription, verdictOf: dymatizeVerdict, faqOf: dymatizeFaq, filter: (p) => p.productType === "powder" && p.brand === "다이마타이즈" },
+  { slug: "myprotein-impact-whey-lineup-comparison", title: "마이프로틴 종류별 비교 (임팩트 웨이·아이솔레이트 차이)", lineName: "마이프로틴 단백질 보충제", itemWord: "제품", describe: myproteinDescription, verdictOf: myproteinVerdict, faqOf: myproteinFaq, slugs: ["myprotein-impactwhey-choco-1000", "myprotein-impactisolate-choco-1000", "myprotein-impactwhey-cookiecream-1000", "myprotein-impactwhey-strawberrycream-1000"], filter: (p) => p.productType === "powder" && p.brand === "마이프로틴" },
+  // 칼로바이는 등록 18종이라 종류마다 초코맛 하나씩만 넣는다(맛이 같아야 원료 차이가 보이고, 표 폭도 감당된다).
+  { slug: "calobye-powershake-lineup-comparison", title: "칼로바이 파워쉐이크 종류별 비교 (아이솔레이트·포대유청·블렌드 차이)", lineName: "칼로바이 파워쉐이크", itemWord: "제품", describe: calobyeDescription, verdictOf: calobyeVerdict, faqOf: calobyeFaq, slugs: ["calobye-perfect-powershake-choco-2000", "calobye-perfect-powershake-isolate-choco-1000", "calobye-perfect-powershake-wheypack-choco-2000", "calobye-perfect-powershake-isolateblend-choco-1800", "calobye-perfect-powershake-blend-choco-1800", "calobye-perfect-powershake-mix-choco-2000", "calobye-balance-powershake-isolate-choco-2000", "calobye-perfect-powershake-soy-choco-1800"], filter: (p) => p.productType === "powder" && p.brand === "칼로바이" },
   { slug: "calobye-protein-drink-comparison", title: "칼로바이 프로틴 음료 종류별 비교 (스파클링·파워쉐이크)", lineName: "칼로바이 프로틴 음료", itemWord: "제품", filter: (p) => p.productType === "drink" && p.brand === "칼로바이" },
 ];
 
@@ -340,12 +422,14 @@ function capacityGroupLines(items: ProductDetailProps[], labels: Record<string, 
 }
 
 function buildLine(spec: LineSpec, products: ProductDetailProps[]): CompareLanding | null {
-  const items = products.filter(spec.filter);
+  const matched = products.filter(spec.filter);
+  const items = spec.slugs ? spec.slugs.flatMap((slug) => matched.filter((p) => p.slug === slug)) : matched;
   if (items.length < 3) return null;
   const brand = items[0].brand;
   const category = CATEGORY_PAGE[items[0].productType ?? "drink"];
   const word = spec.itemWord ?? "맛";
-  const names = shortItemNames(items);
+  // 이름 앞부분("임팩트 웨이")까지 잘리면 어느 종류인지 안 보여, 순서를 직접 정한 묶음은 전체 이름을 쓴다.
+  const names = spec.slugs ? new Map(items.map((p) => [p.slug, p.name])) : shortItemNames(items);
   if (items[0].productType === "powder") return buildPowderLine(spec, items, names, category);
   const phrases = [
     extremePhrase(items, names, (p) => p.proteinPerServing, "단백질은", "g", true),
@@ -403,12 +487,14 @@ function buildPowderLine(
   return {
     slug: spec.slug,
     title: `${spec.title} | 1회 단백질·함량·당류`,
-    description: `등록된 ${spec.lineName} ${items.length}종을 비교합니다. 1회 단백질 ${range(items, (p) => p.proteinPerServing)}g, 1회 제공량 ${range(items, (p) => p.servingSizeG)}g, 1회 열량 ${range(items, (p) => p.calories)}kcal 범위입니다.`,
-    intro: `${spec.lineName} ${items.length}종의 성분표 1회 제공량 기준 수치를 한 번에 비교합니다. ${word}마다 1회 제공량이 달라 1회 단백질(g)과 함께 1회 제공량 대비 단백질 함량(%)을 적었습니다.`,
+    description: spec.describe
+      ? spec.describe(items)
+      : `등록된 ${spec.lineName} ${items.length}종을 비교합니다. 1회 단백질 ${range(items, (p) => p.proteinPerServing)}g, 1회 제공량 ${range(items, (p) => p.servingSizeG)}g, 1회 열량 ${range(items, (p) => p.calories)}kcal 범위입니다.`,
+    intro: `${spec.lineName} ${items.length}종의 성분표 1회 제공량 기준 수치를 한 번에 비교합니다. ${new Set(items.map((p) => p.servingSizeG)).size > 1 ? `${word}마다 1회 제공량이 달라 ` : ""}1회 단백질(g)과 함께 1회 제공량 대비 단백질 함량(%)을 적었습니다.`,
     bullets: items.map((p) => powderLine(p, names.get(p.slug) ?? label(p))),
-    verdict,
+    verdict: spec.verdictOf ? spec.verdictOf(items) : verdict,
     productSlugs: items.map((p) => p.slug),
-    faq: powderFaq(items, names),
+    faq: [...(spec.faqOf?.(items) ?? []), ...powderFaq(items, names)],
     relatedLinks: [
       brandHub(items[0].brand),
       { href: category.href, title: category.title, description: "다른 브랜드 파우더와 같은 항목으로 비교합니다." },

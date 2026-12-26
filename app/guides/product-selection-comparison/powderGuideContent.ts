@@ -73,6 +73,12 @@ const brandCompareLink: RelatedGuideLink = {
   href: "/compare/optimum-hydrowhey-vs-dymatize-iso100",
   description: "아이솔레이트 보충제 두 제품의 1회 단백질·함량·당류를 나란히 봅니다.",
 };
+// 2026-12-26 브랜드 종류별 비교(다이마타이즈·칼로바이·마이프로틴).
+const lineupLinks: RelatedGuideLink[] = [
+  { title: "다이마타이즈 종류별 비교", href: "/compare/dymatize-protein-powder-lineup-comparison", description: "엘리트 웨이와 ISO 100의 원료·지방·열량 차이입니다." },
+  { title: "칼로바이 파워쉐이크 종류별 비교", href: "/compare/calobye-powershake-lineup-comparison", description: "아이솔레이트·포대유청·블렌드·믹스의 원료와 1회 수치 차이입니다." },
+  { title: "마이프로틴 종류별 비교", href: "/compare/myprotein-impact-whey-lineup-comparison", description: "임팩트 웨이와 아이솔레이트의 단백질·당류 차이입니다." },
+];
 const seniorCompareLink: RelatedGuideLink = {
   title: "셀렉스 vs 하이뮨 단백질 분말 비교",
   href: "/compare/selex-vs-hymune-protein-powder",
@@ -223,7 +229,7 @@ export const proteinPowderTop10Config: ComparePageConfig = {
     { question: "당류 0g인 단백질 파우더는 몇 종인가요?", answer: `등록 ${powder.length}종 중 성분표 당류가 0g인 제품은 ${powder.filter((p) => p.sugar === 0).length}종입니다. 당류 줄이 아예 없는 제품 ${powder.filter((p) => !hasSugar(p)).length}종은 0g으로 세지 않았습니다.` },
     { question: "해외 직구 제품도 순위에 들어가나요?", answer: `네. 국내 유통 제품과 같은 기준으로 계산했고, TOP 10 중 ${top10OverseasCount}종이 해외 직구 제품입니다. 표와 카드에 '해외 직구'로 표시했습니다.` },
   ],
-  relatedGuides: [powderListLink, scoopLink, caloriesLink, wpiLink, sourceLink, purposeLink, brandCompareLink, sourceTypesLink],
+  relatedGuides: [powderListLink, scoopLink, caloriesLink, wpiLink, sourceLink, purposeLink, brandCompareLink, ...lineupLinks, sourceTypesLink],
   purchaseLinks: top10.slice(0, 3).map((p) => ({ label: `${label(p)} 보기`, slug: p.slug })),
 };
 
@@ -311,7 +317,7 @@ export const wpiWpcIspPowderConfig: ComparePageConfig = {
     { question: "분리대두단백(ISP)만 쓴 파우더도 있나요?", answer: `등록 제품 중 분리대두단백이 들어간 제품은 ${withIsp.length}종이지만 대부분 유청과 섞은 혼합형입니다. 식물성 유형은 ${sourceGroups[2].list.length}종(${sourceGroups[2].list.map(label).join(", ")})입니다.` },
     { question: "원료 유형별 당류 차이가 있나요?", answer: `표시 제품 평균은 ${sourceGroups.map((g) => `${g.name} ${sugarMean(g.list)}`).join(", ")}입니다. 유형보다 제품별 차이가 커서 성분표의 당류 줄을 직접 확인하는 편이 정확합니다.` },
   ],
-  relatedGuides: [wpiLink, ispLink, milkProteinLink, sourceTypesLink, powderListLink, top10Link, scoopLink, purposeLink, brandCompareLink],
+  relatedGuides: [wpiLink, ispLink, milkProteinLink, sourceTypesLink, powderListLink, top10Link, scoopLink, purposeLink, brandCompareLink, ...lineupLinks],
   purchaseLinks: sourceGroups
     .map((g) => [...g.list].sort(byPctThenSugar)[0])
     .filter((p): p is ProductDetailProps => Boolean(p))

@@ -3,6 +3,15 @@
 // 제목·설명은 app/data/feedPageMeta.json에서 가져온다.
 export const RECENT_REVISIONS: { date: string; paths: string[] }[] = [
   {
+    // 파우더 브랜드 종류별 비교 3개
+    date: "2026-12-26",
+    paths: [
+      "/compare/dymatize-protein-powder-lineup-comparison",
+      "/compare/calobye-powershake-lineup-comparison",
+      "/compare/myprotein-impact-whey-lineup-comparison",
+    ],
+  },
+  {
     date: "2026-12-04",
     paths: ["/snack", "/products", "/methodology", "/grade-criteria"],
   },
