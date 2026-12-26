@@ -31,6 +31,12 @@ function isStaticAsset(pathname: string) {
   return /\.[a-z0-9]+$/i.test(pathname);
 }
 
+// 이 도메인은 2019~2022년에 다른 쇼핑몰(고도몰)이 썼다. 스마트폰 구글봇 요청의 약 1/3이 아직 그 주소를 찾으므로
+// 404 대신 410(영구 삭제)으로 답한다(2026-12-26, docs/google-index-recovery-2026-10-26.md). 우리 사이트에는 .php 주소가 없다.
+function isOldShopPath(pathname: string) {
+  return /\.php$/i.test(pathname) || /^\/data\/(goods|editor|display|common|board)\//i.test(pathname);
+}
+
 function shouldStripParam(param: string) {
   return STRIP_QUERY_PARAMS.has(param) || STRIP_QUERY_PREFIXES.some((prefix) => param.startsWith(prefix));
 }
@@ -62,6 +68,10 @@ function shouldNoindex(pathname: string, searchParams: URLSearchParams) {
 export function middleware(request: NextRequest) {
   const { nextUrl } = request;
   const { pathname } = nextUrl;
+
+  if (isOldShopPath(pathname)) {
+    return new NextResponse("Gone", { status: 410, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
 
   if (
     pathname.startsWith("/_next") ||
