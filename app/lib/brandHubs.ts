@@ -163,6 +163,7 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   그릭오: "greeko",
   밀키요: "milkyo",
   강훈목장: "ganghun-farm",
+  아프로그릭: "aphrogreek",
   그리키: "greeky",
   제주우유: "jeju-milk",
   볼비: "bowlb",

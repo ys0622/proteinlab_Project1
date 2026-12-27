@@ -640,4 +640,7 @@ if (dryRun) {
   writePreservingEol(feedMetaPath, feedMeta);
   if (barBlocks.length) writePreservingEol(barTsPath, barTs);
   console.log(`\n등록 ${prepared.length}개 완료 · 전체 ${totalCount}종`);
+  // 새 브랜드의 영문 주소가 brandHubs.ts에 없으면 CI 배포가 멈춘다(2026-12-27). 등록 직후 바로 알린다.
+  const { spawnSync } = await import("node:child_process");
+  spawnSync(process.execPath, ["scripts/check-brand-slugs.mjs"], { stdio: "inherit" });
 }
