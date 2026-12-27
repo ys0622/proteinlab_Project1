@@ -16,6 +16,9 @@ import { getGuideAnswer, introHasNumber } from "../../lib/guideAnswer";
 import { getCoupangRedirectHref } from "../../lib/purchaseLinks";
 import { getProductImageUrl } from "../../lib/productImage";
 import Image from "next/image";
+import HomePopularList from "../../components/HomePopularList";
+import { getComparePicks, getSameTypeTop } from "../../lib/comparePicks";
+import type { CoupangLinkCategory } from "../../lib/purchaseLinks";
 import HeroRankList, { type HeroRankListConfig } from "../../components/HeroRankList";
 import { getAllProducts } from "../../data/products";
 import type { ProductDetailProps } from "../../data/products";
@@ -61,6 +64,17 @@ const priorityConversionPlans: Record<string, { contentId: string; conclusion: s
     contentId: "plv3:landing:compare:takefit-max-vs-takefit-monster",
     conclusion: "같은 브랜드라도 단백질 구간과 열량이 다릅니다. 하루 섭취량과 운동 목적에 맞춰 비교표에서 차이를 확인하세요.",
   },
+};
+
+const CATEGORY_LABELS: Record<string, string> = {
+  drink: "단백질 음료",
+  bar: "단백질 바",
+  shake: "단백질 쉐이크",
+  yogurt: "요거트(200g 이하)",
+  soymilk: "두유",
+  powder: "단백질 파우더",
+  chicken: "닭가슴살",
+  snack: "단백질 과자·시리얼",
 };
 
 type CompareMetric = {
@@ -355,6 +369,16 @@ export default async function CompareLandingPage({ params }: PageProps) {
   const differenceCards = buildDifferenceCards(products);
   const verdict = landing.verdict ?? buildVerdict(products);
   const specRows = SPEC_ROWS.filter((row) => products.some((p) => row.value(p) !== undefined));
+  // 첫 화면 카드: 두 제품 비교는 두 제품 그대로, 3개 이상은 항목별 1위 제품(없으면 앞의 두 제품).
+  const picks = getComparePicks(products);
+  const reasonsBySlug = new Map(picks.map((pick) => [pick.product.slug, pick.reasons]));
+  const heroProducts =
+    products.length > 2 && picks.length > 0
+      ? [...picks.map((pick) => pick.product), ...products.filter((p) => !reasonsBySlug.has(p.slug))].slice(0, Math.max(2, picks.length))
+      : products.slice(0, 2);
+  const sameTypeTop = getSameTypeTop(products, allProducts);
+  const categoryLabel = CATEGORY_LABELS[products[0]?.productType ?? "drink"] ?? "단백질 제품";
+  const topTypeLabel = sameTypeTop?.drinkType ? `${categoryLabel}(${sameTypeTop.drinkType})` : categoryLabel;
   // 첫 화면 한 줄 답(2026-11-15, ChatGPT 랜딩 160 중 20이 비교 랜딩, 102개 중 19개가 첫 문장에 수치 없음).
   const introText = conversionPlan?.conclusion ?? landing.description;
   const compareAnswer = introHasNumber(introText) ? "" : getGuideAnswer(products.map((p) => p.slug));
@@ -427,8 +451,8 @@ export default async function CompareLandingPage({ params }: PageProps) {
           ) : products.length >= 2 ? (
             <>
               {/* 비교 랜딩은 제품 사진이 먼저 보여야 한다: 제목 바로 아래 두 제품 사진과 쿠팡 가격 버튼(신규 방문자 대부분이 모바일로 이 페이지에 바로 들어온다). */}
-              <div className="mt-3 grid max-w-[560px] grid-cols-2 gap-2">
-                {products.slice(0, 2).map((product) => {
+              <div className={`mt-3 grid gap-2 ${heroProducts.length > 2 ? "max-w-[840px] grid-cols-3" : "max-w-[560px] grid-cols-2"}`}>
+                {heroProducts.map((product) => {
                   const href = getCoupangRedirectHref(product.coupangUrl, product.productType ?? null, product.slug);
                   const image = getProductImageUrl(product.slug);
                   return (
@@ -436,9 +460,25 @@ export default async function CompareLandingPage({ params }: PageProps) {
                       <a href={`/product/${product.slug}`} className="flex h-28 items-center justify-center overflow-hidden rounded-lg bg-white md:h-36">
                         {image ? <Image src={image} alt={formatProductLabel(product.brand, product.name)} width={200} height={144} priority className="h-full w-full object-contain" /> : null}
                       </a>
-                      <a href={`/product/${product.slug}`} className="mt-1.5 line-clamp-2 min-h-[2.5rem] text-xs font-semibold leading-5 text-[#24543d] hover:underline">
-                        {formatProductLabel(product.brand, product.name)}
+                      <a href={`/product/${product.slug}`} className={`mt-1.5 text-xs font-semibold text-[#24543d] hover:underline ${heroProducts.length > 2 ? "line-clamp-4 break-keep leading-4" : "line-clamp-2 min-h-[2.5rem] leading-5"}`}>
+                        {heroProducts.length > 2 && heroProducts.every((p) => p.brand === product.brand) ? product.name : formatProductLabel(product.brand, product.name)}
                       </a>
+                      <p className="mt-1 text-[11px] leading-4 text-[#3d4d40]">
+                        {[
+                          product.proteinPerServing != null ? `단백질 ${fmt(product.proteinPerServing)}g` : null,
+                          product.sugar != null ? `당 ${fmt(product.sugar)}g` : null,
+                          product.calories != null ? `${fmt(product.calories)}kcal` : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                      <ul className="mb-1 mt-1.5 flex flex-1 flex-col items-start gap-1">
+                        {(reasonsBySlug.get(product.slug) ?? []).map((reason) => (
+                          <li key={reason} className="break-keep rounded-md bg-[#e6f2ea] px-1.5 py-0.5 text-[11px] font-bold leading-4 text-[#16412D]">
+                            {reason}
+                          </li>
+                        ))}
+                      </ul>
                       {href ? (
                         <TrackedCoupangLink
                           href={href}
@@ -447,9 +487,10 @@ export default async function CompareLandingPage({ params }: PageProps) {
                           productBrand={product.brand}
                           productCategory={product.productType}
                           linkPosition="hero"
+                          contentId={reasonsBySlug.has(product.slug) ? `compare_pick:${landing.slug}` : undefined}
                           className="mt-1.5 flex min-h-10 items-center justify-center rounded-lg bg-[#1F5A3D] px-2 text-xs font-bold text-white transition-colors hover:bg-[#16412D]"
                         >
-                          쿠팡 가격 보기 →
+                          {heroProducts.length > 2 ? "쿠팡 가격 →" : "쿠팡 가격 보기 →"}
                         </TrackedCoupangLink>
                       ) : (
                         <span className="mt-1.5 flex min-h-10 items-center justify-center rounded-lg bg-[#f1f1ef] px-2 text-xs font-semibold text-[#8a8f8b]">판매처 확인 중</span>
@@ -555,6 +596,24 @@ export default async function CompareLandingPage({ params }: PageProps) {
               </table>
             </div>
             <p className="mt-2 text-xs text-[var(--foreground-muted)]">1회(1개) 제공량 기준, 제품 표기 수치입니다. 초록색은 해당 항목에서 더 유리한 쪽입니다.</p>
+          </section>
+        ) : null}
+        {sameTypeTop ? (
+          <section className="mb-6 rounded-2xl border border-[#dce8df] bg-white p-4 md:p-5" style={{ wordBreak: "keep-all" }}>
+            <h2 className="text-lg font-bold leading-snug text-[var(--foreground)]">
+              다른 {topTypeLabel} 중 열량 대비 단백질 상위 3개
+            </h2>
+            <p className="mb-3 mt-1 text-xs leading-5 text-[var(--foreground-muted)]">
+              등록된 {topTypeLabel} {sameTypeTop.total}개를 100kcal당 단백질이 많은 순으로 세웠습니다. 위에서 비교한 제품은 빼고 브랜드마다 하나씩 골랐습니다.
+            </p>
+            <div className="max-w-[560px]">
+              <HomePopularList
+                products={sameTypeTop.items}
+                category={(products[0].productType ?? "guide") as CoupangLinkCategory}
+                source={`compare_top3:${landing.slug}`}
+                linkPosition="related_product"
+              />
+            </div>
           </section>
         ) : null}
         {conversionPlan ? (
