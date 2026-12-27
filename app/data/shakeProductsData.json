@@ -5613,5 +5613,142 @@
       "fiberG": 3.4
     },
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%B9%B4%EC%9D%B8%EB%8B%A4%EB%B0%94%EC%9D%B4%ED%8A%B8%20%EC%B9%B4%EC%9D%B8%EB%8B%A4%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(19%EA%B7%B8%EB%A0%88%EC%9D%B8%EC%BA%90%EB%85%84)"
+  },
+  {
+    "slug": "hymune-active-protein-shake-nutty-choco-45",
+    "brand": "하이뮨",
+    "name": "액티브 프로틴 쉐이크 (너티초코)",
+    "capacity": "45g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 22,
+    "calories": 180,
+    "sugar": 1,
+    "fat": 3.7,
+    "sodium": 170,
+    "density": "12.2g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "너티초코",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 180,
+      "proteinG": 22,
+      "carbsG": 15,
+      "sugarsG": 1,
+      "fatG": 3.7,
+      "satFatG": 1.6,
+      "transFatG": 0,
+      "cholesterolMg": 20,
+      "sodiumMg": 170
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%84%88%ED%8B%B0%EC%B4%88%EC%BD%94)"
+  },
+  {
+    "slug": "hymune-active-protein-shake-strawberry-yogurt-40",
+    "brand": "하이뮨",
+    "name": "액티브 프로틴 쉐이크 (딸기요거트)",
+    "capacity": "40g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 20,
+    "calories": 165,
+    "sugar": 1,
+    "fat": 3.8,
+    "sodium": 170,
+    "density": "12.1g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "딸기요거트",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 165,
+      "proteinG": 20,
+      "carbsG": 13,
+      "sugarsG": 1,
+      "fatG": 3.8,
+      "satFatG": 2.8,
+      "transFatG": 0,
+      "cholesterolMg": 5,
+      "sodiumMg": 170
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%94%B8%EA%B8%B0%EC%9A%94%EA%B1%B0%ED%8A%B8)"
+  },
+  {
+    "slug": "hymune-active-protein-shake-jeju-matcha-40",
+    "brand": "하이뮨",
+    "name": "액티브 프로틴 쉐이크 (제주말차)",
+    "capacity": "40g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 18,
+    "calories": 180,
+    "sugar": 1,
+    "fat": 4.7,
+    "sodium": 200,
+    "density": "10.0g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "제주말차",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 180,
+      "proteinG": 18,
+      "carbsG": 16,
+      "sugarsG": 1,
+      "fatG": 4.7,
+      "satFatG": 1.7,
+      "transFatG": 0,
+      "cholesterolMg": 0,
+      "sodiumMg": 200
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EC%A0%9C%EC%A3%BC%EB%A7%90%EC%B0%A8)"
+  },
+  {
+    "slug": "labnosh-proteinshake-peanut-butter-50",
+    "brand": "랩노쉬",
+    "name": "프로틴쉐이크 (피넛버터)",
+    "capacity": "50g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 23,
+    "calories": 185,
+    "sugar": 2,
+    "fat": 5.6,
+    "sodium": 309.3,
+    "density": "12.4g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "피넛버터",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 185,
+      "proteinG": 23,
+      "carbsG": 16.1,
+      "sugarsG": 2,
+      "fatG": 5.6,
+      "satFatG": 1.7,
+      "transFatG": 0,
+      "cholesterolMg": 19.6,
+      "sodiumMg": 309.3,
+      "fiberG": 10.3
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9E%A9%EB%85%B8%EC%89%AC%20%ED%94%84%EB%A1%9C%ED%8B%B4%EC%89%90%EC%9D%B4%ED%81%AC%20(%ED%94%BC%EB%84%9B%EB%B2%84%ED%84%B0)"
   }
 ]

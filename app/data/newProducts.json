@@ -1766,5 +1766,145 @@
   {
     "slug": "quest-nutrition-overload-bar-chocolate-explosion-61",
     "addedAt": "2026-12-24"
+  },
+  {
+    "slug": "harim-matdak-mala-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-matdak-bbq-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-matdak-shrimp-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-matdak-squid-ink-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-matdak-yupdduk-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-sousvide-blackpepper-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-sousvide-basil-olive-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-sousvide-truffle-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-sousvide-habanero-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-kaljip-sacheon-jjajang-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-kaljip-kkanpunggi-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-kaljip-malatang-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-edak-sauce-cube-yangnyeom-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-edak-sauce-cube-galbi-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-chicken-proteinbar-berry-40",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "harim-chicken-proteinbar-nuts-46",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "hymune-active-protein-shake-nutty-choco-45",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "hymune-active-protein-shake-strawberry-yogurt-40",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "hymune-active-protein-shake-jeju-matcha-40",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "who-unsweetened-nofat-greek-400",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "labnosh-proteinshake-peanut-butter-50",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "flymill-proteinbar-crunch-white-choco-40",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "greekday-bowl-strawberry-compote-110",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "greekday-bowl-blueberry-compote-110",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "greekday-signature-vanilla-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "namyang-bulgaris-greek-protein-lactosefree-150",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "honestgreek-fig-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "honestgreek-pistachio-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "aphrogreek-lactosefree-greek-100",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "aphrogreek-lactosefree-signature-450",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "maeil-bio-greek-delight-unsweetened-80",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "crunteen-potato-chip-gochujang-honey-55",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "crunteen-potato-chip-smoky-mustard-55",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "crunteen-potato-chip-hot-chipotle-55",
+    "addedAt": "2026-12-27"
+  },
+  {
+    "slug": "crunteen-potato-chip-cheongyang-mayo-55",
+    "addedAt": "2026-12-27"
   }
 ]
