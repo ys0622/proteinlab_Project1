@@ -3304,5 +3304,77 @@
     "manufacturer": "농업회사법인 논산딸기랜드(주)",
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%EA%B3%A1%EB%AC%BC%EB%8F%84%EA%B0%90%20%EB%A7%90%EC%B0%A8%20%EC%84%9C%EB%A6%AC%ED%83%9C%20%EA%B0%80%EB%93%9D%20%EC%BD%A9%EB%AC%BC%20%EB%91%90%EC%9C%A0%20180mL",
     "coupangUrl": "https://www.coupang.com/vp/products/7387990316?itemId=19093449945&vendorItemId=94182934833"
+  },
+  {
+    "slug": "erom-yakkong99-unsweetened-190",
+    "brand": "이롬",
+    "name": "국산콩 두유 무가당 약콩 99",
+    "capacity": "190mL",
+    "variant": "약콩",
+    "tags": [
+      "팩"
+    ],
+    "proteinPerServing": 6.8,
+    "calories": 70,
+    "sugar": 1,
+    "sugarLabel": "1g 미만",
+    "density": "3.6g/100ml",
+    "productUrl": "#",
+    "productType": "soymilk",
+    "gradeTags": [],
+    "flavor": "약콩",
+    "proteinSource": "대두",
+    "fat": 3,
+    "sodium": 90,
+    "calorieDensity": "36.8kcal/100ml",
+    "soymilkType": "두유",
+    "nutritionPerBottle": {
+      "caloriesKcal": 70,
+      "proteinG": 6.8,
+      "carbsG": 5.4,
+      "sugarsG": 1,
+      "fatG": 3,
+      "satFatG": 0,
+      "sodiumMg": 90,
+      "fiberG": 2
+    },
+    "manufacturer": "연세대학교 연세유업",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%9D%B4%EB%A1%AC%20%EA%B5%AD%EC%82%B0%EC%BD%A9%20%EB%91%90%EC%9C%A0%20%EB%AC%B4%EA%B0%80%EB%8B%B9%20%EC%95%BD%EC%BD%A9%2099%20190mL"
+  },
+  {
+    "slug": "seoulmilk-seoul-soymilk-plain-190",
+    "brand": "서울우유",
+    "name": "서울두유 플레인",
+    "capacity": "190mL",
+    "variant": "플레인",
+    "tags": [
+      "팩"
+    ],
+    "proteinPerServing": 6,
+    "calories": 70,
+    "sugar": 0.8,
+    "density": "3.2g/100ml",
+    "productUrl": "#",
+    "productType": "soymilk",
+    "gradeTags": [],
+    "flavor": "플레인",
+    "proteinSource": "대두",
+    "fat": 3.3,
+    "sodium": 20,
+    "calorieDensity": "36.8kcal/100ml",
+    "soymilkType": "두유",
+    "nutritionPerBottle": {
+      "caloriesKcal": 70,
+      "proteinG": 6,
+      "carbsG": 4,
+      "sugarsG": 0.8,
+      "fatG": 3.3,
+      "satFatG": 0.6,
+      "transFatG": 0,
+      "cholesterolMg": 0,
+      "sodiumMg": 20
+    },
+    "manufacturer": "한미사이언스(주)",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%84%9C%EC%9A%B8%EC%9A%B0%EC%9C%A0%20%EC%84%9C%EC%9A%B8%EB%91%90%EC%9C%A0%20%ED%94%8C%EB%A0%88%EC%9D%B8%20190mL"
   }
 ]

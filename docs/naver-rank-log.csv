@@ -316,3 +316,67 @@ date,query,found,section,rank_in_section,url,note
 2026-12-26,커클랜드 프로틴바 칼로리,Y,-,1,https://proteinlab.kr/,chrome repl DOM
 2026-12-26,랩노쉬 프로틴,N,-,-,-,chrome repl DOM
 2026-12-26,단백질 쉐이크 추천,N,-,-,-,chrome repl DOM
+2026-12-29,노인 단백질 음료,N,-,-,-,chrome repl DOM
+2026-12-29,임산부 단백질 음료,N,-,-,-,chrome repl DOM
+2026-12-29,암환자 단백질 음료,N,-,-,-,chrome repl DOM
+2026-12-29,cu 단백질 음료,N,-,-,-,chrome repl DOM
+2026-12-29,스타벅스 단백질 음료,N,-,-,-,chrome repl DOM
+2026-12-29,메가커피 단백질 음료,N,-,-,-,chrome repl DOM
+2026-12-29,베노프 단백질바,N,-,-,-,chrome repl DOM
+2026-12-29,소이조이 단백질바,N,-,-,-,chrome repl DOM
+2026-12-29,위시어 단백질바,N,-,-,-,chrome repl DOM
+2026-12-29,저당 단백질바,N,-,-,-,chrome repl DOM
+2026-12-29,코스트코 프로틴바,N,-,-,-,chrome repl DOM
+2026-12-29,코스트코 단백질음료,N,-,-,-,chrome repl DOM
+2026-12-29,코스트코 단백질파우더,N,-,-,-,chrome repl DOM
+2026-12-29,코스트코 프로틴 파우더,N,-,-,-,chrome repl DOM
+2026-12-29,코스트코 단백질쉐이크,N,-,-,-,chrome repl DOM
+2026-12-29,다이소 단백질쉐이크,N,-,-,-,chrome repl DOM
+2026-12-29,이마트 단백질쉐이크,N,-,-,-,chrome repl DOM
+2026-12-29,이마트 단백질 음료,N,-,-,-,chrome repl DOM
+2026-12-29,올리브영 단백질쉐이크 추천,N,-,-,-,chrome repl DOM
+2026-12-29,올리브영 단백질바 추천,N,-,-,-,chrome repl DOM
+2026-12-29,편의점 단백질바,N,-,-,-,chrome repl DOM
+2026-12-29,편의점 단백질쉐이크,N,-,-,-,chrome repl DOM
+2026-12-29,편의점 단백질칩,N,-,-,-,chrome repl DOM
+2026-12-29,단백질 과자 추천,N,-,-,-,chrome repl DOM
+2026-12-29,식사대용단백질쉐이크,N,-,-,-,chrome repl DOM
+2026-12-29,단백질보충제순위,N,-,-,-,chrome repl DOM
+2026-12-29,여성단백질보충제,N,-,-,-,chrome repl DOM
+2026-12-29,분리유청단백질 wpi,N,-,-,-,chrome repl DOM
+2026-12-29,산양유 단백질 추천,N,-,-,-,chrome repl DOM
+2026-12-29,두유 단백질 비교,Y,AI 브리핑,1,https://proteinlab.kr/guides/product-selection-comparison/soymilk-protein-ranking,chrome repl DOM · AI 브리핑 출처
+2026-12-29,두유 단백질 함량,N,-,-,-,chrome repl DOM
+2026-12-29,베지밀 고단백 두유,N,-,-,-,chrome repl DOM
+2026-12-29,매일 고단백 두유,N,-,-,-,chrome repl DOM
+2026-12-29,이롬 고단백 두유,N,-,-,-,chrome repl DOM
+2026-12-29,무가당 두유 추천,N,-,-,-,chrome repl DOM
+2026-12-29,그릭요거트 추천,N,-,-,-,chrome repl DOM
+2026-12-29,그릭요거트 칼로리,N,-,-,-,chrome repl DOM
+2026-12-29,셀렉스 프로핏 wpi,N,-,-,-,chrome repl DOM
+2026-12-29,셀렉스 락토프리,N,-,-,-,chrome repl DOM
+2026-12-29,하이뮨 액티브,N,-,-,-,chrome repl DOM
+2026-12-29,하이뮨 밤티라미수,N,-,-,-,chrome repl DOM
+2026-12-29,하이뮨 단백질음료,N,-,-,-,chrome repl DOM
+2026-12-29,더단백 40g,N,-,-,-,chrome repl DOM
+2026-12-29,더단백 커피,N,-,-,-,chrome repl DOM
+2026-12-29,테이크핏 고소한맛,N,-,-,-,chrome repl DOM
+2026-12-29,테이크핏 프로,N,-,-,-,chrome repl DOM
+2026-12-29,마이프로틴 wpi,N,-,-,-,chrome repl DOM
+2026-12-29,마이프로틴 임팩트웨이,N,-,-,-,chrome repl DOM
+2026-12-29,골드 스탠다드 웨이 맛,N,-,-,-,chrome repl DOM
+2026-12-29,신타6 엣지,N,-,-,-,chrome repl DOM
+2026-12-29,코스트코 신타6,N,-,-,-,chrome repl DOM
+2026-12-29,뉴욕웨이 프로틴 종류,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-29,칼로바이 프로틴,N,-,-,-,chrome repl DOM
+2026-12-29,랩노쉬 단백쿠키,N,-,-,-,chrome repl DOM
+2026-12-29,랩노쉬 맥스,N,-,-,-,chrome repl DOM
+2026-12-29,플라이밀 쉐이크,N,-,-,-,chrome repl DOM
+2026-12-29,플라이밀 단백질바,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-29,단백하니 쉐이크 성분,N,-,-,-,chrome repl DOM
+2026-12-29,오트몬드 프로틴 성분,Y,AI 브리핑,3,https://proteinlab.kr/brands/oatmont,chrome repl DOM · AI 브리핑 출처
+2026-12-29,오트몬드 언스위트,N,-,-,-,chrome repl DOM
+2026-12-29,iso100 맛비교,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2026-12-29,컴뱃 프로틴 웨이 차이,N,-,-,-,chrome repl DOM
+2026-12-29,프로틴 유통기한 지남,N,-,-,-,chrome repl DOM
+2026-12-29,한끼 단백질 섭취량,N,-,-,-,chrome repl DOM

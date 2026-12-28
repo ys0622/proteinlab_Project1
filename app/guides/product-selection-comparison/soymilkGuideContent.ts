@@ -72,6 +72,10 @@ const related = (extra: RelatedGuideLink[], { isRanking = false } = {}): Related
 
 // ---------- 1) 저당 두유 ----------
 const lowSugar = soy.filter((p) => sugarOf(p) <= 2).sort((a, b) => sugarOf(a) - sugarOf(b) || proteinOf(b) - proteinOf(a));
+// 이름에 '무가당'이 있는 두유. 첫 답과 FAQ가 이 목록에서 나온다(2026-12-29: 손으로 적은 0.5~1.8g이 신제품과 어긋나 있었다).
+const unsweetenedNamed = soy.filter((p) => p.name.includes("무가당")).sort((a, b) => proteinOf(b) - proteinOf(a) || sugarOf(a) - sugarOf(b));
+const unsweetenedTop = unsweetenedNamed.filter((p) => proteinOf(p) === proteinOf(unsweetenedNamed[0]));
+const unsweetenedSugar = `${fmt(Math.min(...unsweetenedNamed.map(sugarOf)))}~${fmt(Math.max(...unsweetenedNamed.map(sugarOf)))}g`;
 const lowSugarTop = [...lowSugar].sort((a, b) => proteinOf(b) - proteinOf(a) || sugarOf(a) - sugarOf(b)).slice(0, 3);
 const lowSugarBest = lowSugar[0];
 const lowSugarHighProtein = lowSugar.filter((p) => proteinOf(p) >= 11).length;
@@ -87,9 +91,9 @@ export const lowSugarSoymilkConfig: ComparePageConfig = {
   keywords: ["무가당 두유 추천", "저당 두유", "무가당 두유", "당류 낮은 두유", "저당 두유 추천", "고단백 저당 두유"],
   badge: "저당 두유",
   readingTime: "4분 읽기",
-  updatedAt: KEYWORD_UPDATED,
+  updatedAt: "2026-12-29",
   methodologyNote: `ProteinLab 두유 ${soy.length}종 성분표 기준 · 1팩 기준 당류 2g 이하`,
-  intro: `두유는 이름이 비슷해도 1팩 당류가 ${fmt(Math.min(...soy.map(sugarOf)))}g부터 ${fmt(Math.max(...soy.map(sugarOf)))}g까지 차이가 납니다. 등록된 ${soy.length}종의 당류 중앙값은 ${fmt(sugarMedianAll)}g이고, 7g 이상인 제품도 ${highSugar.length}종 있습니다. 저당을 찾는다면 단백질 총량보다 당류를 먼저 걸러내는 편이 빠릅니다.`,
+  intro: `이름에 '무가당'이 붙은 두유 ${unsweetenedNamed.length}종 가운데 단백질이 가장 많은 제품은 1팩 ${fmt(proteinOf(unsweetenedNamed[0]))}g인 ${unsweetenedTop.map(label).join(", ")}입니다. 무가당 ${unsweetenedNamed.length}종의 당류는 1팩 ${unsweetenedSugar}, 단백질은 ${fmt(Math.min(...unsweetenedNamed.map(proteinOf)))}~${fmt(proteinOf(unsweetenedNamed[0]))}g입니다. 무가당이 아니어도 당류가 낮은 두유가 있습니다. 두유는 이름이 비슷해도 1팩 당류가 ${fmt(Math.min(...soy.map(sugarOf)))}g부터 ${fmt(Math.max(...soy.map(sugarOf)))}g까지 차이가 납니다. 등록된 ${soy.length}종의 당류 중앙값은 ${fmt(sugarMedianAll)}g이고, 7g 이상인 제품도 ${highSugar.length}종 있습니다. 저당을 찾는다면 단백질 총량보다 당류를 먼저 걸러내는 편이 빠릅니다.`,
   summary: [
     `당류 2g 이하 두유는 등록 ${soy.length}종 중 ${lowSugar.length}종이고, 이 중 단백질 11g 이상은 ${lowSugarHighProtein}종입니다.`,
     `당류가 가장 낮은 제품은 ${label(lowSugarBest)}(${fmt(sugarOf(lowSugarBest))}g)입니다.`,
@@ -116,7 +120,7 @@ export const lowSugarSoymilkConfig: ComparePageConfig = {
     {
       title: "무가당과 저당, 표기에서 헷갈리는 점",
       items: [
-        { title: "무가당 ≠ 당류 0g", body: "무가당 표기여도 원료에서 오는 당류가 성분표에 잡힙니다. 등록 제품 중 무가당 표기 제품의 당류도 0.5g부터 1.8g까지 제각각입니다." },
+        { title: "무가당 ≠ 당류 0g", body: `무가당 표기여도 원료에서 오는 당류가 성분표에 잡힙니다. 이름에 무가당이 붙은 ${unsweetenedNamed.length}종의 당류는 ${unsweetenedSugar}입니다.` },
         { title: "알룰로오스 표기", body: "일부 제품은 성분표에 알룰로오스를 당류와 별도 줄로 적습니다. 당류 수치가 낮아 보여도 별도 줄이 있는지 성분표를 직접 확인하세요." },
         { title: "당류 7g 이상 제품", body: `${highSugar.map(label).join(", ")}은 당류가 7g 이상입니다. 저당 기준에서는 제외하고 보는 편이 맞습니다.` },
       ],
@@ -132,8 +136,9 @@ export const lowSugarSoymilkConfig: ComparePageConfig = {
   ],
   faq: [
     { question: "저당 두유는 당류가 몇 g 이하인가요?", answer: `법적으로 정해진 단일 기준을 쓰기보다, ProteinLab은 1팩 당류 2g 이하를 저당 두유로 묶어 비교합니다. 이 기준에 맞는 등록 제품은 ${lowSugar.length}종입니다.` },
-    { question: "무가당 두유는 당류가 0g인가요?", answer: `아닙니다. 무가당 표기 제품도 콩에서 오는 당류가 성분표에 표시됩니다. 등록된 무가당 계열 제품의 당류는 0.5~1.8g 범위입니다.` },
+    { question: "무가당 두유는 당류가 0g인가요?", answer: `아닙니다. 무가당 표기 제품도 콩에서 오는 당류가 성분표에 표시됩니다. 이름에 무가당이 붙은 등록 제품 ${unsweetenedNamed.length}종의 당류는 ${unsweetenedSugar}입니다.` },
     { question: "저당이면서 단백질이 높은 두유가 있나요?", answer: `당류 2g 이하이면서 단백질 11g 이상인 제품은 등록 기준 ${lowSugarHighProtein}종입니다. 가장 단백질이 높은 제품은 ${label(lowSugarTop[0])}(${fmt(proteinOf(lowSugarTop[0]))}g, 당류 ${fmt(sugarOf(lowSugarTop[0]))}g)입니다.` },
+    { question: "무가당 두유는 어떤 제품이 있나요?", answer: `이름에 무가당이 붙은 등록 두유는 ${unsweetenedNamed.map((p) => `${label(p)}(단백질 ${fmt(proteinOf(p))}g·당류 ${p.sugarLabel ?? `${fmt(sugarOf(p))}g`})`).join(", ")}입니다. 단백질이 많은 순서입니다.` },
     { question: "무가당 두유 추천 제품은 제품명만 보고 골라도 되나요?", answer: "아닙니다. 무가당·플레인 표기와 실제 당류 수치는 같은 뜻이 아니므로 영양정보의 당류와 원재료명을 제품별로 확인해야 합니다." },
     { question: "무가당 두유끼리는 무엇을 더 비교해야 하나요?", answer: "당류를 확인한 뒤 한 팩 단백질, 열량, 용량을 함께 보세요. 팩 크기가 다르면 총량뿐 아니라 용량당 수치도 같이 비교하는 편이 정확합니다." },
   ],

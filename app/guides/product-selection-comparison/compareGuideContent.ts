@@ -26,6 +26,11 @@ const newcarePlant = getDrinkProduct("newcare-all-protein-plant-savory-250");
 const newcareWater = getDrinkProduct("newcare-olprotein-water-lemon-350");
 const sellexLactoseFree = getDrinkProduct("sellex-protein-lactosefree-original-190");
 const sellexAmericano = getDrinkProduct("sellex-profit-whey-protein-americano-330");
+// 락토프리로 분류한 음료 전체(단백질 많은 순). 첫 답·표·FAQ가 같은 목록을 쓴다(2026-12-29).
+const lactoseFreeDrinks = getDrinkProducts()
+  .filter((product) => product.variant === "락토프리")
+  .sort((a, b) => b.proteinPerServing - a.proteinPerServing || (a.calories ?? 0) - (b.calories ?? 0));
+const lactoseFreePlant = lactoseFreeDrinks.filter((product) => product.proteinSource === "식물성");
 const hymuneBalance = getDrinkProduct("hymune-protein-balance-190");
 // 100mL당 단백질 순위는 손으로 쓴 목록이 신제품을 빠뜨려(셀렉스 와일드초코 6위 누락) 데이터로 계산한다(2026-11-04 Scott 승인).
 const rankingRows = getDrinkProducts()
@@ -443,34 +448,30 @@ export const lactoseFreeProteinDrinkConfig: ComparePageConfig = {
   title: "유당불내증인데 단백질 음료 먹을 수 있나",
   // 네이버 자동완성 "락토프리 단백질 음료(추천)"(2026-10-20)에 맞춘 검색 제목. H1은 그대로.
   seoTitle: "락토프리 단백질 음료 | 유당불내증이면 고르는 기준·제품 성분 비교",
-  description: "유당불내증이 있어도 락토프리 또는 유당 부담이 낮은 단백질 음료를 고를 수 있습니다. ProteinLab DB 기준 후보 제품과 읽는 법을 정리했습니다.",
+  description: `유당불내증이 있어도 락토프리 단백질 음료는 고를 수 있습니다. 락토프리 음료 ${lactoseFreeDrinks.length}종의 단백질·당류·열량을 단백질 많은 순으로 비교했습니다.`,
   keywords: ["유당불내증 단백질 음료", "락토프리 단백질 음료", "WPI 단백질 음료", "유당불내증 단백질 보충"],
   badge: "문제 해결",
   readingTime: "4분 읽기",
-  updatedAt: "2026-03-24",
-  methodologyNote: "ProteinLab DB 락토프리 표기·제품명 기준",
-  intro: "유당불내증이 있다고 해서 단백질 음료를 전부 피할 필요는 없습니다. ProteinLab DB에서는 제품 variant에 락토프리 표기가 있거나, 웨이프로핏처럼 유당 부담을 낮춘 라인을 우선 후보로 읽는 방식이 실용적입니다.",
+  updatedAt: "2026-12-29",
+  methodologyNote: "등록 음료 중 락토프리 제품, 1병·1팩 성분표 기준",
+  intro: `유당불내증이 있으면 유당을 뺀 락토프리 단백질 음료를 고르면 됩니다. 등록 음료 중 락토프리는 ${lactoseFreeDrinks.length}종이고, 단백질은 ${lactoseFreeDrinks[lactoseFreeDrinks.length - 1].proteinPerServing}~${lactoseFreeDrinks[0].proteinPerServing}g입니다. 가장 많은 것은 뉴케어 올프로틴 41g(${newcare41.proteinPerServing}g·당류 ${newcare41.sugar}g)이고, 열량이 낮은 것을 찾는다면 뉴케어 올프로틴 워터(${newcareWater.proteinPerServing}g·${newcareWater.calories}kcal)가 있습니다. ${lactoseFreeDrinks.length}종 중 ${lactoseFreePlant.length}종은 식물성 단백질을 씁니다.`,
   summary: [
     "유당불내증이 있으면 제품명과 상세 표기에서 ‘락토프리’ 여부를 먼저 보는 편이 가장 안전합니다.",
     "뉴케어 올프로틴과 셀렉스 락토프리 라인은 바로 후보로 넣기 쉽습니다.",
-    "웨이프로핏 계열은 이름상 유당 부담을 낮춘 라인으로 읽히지만, 민감도가 높다면 소량 테스트가 먼저입니다.",
+    "셀렉스 웨이프로핏은 락토프리 제품이 아닙니다. 유당에 민감하다면 락토프리 표기가 있는 제품부터 고르세요.",
   ],
-  comparisonTitle: "락토프리·저부담 후보 제품",
-  comparisonColumns: ["뉴케어 올프로틴", "뉴케어 올프로틴 워터", "셀렉스 락토프리", "셀렉스 웨이프로핏"],
-  comparisonRows: buildComparisonRows([
-    { label: "대표 제품", values: [newcare25.name, newcareWater.name, sellexLactoseFree.name, sellexAmericano.name] },
-    { label: "용량", values: [newcare25.capacity ?? "-", newcareWater.capacity ?? "-", sellexLactoseFree.capacity ?? "-", sellexAmericano.capacity ?? "-"] },
-    { label: "단백질", values: [`${newcare25.proteinPerServing}g`, `${newcareWater.proteinPerServing}g`, `${sellexLactoseFree.proteinPerServing}g`, `${sellexAmericano.proteinPerServing}g`] },
-    { label: "당류", values: [`${newcare25.sugar}g`, `${newcareWater.sugar}g`, `${sellexLactoseFree.sugar}g`, `${sellexAmericano.sugar}g`] },
-    { label: "칼로리", values: [`${newcare25.calories}kcal`, `${newcareWater.calories}kcal`, `${sellexLactoseFree.calories}kcal`, `${sellexAmericano.calories}kcal`] },
-    { label: "판단 기준", values: ["락토프리 표기", "락토프리 표기", "락토프리 표기", "웨이프로핏 라인"] },
-  ]),
+  comparisonTitle: `락토프리 단백질 음료 ${lactoseFreeDrinks.length}종 (단백질 많은 순)`,
+  comparisonColumns: ["단백질", "당류", "열량", "용량"],
+  comparisonRows: lactoseFreeDrinks.map((product, index) => ({
+    label: `${index + 1}. ${formatProductLabel(product.brand, product.name)}`,
+    values: [`${product.proteinPerServing}g`, `${product.sugar ?? "-"}g`, `${product.calories}kcal`, product.capacity ?? "-"],
+  })),
   sections: [
     {
       title: "어떻게 읽으면 되나",
       items: [
-        { title: "1순위는 락토프리 표기", body: "ProteinLab DB 기준으로 variant가 락토프리인 제품을 먼저 좁히면 실수가 적습니다. 뉴케어 올프로틴, 올프로틴 워터, 셀렉스 프로틴 락토프리가 대표적입니다." },
-        { title: "웨이프로핏 계열은 보조 후보", body: "셀렉스 웨이프로핏, 웨이프로틴 라인은 이름상 유당 부담을 낮춘 보충형으로 읽히지만, DB의 proteinSource는 혼합으로 표기되어 있어 절대적 보장은 아닙니다." },
+        { title: "1순위는 락토프리 표기", body: "포장이나 상품 설명에 락토프리라고 적힌 제품부터 좁히면 실수가 적습니다. 뉴케어 올프로틴, 올프로틴 워터, 셀렉스 프로틴 락토프리가 대표적입니다." },
+        { title: "식물성 제품도 후보", body: `${lactoseFreePlant.map((product) => formatProductLabel(product.brand, product.name)).join(", ")}은 식물성 단백질 음료입니다. 우유 단백질까지 피해야 한다면 원재료명과 알레르기 표시를 따로 확인하세요.` },
         { title: "극민감자면 소량 테스트", body: "같은 락토프리 제품이라도 개인 반응은 다를 수 있습니다. 의학적 진단이 필요한 상황이라면 제품 선택보다 전문 상담이 우선입니다." },
       ],
     },
@@ -479,22 +480,22 @@ export const lactoseFreeProteinDrinkConfig: ComparePageConfig = {
       items: [
         { title: "무난한 밀크형", body: "뉴케어 올프로틴 25g 라인이 좋습니다. 락토프리 표기가 분명하고 단백질도 25g으로 충분합니다." },
         { title: "가벼운 워터형", body: "뉴케어 올프로틴 워터가 가장 편합니다. 350mL에 80kcal라 음용감이 가볍고 당류 0g입니다." },
-        { title: "브랜드 입문용", body: "셀렉스 쪽에서는 프로틴 락토프리와 웨이프로핏 계열을 같이 보면 됩니다. 다만 민감도가 높다면 락토프리 표기 제품부터 시작하는 편이 안전합니다." },
+        { title: "적은 양으로 시작", body: `${sellexLactoseFree.capacity} 한 팩에 단백질 ${sellexLactoseFree.proteinPerServing}g으로 양이 적은 편이라, 셀렉스를 처음 마신다면 프로틴 락토프리부터 보면 됩니다.` },
       ],
     },
     {
       title: "주의사항",
       items: [
         { title: "유당불내증과 우유 알레르기는 다릅니다", body: "이 페이지는 유당 부담 기준입니다. 우유 단백질 알레르기가 있다면 락토프리 여부와 별개로 유제품 자체를 피해야 할 수 있습니다." },
-        { title: "웨이프로핏은 보조 해석입니다", body: "이름상 유당 부담이 낮은 라인으로 읽히지만, DB에서 원료가 WPI로 명시된 것은 아닙니다. 그래서 락토프리 표기 제품보다 우선 추천하지는 않습니다." },
+        { title: "이름만으로 판단하지 마세요", body: "제품명에 웨이나 프로틴이 들어가도 락토프리라는 뜻은 아닙니다. 셀렉스 웨이프로핏처럼 락토프리 표기가 없는 제품은 유당이 있다고 보고 고르는 편이 안전합니다." },
         { title: "의학적 판단은 아닙니다", body: "증상이 심하거나 진단을 받은 경우에는 일반적인 가이드보다 개인 상태가 우선입니다. 제품 테스트도 소량부터 진행하는 편이 안전합니다." },
       ],
     },
   ],
   faq: [
     { question: "유당불내증이면 단백질 음료를 아예 못 마시나", answer: "그렇지는 않습니다. 락토프리 표기 제품이나 유당 부담이 낮은 라인을 먼저 고르면 충분히 선택지가 있습니다." },
-    { question: "WPI 제품만 골라야 하나", answer: "가장 안전한 건 락토프리 표기 확인입니다. WPI 기반 제품은 유당 부담이 낮을 수 있지만, 현재 DB에서는 모든 제품이 WPI로 명확히 구분되어 있지는 않습니다." },
-    { question: "가장 무난한 첫 제품은 무엇인가", answer: "ProteinLab DB 기준으로는 뉴케어 올프로틴 25g이나 올프로틴 워터가 가장 무난합니다. 락토프리 표기가 분명하고 수치도 안정적입니다." },
+    { question: "WPI 제품만 골라야 하나", answer: "가장 안전한 건 락토프리 표기 확인입니다. 분리유청단백(WPI)은 농축유청단백(WPC)보다 유당이 적지만 0g이라는 뜻은 아닙니다." },
+    { question: "가장 무난한 첫 제품은 무엇인가", answer: `우유 같은 맛을 원하면 뉴케어 올프로틴(${newcare25.proteinPerServing}g·${newcare25.calories}kcal), 가벼운 음료를 원하면 뉴케어 올프로틴 워터(${newcareWater.proteinPerServing}g·${newcareWater.calories}kcal)가 있습니다. 둘 다 락토프리이고 당류 0g입니다. 처음에는 적은 양으로 확인하세요.` },
   ],
   relatedGuides: [
     commonRelated[1],
