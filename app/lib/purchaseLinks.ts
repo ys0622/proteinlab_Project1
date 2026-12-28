@@ -107,6 +107,18 @@ export function getCoupangShortLinkTarget(code?: string | null): CoupangShortLin
   return COUPANG_SHORT_LINK_TARGETS[code] ?? null;
 }
 
+/**
+ * 누르면 그 제품의 쿠팡 상품 페이지가 바로 열리는 링크인지. 단축 링크 중 상품 번호 표에 없는 것은
+ * 파트너스 검색 결과 링크(2026-11-23, 같은 상품을 못 찾은 제품)라 false다.
+ */
+export function hasDirectCoupangProductLink(coupangUrl?: string | null, slug?: string | null): boolean {
+  if (hasNoPurchasableCoupangLink(coupangUrl, slug)) return false;
+  const source = normalizeCoupangUrl(coupangUrl) ?? getKnownSourceCoupangUrlBySlug(slug);
+  if (!source) return false;
+  if (!isCoupangPartnersUrl(source)) return getCoupangProductParams(source) !== null;
+  return getCoupangShortLinkTarget(new URL(source).pathname.split("/").pop()) !== null;
+}
+
 export function isValidExternalUrl(value?: string | null): value is string {
   if (!value || value === "#") return false;
 

@@ -2,7 +2,10 @@ import { barProductsWithGrades, chickenProducts, mockProducts, powderProducts, s
 import type { ProductDetailProps } from "../data/products";
 import { selectHomeDiscovery } from "./homeDiscovery";
 import type { CurationDefinition, CurationGuideLink, CurationInfoSection } from "./curationSystem";
+import type { CurationCategory } from "./curationSystem";
 import { getCurationDefinition, getPopularCurations, getRecommendedProductsForCuration } from "./curationSystem";
+import { isPlaceholderImage } from "./productImage";
+import { hasDirectCoupangProductLink } from "./purchaseLinks";
 
 type CategoryKey = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack" | "both";
 
@@ -669,6 +672,21 @@ function buildCurationAnswer(label: string, groups: Array<[string, ProductDetail
   return { full, short: `${lead} 성분표 수치로 비교하고 쿠팡 가격까지 확인할 수 있습니다.` };
 }
 
+/**
+ * 추천 칸은 쿠팡 상품이 바로 열리고 사진이 있는 제품으로 먼저 채운다(2026-12-28). 검색 결과 링크만 있거나
+ * 사진이 없는 제품은 자리가 남을 때만 넣고, 나머지는 아래 비교 목록에 그대로 보인다.
+ */
+function pickRecommended(products: ProductDetailProps[], category: CurationCategory, slug: string, limit: number) {
+  const ready = products.filter(
+    (product) => hasDirectCoupangProductLink(product.coupangUrl, product.slug) && !isPlaceholderImage(product.slug ?? ""),
+  );
+  const picked = getRecommendedProductsForCuration(ready, category, slug, limit);
+  if (picked.length >= limit) return picked;
+  const shown = new Set(picked.map((product) => product.slug));
+  const rest = getRecommendedProductsForCuration(products, category, slug, products.length).filter((product) => !shown.has(product.slug));
+  return [...picked, ...rest].slice(0, limit);
+}
+
 export function getCurationLandingData(slug: string, views?: Record<string, Record<string, number>>) {
   const definition = getCurationDefinition(slug);
   if (!definition) return null;
@@ -720,19 +738,19 @@ export function getCurationLandingData(slug: string, views?: Record<string, Reco
       : null;
 
   const recommendedDrinks = curation.categories.drink
-    ? (popularPick(mockProducts, "drink") ?? getRecommendedProductsForCuration(mockProducts, "drink", curation.slug, 6))
+    ? (popularPick(mockProducts, "drink") ?? pickRecommended(mockProducts, "drink", curation.slug, 6))
     : [];
   const recommendedBars = curation.categories.bar
-    ? (popularPick(barProductsWithGrades, "bar") ?? getRecommendedProductsForCuration(barProductsWithGrades, "bar", curation.slug, 6))
+    ? (popularPick(barProductsWithGrades, "bar") ?? pickRecommended(barProductsWithGrades, "bar", curation.slug, 6))
     : [];
   const recommendedYogurts = curation.categories.yogurt
-    ? (popularPick(yogurtProducts, "yogurt") ?? getRecommendedProductsForCuration(yogurtProducts, "yogurt", curation.slug, 6))
+    ? (popularPick(yogurtProducts, "yogurt") ?? pickRecommended(yogurtProducts, "yogurt", curation.slug, 6))
     : [];
   const recommendedShakes = curation.categories.shake
-    ? (popularPick(shakeProducts, "shake") ?? getRecommendedProductsForCuration(shakeProducts, "shake", curation.slug, 6))
+    ? (popularPick(shakeProducts, "shake") ?? pickRecommended(shakeProducts, "shake", curation.slug, 6))
     : [];
   const recommendedSoymilks = curation.categories.soymilk
-    ? (popularPick(soymilkProducts, "soymilk") ?? getRecommendedProductsForCuration(soymilkProducts, "soymilk", curation.slug, 6))
+    ? (popularPick(soymilkProducts, "soymilk") ?? pickRecommended(soymilkProducts, "soymilk", curation.slug, 6))
     : [];
 
   // 첫 문장이 "조건에 맞는 제품이 몇 개이고 수치가 어떤지"에 바로 답하도록 데이터에서 계산한다(2026-11-14, ChatGPT 유입 랜딩 보강).
@@ -775,15 +793,15 @@ export function getCurationLandingData(slug: string, views?: Record<string, Reco
     recommendedSoymilks,
     powderProducts: powderProductsForCuration,
     recommendedPowders: curation.categories.powder
-      ? getRecommendedProductsForCuration(powderProducts, "powder", curation.slug, 6)
+      ? pickRecommended(powderProducts, "powder", curation.slug, 6)
       : [],
     chickenProducts: chickenProductsForCuration,
     recommendedChickens: curation.categories.chicken
-      ? getRecommendedProductsForCuration(chickenProducts, "chicken", curation.slug, 6)
+      ? pickRecommended(chickenProducts, "chicken", curation.slug, 6)
       : [],
     snackProducts: snackProductsForCuration,
     recommendedSnacks: curation.categories.snack
-      ? getRecommendedProductsForCuration(snackProducts, "snack", curation.slug, 6)
+      ? pickRecommended(snackProducts, "snack", curation.slug, 6)
       : [],
   };
 }
