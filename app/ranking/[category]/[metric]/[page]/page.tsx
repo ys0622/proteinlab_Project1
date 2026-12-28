@@ -1,3 +1,4 @@
+import { SEO_YEAR } from "@/app/lib/seoYear";
 import { notFound } from "next/navigation";
 import { renderRankingPage } from "../../../RankingContent";
 import type { FullCatalogProductCategory } from "../../../../lib/categories";
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const { category, metric, page } = await params;
   return {
-    title: "단백질 랭킹 2026 — 밀도·다이어트·퍼포먼스 기준 순위",
+    title: `단백질 랭킹 ${SEO_YEAR} — 밀도·다이어트·퍼포먼스 기준 순위`,
     description: "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 단백질 과자를 영양성분 기준으로 계산한 순위입니다.",
     alternates: { canonical: `https://proteinlab.kr/ranking/${category}/${metric}/${page}` },
   };

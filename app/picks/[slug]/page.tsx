@@ -1,3 +1,4 @@
+import { SEO_YEAR } from "@/app/lib/seoYear";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -111,8 +112,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const products = pick.filterProducts(await getProductsByCategoryAsync(pick.productType));
   const title =
     pick.slug === "protein-milky"
-      ? "밀크형 단백질 음료 추천 | 초코·바닐라 RTD 비교 2026"
-      : `${pick.title} | 조건별 단백질 추천 2026`;
+      ? `밀크형 단백질 음료 추천 | 초코·바닐라 RTD 비교 ${SEO_YEAR}`
+      : `${pick.title} | 조건별 단백질 추천 ${SEO_YEAR}`;
   const description =
     pick.slug === "protein-milky"
       ? `초코우유, 바닐라, 밀크티처럼 부드러운 밀크형 단백질 음료 ${products.length}종을 단백질 함량, 당류, 칼로리 기준으로 비교합니다.`
