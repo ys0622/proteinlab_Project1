@@ -2725,7 +2725,8 @@
     "gradeTags": [],
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EB%A6%BC%20%EB%8B%AD%EA%B0%80%EC%8A%B4%EC%82%B4%20%EB%8B%A8%EB%B0%B1%EC%A7%88%EB%B0%94%20(%EB%B2%A0%EB%A6%AC)",
     "fat": 4.8,
-    "sodium": 200
+    "sodium": 200,
+    "coupangUrl": "https://www.coupang.com/vp/products/9715001289?itemId=29069231162&vendorItemId=82547664593"
   },
   {
     "slug": "harim-chicken-proteinbar-nuts-46",
@@ -2745,7 +2746,8 @@
     "gradeTags": [],
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EB%A6%BC%20%EB%8B%AD%EA%B0%80%EC%8A%B4%EC%82%B4%20%EB%8B%A8%EB%B0%B1%EC%A7%88%EB%B0%94%20(%EB%84%88%EC%B8%A0)",
     "fat": 12,
-    "sodium": 120
+    "sodium": 120,
+    "coupangUrl": "https://www.coupang.com/vp/products/6642959438?itemId=15193426105&vendorItemId=82414599262"
   },
   {
     "slug": "flymill-proteinbar-crunch-white-choco-40",

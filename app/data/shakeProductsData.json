@@ -5646,7 +5646,8 @@
       "cholesterolMg": 20,
       "sodiumMg": 170
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%84%88%ED%8B%B0%EC%B4%88%EC%BD%94)"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%84%88%ED%8B%B0%EC%B4%88%EC%BD%94)",
+    "coupangUrl": "https://www.coupang.com/vp/products/9593322085?itemId=28643882733&vendorItemId=95586540413"
   },
   {
     "slug": "hymune-active-protein-shake-strawberry-yogurt-40",
@@ -5680,7 +5681,8 @@
       "cholesterolMg": 5,
       "sodiumMg": 170
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%94%B8%EA%B8%B0%EC%9A%94%EA%B1%B0%ED%8A%B8)"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%94%B8%EA%B8%B0%EC%9A%94%EA%B1%B0%ED%8A%B8)",
+    "coupangUrl": "https://www.coupang.com/vp/products/9593322143?itemId=28643883040&vendorItemId=95586540930"
   },
   {
     "slug": "hymune-active-protein-shake-jeju-matcha-40",
@@ -5714,7 +5716,8 @@
       "cholesterolMg": 0,
       "sodiumMg": 200
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EC%A0%9C%EC%A3%BC%EB%A7%90%EC%B0%A8)"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EC%9D%B4%EB%AE%A8%20%EC%95%A1%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EC%A0%9C%EC%A3%BC%EB%A7%90%EC%B0%A8)",
+    "coupangUrl": "https://www.coupang.com/vp/products/9593322144?itemId=28643883055&vendorItemId=95586540937"
   },
   {
     "slug": "labnosh-proteinshake-peanut-butter-50",
@@ -5749,6 +5752,7 @@
       "sodiumMg": 309.3,
       "fiberG": 10.3
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9E%A9%EB%85%B8%EC%89%AC%20%ED%94%84%EB%A1%9C%ED%8B%B4%EC%89%90%EC%9D%B4%ED%81%AC%20(%ED%94%BC%EB%84%9B%EB%B2%84%ED%84%B0)"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9E%A9%EB%85%B8%EC%89%AC%20%ED%94%84%EB%A1%9C%ED%8B%B4%EC%89%90%EC%9D%B4%ED%81%AC%20(%ED%94%BC%EB%84%9B%EB%B2%84%ED%84%B0)",
+    "coupangUrl": "https://www.coupang.com/vp/products/9661437416?itemId=28882663166&vendorItemId=95815552115"
   }
 ]
