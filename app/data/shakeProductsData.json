@@ -6098,5 +6098,110 @@
       "fiberG": 4
     },
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97%20%EB%8B%A8%EB%B0%B1%EC%A7%88%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%94%B8%EA%B8%B0%20%ED%81%AC%EB%9F%B0%EC%B9%98)"
+  },
+  {
+    "slug": "macplan-daily-protein-shake-choco-45",
+    "brand": "맥플랜",
+    "name": "데일리 프로틴 쉐이크 (초코)",
+    "capacity": "45g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 20.3,
+    "calories": 171,
+    "sugar": 1.9,
+    "fat": 3.5,
+    "sodium": 235.2,
+    "density": "11.9g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "초코",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 171,
+      "proteinG": 20.3,
+      "carbsG": 16.5,
+      "sugarsG": 1.9,
+      "fatG": 3.5,
+      "satFatG": 2.5,
+      "transFatG": 0,
+      "cholesterolMg": 9.4,
+      "sodiumMg": 235.2,
+      "fiberG": 4
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EC%B4%88%EC%BD%94)"
+  },
+  {
+    "slug": "macplan-daily-protein-shake-peanutbutter-45",
+    "brand": "맥플랜",
+    "name": "데일리 프로틴 쉐이크 (피넛버터)",
+    "capacity": "45g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 20.2,
+    "calories": 184,
+    "sugar": 1.6,
+    "fat": 5.6,
+    "sodium": 193.1,
+    "density": "11.0g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "피넛버터",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 184,
+      "proteinG": 20.2,
+      "carbsG": 15.1,
+      "sugarsG": 1.6,
+      "fatG": 5.6,
+      "satFatG": 2.3,
+      "transFatG": 0,
+      "cholesterolMg": 10,
+      "sodiumMg": 193.1,
+      "fiberG": 4
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%ED%94%BC%EB%84%9B%EB%B2%84%ED%84%B0)"
+  },
+  {
+    "slug": "macplan-daily-protein-shake-strawberry-yogurt-45",
+    "brand": "맥플랜",
+    "name": "데일리 프로틴 쉐이크 (딸기요거트)",
+    "capacity": "45g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 20.3,
+    "calories": 167,
+    "sugar": 2.1,
+    "fat": 2.6,
+    "sodium": 224.7,
+    "density": "12.2g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "딸기요거트",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 167,
+      "proteinG": 20.3,
+      "carbsG": 17.6,
+      "sugarsG": 2.1,
+      "fatG": 2.6,
+      "satFatG": 2.1,
+      "transFatG": 0,
+      "cholesterolMg": 6.6,
+      "sodiumMg": 224.7,
+      "fiberG": 4.1
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%94%B8%EA%B8%B0%EC%9A%94%EA%B1%B0%ED%8A%B8)"
   }
 ]

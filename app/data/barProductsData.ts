@@ -669,6 +669,17 @@ const exactNutritionBySlug: Record<string, NutritionPatch> = {
     sodiumMg: 232,
     fiberG: 2.6,
   },
+  "balance-meal-protein-bar-choco-38": {
+    caloriesKcal: 165,
+    proteinG: 12,
+    carbsG: 18,
+    sugarsG: 0,
+    fatG: 5,
+    satFatG: 2.6,
+    transFatG: 0,
+    cholesterolMg: 0,
+    sodiumMg: 200,
+  },
   "newcare-allprotein-crunch-bar-doublechoco-70": {
     caloriesKcal: 293,
     proteinG: 26,
