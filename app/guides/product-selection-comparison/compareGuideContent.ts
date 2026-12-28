@@ -527,12 +527,12 @@ export const proteinDrinkFor50sConfig: ComparePageConfig = {
   title: "50대 단백질 음료 추천",
   seoTitle: `50대 단백질 음료 추천 | 당류 ${fiftiesPicks.sugarRange}g·단백질 ${fiftiesPicks.proteinRange}g 3종 성분 비교`,
   description: `50대가 매일 마시기 좋은 단백질 음료를 당류 3g 이하·단백질 10~25g·250mL 이하 기준으로 골랐습니다. 하이뮨 프로틴 밸런스 액티브 ${hymune.proteinPerServing}g, 뉴케어 올프로틴 ${newcare25.proteinPerServing}g, 셀렉스 락토프리 ${sellexLactoseFree.proteinPerServing}g을 성분표로 비교합니다.`,
-  keywords: ["50대 단백질 음료", "중장년 단백질 추천", "근감소증 단백질", "시니어 단백질 음료"],
+  keywords: ["50대 단백질 음료", "부모님 단백질 음료", "노인 단백질 음료", "중장년 단백질 추천", "시니어 단백질 음료"],
   badge: "연령 맞춤",
   readingTime: "4분 읽기",
-  updatedAt: "2026-10-29",
+  updatedAt: "2026-12-29",
   methodologyNote: "ProteinLab DB 음료 중 당류 3g 이하·단백질 10~25g·250mL 이하·쿠팡 판매 확인 제품 기준",
-  intro: "50대 이후에는 근육량이 서서히 줄기 시작하고, 식사량이나 소화 부담 때문에 단백질을 꾸준히 챙기기 더 어려워집니다. 그래서 단순히 고단백만 보기보다 소화 부담, 당류, 나트륨, 균형영양 성격을 함께 보는 편이 더 현실적입니다.",
+  intro: `50대 본인이 마시거나 60~70대 부모님께 드릴 단백질 음료는 당류 3g 이하, 단백질 10~25g, 250mL 이하 한 팩부터 고르면 됩니다. 이 기준에 맞는 제품은 하이뮨 프로틴 밸런스 액티브(${hymune.proteinPerServing}g·${hymune.calories}kcal), 뉴케어 올프로틴(${newcare25.proteinPerServing}g·${newcare25.calories}kcal), 우유가 불편하면 셀렉스 락토프리(${sellexLactoseFree.proteinPerServing}g·${sellexLactoseFree.calories}kcal)입니다. 단백질 양만 보기보다 소화 부담, 당류, 나트륨을 함께 보는 편이 현실적입니다.`,
   summary: [
     "이 글의 기준은 당류 3g 이하, 단백질 10~25g, 250mL 이하입니다. 아래 세 제품이 모두 이 기준에 들어갑니다.",
     "소화 부담이 적고 당류·나트륨이 과하지 않은 제품부터 좁히는 편이 실용적입니다.",
@@ -585,6 +585,7 @@ export const proteinDrinkFor50sConfig: ComparePageConfig = {
   ],
   faq: [
     { question: "50대는 어떤 단백질 음료부터 시작하는 게 좋나", answer: `이 글 기준(당류 3g 이하·단백질 10~25g·250mL 이하)에 맞는 하이뮨 프로틴 밸런스 액티브(${hymune.proteinPerServing}g·당류 ${hymune.sugar}g), 뉴케어 올프로틴(${newcare25.proteinPerServing}g·당류 ${newcare25.sugar}g), 셀렉스 락토프리(${sellexLactoseFree.proteinPerServing}g·당류 ${sellexLactoseFree.sugar}g) 중에서 시작하면 됩니다. 우유가 부담되면 락토프리부터 봅니다.` },
+    { question: "부모님께 드릴 단백질 음료는 무엇이 좋나", answer: `우유를 드시고 속이 불편했다면 유당을 뺀 셀렉스 락토프리(${sellexLactoseFree.capacity}·단백질 ${sellexLactoseFree.proteinPerServing}g·당류 ${sellexLactoseFree.sugar}g), 한 팩으로 단백질을 더 챙기려면 뉴케어 올프로틴(${newcare25.capacity}·${newcare25.proteinPerServing}g·당류 ${newcare25.sugar}g)을 먼저 봅니다. 신장 질환이 있거나 단백질 제한 식사를 하는 분이라면 드리기 전에 담당 의료진에게 양을 확인하세요.` },
     { question: "50대에게 40g 제품도 괜찮나", answer: "운동 목적이 뚜렷하지 않다면 40g급 초고단백은 우선순위가 낮습니다. 건강 유지 목적이라면 10~25g대 제품을 나눠 섭취하는 편이 더 현실적입니다." },
     { question: "식사 대신 마셔도 되나", answer: "단백질 음료는 기본적으로 보충용으로 보는 편이 안전합니다. 식사를 완전히 대체하기보다 식사와 함께 또는 식후 보충으로 쓰는 흐름이 더 무난합니다." },
     { question: "세 제품 중 한 병 열량이 가장 낮은 것은 무엇인가", answer: `한 팩 기준 하이뮨 프로틴 밸런스 액티브 ${hymune.calories}kcal, 뉴케어 올프로틴 ${newcare25.calories}kcal, 셀렉스 락토프리 ${sellexLactoseFree.calories}kcal입니다.` },

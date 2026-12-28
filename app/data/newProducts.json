@@ -1954,5 +1954,25 @@
   {
     "slug": "myoptimal-protein-shake-choco-40",
     "addedAt": "2026-12-29"
+  },
+  {
+    "slug": "lalasweet-protein-shake-grain-45",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "slug": "lalasweet-protein-shake-choco-45",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "slug": "lalasweet-protein-shake-sweetpotato-45",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "slug": "lalasweet-protein-shake-strawberry-45",
+    "addedAt": "2026-12-29"
+  },
+  {
+    "slug": "lalasweet-lowsugar-soymilk-190",
+    "addedAt": "2026-12-29"
   }
 ]

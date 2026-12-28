@@ -5958,5 +5958,145 @@
       "fiberG": 7
     },
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%88%EC%9D%B4%EC%98%B5%ED%8B%B0%EB%A9%80%20%EB%8B%A8%EB%B0%B1%EC%A7%88%EC%89%90%EC%9D%B4%ED%81%AC%20(%EC%B4%88%EC%BD%94%EB%A7%9B)"
+  },
+  {
+    "slug": "lalasweet-protein-shake-grain-45",
+    "brand": "라라스윗",
+    "name": "단백질 쉐이크 (곡물 크런치)",
+    "capacity": "45g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 20,
+    "calories": 165,
+    "sugar": 2,
+    "fat": 2.2,
+    "sodium": 240,
+    "density": "12.1g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "곡물 크런치",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 165,
+      "proteinG": 20,
+      "carbsG": 21,
+      "sugarsG": 2,
+      "fatG": 2.2,
+      "satFatG": 1.2,
+      "transFatG": 0,
+      "cholesterolMg": 10,
+      "sodiumMg": 240,
+      "fiberG": 5
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97%20%EB%8B%A8%EB%B0%B1%EC%A7%88%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EA%B3%A1%EB%AC%BC%20%ED%81%AC%EB%9F%B0%EC%B9%98)"
+  },
+  {
+    "slug": "lalasweet-protein-shake-choco-45",
+    "brand": "라라스윗",
+    "name": "단백질 쉐이크 (초코 크런치)",
+    "capacity": "45g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 20,
+    "calories": 155,
+    "sugar": 3,
+    "fat": 3,
+    "sodium": 220,
+    "density": "12.9g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "초코 크런치",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 155,
+      "proteinG": 20,
+      "carbsG": 18,
+      "sugarsG": 3,
+      "fatG": 3,
+      "satFatG": 1.8,
+      "transFatG": 0,
+      "cholesterolMg": 15,
+      "sodiumMg": 220,
+      "fiberG": 6
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97%20%EB%8B%A8%EB%B0%B1%EC%A7%88%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EC%B4%88%EC%BD%94%20%ED%81%AC%EB%9F%B0%EC%B9%98)"
+  },
+  {
+    "slug": "lalasweet-protein-shake-sweetpotato-45",
+    "brand": "라라스윗",
+    "name": "단백질 쉐이크 (고구마 크런치)",
+    "capacity": "45g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 20,
+    "calories": 165,
+    "sugar": 3,
+    "fat": 2.1,
+    "sodium": 270,
+    "density": "12.1g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "고구마 크런치",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 165,
+      "proteinG": 20,
+      "carbsG": 21,
+      "sugarsG": 3,
+      "fatG": 2.1,
+      "satFatG": 1,
+      "transFatG": 0,
+      "cholesterolMg": 15,
+      "sodiumMg": 270,
+      "fiberG": 4
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97%20%EB%8B%A8%EB%B0%B1%EC%A7%88%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EA%B3%A0%EA%B5%AC%EB%A7%88%20%ED%81%AC%EB%9F%B0%EC%B9%98)"
+  },
+  {
+    "slug": "lalasweet-protein-shake-strawberry-45",
+    "brand": "라라스윗",
+    "name": "단백질 쉐이크 (딸기 크런치)",
+    "capacity": "45g",
+    "variant": "파우치형",
+    "tags": [
+      "파우치형",
+      "쉐이크"
+    ],
+    "proteinPerServing": 20,
+    "calories": 155,
+    "sugar": 4,
+    "fat": 2.3,
+    "sodium": 200,
+    "density": "12.9g/100kcal",
+    "productUrl": "#",
+    "productType": "shake",
+    "gradeTags": [],
+    "flavor": "딸기 크런치",
+    "nutritionBasis": "per_pack",
+    "nutritionPerBottle": {
+      "caloriesKcal": 155,
+      "proteinG": 20,
+      "carbsG": 18,
+      "sugarsG": 4,
+      "fatG": 2.3,
+      "satFatG": 0.9,
+      "transFatG": 0,
+      "cholesterolMg": 15,
+      "sodiumMg": 200,
+      "fiberG": 4
+    },
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9D%BC%EB%9D%BC%EC%8A%A4%EC%9C%97%20%EB%8B%A8%EB%B0%B1%EC%A7%88%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EB%94%B8%EA%B8%B0%20%ED%81%AC%EB%9F%B0%EC%B9%98)"
   }
 ]

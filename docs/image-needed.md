@@ -33,10 +33,15 @@
 | 쉐이크 | 마이옵티멀 단백질쉐이크 (플레인) 40g | myoptimal-protein-shake-plain-40 |  | public/shake-image/myoptimal-protein-shake-plain-40.webp |
 | 쉐이크 | 마이옵티멀 단백질쉐이크 (흑임자맛) 40g | myoptimal-protein-shake-blacksesame-40 |  | public/shake-image/myoptimal-protein-shake-blacksesame-40.webp |
 | 쉐이크 | 마이옵티멀 단백질쉐이크 (초코맛) 40g | myoptimal-protein-shake-choco-40 |  | public/shake-image/myoptimal-protein-shake-choco-40.webp |
+| 쉐이크 | 라라스윗 단백질 쉐이크 (곡물 크런치) 45g | lalasweet-protein-shake-grain-45 |  | public/shake-image/lalasweet-protein-shake-grain-45.webp |
+| 쉐이크 | 라라스윗 단백질 쉐이크 (초코 크런치) 45g | lalasweet-protein-shake-choco-45 |  | public/shake-image/lalasweet-protein-shake-choco-45.webp |
+| 쉐이크 | 라라스윗 단백질 쉐이크 (고구마 크런치) 45g | lalasweet-protein-shake-sweetpotato-45 |  | public/shake-image/lalasweet-protein-shake-sweetpotato-45.webp |
+| 쉐이크 | 라라스윗 단백질 쉐이크 (딸기 크런치) 45g | lalasweet-protein-shake-strawberry-45 |  | public/shake-image/lalasweet-protein-shake-strawberry-45.webp |
 | 두유 | 베지밀 담백한 에이 검은콩 두유 190mL | vegemil-a-blackbean-190 | https://www.coupang.com/vp/products/8987564963?itemId=27989776125&vendorItemId=95740166649 | public/soymilk-image/vegemil-a-blackbean-190.webp |
 | 두유 | 베지밀 달콤한 비 검은콩 두유 190mL | vegemil-b-blackbean-190 | https://www.coupang.com/vp/products/6572413939?itemId=19475670990&vendorItemId=94547608718 | public/soymilk-image/vegemil-b-blackbean-190.webp |
 | 두유 | 이롬 국산콩 두유 무가당 약콩 99 190mL | erom-yakkong99-unsweetened-190 |  | public/soymilk-image/erom-yakkong99-unsweetened-190.webp |
 | 두유 | 서울우유 서울두유 플레인 190mL | seoulmilk-seoul-soymilk-plain-190 |  | public/soymilk-image/seoulmilk-seoul-soymilk-plain-190.webp |
+| 두유 | 라라스윗 저당 꼬숩두유 190mL | lalasweet-lowsugar-soymilk-190 |  | public/soymilk-image/lalasweet-lowsugar-soymilk-190.webp |
 | 파우더 | 다이마타이즈 ISO 100 (고메 바닐라) 610g | dymatize-iso100-gourmetvanilla-610 | https://www.coupang.com/vp/products/8985354829?itemId=26313605989&vendorItemId=95690794283 | public/powder-image/dymatize-iso100-gourmetvanilla-610.webp |
 | 파우더 | 칼로바이 퍼펙트 파워쉐이크 (바나나) 2kg | calobye-perfect-powershake-banana-2000 |  | public/powder-image/calobye-perfect-powershake-banana-2000.webp |
 | 파우더 | 칼로바이 밸런스 파워쉐이크 아이솔레이트 (딸기) 2kg | calobye-balance-powershake-isolate-strawberry-2000 | https://www.coupang.com/vp/products/9201140780?itemId=27467398453&vendorItemId=94432630143 | public/powder-image/calobye-balance-powershake-isolate-strawberry-2000.webp |

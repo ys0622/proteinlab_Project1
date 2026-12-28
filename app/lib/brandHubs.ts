@@ -39,6 +39,7 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   노브랜드: "nobrand",
   마이프로틴: "myprotein",
   마이옵티멀: "myoptimal",
+  라라스윗: "lalasweet",
   오스퀘어: "osquare",
   씨알로: "cralo",
   크라운: "crown",

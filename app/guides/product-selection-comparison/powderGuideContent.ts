@@ -150,6 +150,8 @@ const pickWhey = [...ofType("whey")].filter(hasSugar).sort(byPctThenSugar)[0];
 const pickSenior = [...ofType("senior")].sort((a, b) => pct(b) - pct(a))[0];
 const pickLine = (p: ProductDetailProps) => `${label(p)}(1회 ${fmt(p.proteinPerServing)}g · 함량 ${pctText(p)} · ${kcalText(p)} · 당류 ${sugarText(p)})`;
 
+const lactoseFreePowders = powder.filter((p) => p.name.includes("락토프리"));
+
 export const proteinPowderTop10Config: ComparePageConfig = {
   slug: "protein-powder-top10",
   // 2026-11-18 빙 '단백질 보충제 추천' 1~8위에 없음('파우더 추천'은 2위) → 제목 앞에 '보충제'와 데이터 수치.
@@ -160,7 +162,7 @@ export const proteinPowderTop10Config: ComparePageConfig = {
   keywords: ["단백질 파우더 추천", "단백질 보충제 추천", "프로틴 파우더 추천", "단백질 함량 높은 보충제", "저당 단백질 파우더", "WPI 보충제 추천"],
   badge: "파우더 TOP 10",
   readingTime: "5분 읽기",
-  updatedAt: "2026-11-29",
+  updatedAt: "2026-12-29",
   methodologyNote: `ProteinLab 파우더 ${powder.length}종 성분표 기준 · 게이너·식사대용 제외 · 당류 표시 제품만 순위`,
   intro: `단백질 보충제(파우더)는 1회 제공량이 ${range(powder.map(serving), "g")}로 제품마다 달라서 1회 단백질 g만 보면 비교가 어렵습니다. 그래서 이 순위는 1회 제공량 중 단백질이 차지하는 비율(단백질 함량 %)을 먼저 보고, 같으면 당류가 낮은 순으로 정했습니다. 게이너·식사대용 ${excludedGainerMeal.length}종은 목적이 달라 따로 다룹니다.`,
   summary: [
@@ -222,7 +224,7 @@ export const proteinPowderTop10Config: ComparePageConfig = {
   faq: [
     { question: "단백질 함량이 가장 높은 파우더는 무엇인가요?", answer: `당류가 표시된 제품 중에서는 ${label(top10[0])}(${pctText(top10[0])})입니다. 당류 표시가 없는 제품까지 포함하면 ${label(noSugarGeneral[0])}도 ${pctText(noSugarGeneral[0])}입니다.` },
     { question: "다이어트용 단백질 보충제는 무엇이 좋나요?", answer: `1회 단백질 20g 이상인 제품 중 열량이 가장 낮은 것은 ${pickLine(pickLowKcal)}입니다. 열량은 1회 제공량에 따라 달라지니 타는 물·우유 열량도 함께 계산하세요.` },
-    { question: "유당불내증이면 어떤 단백질 보충제를 고르나요?", answer: `유당이 적은 WPI 단독 제품(예: ${label(pickWpi)})이나 우유 단백질이 없는 식물성 제품(예: ${label(pickPlant)})을 먼저 봅니다. WPI도 유당이 완전히 없지는 않으니 증상이 심하면 식물성을 고르세요.` },
+    { question: "유당불내증이면 어떤 단백질 보충제를 고르나요?", answer: `유당이 적은 WPI 단독 제품(예: ${label(pickWpi)})이나 우유 단백질이 없는 식물성 제품(예: ${label(pickPlant)})을 먼저 봅니다. 이름에 락토프리가 붙은 파우더는 등록 ${powder.length}종 중 ${lactoseFreePowders.length}종(${lactoseFreePowders.map(label).join(", ")})입니다. WPI도 유당이 완전히 없지는 않으니 증상이 심하면 락토프리나 식물성을 고르세요.` },
     { question: "단백질 보충제와 단백질 파우더는 같은 건가요?", answer: `물이나 우유에 타 먹는 가루 형태의 단백질 보충제를 이 사이트에서는 '단백질 파우더'로 분류합니다(등록 ${powder.length}종). 병·팩에 담긴 완제품은 단백질 음료, 1회분 파우치·스틱은 단백질 쉐이크로 따로 비교합니다. 이 TOP 10은 파우더 중 게이너·식사대용을 뺀 제품의 순위입니다.` },
     { question: "단백질 함량(%)은 어떻게 계산했나요?", answer: "성분표의 1회 제공량(g)에 들어 있는 단백질(g)을 1회 제공량으로 나누고 100을 곱했습니다. 예를 들어 30g 중 27g이 단백질이면 90%입니다." },
     { question: "게이너와 식사대용 파우더는 왜 빠졌나요?", answer: `1회 제공량이 크고 탄수화물·열량 비중이 큰 제품이라 단백질 함량으로 줄을 세우면 목적과 맞지 않습니다. 게이너 ${ofType("gainer").length}종·식사대용 ${ofType("meal").length}종은 목적별 가이드에서 비교합니다.` },
@@ -261,7 +263,7 @@ export const wpiWpcIspPowderConfig: ComparePageConfig = {
   keywords: ["WPI WPC 차이", "분리유청단백 농축유청단백 차이", "분리대두단백 파우더", "아이솔레이트 단백질 파우더", "WPI 단백질 함량", "식물성 단백질 파우더"],
   badge: "원료별 비교",
   readingTime: "5분 읽기",
-  updatedAt: UPDATED,
+  updatedAt: "2026-12-29",
   methodologyNote: `ProteinLab 파우더 ${powder.length}종 중 4개 유형 ${sourceGroups.reduce((n, g) => n + g.list.length, 0)}종 · 평균은 산술평균 · 당류는 표시 제품만`,
   intro: `단백질 파우더 이름에 붙는 WPI·WPC·ISP는 단백질 원료 이름입니다. 등록 제품을 원료 유형으로 묶어 보면 아이솔레이트 ${isoGroup.list.length}종의 평균 단백질 함량은 ${fmt(isoMeanPct)}%, 혼합 ${blendGroup.list.length}종은 ${fmt(blendMeanPct)}%입니다. 다만 같은 유형 안에서도 제품별 차이가 있어 개별 성분표를 함께 봐야 합니다.`,
   summary: [
@@ -313,6 +315,7 @@ export const wpiWpcIspPowderConfig: ComparePageConfig = {
   ],
   faq: [
     { question: "WPI와 WPC는 무엇이 다른가요?", answer: "둘 다 유청 단백질 원료입니다. WPI(분리유청단백)는 유청에서 지방·유당을 더 걸러 낸 원료이고, WPC(농축유청단백)는 유청 단백질을 농축한 원료입니다. 원료 설명은 '단백질 원료 종류 정리' 가이드에 더 자세히 있습니다." },
+    { question: "유당불내증이면 WPI와 WPC 중 무엇이 낫나요?", answer: `유당을 더 걸러 낸 WPI가 낫습니다. 다만 WPI에도 유당이 조금 남을 수 있어, 증상이 심하면 이름에 락토프리가 붙은 제품(${lactoseFreePowders.map(label).join(", ")})이나 유청을 쓰지 않은 식물성 제품을 고르세요. 우유 단백질 알레르기라면 WPI·WPC·락토프리 모두 피해야 합니다.` },
     { question: "아이솔레이트 파우더는 단백질 함량이 얼마나 되나요?", answer: `등록 아이솔레이트 ${isoGroup.list.length}종의 단백질 함량은 ${range(isoGroup.list.map(pct), "%")}, 평균 ${fmt(isoMeanPct)}%입니다.` },
     { question: "분리대두단백(ISP)만 쓴 파우더도 있나요?", answer: `등록 제품 중 분리대두단백이 들어간 제품은 ${withIsp.length}종이지만 대부분 유청과 섞은 혼합형입니다. 식물성 유형은 ${sourceGroups[2].list.length}종(${sourceGroups[2].list.map(label).join(", ")})입니다.` },
     { question: "원료 유형별 당류 차이가 있나요?", answer: `표시 제품 평균은 ${sourceGroups.map((g) => `${g.name} ${sugarMean(g.list)}`).join(", ")}입니다. 유형보다 제품별 차이가 커서 성분표의 당류 줄을 직접 확인하는 편이 정확합니다.` },
