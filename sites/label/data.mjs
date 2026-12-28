@@ -23,7 +23,7 @@ const HOME_FALLBACK = "gaIdNRGs2u";
 function buyUrl(p, cat) {
   const url = overrides[p.slug]?.coupangUrl ?? p.coupangUrl;
   if (!url) return null;
-  const base = "https://proteinlab.kr/api/out/coupang";
+  const base = "/api/out/coupang";
   const code = url.match(/link\.coupang\.com\/a\/([A-Za-z0-9]+)/)?.[1];
   if (code) {
     if (code === HOME_FALLBACK || !shortTargets[code]) return null;
@@ -48,7 +48,7 @@ for (const [cat, [mapFile, dir]] of Object.entries(CATS)) {
       slug: p.slug, cat, brand: p.brand, name: p.name, capacity: p.capacity,
       protein: p.proteinPerServing, kcal: p.calories, sugar: p.sugar, fat: p.fat, sodium: p.sodium,
       serving: p.servingSizeG, source: p.proteinSource ?? "", per100: p.proteinPer100g, yogurtType: p.yogurtType ?? "",
-      image: src && fs.existsSync(src) ? src : null, buy: buyUrl(p, cat),
+      src: src && fs.existsSync(src) ? `/${dir}/${encodeURIComponent(file)}` : null, buy: buyUrl(p, cat),
     };
     bySlug.set(p.slug, item);
     return item;

@@ -1,5 +1,5 @@
 {
- "_설명": "구글에만 색인을 허용하는 주소(2026-10-26 Scott 승인). 나머지 페이지는 middleware가 X-Robots-Tag: googlebot: noindex, follow 를 붙인다(네이버 등 다른 검색엔진은 영향 없음). 기준: 핵심 허브 + 네이버 90일 클릭 가이드 10·비교 8·브랜드 10·제품 20 이상. 근거 docs/google-index-recovery-2026-10-26.md · 2026-11-16 +22(Scott 주간 계획 진행: 11/9~14 새 가이드 15 + 네이버 30일 클릭 기준 7, 124→146) · 2026-11-23 +4(Scott 주간 계획 2ⓐ: 11/3에 생긴 파우더 카테고리·파우더 TOP10이 빠져 있었음) · 2026-12-01 +8(Scott 카드 google-keep-1128 승인 4페이지 + 전략 B 파우더 브랜드 4: 디마타이즈·바디랩·옵티멈·BSN) · 2026-12-09 +7(Scott 카드 google-keep-1205 승인: 네이버 30일 클릭 기준 청소년 가이드·닥터유 단백질바 라인업 비교·고단백 음식 가이드 + 새 페이지 닭가슴살·단백질 과자 TOP10·/chicken·/snack) · 2026-12-17 165→39(Scott 승인 '둘 다 진행해': 도메인 신뢰가 낮을 때 강한 페이지만 — 핵심 목록·신뢰 페이지 12, 외부 링크 3곳이 건 가이드 5, 네이버 30일 클릭 상위·쿠팡 클릭 랜딩 17, TOP 목록 5. 뺀 126개는 docs/google-index-recovery-2026-10-26.md 아래 기록, 색인이 풀리면 다시 넓힌다)",
+ "_설명": "구글에만 색인을 허용하는 주소(2026-10-26 Scott 승인). 나머지 페이지는 middleware가 X-Robots-Tag: googlebot: noindex, follow 를 붙인다(네이버 등 다른 검색엔진은 영향 없음). 기준: 핵심 허브 + 네이버 90일 클릭 가이드 10·비교 8·브랜드 10·제품 20 이상. 근거 docs/google-index-recovery-2026-10-26.md · 2026-11-16 +22(Scott 주간 계획 진행: 11/9~14 새 가이드 15 + 네이버 30일 클릭 기준 7, 124→146) · 2026-11-23 +4(Scott 주간 계획 2ⓐ: 11/3에 생긴 파우더 카테고리·파우더 TOP10이 빠져 있었음) · 2026-12-01 +8(Scott 카드 google-keep-1128 승인 4페이지 + 전략 B 파우더 브랜드 4: 디마타이즈·바디랩·옵티멈·BSN) · 2026-12-09 +7(Scott 카드 google-keep-1205 승인: 네이버 30일 클릭 기준 청소년 가이드·닥터유 단백질바 라인업 비교·고단백 음식 가이드 + 새 페이지 닭가슴살·단백질 과자 TOP10·/chicken·/snack) · 2026-12-17 165→39(Scott 승인 '둘 다 진행해': 도메인 신뢰가 낮을 때 강한 페이지만 — 핵심 목록·신뢰 페이지 12, 외부 링크 3곳이 건 가이드 5, 네이버 30일 클릭 상위·쿠팡 클릭 랜딩 17, TOP 목록 5. 뺀 126개는 docs/google-index-recovery-2026-10-26.md 아래 기록, 색인이 풀리면 다시 넓힌다) · 2026-12-29 39→47(Scott 승인: 새 글 8쪽을 /label/ 새 주소에 올려 구글 색인 시험, docs/google-new-domain-plan-2026-12-28.md)",
  "paths": [
   "/",
   "/drinks",
@@ -39,6 +39,14 @@
   "/guides/product-selection-comparison/protein-bar-top10",
   "/guides/product-selection-comparison/chicken-breast-top10",
   "/guides/product-selection-comparison/protein-snack-top10",
-  "/guides/product-selection-comparison/protein-yogurt-top5"
+  "/guides/product-selection-comparison/protein-yogurt-top5",
+  "/label/zero-sugar-protein-drink",
+  "/label/selex-vs-hymune",
+  "/label/high-protein-bar",
+  "/label/protein-powder-ratio",
+  "/label/newyork-whey-types",
+  "/label/iso100-vs-elite-whey",
+  "/label/high-protein-soymilk",
+  "/label/greek-yogurt-protein"
  ]
 }

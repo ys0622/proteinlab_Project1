@@ -1,4 +1,4 @@
-:root{--ink:#1a1f2e;--sub:#5b6275;--line:#dfe2ea;--navy:#1d2b53;--mark:#fff1a8;--soft:#f5f6fa}
+:root{--ink:#1c1f1d;--sub:#5c625e;--line:#e2e4e0;--navy:#16412D;--mark:#fff1a8;--soft:#f5f7f4}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
@@ -39,11 +39,9 @@ tbody th{font-weight:500;min-width:170px}
 .picks li:last-child{border-bottom:1px solid var(--line)}
 .picks p{margin:0}.picks .role{font-size:14px;font-weight:700;color:#a8401f}
 .buy{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:6px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
-.buy:hover{background:#111b38}
+.buy:hover{background:#0e2b1e}
 .faq dt{font-weight:700;margin-top:18px}.faq dd{margin:4px 0 0}
 .links{margin:0;padding:0;list-style:none}.links li{padding:10px 0;border-bottom:1px solid var(--line)}
 .links a{font-weight:600;text-decoration:none}
-.big li{display:flex;gap:16px;align-items:flex-start;padding:16px 0}.big a{font-size:19px;font-weight:700;color:var(--ink)}.big p{margin:4px 0 0;font-size:15px;color:var(--sub)}
-.home h1{font-size:40px;margin-bottom:14px}.home p{color:var(--sub);font-size:18px}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--sub);padding:20px 0 32px}footer p{margin:0 0 6px}
-@media(max-width:480px){body{font-size:16px}h1{font-size:26px}h2{font-size:20px}.home h1{font-size:32px}.answer{font-size:17px;padding:16px}.cell .ph{width:36px;height:36px}.cell .ph.none{font-size:0}th,td{padding:10px 6px}tbody th{min-width:128px}.cell{gap:8px}table{font-size:14px}.picks li{gap:14px}.picks .ph{width:72px;height:72px}}
+@media(max-width:480px){body{font-size:16px}h1{font-size:26px}h2{font-size:20px}.answer{font-size:17px;padding:16px}.cell .ph{width:36px;height:36px}.cell .ph.none{font-size:0}th,td{padding:10px 6px}tbody th{min-width:128px}.cell{gap:8px}table{font-size:14px}.picks li{gap:14px}.picks .ph{width:72px;height:72px}}

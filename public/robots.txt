@@ -5,6 +5,14 @@ Disallow: /api/
 Disallow: /admin/
 Disallow: /*no-image.webp
 
+User-Agent: Yeti
+User-Agent: Daumoa
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /label/
+Disallow: /*no-image.webp
+
 User-Agent: Googlebot
 Allow: /
 Disallow: /api/

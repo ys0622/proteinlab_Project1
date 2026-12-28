@@ -101,6 +101,18 @@ const correctionLog = [
   { date: "2026-10-22", body: "단백질 바 97개 성분표를 대조해 15개 제품의 상세 수치를 라벨에 맞게 고쳤습니다." },
 ];
 
+// 구글 색인 시험용 글(app/label, 2026-12-29). Next 화면이 아니라 HTML을 그대로 내보내므로 <a>로 건다.
+const labelArticles = [
+  { slug: "zero-sugar-protein-drink", title: "당류 0g인데 단백질은 20g 이상인 음료" },
+  { slug: "selex-vs-hymune", title: "셀렉스와 하이뮨, 어느 쪽이 나을까" },
+  { slug: "high-protein-bar", title: "단백질바, 정말 단백질이 많은 것만 추리면" },
+  { slug: "protein-powder-ratio", title: "단백질 보충제, 한 스쿱에서 진짜 단백질은 얼마나 될까" },
+  { slug: "newyork-whey-types", title: "뉴욕웨이, 이름 말고 단백질 비율로 고르기" },
+  { slug: "iso100-vs-elite-whey", title: "ISO 100과 엘리트 웨이, 무엇이 다를까" },
+  { slug: "high-protein-soymilk", title: "두유로 단백질을 채우려면 몇 g짜리를 사야 할까" },
+  { slug: "greek-yogurt-protein", title: "그릭요거트의 단백질, 꾸덕함으로 짐작하면 틀립니다" },
+];
+
 export default async function MethodologyPage() {
   const categories = ["drink", "bar", "shake", "yogurt", "soymilk", "powder", "chicken", "snack"] as const;
   const lists = await Promise.all(categories.map((category) => getProductsByCategoryAsync(category)));
@@ -198,6 +210,17 @@ export default async function MethodologyPage() {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-bold text-[var(--foreground)]">이 계산으로 쓴 비교</h2>
+            <ul className="mt-3 space-y-2 text-[14px] leading-6">
+              {labelArticles.map((item) => (
+                <li key={item.slug}>
+                  <a href={`/label/${item.slug}`} className="text-[var(--accent)] hover:underline">{item.title}</a>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section>
