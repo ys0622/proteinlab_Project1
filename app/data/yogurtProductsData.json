@@ -4764,5 +4764,45 @@
     "nutritionBasis": "per_unit",
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A4%EC%9D%BC%20%EB%B0%94%EC%9D%B4%EC%98%A4%20%EB%A7%A4%EC%9D%BC%20%EB%B0%94%EC%9D%B4%EC%98%A4%20%EA%B7%B8%EB%A6%AD%EC%9A%94%EA%B1%B0%ED%8A%B8%20Delight%20%EB%AC%B4%EA%B0%80%EB%8B%B9%20%ED%94%8C%EB%A0%88%EC%9D%B8%2080g",
     "coupangUrl": "https://www.coupang.com/vp/products/9395993562?itemId=27982773732&vendorItemId=94940518392"
+  },
+  {
+    "slug": "pasteur-greek-plain-lactosefree-400",
+    "brand": "파스퇴르",
+    "name": "락토프리 그릭요거트 플레인 400g",
+    "capacity": "400g",
+    "variant": "플레인",
+    "tags": [
+      "컵"
+    ],
+    "proteinPerServing": 24,
+    "calories": 400,
+    "sugar": 20,
+    "density": "6.0g/100g",
+    "productUrl": "#",
+    "productType": "yogurt",
+    "gradeTags": [],
+    "manufacturer": "우리에프엔비",
+    "flavor": "플레인",
+    "fat": 19.2,
+    "sodium": 240,
+    "yogurtType": "그릭 요거트",
+    "storageType": "냉장",
+    "lactoseFree": true,
+    "proteinPer100g": 6,
+    "nutritionPerBottle": {
+      "caloriesKcal": 400,
+      "proteinG": 24,
+      "carbsG": 32,
+      "sugarsG": 20,
+      "fatG": 19.2,
+      "satFatG": 12,
+      "transFatG": 0,
+      "cholesterolMg": 80,
+      "sodiumMg": 240,
+      "fiberG": 1
+    },
+    "needsServingCheck": false,
+    "nutritionBasis": "per_unit",
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%8C%8C%EC%8A%A4%ED%87%B4%EB%A5%B4%20%EB%9D%BD%ED%86%A0%ED%94%84%EB%A6%AC%20%EA%B7%B8%EB%A6%AD%EC%9A%94%EA%B1%B0%ED%8A%B8%20%ED%94%8C%EB%A0%88%EC%9D%B8%20400g"
   }
 ]
