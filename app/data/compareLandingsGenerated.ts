@@ -188,7 +188,13 @@ function calobyeVerdict(items: ProductDetailProps[]) {
   return `같은 무게에 단백질이 가장 많은 것은 ${calobyeKind(top)}(함량 ${fmt(pct(top))}%), 1회 당류가 가장 적은 것은 ${calobyeKind(lowSugar)}(${fmt(lowSugar.sugar)}g)입니다.${soy ? ` 단백질 원료가 대두뿐인 제품은 ${calobyeKind(soy)}입니다.` : ""}`;
 }
 function calobyeFaq(items: ProductDetailProps[]) {
+  const iso = ["calobye-balance-powershake-isolate-choco-2000", "calobye-perfect-powershake-isolate-choco-1000"].map((slug) => items.find((p) => p.slug === slug));
+  const isoText = (p: ProductDetailProps) => `단백질 ${fmt(p.proteinPerServing)}g·당류 ${fmt(p.sugar)}g·${fmt(p.calories)}kcal·나트륨 ${fmt(p.sodium)}mg이고 원료는 ${p.proteinSource}`;
   return [
+    ...(iso[0] && iso[1] ? [{
+      question: "밸런스 파워쉐이크와 퍼펙트 파워쉐이크는 무엇이 다른가요?",
+      answer: `아이솔레이트 초코 1회 ${iso[0].servingSizeG}g 기준 밸런스는 ${isoText(iso[0])}입니다. 퍼펙트는 ${isoText(iso[1])}입니다.`,
+    }] : []),
     {
       question: "칼로바이 파워쉐이크 종류별 단백질 원료는 무엇인가요?",
       answer: `${items.map((p) => `${calobyeKind(p)}: ${p.proteinSource}`).join(" / ")}.`,
@@ -227,6 +233,33 @@ function maeilBioDescription(items: ProductDetailProps[]) {
   return parts.join(" ");
 }
 
+// 2026-12-29 네이버 30일 검색어 "딜라이트 차이·저지방 차이·드링크 무가당 가당 비교"(매일 바이오).
+// 기본 결론은 80g 컵과 800g 통을 섞어 크기 차이만 말하므로, 같은 용량끼리 비교한 문장으로 바꾼다.
+const nutritionText = (p: ProductDetailProps) => `단백질 ${fmt(p.proteinPerServing)}g·당류 ${fmt(p.sugar)}g·${fmt(p.calories)}kcal`;
+function bySlugs(items: ProductDetailProps[], slugs: string[]) {
+  const found = slugs.map((slug) => items.find((p) => p.slug === slug));
+  return found.every((p): p is ProductDetailProps => p !== undefined) ? found : null;
+}
+function maeilBioFaq(items: ProductDetailProps[]) {
+  const faq: { question: string; answer: string }[] = [];
+  const low = bySlugs(items, ["maeil-bio-greek-unsweetened-400", "maeil-bio-greek-unsweetened-lowfat-400"]);
+  if (low) faq.push({
+    question: "매일 바이오 그릭요거트 저지방은 무엇이 다른가요?",
+    answer: `400g 통 기준 무가당 플레인은 ${nutritionText(low[0])}·지방 ${fmt(low[0].fat)}g, 저지방은 ${nutritionText(low[1])}·지방 ${fmt(low[1].fat)}g입니다.`,
+  });
+  const cup = bySlugs(items, ["maeil-bio-greek-unsweetened-80", "maeil-bio-greek-delight-unsweetened-80", "maeil-bio-greek-delight-plain-80"]);
+  if (cup) faq.push({
+    question: "무가당 플레인과 딜라이트(Delight)는 어떤 차이가 있나요?",
+    answer: `80g 컵 기준 무가당 플레인은 ${nutritionText(cup[0])}, 딜라이트 무가당은 ${nutritionText(cup[1])}, 딜라이트 플레인은 ${nutritionText(cup[2])}입니다. 지방은 무가당 플레인 ${fmt(cup[0].fat)}g, 딜라이트 ${range([cup[1], cup[2]], (p) => p.fat)}g입니다.`,
+  });
+  const drink = bySlugs(items, ["maeil-bio-greek-drink-unsweetened-150", "maeil-bio-greek-drink-plain-150"]);
+  if (drink) faq.push({
+    question: "드링크는 설탕무첨가와 플레인이 얼마나 다른가요?",
+    answer: `150mL 기준 설탕무첨가는 ${nutritionText(drink[0])}, 플레인은 ${nutritionText(drink[1])}입니다.`,
+  });
+  return faq;
+}
+const maeilBioVerdict = (items: ProductDetailProps[]) => maeilBioFaq(items).map((f) => f.answer).join(" ");
 const PAIRS: PairSpec[] = [
   { slug: "maeil-vs-yonsei-protein-soymilk", a: "maeil-soymilk-protein-plain-190", b: "yonsei-protein-plain-unsweetened-190", titleA: "매일두유 고단백", titleB: "연세두유 고단백" },
   { slug: "erom-vs-vegemil-protein-soymilk", a: "erom-protein-plain-190", b: "vegemil-protein-plain-190", titleA: "이롬 고단백 두유", titleB: "베지밀 고단백두유" },
@@ -310,7 +343,7 @@ const LINES: LineSpec[] = [
   { slug: "myprotein-bar-comparison", title: "마이프로틴 프로틴바 종류별 비교", lineName: "마이프로틴 프로틴바", itemWord: "제품", filter: (p) => p.productType === "bar" && p.brand === "마이프로틴" },
   { slug: "ppaeba-proteinbar-flavor-comparison", title: "빼바 프로틴바 맛별 비교", lineName: "빼바 프로틴바", filter: (p) => p.productType === "bar" && p.brand === "빼바" },
   { slug: "kellogg-proteinbar-comparison", title: "켈로그 프로틴바 종류별 비교", lineName: "켈로그 프로틴바", itemWord: "제품", filter: (p) => p.productType === "bar" && p.brand === "켈로그" },
-  { slug: "maeilbio-greek-yogurt-lineup-comparison", title: "매일 바이오 그릭요거트 종류별 비교 (무가당·투고·드링크)", lineName: "매일 바이오 그릭요거트", itemWord: "제품", describe: maeilBioDescription, filter: (p) => p.productType === "yogurt" && p.brand === "매일 바이오" },
+  { slug: "maeilbio-greek-yogurt-lineup-comparison", title: "매일 바이오 그릭요거트 종류별 비교 (무가당·투고·드링크)", lineName: "매일 바이오 그릭요거트", itemWord: "제품", describe: maeilBioDescription, verdictOf: maeilBioVerdict, faqOf: maeilBioFaq, filter: (p) => p.productType === "yogurt" && p.brand === "매일 바이오" },
   { slug: "yoplait-protein-yogurt-comparison", title: "요플레 프로틴 종류별 비교 (떠먹는·드링크·MAX)", lineName: "요플레 프로틴", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "요플레" },
   { slug: "foodis-greek-yogurt-comparison", title: "후디스 그릭요거트 종류별 비교", lineName: "후디스 그릭요거트", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "후디스" },
   { slug: "sangha-greek-yogurt-comparison", title: "상하목장 그릭요거트 종류별 비교", lineName: "상하목장 그릭요거트", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "상하목장" },
@@ -458,8 +491,9 @@ function buildLine(spec: LineSpec, products: ProductDetailProps[]): CompareLandi
       const unit = p.capacity && name.endsWith(p.capacity) ? basis(p).replace(/\(.*\)$/, "") : basis(p);
       return `${name} ${unit}: 단백질 ${fmt(p.proteinPerServing)}g·당류 ${fmt(p.sugar)}g·${fmt(p.calories)}kcal`;
     }),
-    verdict,
+    verdict: spec.verdictOf?.(items) || verdict,
     productSlugs: items.map((p) => p.slug),
+    ...(spec.faqOf ? { faq: spec.faqOf(items) } : {}),
     relatedLinks: [brandHub(brand), { href: category.href, title: category.title, description: "다른 브랜드 제품과 같은 항목으로 비교합니다." }],
   };
 }

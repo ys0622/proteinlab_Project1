@@ -148,6 +148,7 @@ const pickMaxProtein = [...top10Eligible].sort((a, b) => b.proteinPerServing - a
 const pickPlant = [...ofType("plant")].sort(byPctThenSugar)[0];
 const pickWhey = [...ofType("whey")].filter(hasSugar).sort(byPctThenSugar)[0];
 const pickSenior = [...ofType("senior")].sort((a, b) => pct(b) - pct(a))[0];
+const pickSeniorTies = pickSenior ? ofType("senior").filter((p) => fmt(pct(p)) === fmt(pct(pickSenior))).length : 0;
 const pickLine = (p: ProductDetailProps) => `${label(p)}(1회 ${fmt(p.proteinPerServing)}g · 함량 ${pctText(p)} · ${kcalText(p)} · 당류 ${sugarText(p)})`;
 
 const lactoseFreePowders = powder.filter((p) => p.name.includes("락토프리"));
@@ -193,8 +194,8 @@ export const proteinPowderTop10Config: ComparePageConfig = {
         { title: "열량을 줄이려면(다이어트): 1회 단백질 20g 이상 중 열량 최저", body: `${pickLine(pickLowKcal)}. 단백질은 20g 넘게 채우면서 1회 열량이 가장 낮은 제품입니다.`, slugs: [pickLowKcal.slug] },
         { title: "한 번에 많이 먹으려면(운동 후): 1회 단백질 최대", body: `${pickLine(pickMaxProtein)}. 1회 제공량이 ${fmt(serving(pickMaxProtein))}g으로 커서 열량도 함께 높습니다. 한 끼 단백질 목표는 체중 1kg당 약 0.25g(ISSN 2017)이라 60kg이면 15g, 80kg이면 20g입니다.`, slugs: [pickMaxProtein.slug] },
         { title: "우유 단백질을 피하려면: 식물성(완두·대두)", body: `${pickLine(pickPlant)}. 등록 식물성 파우더 ${ofType("plant").length}종 중 단백질 함량이 가장 높습니다.`, slugs: [pickPlant.slug] },
-        { title: "무난한 일반 웨이(WPC 혼합)", body: pickWhey ? `${pickLine(pickWhey)}. 분리·농축 유청을 섞은 일반 웨이 ${ofType("whey").length}종 중 함량 1위입니다. 농축유청(WPC)이 들어가 WPI 단독보다 유당·지방이 조금 더 남아 있습니다.` : "등록된 일반 웨이 제품이 없습니다.", slugs: pickWhey ? [pickWhey.slug] : [] },
-        { title: "50대 이상: 시니어용 단백질", body: pickSenior ? `${label(pickSenior)}(1회 ${fmt(pickSenior.proteinPerServing)}g · 함량 ${pctText(pickSenior)})이 시니어용 ${ofType("senior").length}종 중 단백질 함량이 가장 높습니다. 시니어용은 단백질 외 성분 비중이 커서 TOP 10(함량 ${range(top10.map(pct), "%")})과 따로 봅니다. 65세 이상 권장섭취량은 남자 60g·여자 50g입니다(2025 한국인 영양소 섭취기준). 시니어 제품 비교 가이드에서 정리했습니다.` : "시니어용 제품은 목적별 가이드에서 비교합니다.", slugs: pickSenior ? [pickSenior.slug] : [] },
+        { title: "무난한 일반 웨이(WPC 혼합)", body: pickWhey ? `${pickLine(pickWhey)}. 농축유청(WPC)이 들어간 일반 웨이 ${ofType("whey").length}종 중 함량 1위입니다. WPI 단독보다 유당·지방이 조금 더 남아 있습니다.` : "등록된 일반 웨이 제품이 없습니다.", slugs: pickWhey ? [pickWhey.slug] : [] },
+        { title: "50대 이상: 시니어용 단백질", body: pickSenior ? `${label(pickSenior)}(1회 ${fmt(pickSenior.proteinPerServing)}g · 함량 ${pctText(pickSenior)})이 시니어용 ${ofType("senior").length}종 중 단백질 함량이 가장 높습니다${pickSeniorTies > 1 ? `(같은 함량 ${pickSeniorTies}종)` : ""}. 시니어용은 단백질 외 성분 비중이 커서 TOP 10(함량 ${range(top10.map(pct), "%")})과 따로 봅니다. 65세 이상 권장섭취량은 남자 60g·여자 50g입니다(2025 한국인 영양소 섭취기준). 시니어 제품 비교 가이드에서 정리했습니다.` : "시니어용 제품은 목적별 가이드에서 비교합니다.", slugs: pickSenior ? [pickSenior.slug] : [] },
       ],
     },
     {
@@ -228,7 +229,7 @@ export const proteinPowderTop10Config: ComparePageConfig = {
     { question: "단백질 보충제와 단백질 파우더는 같은 건가요?", answer: `물이나 우유에 타 먹는 가루 형태의 단백질 보충제를 이 사이트에서는 '단백질 파우더'로 분류합니다(등록 ${powder.length}종). 병·팩에 담긴 완제품은 단백질 음료, 1회분 파우치·스틱은 단백질 쉐이크로 따로 비교합니다. 이 TOP 10은 파우더 중 게이너·식사대용을 뺀 제품의 순위입니다.` },
     { question: "단백질 함량(%)은 어떻게 계산했나요?", answer: "성분표의 1회 제공량(g)에 들어 있는 단백질(g)을 1회 제공량으로 나누고 100을 곱했습니다. 예를 들어 30g 중 27g이 단백질이면 90%입니다." },
     { question: "게이너와 식사대용 파우더는 왜 빠졌나요?", answer: `1회 제공량이 크고 탄수화물·열량 비중이 큰 제품이라 단백질 함량으로 줄을 세우면 목적과 맞지 않습니다. 게이너 ${ofType("gainer").length}종·식사대용 ${ofType("meal").length}종은 목적별 가이드에서 비교합니다.` },
-    { question: "당류 0g인 단백질 파우더는 몇 종인가요?", answer: `등록 ${powder.length}종 중 성분표 당류가 0g인 제품은 ${powder.filter((p) => p.sugar === 0).length}종입니다. 당류 줄이 아예 없는 제품 ${powder.filter((p) => !hasSugar(p)).length}종은 0g으로 세지 않았습니다.` },
+    { question: "당류 0g인 단백질 파우더는 몇 종인가요?", answer: `등록 ${powder.length}종 중 성분표 당류가 0g인 제품은 ${powder.filter((p) => p.sugar === 0).length}종입니다. 단백질 함량이 높은 순으로 ${powder.filter((p) => p.sugar === 0).sort((a, b) => pct(b) - pct(a)).slice(0, 5).map((p) => `${label(p)}(${pctText(p)})`).join(", ")}입니다. 당류 줄이 아예 없는 제품 ${powder.filter((p) => !hasSugar(p)).length}종은 0g으로 세지 않았습니다.` },
     { question: "해외 직구 제품도 순위에 들어가나요?", answer: `네. 국내 유통 제품과 같은 기준으로 계산했고, TOP 10 중 ${top10OverseasCount}종이 해외 직구 제품입니다. 표와 카드에 '해외 직구'로 표시했습니다.` },
   ],
   relatedGuides: [powderListLink, scoopLink, caloriesLink, wpiLink, sourceLink, purposeLink, brandCompareLink, ...lineupLinks, sourceTypesLink],
@@ -442,6 +443,8 @@ const withServings = scoopPool.filter((p) => typeof p.servingsPerContainer === "
 const scoopMaxPct = [...scoopPool].sort((a, b) => pct(b) - pct(a))[0];
 const scoopMaxPctAll = scoopPool.filter((p) => fmt(pct(p)) === fmt(pct(scoopMaxPct)));
 const scoopMinPct = [...scoopPool].sort((a, b) => pct(a) - pct(b))[0];
+const scoopMinPctAll = scoopPool.filter((p) => fmt(pct(p)) === fmt(pct(scoopMinPct)));
+const scoopTopAll = scoopSorted.filter((p) => p.proteinPerServing === scoopSorted[0].proteinPerServing);
 // 단백질 20g이 들어 있는 분말 양 = 20 ÷ 함량. 계산 예시일 뿐 섭취 권장량이 아니다.
 const gramsFor20 = (p: ProductDetailProps) => (pct(p) > 0 ? (20 / pct(p)) * 100 : 0);
 const servingsText = (p: ProductDetailProps) => (typeof p.servingsPerContainer === "number" ? `${p.servingsPerContainer}회분` : "-");
@@ -502,9 +505,9 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
   intro: `단백질 보충제 1스쿱(1회 제공량)은 30~40g인 제품이 가장 많고(${scoopPool.length}종 중 ${scoopPool.filter((p) => serving(p) >= 30 && serving(p) <= 40).length}종), 그 안에 든 단백질은 중앙값 ${fmt(median(scoopPool.map((p) => p.proteinPerServing)))}g입니다. 보충제 통에 들어 있는 스쿱 1개가 곧 1회 제공량인 제품이 많지만, 성분표에 적히는 것은 '1스쿱'이 아니라 1회 제공량(g)입니다. 그래서 이 페이지는 성분표의 1회 제공량을 1스쿱 기준으로 봅니다. 등록 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량은 ${range(scoopPool.map(serving), "g")}, 1회 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}으로 제품마다 꽤 다릅니다.`,
   summary: [
     `브랜드별 1회 제공량(1스쿱 기준): ${scoopBrandShort.join(", ")}입니다.`,
-    `1회 단백질이 가장 많은 제품은 ${label(scoopSorted[0])}(1회 ${fmt(serving(scoopSorted[0]))}g에 ${fmt(scoopSorted[0].proteinPerServing)}g)입니다.`,
+    `1회 단백질이 가장 많은 제품은 ${scoopTopAll.map((p) => `${label(p)}(1회 ${fmt(serving(p))}g에 ${fmt(p.proteinPerServing)}g)`).join(", ")}입니다.`,
     `${scoopPool.length}종 중 1회 단백질 20g 이상은 ${scoopOver20.length}종, 25g 이상은 ${scoopOver25.length}종입니다.`,
-    `단백질 함량(1회 제공량 대비 %)은 ${label(scoopMinPct)} ${pctText(scoopMinPct)}부터 ${scoopMaxPctAll.map(label).join("·")} ${pctText(scoopMaxPct)}까지입니다. 같은 1스쿱이라도 단백질 비율이 다릅니다.`,
+    `단백질 함량(1회 제공량 대비 %)은 ${scoopMinPctAll.map(label).join("·")} ${pctText(scoopMinPct)}부터 ${scoopMaxPctAll.map(label).join("·")} ${pctText(scoopMaxPct)}까지입니다. 같은 1스쿱이라도 단백질 비율이 다릅니다.`,
     `한 통 회분은 제조사 표기 기준 ${range(withServings.map((p) => p.servingsPerContainer as number), "회")}입니다.`,
   ],
   comparisonTitle: `파우더 ${scoopPool.length}종 1회 제공량(1스쿱 기준) 단백질 많은 순`,

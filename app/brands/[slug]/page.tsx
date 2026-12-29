@@ -353,10 +353,18 @@ function getMainLineNames(brand: string, items: ProductDetailProps[], category: 
 // 2026-12-18 매일한끼 추가(네이버 7일 노출 417·순위 1.0인데 CTR 1.4%, 설명이 "단백질 20g·당류 1~4.8g" 범위뿐, 실험 proteinlab-1218-4) → 2026-12-23 되돌림(7일 노출 216에 클릭 0, Scott 승인).
 // 2026-12-23 퓨어틴(네이버 30일 노출 608·CTR 0.5%)·오트몬드(277·1.4%)·오뚜기("오뚜기 데이프로틴" 120·2.5%) 추가.
 const PER_ITEM_DESCRIPTION_BRANDS = new Set(["바디랩", "퓨어틴", "오트몬드", "오뚜기"]);
-// 설명 실험을 재는 중인 브랜드는 첫 문단도 그대로 둔다.
-const ANSWER_FROZEN_BRANDS = new Set(["바디랩", "매일한끼"]);
+// 설명 실험을 재는 중인 브랜드는 첫 문단도 그대로 둔다(매일한끼는 12/23에 실험이 끝나 12/29에 뺐다).
+const ANSWER_FROZEN_BRANDS = new Set(["바디랩"]);
 // 검색어가 라인 이름으로 들어오는 브랜드(네이버 "오뚜기 데이프로틴").
-const BRAND_TITLE_LINE_NAME: Record<string, string> = { 오뚜기: "데이프로틴" };
+const BRAND_TITLE_LINE_NAME: Record<string, string> = {
+  오뚜기: "데이프로틴",
+  // 네이버는 "후디스 그릭요거트 성분·종류"처럼 "그릭요거트"로 검색한다. 제목이 "단백질 요거트"뿐이라 "후디스 그릭요거트 성분"에 안 나왔다(2026-12-29).
+  풀무원다논: "그릭요거트",
+  디어파인: "그릭요거트",
+  어니스트그릭: "그릭요거트",
+  유얼거트: "그릭요거트",
+  그릭오: "그릭요거트",
+};
 
 // 파우더 라인이 2개 이상이어도 "신타6 성분표"처럼 시리즈 이름으로 검색하는 브랜드. 제목·H1에서 시리즈와 '성분표'를 붙여 쓴다.
 // 2026-12-23: 신타6 아이솔레이트를 등록해 라인이 2개가 되자 제목이 "비에스엔(BSN) 성분표 — …"로 바뀌어, 11/28에 맞춘
@@ -366,6 +374,7 @@ const BRAND_TITLE_SERIES: Record<string, { name: string; spelling: string }> = {
   머슬팜: { name: "컴뱃", spelling: "Combat" },
   // 라인 차이 문장은 파우더에만 붙으므로 제목·H1에만 쓰인다.
   YOZM: { name: "그릭요거트", spelling: "요즘" },
+  후디스: { name: "그릭요거트", spelling: "일동후디스" },
 };
 
 const BRAND_MAIN_CATEGORY_OVERRIDE: Record<string, FullCatalogProductCategory> = {
@@ -547,6 +556,8 @@ export async function generateMetadata({ params }: PageProps) {
         }.`
       : per100Facts.length
         ? ` 100g당 ${per100Facts.join(" · ")}.`
+        : getTubPer100Text(items)
+        ? ` ${getTubPer100Text(items)}`
         : "") +
     ` 어떤 제품부터 봐야 할지 바로 확인하세요.`;
   return {
@@ -575,7 +586,7 @@ export async function generateMetadata({ params }: PageProps) {
 // 네이버 30일 검색어(12/22)가 "뉴욕웨이 올에이지 라이트 차이"·"다이마타이즈 엘리트 iso 차이"처럼 같은 브랜드 안의 라인 차이를 묻는데
 // 페이지에 원료와 차이 문장이 없었다(2026-12-23). 라인이 2개면 자동으로, 많은 브랜드는 실제 검색된 짝만 넣는다.
 const POWDER_LINE_PAIRS: Record<string, Array<[string, string]>> = {
-  뉴욕웨이: [["올에이지 단백질 보충제", "라이트 단백질 보충제"], ["골드 WPI 함유 단백질 보충제", "알파 WPI 함유 단백질 보충제"]],
+  뉴욕웨이: [["올에이지 단백질 보충제", "라이트 단백질 보충제"], ["골드 WPI 함유 단백질 보충제", "알파 WPI 함유 단백질 보충제"], ["몬스터 단백질 보충제", "라이트 단백질 보충제"]],
   옵티멈뉴트리션: [["골드스탠다드 웨이", "플래티넘 하이드로웨이"], ["골드스탠다드 100% 아이솔레이트", "골드스탠다드 웨이"]],
 };
 const SOURCE_CODE: Record<string, string> = { 농축유청단백: "WPC", 분리유청단백: "WPI" };
@@ -709,6 +720,21 @@ function getBrandKindNotes(brand: string, items: ProductDetailProps[], mainCateg
   return { groups, short, lineCount: lines.length };
 }
 
+// 전 제품이 대용량 통(400~480g)이라 1회 기준이 없는 브랜드(후디스)는 100g당으로 답한다(2026-12-29).
+function getTubPer100Text(items: ProductDetailProps[]): string | null {
+  const rows = items.map((item) => {
+    const grams = Number(item.capacity?.match(/^(\d+(?:\.\d+)?)g$/)?.[1]);
+    if (item.productType !== "yogurt" || !grams || grams < 200 || typeof item.sugar !== "number" || typeof item.calories !== "number") return null;
+    const per = (value: number) => Math.round((value / grams) * 1000) / 10;
+    return { name: item.name.replace(`${item.brand} `, "").replace(/\s+\d+(?:\.\d+)?g$/, ""), protein: per(item.proteinPerServing), sugar: per(item.sugar), kcal: Math.round((item.calories / grams) * 100) };
+  });
+  if (rows.length < 2 || rows.length > 8 || rows.some((row) => !row)) return null;
+  return `100g당 ${(rows as NonNullable<(typeof rows)[number]>[])
+    .sort((a, b) => b.protein - a.protein || a.sugar - b.sugar)
+    .map((row) => `${row.name} 단백질 ${row.protein}g·당류 ${row.sugar}g·${row.kcal}kcal`)
+    .join(", ")}입니다.`;
+}
+
 // 브랜드 검색(네이버·ChatGPT)에 첫 문단이 바로 답하도록 성분 범위와 대표 제품 수치를 먼저 쓴다(2026-10-31).
 function getBrandAnswer(brandName: string, total: number, items: ProductDetailProps[]) {
   const nums = (values: Array<number | undefined>) => values.filter((v): v is number => typeof v === "number" && Number.isFinite(v));
@@ -777,7 +803,12 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
       ? `당류가 가장 낮은 제품은 ${formatProductLabel(lowest[0].brand, lowest[0].name)}(${minSugar}g)입니다.`
       : null;
   // 바 1개 무게를 확인하지 못한 노브랜드 미니바는 성분표 그대로 100g당으로 적는다(public/bar-spec/노브랜드 단백질바 미니.png).
-  const labelNote = brandName === "노브랜드" ? "단백질바 미니(총 224g)는 성분표가 100g당 표기로 단백질 20g·당류 19g·470kcal입니다." : null;
+  const labelNote = brandName === "노브랜드" ? "단백질바 미니(총 224g)는 성분표가 100g당 표기로 단백질 20g·당류 19g·470kcal이고, 1개 무게는 적혀 있지 않습니다." : null;
+  // "그릭데이 그릭요거트 라이트 차이"(네이버 30일): 라인 표는 100~800g이 섞여 크기 차이처럼 보여 같은 100g끼리 답한다(2026-12-29).
+  const [signature, light] = ["greekday-signature-100", "greekday-light-100"].map((slug) => items.find((item) => item.slug === slug));
+  const greekdayNote = signature && light
+    ? `100g 기준 시그니처는 단백질 ${signature.proteinPerServing}g·당류 ${signature.sugar}g·${signature.calories}kcal, 라이트는 단백질 ${light.proteinPerServing}g·당류 ${light.sugar}g·${light.calories}kcal입니다.`
+    : null;
   // 파우더가 주력인 브랜드는 마지막 안내 문장 대신 라인 차이를 답한다. 뉴욕웨이는 CTR 5.2%·1위라 첫 문단을 그대로 둔다.
   const linePair = main.category === "powder" && brandName !== "뉴욕웨이" ? getPowderLineNotes(brandName, items)?.short : null;
   const kinds = main.category === "powder" || itemSentence || ANSWER_FROZEN_BRANDS.has(brandName) ? null : getBrandKindNotes(brandName, items, main.category)?.short;
@@ -785,7 +816,7 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
   const series = linePair ? BRAND_TITLE_SERIES[brandName] : undefined;
   const sentences = [
     series ? `${series.name}(${series.spelling})의 1회 성분은 ${linePair?.replace("의 차이는 아래에 라인별로 정리했습니다.", "로 나뉩니다.")}` : null,
-    facts.length > 0 ? `${brandHeadingName(brandName)} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandName} 제품 ${total}종을 한 번에 볼 수 있게 정리했습니다.`,
+    facts.length > 0 ? `${brandHeadingName(brandName)} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandHeadingName(brandName)} 제품 ${total}종의 성분표입니다. ${getTubPer100Text(items) ?? ""}`.trim(),
     top && topTies > 1
       ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}${
           topTies === withProtein.length
@@ -802,6 +833,7 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
     lowSugarSentence,
     per100Sentence,
     labelNote,
+    greekdayNote,
     series ? null : linePair ?? kinds ?? "라인업 차이와 대표 비교 페이지를 먼저 보고 제품 상세로 이어서 확인하세요.",
   ];
   return sentences.filter(Boolean).join(" ");
@@ -912,7 +944,7 @@ export default async function BrandPage({ params }: PageProps) {
               ? `${brandHeadingName(brand.brand)} ${BRAND_TITLE_SERIES[brand.brand].name} 성분표 — ${mainLineNames.join("·")} 차이`
               : mainLineNames.length >= 2
               ? `${brandHeadingName(brand.brand)} 라인업·성분표 — ${mainLineNames.join("·")} 차이`
-              : `${brandHeadingName(brand.brand)} 성분표 · 제품 ${brand.total}종 비교`}
+              : `${brandHeadingName(brand.brand)}${BRAND_TITLE_LINE_NAME[brand.brand] ? ` ${BRAND_TITLE_LINE_NAME[brand.brand]}` : ""} 성분표 · 제품 ${brand.total}종 비교`}
           </h1>
           <p className="mt-2 max-w-[760px] text-sm leading-6 text-[var(--foreground-muted)] md:text-[15px]">
             {getBrandAnswer(brand.brand, brand.total, brand.items)}

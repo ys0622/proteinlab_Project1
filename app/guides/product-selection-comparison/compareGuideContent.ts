@@ -12,6 +12,9 @@ const drinkProductCount = getDrinkProducts().length;
 const sellex = getDrinkProduct("sellex-profit-milk-vanilla-250");
 const sellexDangsolveFivegrain = getDrinkProduct("sellex-protein-dangsolve-fivegrain-190");
 const hymune = getDrinkProduct("hymune-balance-active-deepchoco-250");
+const danbaekCoffee = getDrinkProduct("danbaek-drink-coffee-250");
+// 맛 수는 비교표와 같은 250mL 라인에서 센다(손으로 적은 7종·9종은 용량이 섞여 있었다, 2026-12-29).
+const count250 = (brand: string, line: string) => getDrinkProducts().filter((p) => p.brand === brand && p.name.startsWith(line) && p.capacity === "250mL").length;
 const takefitMax = getDrinkProduct("takefit-max-choco-250");
 const takefitMonster = getDrinkProduct("takefit-monster-strawberry-350");
 const labnoshMax = getDrinkProduct("labnosh-protein-max-choco-400");
@@ -141,7 +144,7 @@ export const selexVsHimuneConfig: ComparePageConfig = {
     "운동 후 한 병 고르기 쉬운 쪽은 셀렉스 프로핏입니다.",
     "단백질은 셀렉스가 5g 많고, 열량·지방·나트륨은 하이뮨 액티브가 더 낮습니다.",
     "두 제품 모두 당류 0g이므로 단백질(25g vs 20g)과 열량(125 vs 110kcal) 중 무엇을 우선할지로 좁히면 됩니다.",
-    `분말은 두 브랜드 모두 1회 38g에 단백질 20g으로 같습니다. 기본 제품끼리는 셀렉스 락토프리 ${sellexPowder.calories}kcal, 하이뮨 밸런스 ${hymunePowder.calories}kcal입니다.`,
+    `분말은 셀렉스 프로틴과 하이뮨 프로틴 밸런스 모두 1회 38g에 단백질 20g으로 같습니다(운동용인 셀렉스 프로핏 스포츠 파우더는 1회 45g에 27g). 기본 제품끼리는 셀렉스 락토프리 ${sellexPowder.calories}kcal, 하이뮨 밸런스 ${hymunePowder.calories}kcal입니다.`,
   ],
   comparisonTitle: "핵심 수치 비교",
   comparisonColumns: ["셀렉스 프로핏", "하이뮨 액티브"],
@@ -154,7 +157,7 @@ export const selexVsHimuneConfig: ComparePageConfig = {
     { label: "지방", values: [`${sellex.fat ?? "-"}g`, `${hymune.fat ?? "-"}g`] },
     { label: "나트륨", values: [`${sellex.sodium ?? "-"}mg`, `${hymune.sodium ?? "-"}mg`] },
     { label: "제조사", values: [sellex.manufacturer ?? "-", hymune.manufacturer ?? "-"] },
-    { label: "대표 RTD 라인 맛 수", values: ["7종", "9종"] },
+    { label: "250mL 라인 맛 수", values: [`${count250("셀렉스", "프로핏")}종`, `${count250("하이뮨", "프로틴 밸런스 액티브")}종`] },
   ]),
   productCards: [
     {
@@ -203,6 +206,7 @@ export const selexVsHimuneConfig: ComparePageConfig = {
     { question: "셀렉스와 하이뮨 중 다이어트에는 어떤 쪽이 더 낫나", answer: "열량·지방·나트륨은 하이뮨 액티브(110kcal·0.7g·150mg)가 셀렉스 프로핏(125kcal·0.8g·300mg)보다 낮습니다. 100kcal당 단백질은 셀렉스 20.0g, 하이뮨 18.2g으로 셀렉스가 높습니다." },
     { question: "운동 직후에는 셀렉스가 더 낫나", answer: "한 병 단백질 기준으로는 그렇습니다. 셀렉스 프로핏은 25g, 하이뮨 액티브는 20g이고 당류는 둘 다 0g입니다." },
     { question: "셀렉스와 하이뮨 분말은 단백질 함량이 다른가", answer: `같습니다. 비교한 분말 6종 모두 1회 38g에 단백질 20g입니다. 차이는 열량(${Math.min(...sellexHymunePowders.map((p) => p.calories ?? 0))}~${Math.max(...sellexHymunePowders.map((p) => p.calories ?? 0))}kcal)과 지방, 나트륨, 비타민D(셀렉스 20μg, 하이뮨 10μg)에서 납니다.` },
+    { question: "하이뮨, 셀렉스, 더단백 셋을 비교하면", answer: `250mL 1병 기준 ${[sellex, hymune, danbaekCoffee].map((p) => `${formatProductLabel(p.brand, p.name)} 단백질 ${p.proteinPerServing}g·당류 ${p.sugar}g·${p.calories}kcal`).join(", ")}입니다.` },
     { question: "유당이 걱정되면 어느 분말을 보나", answer: "이름에 락토프리가 붙은 쪽은 셀렉스 락토프리와 락토프리 플러스입니다. 하이뮨 분말은 유청·유단백이 들어 있고 제품명에 락토프리 표시가 없으니, 유당에 민감하면 구매 전에 제품 표시를 확인하세요. 두 브랜드 모두 우유 단백질이 들어 있어 우유 알레르기가 있으면 맞지 않습니다." },
     { question: "하이뮨은 식사대용으로 봐도 되나", answer: "액티브 라인은 기본적으로 보충용 RTD에 더 가깝습니다. 식사대용을 원하면 포만감과 총열량이 더 높은 라인업을 따로 보는 편이 정확합니다." },
   ],

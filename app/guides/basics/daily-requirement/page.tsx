@@ -337,7 +337,7 @@ export default function DailyRequirementPage() {
               <p>
                 국제스포츠영양학회(ISSN)는 2017년 입장문에서 운동하는 사람의 하루 단백질을{" "}
                 <strong className="text-[var(--foreground)]">체중 1kg당 1.4~2.0g</strong>으로 제시했습니다. 국내 권장섭취량(0.91g)의
-                1.5~2배입니다. 근력 운동으로 근육을 늘리려는 경우가 이 범위에 해당하고, 걷기·가벼운 유산소 정도라면
+                약 1.5~2.2배입니다. 근력 운동으로 근육을 늘리려는 경우가 이 범위에 해당하고, 걷기·가벼운 유산소 정도라면
                 권장섭취량에서 크게 늘릴 근거는 약합니다.
               </p>
               <p>
@@ -421,8 +421,8 @@ export default function DailyRequirementPage() {
                 단백질 음료처럼 준비가 필요 없는 것으로 채웁니다.
               </li>
               <li>
-                <strong className="text-[var(--foreground)]">3. 그래도 모자라면 제품</strong> — 단백질 음료·쉐이크는 1개에
-                10~40g까지 차이가 큽니다. 부족한 양만큼 고르고, 당류와 열량을 같이 봅니다.
+                <strong className="text-[var(--foreground)]">3. 그래도 모자라면 제품</strong> — 단백질 음료는 1병에
+                8g부터 60g대까지, 쉐이크는 1개에 10g대부터 20g대까지 차이가 큽니다. 부족한 양만큼 고르고, 당류와 열량을 같이 봅니다.
               </li>
             </ol>
             <div className="mt-4 flex flex-wrap gap-2">

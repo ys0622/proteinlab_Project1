@@ -58,7 +58,7 @@ const std = soymilkProducts.filter((p) => getCapacityMl(p) === 190);
 const minMax = (values: number[]) => ({ min: Math.min(...values), max: Math.max(...values) });
 const stdProtein = minMax(std.map((p) => p.proteinPerServing));
 const stdCal = minMax(std.map((p) => p.calories ?? 0));
-const allSugar = minMax(soymilkProducts.map((p) => p.sugar ?? 0));
+const highSugar = minMax(highProteinAll.map((p) => p.sugar ?? 0));
 const lowSugarCount = soymilkProducts.filter((p) => (p.sugar ?? 999) < 3).length;
 const highProteinProducts = soymilkProducts
   .filter((p) => p.proteinPerServing >= 11)
@@ -88,7 +88,7 @@ const criteria = [
   },
   {
     title: "당류",
-    body: `같은 고단백 두유라도 1팩 당류는 ${allSugar.min}g부터 ${allSugar.max}g까지 차이가 납니다. 성분표 기준 당류 3g 미만인 제품은 ${lowSugarCount}종이며, 저당 큐레이션에서 모아 볼 수 있습니다.`,
+    body: `같은 고단백 두유라도 1팩 당류는 ${highSugar.min}g부터 ${highSugar.max}g까지 차이가 납니다. 등록 두유 전체에서 당류 3g 미만인 제품은 ${lowSugarCount}종이며, 저당 큐레이션에서 모아 볼 수 있습니다.`,
   },
   {
     title: "열량",
