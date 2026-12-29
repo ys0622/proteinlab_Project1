@@ -434,7 +434,7 @@ const landingProfiles: Record<string, Partial<Record<CategoryKey, LandingProfile
           bullets: [
             "일반 발효유보다 단백질 밀도가 높은 제품이 많아 비교 가치가 큽니다.",
             "브랜드마다 1회 섭취량과 질감 차이가 커서 용량까지 같이 봐야 합니다.",
-            "대용량 SKU는 여러 번 나눠 먹는 기준으로 보는 편이 자연스럽습니다.",
+            "대용량 제품은 여러 번 나눠 먹는 기준으로 보는 편이 자연스럽습니다.",
           ],
         },
       ],

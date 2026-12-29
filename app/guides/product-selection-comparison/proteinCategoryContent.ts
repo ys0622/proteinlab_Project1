@@ -328,7 +328,7 @@ export const labnoshLineupConfig: CategoryGuideConfig = {
   badge: "브랜드 라인업",
   readingTime: "5분 읽기",
   updatedAt: "2026-09-30",
-  methodologyNote: "ProteinLab DB 파우치형 랩노쉬 SKU 기준",
+  methodologyNote: "ProteinLab DB 파우치형 랩노쉬 제품 기준",
   intro: "랩노쉬 쉐이크는 맛마다 단백질 수치는 비슷해 보여도 칼로리·당류·식이섬유와 포만감이 다릅니다. 더블초코, 제주말차, 얼그레이 밀크티 등 ProteinLab DB에 등록된 슬림쉐이크를 같은 기준으로 비교해 첫 구매와 아침·간식용 선택을 돕습니다.",
   summary: [
     "현재 판매·등록된 랩노쉬 슬림쉐이크 강점은 극단적인 고단백보다 맛 만족도와 식사대용 지속성에 있습니다.",

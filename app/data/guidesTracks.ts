@@ -568,7 +568,7 @@ export const guideTracks: GuideTrack[] = [
         title: "단백질 음료 당류 얼마나 봐야 하나요",
         description: "단백질 음료 당류를 몇 g까지 봐야 하는지, 저당 기준과 칼로리·감미료를 함께 읽는 방법을 정리합니다.",
         searchIntent: "단백질 음료 당류",
-        futureFocus: ["저당 기준", "라벨 읽기", "맛 SKU 차이"],
+        futureFocus: ["저당 기준", "라벨 읽기", "맛별 차이"],
         internalLinkTargets: [
           { label: "저당 단백질 음료", href: "/guides/product-selection-comparison/low-sugar-protein-drink-guide" },
           { label: "단백질 음료 살찌나요", href: "/guides/intake-strategy-health/protein-drink-weight-gain" },

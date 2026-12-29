@@ -55,7 +55,7 @@ const faq = [
   {
     question: "맛있는 제품은 당류가 높나요?",
     answer:
-      "항상 그렇지는 않지만 맛 제품은 당류나 칼로리가 올라가는 경우가 있습니다. 같은 브랜드라도 맛 SKU별 수치를 다시 확인해야 합니다.",
+      "항상 그렇지는 않지만 맛 제품은 당류나 칼로리가 올라가는 경우가 있습니다. 같은 브랜드라도 맛별 수치를 다시 확인해야 합니다.",
   },
   {
     question: "매일 마실 단백질 음료는 당류를 얼마나 봐야 하나요?",
@@ -131,7 +131,7 @@ export default function ProteinDrinkSugarPage() {
             <ol className="mt-4 space-y-3 text-sm leading-6 text-[var(--foreground-muted)]">
               <li className="rounded-xl border border-[#dce8df] bg-[#f6fbf7] px-4 py-3">1. 당류가 0~3g인지 먼저 확인합니다.</li>
               <li className="rounded-xl border border-[#dce8df] bg-[#f6fbf7] px-4 py-3">2. 칼로리와 지방이 함께 높은지 봅니다.</li>
-              <li className="rounded-xl border border-[#dce8df] bg-[#f6fbf7] px-4 py-3">3. 같은 브랜드라도 맛별 SKU 수치가 다른지 다시 확인합니다.</li>
+              <li className="rounded-xl border border-[#dce8df] bg-[#f6fbf7] px-4 py-3">3. 같은 브랜드라도 맛별 수치가 다른지 다시 확인합니다.</li>
             </ol>
           </section>
 

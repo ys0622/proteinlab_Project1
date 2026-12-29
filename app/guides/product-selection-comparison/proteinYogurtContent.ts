@@ -224,9 +224,9 @@ export const proteinYogurtTop5Config: CategoryGuideConfig = {
     },
   ],
 };
-proteinYogurtTop5Config.methodologyNote = `ProteinLab DB 요거트 ${yogurtProducts.length}개 기준 · 프로틴 요거트/드링크 SKU 우선 선정`;
+proteinYogurtTop5Config.methodologyNote = `ProteinLab DB 요거트 ${yogurtProducts.length}개 기준 · 프로틴 요거트/드링크 제품 우선 선정`;
 proteinYogurtTop5Config.summary = [
-  "이번 TOP 5는 그릭요거트 전체가 아니라 프로틴 설계형 요거트와 드링크 SKU를 먼저 좁혀서 정리한 리스트입니다.",
+  "이번 TOP 5는 그릭요거트 전체가 아니라 프로틴 설계형 요거트와 드링크 제품을 먼저 좁혀서 정리한 리스트입니다.",
   "요프로는 저당·플레인 쪽, 요플레 프로틴은 드링크와 떠먹는 타입을 함께 비교하기 좋다는 장점이 있습니다.",
   "그릭요거트끼리 비교하려면 그릭요거트 가이드를 보세요. 이 페이지는 단백질을 보강한 프로틴 요거트와 드링크를 비교합니다.",
 ];
