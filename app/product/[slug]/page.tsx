@@ -61,7 +61,7 @@ import {
   normalizeCoupangUrl,
 } from "../../lib/purchaseLinks";
 import { isComparableServing } from "../../lib/servingScope";
-import { labelWithSearchAlias } from "@/app/lib/brandSearchAliases";
+import { brandHeadingName, labelWithSearchAlias } from "@/app/lib/brandSearchAliases";
 import { formatSugar } from "@/app/lib/sugarLabel";
 
 interface PageProps {
@@ -259,7 +259,7 @@ function buildProductDescription(product: ProductDetailProps): string {
   if (SPEC_SEARCH_TITLE_SLUGS.has(product.slug)) {
     return `${formatProductLabel(product.brand, product.name)} 성분표 원본으로 확인한 영양성분 — ${metrics.join(" · ")}. ${rest}`;
   }
-  return `${formatProductLabel(product.brand, product.name)} — ${metrics.join(" · ")}. ${rest}`;
+  return `${formatProductLabel(product.brand, product.name).replace(product.brand, brandHeadingName(product.brand))} — ${metrics.join(" · ")}. ${rest}`;
 }
 
 function buildProductTitle(product: ProductDetailProps): string {

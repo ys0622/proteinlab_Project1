@@ -16,7 +16,7 @@ import { formatProductLabel } from "../../lib/productLabel";
 import { isComparableServing } from "../../lib/servingScope";
 import { getBrandProfile } from "@/app/lib/brandProfile";
 import { getPowderRivalNotes } from "@/app/lib/powderRivals";
-import { brandWithSearchAlias } from "@/app/lib/brandSearchAliases";
+import { brandHeadingName, brandWithSearchAlias } from "@/app/lib/brandSearchAliases";
 import { getAllCompareLandings } from "@/app/data/compareLandings";
 import { compareLandingHref, compareNoindexSlugs } from "@/app/data/compareCanonicalOverrides";
 import type { ProductDetailProps } from "../../data/products";
@@ -364,6 +364,8 @@ const BRAND_TITLE_LINE_NAME: Record<string, string> = { 오뚜기: "데이프로
 const BRAND_TITLE_SERIES: Record<string, { name: string; spelling: string }> = {
   비에스엔: { name: "신타6", spelling: "신타-6, SYNTHA-6" },
   머슬팜: { name: "컴뱃", spelling: "Combat" },
+  // 라인 차이 문장은 파우더에만 붙으므로 제목·H1에만 쓰인다.
+  YOZM: { name: "그릭요거트", spelling: "요즘" },
 };
 
 const BRAND_MAIN_CATEGORY_OVERRIDE: Record<string, FullCatalogProductCategory> = {
@@ -534,7 +536,7 @@ export async function generateMetadata({ params }: PageProps) {
     ? `${brand} ${single.name} 성분표를 정리했습니다.` +
       (facts.length ? ` 1회 기준 ${facts.join(" · ")}.` : "") +
       ` 같은 제품군의 다른 브랜드와 단백질·당류를 비교해 보세요.`
-    : `${brand} ${isSingleCategory ? `${mainLabel || "제품"} ${items.length}종` : `제품 ${items.length}종(${mainLabel} ${mainCount}종 포함)`}의 성분표를 표로 비교합니다.` +
+    : `${brandHeadingName(brand)} ${isSingleCategory ? `${mainLabel || "제품"} ${items.length}종` : `제품 ${items.length}종(${mainLabel} ${mainCount}종 포함)`}의 성분표를 표로 비교합니다.` +
     (facts.length
       ? ` 1회 기준 ${facts.join(" · ")}${
           oneServingItems.length < items.length
@@ -783,7 +785,7 @@ function getBrandAnswer(brandName: string, total: number, items: ProductDetailPr
   const series = linePair ? BRAND_TITLE_SERIES[brandName] : undefined;
   const sentences = [
     series ? `${series.name}(${series.spelling})의 1회 성분은 ${linePair?.replace("의 차이는 아래에 라인별로 정리했습니다.", "로 나뉩니다.")}` : null,
-    facts.length > 0 ? `${brandName} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandName} 제품 ${total}종을 한 번에 볼 수 있게 정리했습니다.`,
+    facts.length > 0 ? `${brandHeadingName(brandName)} ${scope} 성분표 1회 기준 ${facts.join(" · ")}입니다.` : `${brandName} 제품 ${total}종을 한 번에 볼 수 있게 정리했습니다.`,
     top && topTies > 1
       ? `${isMultiCategory ? `${BRAND_TITLE_CATEGORY_LABEL[main.category]} 중 ` : ""}${
           topTies === withProtein.length
@@ -903,14 +905,14 @@ export default async function BrandPage({ params }: PageProps) {
           </nav>
           <h1 className="text-2xl font-bold leading-[1.25] text-[#16412D] md:text-3xl">
             {brand.total === 1 && brand.items[0]
-              ? `${brand.brand} 성분표 · ${brand.items[0].name}`
+              ? `${brandHeadingName(brand.brand)} 성분표 · ${brand.items[0].name}`
               : !ANSWER_FROZEN_BRANDS.has(brand.brand) && hasSameProteinAndSugar(brand.items)
-              ? `${brand.brand} 성분표 — ${brand.total}종 모두 단백질 ${brand.items[0].proteinPerServing}g·당류 ${brand.items[0].sugar}g`
+              ? `${brandHeadingName(brand.brand)} 성분표 — ${brand.total}종 모두 단백질 ${brand.items[0].proteinPerServing}g·당류 ${brand.items[0].sugar}g`
               : mainLineNames.length >= 2 && BRAND_TITLE_SERIES[brand.brand]
-              ? `${brand.brand} ${BRAND_TITLE_SERIES[brand.brand].name} 성분표 — ${mainLineNames.join("·")} 차이`
+              ? `${brandHeadingName(brand.brand)} ${BRAND_TITLE_SERIES[brand.brand].name} 성분표 — ${mainLineNames.join("·")} 차이`
               : mainLineNames.length >= 2
-              ? `${brand.brand} 라인업·성분표 — ${mainLineNames.join("·")} 차이`
-              : `${brand.brand} 성분표 · 제품 ${brand.total}종 비교`}
+              ? `${brandHeadingName(brand.brand)} 라인업·성분표 — ${mainLineNames.join("·")} 차이`
+              : `${brandHeadingName(brand.brand)} 성분표 · 제품 ${brand.total}종 비교`}
           </h1>
           <p className="mt-2 max-w-[760px] text-sm leading-6 text-[var(--foreground-muted)] md:text-[15px]">
             {getBrandAnswer(brand.brand, brand.total, brand.items)}
