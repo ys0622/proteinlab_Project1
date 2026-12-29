@@ -132,7 +132,7 @@ PATTERNS = [
 
 def sentence_value(sent: str, metric: str):
     if metric in ("protein", "protein100"):
-        m = re.search(r"단백질(?:은|이|은 1회|)\s*([\d.]+)g", sent) or re.search(r"([\d.]+)g", sent)
+        m = re.search(r"단백질(?:은|이|은 1회|)\s*([\d.]+)g", sent) or (None if "당류" in sent else re.search(r"([\d.]+)g", sent))
     elif metric == "density":
         m = re.search(r"100kcal당 단백질은 ([\d.]+)g", sent)
     elif metric == "calories":
@@ -153,6 +153,9 @@ def sentence_value(sent: str, metric: str):
 def find_basis(versions, cat, slug, sent, pat, mt):
     """과거 버전 중에서 문장의 숫자(n·rank·cnt)가 맞는 (지표, 비교군)을 찾는다."""
     gd = mt.groupdict()
+    # "200mL 이하 음료 중 5위"처럼 조건이 붙은 비교군은 이 도구가 만들 수 없으므로 남겨 둔다.
+    if gd.get("n") is None and re.search(r"(이하|이상|미만|표기된|표시된|뺀|빼면|라인|같은) ?\S* ?$", sent[: mt.start()]):
+        return None
     # 순서: 문장 단어로 정하고(많/높 → 큰 순서, 적/낮 → 작은 순서), 단어가 없으면 지표 기본값.
     tail = sent[mt.end(): mt.end() + 12]
     if re.search(r"^\S*로 (많|높)|^\S*(많|높)", tail) or "높은 순서" in sent:
@@ -169,6 +172,9 @@ def find_basis(versions, cat, slug, sent, pat, mt):
             if not prod:
                 continue
             for gname, rows in groups(data, cat, prod):
+                # 비교군 수가 문장에 없으면("쉐이크 중 19위") 카테고리 전체로만 본다.
+                if gd.get("n") is None and gname != "all":
+                    continue
                 st = stats(rows, slug, metric, order)
                 if not st:
                     continue
