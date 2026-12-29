@@ -28,8 +28,6 @@
 | 요거트 | 아프로그릭 유당제로 시그니처 그릭요거트 450g 450g | aphrogreek-lactosefree-signature-450 |  | public/protein-yogurt-image/aphrogreek-lactosefree-signature-450.webp |
 | 요거트 | 매일 바이오 매일 바이오 그릭요거트 Delight 무가당 플레인 80g 80g | maeil-bio-greek-delight-unsweetened-80 | https://www.coupang.com/vp/products/9395993562?itemId=27982773732&vendorItemId=94940518392 | public/protein-yogurt-image/maeil-bio-greek-delight-unsweetened-80.webp |
 | 요거트 | 파스퇴르 락토프리 그릭요거트 플레인 400g 400g | pasteur-greek-plain-lactosefree-400 |  | public/protein-yogurt-image/pasteur-greek-plain-lactosefree-400.webp |
-| 쉐이크 | 카인다바이트 카인다 프로틴 쉐이크 (초코볼케이노) 40g | kindabite-protein-shake-choco-volcano-40 |  | public/shake-image/kindabite-protein-shake-choco-volcano-40.webp |
-| 쉐이크 | 카인다바이트 카인다 프로틴 쉐이크 (19그레인캐년) 40g | kindabite-protein-shake-19-grain-canyon-40 |  | public/shake-image/kindabite-protein-shake-19-grain-canyon-40.webp |
 | 쉐이크 | 하이뮨 액티브 프로틴 쉐이크 (너티초코) 45g | hymune-active-protein-shake-nutty-choco-45 | https://www.coupang.com/vp/products/9593322085?itemId=28643882733&vendorItemId=95586540413 | public/shake-image/hymune-active-protein-shake-nutty-choco-45.webp |
 | 쉐이크 | 하이뮨 액티브 프로틴 쉐이크 (딸기요거트) 40g | hymune-active-protein-shake-strawberry-yogurt-40 | https://www.coupang.com/vp/products/9593322143?itemId=28643883040&vendorItemId=95586540930 | public/shake-image/hymune-active-protein-shake-strawberry-yogurt-40.webp |
 | 쉐이크 | 하이뮨 액티브 프로틴 쉐이크 (제주말차) 40g | hymune-active-protein-shake-jeju-matcha-40 | https://www.coupang.com/vp/products/9593322144?itemId=28643883055&vendorItemId=95586540937 | public/shake-image/hymune-active-protein-shake-jeju-matcha-40.webp |

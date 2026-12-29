@@ -17592,19 +17592,19 @@
     ]
   },
   "labnosh-protein-cookie-peanut-butter-40": {
-    "summary": "랩노쉬 단백쿠키 (피넛버터)는 40g 한 봉에 단백질 9g, 당류 9g, 열량 165kcal인 쿠키 제품입니다. 같은 쿠키 스낵 7종에서 1봉 단백질이 더 많은 제품은 2개입니다.",
+    "summary": "랩노쉬 단백쿠키 (피넛버터)는 40g 한 봉에 단백질 9g, 당류 9g, 열량 165kcal인 쿠키 제품입니다. 같은 쿠키 스낵 10종에서 1봉 단백질이 더 많은 제품은 5개입니다.",
     "points": [
-      "100g당 단백질은 22.5g이며 높은 순서에서 7종 중 공동 1번째입니다.",
-      "피넛버터 맛의 당류 9g은 낮은 순서에서 같은 유형 7종 중 공동 4번째입니다.",
+      "100g당 단백질은 22.5g이며 높은 순서에서 10종 중 공동 1번째입니다.",
+      "피넛버터 맛의 당류 9g은 낮은 순서에서 같은 유형 10종 중 공동 7번째입니다.",
       "비교 제품 랩노쉬 단백쿠키 (아몬드앤그린티)의 열량은 170kcal이며, 이 제품과 5kcal 차이입니다.",
-      "1회 단백질 기준으로 이 제품을 앞서는 제품은 쿠키 스낵 7종 가운데 2개입니다."
+      "1회 단백질 기준으로 이 제품을 앞서는 제품은 쿠키 스낵 10종 가운데 5개입니다."
     ],
     "goodFor": [
       "간식의 당류를 9g, 열량을 165kcal로 맞추려는 분",
       "쿠키 한 봉으로 단백질 9g을 더하려는 분"
     ],
     "watchOut": [
-      "한 봉 열량은 165kcal로 낮은 순서에서 같은 유형 7종 중 1번째입니다."
+      "한 봉 열량은 165kcal로 낮은 순서에서 같은 유형 10종 중 1번째입니다."
     ],
     "compareSlugs": [
       "labnosh-protein-cookie-almond-greentea-40",
@@ -17613,18 +17613,18 @@
     ],
     "sources": [
       "snackProductsData.json: capacity, variant, proteinPerServing, proteinPer100g, calories, sugar, fat, sodium, servingSizeG",
-      "계산: [단백질 상위 개수] 비교군 5종에서 proteinPerServing > 9인 제품 수 = 0; 같은 값 제외.",
-      "계산: [핵심 지표 순위] metric=proteinPer100g; total=5; value=22.500000; order=desc; rank=1; 같은 값은 같은 위치.",
-      "계산: [스낵 보조 지표] 같은 variant 5종에서 sugar 오름차순; 낮은 값 수 + 1 = 2번째.",
+      "계산: [단백질 상위 개수] 비교군 10종에서 proteinPerServing > 9인 제품 수 = 5; 같은 값 제외.",
+      "계산: [핵심 지표 순위] metric=proteinPer100g; total=10; value=22.500000; order=desc; rank=1; 같은 값은 같은 위치.",
+      "계산: [스낵 보조 지표] 같은 variant 10종에서 sugar 오름차순; 낮은 값 수 + 1 = 7번째.",
       "계산: [가까운 대안] 같은 카테고리·같은 variant 우선에서 proteinPerServing·calories·sugar 차이의 합이 작은 순서."
     ]
   },
   "labnosh-protein-cookie-almond-greentea-40": {
-    "summary": "랩노쉬 단백쿠키 (아몬드앤그린티)는 40g 한 봉에 단백질 8g, 당류 9g, 열량 170kcal인 쿠키 제품입니다. 같은 쿠키 스낵 7종에서 1봉 단백질이 더 많은 제품은 5개입니다.",
+    "summary": "랩노쉬 단백쿠키 (아몬드앤그린티)는 40g 한 봉에 단백질 8g, 당류 9g, 열량 170kcal인 쿠키 제품입니다. 같은 쿠키 스낵 10종에서 1봉 단백질이 더 많은 제품은 8개입니다.",
     "points": [
-      "이 제품보다 1회 단백질이 많은 제품은 비교군 7종 중 5개입니다.",
-      "100g당 단백질은 20.0g이며 높은 순서에서 7종 중 6번째입니다.",
-      "랩노쉬 단백쿠키 (아몬드앤그린티) 한 봉 열량은 170kcal이며 낮은 순서에서 같은 유형 7종 중 2번째입니다.",
+      "이 제품보다 1회 단백질이 많은 제품은 비교군 10종 중 5개입니다.",
+      "100g당 단백질은 20.0g이며 높은 순서에서 10종 중 9번째입니다.",
+      "랩노쉬 단백쿠키 (아몬드앤그린티) 한 봉 열량은 170kcal이며 낮은 순서에서 같은 유형 10종 중 2번째입니다.",
       "가까운 대안인 랩노쉬 단백쿠키 (피넛버터)는 단백질 9g, 당류 9g으로 각각 1g, 0g 차이입니다."
     ],
     "goodFor": [
@@ -17632,7 +17632,7 @@
       "간식의 당류를 9g, 열량을 170kcal로 맞추려는 분"
     ],
     "watchOut": [
-      "한 봉 열량은 170kcal로 낮은 순서에서 같은 유형 7종 중 2번째입니다."
+      "한 봉 열량은 170kcal로 낮은 순서에서 같은 유형 10종 중 2번째입니다."
     ],
     "compareSlugs": [
       "labnosh-protein-cookie-peanut-butter-40",
@@ -17641,18 +17641,18 @@
     ],
     "sources": [
       "snackProductsData.json: capacity, variant, proteinPerServing, proteinPer100g, calories, sugar, fat, sodium, servingSizeG",
-      "계산: [단백질 상위 개수] 비교군 5종에서 proteinPerServing > 8인 제품 수 = 3; 같은 값 제외.",
-      "계산: [핵심 지표 순위] metric=proteinPer100g; total=5; value=20.000000; order=desc; rank=4; 같은 값은 같은 위치.",
-      "계산: [스낵 보조 지표] 같은 variant 5종에서 sugar 오름차순; 낮은 값 수 + 1 = 2번째.",
+      "계산: [단백질 상위 개수] 비교군 10종에서 proteinPerServing > 8인 제품 수 = 8; 같은 값 제외.",
+      "계산: [핵심 지표 순위] metric=proteinPer100g; total=10; value=20.000000; order=desc; rank=9; 같은 값은 같은 위치.",
+      "계산: [스낵 보조 지표] 같은 variant 10종에서 sugar 오름차순; 낮은 값 수 + 1 = 7번째.",
       "계산: [가까운 대안] 같은 카테고리·같은 variant 우선에서 proteinPerServing·calories·sugar 차이의 합이 작은 순서."
     ]
   },
   "labnosh-protein-cookie-double-choco-40": {
-    "summary": "랩노쉬 단백쿠키 (더블초코)는 40g 한 봉에 단백질 7g, 당류 13g, 열량 175kcal인 쿠키 제품입니다. 같은 쿠키 스낵 7종에서 1봉 단백질이 더 많은 제품은 6개입니다.",
+    "summary": "랩노쉬 단백쿠키 (더블초코)는 40g 한 봉에 단백질 7g, 당류 13g, 열량 175kcal인 쿠키 제품입니다. 같은 쿠키 스낵 10종에서 1봉 단백질이 더 많은 제품은 9개입니다.",
     "points": [
       "가까운 대안인 랩노쉬 단백쿠키 (아몬드앤그린티)는 단백질 8g, 당류 9g으로 각각 1g, 4g 차이입니다.",
-      "쿠키 스낵 7종 중 단백질 7g을 넘는 제품은 6개입니다.",
-      "100g당 단백질은 17.5g이며 높은 순서에서 7종 중 7번째입니다.",
+      "쿠키 스낵 10종 중 단백질 7g을 넘는 제품은 9개입니다.",
+      "100g당 단백질은 17.5g이며 높은 순서에서 10종 중 10번째입니다.",
       "쿠키 비교군에서 이 제품은 지방 8g과 나트륨 140mg을 표시합니다."
     ],
     "goodFor": [
@@ -17660,7 +17660,7 @@
       "쿠키 한 봉으로 단백질 7g을 더하려는 분"
     ],
     "watchOut": [
-      "한 봉 열량은 175kcal로 낮은 순서에서 같은 유형 7종 중 3번째입니다."
+      "한 봉 열량은 175kcal로 낮은 순서에서 같은 유형 10종 중 3번째입니다."
     ],
     "compareSlugs": [
       "labnosh-protein-cookie-almond-greentea-40",
@@ -17669,26 +17669,26 @@
     ],
     "sources": [
       "snackProductsData.json: capacity, variant, proteinPerServing, proteinPer100g, calories, sugar, fat, sodium, servingSizeG",
-      "계산: [단백질 상위 개수] 비교군 5종에서 proteinPerServing > 7인 제품 수 = 4; 같은 값 제외.",
-      "계산: [핵심 지표 순위] metric=proteinPer100g; total=5; value=17.500000; order=desc; rank=5; 같은 값은 같은 위치.",
-      "계산: [스낵 보조 지표] 같은 variant 5종에서 sugar 오름차순; 낮은 값 수 + 1 = 5번째.",
+      "계산: [단백질 상위 개수] 비교군 10종에서 proteinPerServing > 7인 제품 수 = 9; 같은 값 제외.",
+      "계산: [핵심 지표 순위] metric=proteinPer100g; total=10; value=17.500000; order=desc; rank=10; 같은 값은 같은 위치.",
+      "계산: [스낵 보조 지표] 같은 variant 10종에서 sugar 오름차순; 낮은 값 수 + 1 = 10번째.",
       "계산: [가까운 대안] 같은 카테고리·같은 variant 우선에서 proteinPerServing·calories·sugar 차이의 합이 작은 순서."
     ]
   },
   "labnosh-protein-mini-cookie-butter-chocochip-40": {
-    "summary": "랩노쉬 프로틴 미니쿠키 (버터초코칩)은 40g 한 봉에 단백질 9g, 당류 9g, 열량 210kcal인 쿠키 제품입니다. 같은 쿠키 스낵 7종에서 1봉 단백질이 더 많은 제품은 2개입니다.",
+    "summary": "랩노쉬 프로틴 미니쿠키 (버터초코칩)은 40g 한 봉에 단백질 9g, 당류 9g, 열량 210kcal인 쿠키 제품입니다. 같은 쿠키 스낵 10종에서 1봉 단백질이 더 많은 제품은 5개입니다.",
     "points": [
-      "랩노쉬 프로틴 미니쿠키 (버터초코칩) 한 봉 열량은 210kcal이며 낮은 순서에서 같은 유형 7종 중 6번째입니다.",
+      "랩노쉬 프로틴 미니쿠키 (버터초코칩) 한 봉 열량은 210kcal이며 낮은 순서에서 같은 유형 10종 중 7번째입니다.",
       "랩노쉬 프로틴 미니쿠키 (더블초코)와 비교하면 이 제품의 단백질 차이는 0g, 열량 차이는 5kcal입니다.",
-      "쿠키 스낵 7종 중 단백질 9g을 넘는 제품은 2개입니다.",
-      "100g당 단백질은 22.5g이며 높은 순서에서 7종 중 공동 1번째입니다."
+      "쿠키 스낵 10종 중 단백질 9g을 넘는 제품은 5개입니다.",
+      "100g당 단백질은 22.5g이며 높은 순서에서 10종 중 공동 1번째입니다."
     ],
     "goodFor": [
       "쿠키 한 봉으로 단백질 9g을 더하려는 분",
       "간식의 당류를 9g, 열량을 210kcal로 맞추려는 분"
     ],
     "watchOut": [
-      "한 봉 열량은 210kcal로 낮은 순서에서 같은 유형 7종 중 6번째입니다."
+      "한 봉 열량은 210kcal로 낮은 순서에서 같은 유형 10종 중 7번째입니다."
     ],
     "compareSlugs": [
       "labnosh-protein-mini-cookie-double-choco-40",
@@ -17697,17 +17697,17 @@
     ],
     "sources": [
       "snackProductsData.json: capacity, variant, proteinPerServing, proteinPer100g, calories, sugar, fat, sodium, servingSizeG",
-      "계산: [단백질 상위 개수] 비교군 5종에서 proteinPerServing > 9인 제품 수 = 0; 같은 값 제외.",
-      "계산: [핵심 지표 순위] metric=proteinPer100g; total=5; value=22.500000; order=desc; rank=1; 같은 값은 같은 위치.",
-      "계산: [스낵 보조 지표] 같은 variant 5종에서 sugar 오름차순; 낮은 값 수 + 1 = 2번째.",
+      "계산: [단백질 상위 개수] 비교군 10종에서 proteinPerServing > 9인 제품 수 = 5; 같은 값 제외.",
+      "계산: [핵심 지표 순위] metric=proteinPer100g; total=10; value=22.500000; order=desc; rank=1; 같은 값은 같은 위치.",
+      "계산: [스낵 보조 지표] 같은 variant 10종에서 sugar 오름차순; 낮은 값 수 + 1 = 7번째.",
       "계산: [가까운 대안] 같은 카테고리·같은 variant 우선에서 proteinPerServing·calories·sugar 차이의 합이 작은 순서."
     ]
   },
   "labnosh-protein-mini-cookie-double-choco-40": {
-    "summary": "랩노쉬 프로틴 미니쿠키 (더블초코)는 40g 한 봉에 단백질 9g, 당류 8g, 열량 215kcal인 쿠키 제품입니다. 같은 쿠키 스낵 7종에서 1봉 단백질이 더 많은 제품은 2개입니다.",
+    "summary": "랩노쉬 프로틴 미니쿠키 (더블초코)는 40g 한 봉에 단백질 9g, 당류 8g, 열량 215kcal인 쿠키 제품입니다. 같은 쿠키 스낵 10종에서 1봉 단백질이 더 많은 제품은 5개입니다.",
     "points": [
-      "1회 단백질 기준으로 이 제품을 앞서는 제품은 쿠키 스낵 7종 가운데 2개입니다.",
-      "100g당 단백질은 22.5g이며 높은 순서에서 7종 중 공동 1번째입니다.",
+      "1회 단백질 기준으로 이 제품을 앞서는 제품은 쿠키 스낵 10종 가운데 5개입니다.",
+      "100g당 단백질은 22.5g이며 높은 순서에서 10종 중 공동 1번째입니다.",
       "쿠키 비교군에서 이 제품은 지방 13g과 나트륨 270mg을 표시합니다.",
       "랩노쉬 프로틴 미니쿠키 (버터초코칩)과 비교하면 이 제품의 단백질 차이는 0g, 열량 차이는 5kcal입니다."
     ],
@@ -17716,7 +17716,7 @@
       "간식의 당류를 8g, 열량을 215kcal로 맞추려는 분"
     ],
     "watchOut": [
-      "한 봉 열량은 215kcal로 낮은 순서에서 같은 유형 7종 중 7번째입니다."
+      "한 봉 열량은 215kcal로 낮은 순서에서 같은 유형 10종 중 8번째입니다."
     ],
     "compareSlugs": [
       "labnosh-protein-mini-cookie-butter-chocochip-40",
@@ -17725,9 +17725,9 @@
     ],
     "sources": [
       "snackProductsData.json: capacity, variant, proteinPerServing, proteinPer100g, calories, sugar, fat, sodium, servingSizeG",
-      "계산: [단백질 상위 개수] 비교군 5종에서 proteinPerServing > 9인 제품 수 = 0; 같은 값 제외.",
-      "계산: [핵심 지표 순위] metric=proteinPer100g; total=5; value=22.500000; order=desc; rank=1; 같은 값은 같은 위치.",
-      "계산: [스낵 보조 지표] 같은 variant 5종에서 sugar 오름차순; 낮은 값 수 + 1 = 1번째.",
+      "계산: [단백질 상위 개수] 비교군 10종에서 proteinPerServing > 9인 제품 수 = 5; 같은 값 제외.",
+      "계산: [핵심 지표 순위] metric=proteinPer100g; total=10; value=22.500000; order=desc; rank=1; 같은 값은 같은 위치.",
+      "계산: [스낵 보조 지표] 같은 variant 10종에서 sugar 오름차순; 낮은 값 수 + 1 = 6번째.",
       "계산: [가까운 대안] 같은 카테고리·같은 variant 우선에서 proteinPerServing·calories·sugar 차이의 합이 작은 순서."
     ]
   },
@@ -20280,11 +20280,11 @@
     ]
   },
   "kindabite-gourmet-protein-cookie-original-45": {
-    "summary": "카인다바이트 저당 고메 프로틴 쿠키 (오리지널)은 45g 한 봉에 단백질 10g, 당류 0g, 열량 190kcal인 쿠키 제품입니다. 같은 쿠키 스낵 7종에서 1봉 단백질이 더 많은 제품은 0개입니다.",
+    "summary": "카인다바이트 저당 고메 프로틴 쿠키 (오리지널)은 45g 한 봉에 단백질 10g, 당류 0g, 열량 190kcal인 쿠키 제품입니다. 같은 쿠키 스낵 10종에서 1봉 단백질이 더 많은 제품은 2개입니다.",
     "points": [
-      "쿠키 스낵 7종 중 단백질 10g을 넘는 제품은 0개입니다.",
-      "100g당 단백질은 22.2g이며 높은 순서에서 7종 중 공동 4번째입니다.",
-      "오리지널 맛의 당류 0g은 낮은 순서에서 같은 유형 7종 중 1번째입니다.",
+      "쿠키 스낵 10종 중 단백질 10g을 넘는 제품은 2개입니다.",
+      "100g당 단백질은 22.2g이며 높은 순서에서 10종 중 공동 4번째입니다.",
+      "오리지널 맛의 당류 0g은 낮은 순서에서 같은 유형 10종 중 1번째입니다.",
       "비교 제품 카인다바이트 저당 고메 프로틴 쿠키 (더블초코)의 열량은 190kcal이며, 이 제품과 0kcal 차이입니다."
     ],
     "goodFor": [
@@ -20292,7 +20292,7 @@
       "간식의 당류를 0g, 열량을 190kcal로 맞추려는 분"
     ],
     "watchOut": [
-      "한 봉 열량은 190kcal로 낮은 순서에서 같은 유형 7종 중 공동 4번째입니다."
+      "한 봉 열량은 190kcal로 낮은 순서에서 같은 유형 10종 중 공동 5번째입니다."
     ],
     "compareSlugs": [
       "kindabite-gourmet-protein-cookie-double-choco-45",
@@ -20301,26 +20301,26 @@
     ],
     "sources": [
       "snackProductsData.json: capacity, variant, proteinPerServing, proteinPer100g, calories, sugar, fat, sodium, servingSizeG",
-      "계산: [단백질 상위 개수] 비교군 7종에서 proteinPerServing > 10인 제품 수 = 0; 같은 값 제외.",
-      "계산: [핵심 지표 순위] metric=proteinPer100g; total=7; value=22.200000; order=desc; rank=4; 같은 값은 같은 위치.",
-      "계산: [스낵 보조 지표] 같은 variant 7종에서 sugar 오름차순; 낮은 값 수 + 1 = 1번째.",
+      "계산: [단백질 상위 개수] 비교군 10종에서 proteinPerServing > 10인 제품 수 = 2; 같은 값 제외.",
+      "계산: [핵심 지표 순위] metric=proteinPer100g; total=10; value=22.200000; order=desc; rank=4; 같은 값은 같은 위치.",
+      "계산: [스낵 보조 지표] 같은 variant 10종에서 sugar 오름차순; 낮은 값 수 + 1 = 1번째.",
       "계산: [가까운 대안] 같은 카테고리·같은 variant 우선에서 proteinPerServing·calories·sugar 차이의 합이 작은 순서."
     ]
   },
   "kindabite-gourmet-protein-cookie-double-choco-45": {
-    "summary": "카인다바이트 저당 고메 프로틴 쿠키 (더블초코)은 45g 한 봉에 단백질 10g, 당류 2g, 열량 190kcal인 쿠키 제품입니다. 같은 쿠키 스낵 7종에서 1봉 단백질이 더 많은 제품은 0개입니다.",
+    "summary": "카인다바이트 저당 고메 프로틴 쿠키 (더블초코)은 45g 한 봉에 단백질 10g, 당류 2g, 열량 190kcal인 쿠키 제품입니다. 같은 쿠키 스낵 10종에서 1봉 단백질이 더 많은 제품은 2개입니다.",
     "points": [
-      "100g당 단백질은 22.2g이며 높은 순서에서 7종 중 공동 4번째입니다.",
-      "더블초코 맛의 당류 2g은 낮은 순서에서 같은 유형 7종 중 2번째입니다.",
+      "100g당 단백질은 22.2g이며 높은 순서에서 10종 중 공동 4번째입니다.",
+      "더블초코 맛의 당류 2g은 낮은 순서에서 같은 유형 10종 중 5번째입니다.",
       "카인다바이트 저당 고메 프로틴 쿠키 (오리지널)와 단백질·열량이 같습니다.",
-      "쿠키 스낵 7종 중 단백질 10g을 넘는 제품은 0개입니다."
+      "쿠키 스낵 10종 중 단백질 10g을 넘는 제품은 2개입니다."
     ],
     "goodFor": [
       "간식의 당류를 2g, 열량을 190kcal로 맞추려는 분",
       "쿠키 한 봉으로 단백질 10g을 더하려는 분"
     ],
     "watchOut": [
-      "한 봉 열량은 190kcal로 낮은 순서에서 같은 유형 7종 중 공동 4번째입니다."
+      "한 봉 열량은 190kcal로 낮은 순서에서 같은 유형 10종 중 공동 5번째입니다."
     ],
     "compareSlugs": [
       "kindabite-gourmet-protein-cookie-original-45",
@@ -20329,9 +20329,9 @@
     ],
     "sources": [
       "snackProductsData.json: capacity, variant, proteinPerServing, proteinPer100g, calories, sugar, fat, sodium, servingSizeG",
-      "계산: [단백질 상위 개수] 비교군 7종에서 proteinPerServing > 10인 제품 수 = 0; 같은 값 제외.",
-      "계산: [핵심 지표 순위] metric=proteinPer100g; total=7; value=22.200000; order=desc; rank=4; 같은 값은 같은 위치.",
-      "계산: [스낵 보조 지표] 같은 variant 7종에서 sugar 오름차순; 낮은 값 수 + 1 = 2번째.",
+      "계산: [단백질 상위 개수] 비교군 10종에서 proteinPerServing > 10인 제품 수 = 2; 같은 값 제외.",
+      "계산: [핵심 지표 순위] metric=proteinPer100g; total=10; value=22.200000; order=desc; rank=4; 같은 값은 같은 위치.",
+      "계산: [스낵 보조 지표] 같은 variant 10종에서 sugar 오름차순; 낮은 값 수 + 1 = 5번째.",
       "계산: [가까운 대안] 같은 카테고리·같은 variant 우선에서 proteinPerServing·calories·sugar 차이의 합이 작은 순서."
     ]
   },

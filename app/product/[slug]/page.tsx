@@ -1226,6 +1226,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   description={buildProductDescription(product)}
                   productType={category}
                   linkPending={LINK_PENDING_SLUGS.has(product.slug)}
+                  officialOnly={product.officialOnly === true}
                   alternatives={discontinuedAlternatives}
                 />
                 {(isChicken || isSnack) && product.setOnly ? <p className="mt-1 text-center text-xs text-[var(--foreground-muted)]">혼합 세트로 판매</p> : null}

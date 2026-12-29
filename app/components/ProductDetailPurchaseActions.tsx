@@ -36,6 +36,8 @@ type ProductDetailPurchaseActionsProps = {
   alternatives?: DiscontinuedAlternative[];
   /** 최근 등록해 쿠팡 링크를 아직 찾는 중인 제품(단종으로 쓰지 않는다, 2026-12-29). */
   linkPending?: boolean;
+  /** 쿠팡 링크 없이 제조사 공식몰에서 파는 제품(공식몰 버튼을 보여준다). */
+  officialOnly?: boolean;
   /** 제목 줄 오른쪽에 붙일 작은 버튼(카카오톡 공유 아이콘). */
   headerAction?: ReactNode;
 };
@@ -51,6 +53,7 @@ export default function ProductDetailPurchaseActions({
   quickFacts,
   alternatives = [],
   linkPending = false,
+  officialOnly = false,
   headerAction,
 }: ProductDetailPurchaseActionsProps) {
   const placement = "product_detail_hero_purchase";
@@ -77,8 +80,9 @@ export default function ProductDetailPurchaseActions({
 
   if (!hasPurchaseLink) {
     // 막 출시돼 아직 쿠팡에 없는 제품(단종 아님). 쿠팡에 들어오면 링크를 넣고 여기서 뺀다.
+    const officialHref = officialOnly ? officialMallHref : null;
     const linkPendingText = productType === "soymilk" || linkPending;
-    const notYetOnCoupang = linkPendingText || NOT_YET_ON_COUPANG.has(slug);
+    const notYetOnCoupang = linkPendingText || NOT_YET_ON_COUPANG.has(slug) || Boolean(officialHref);
     return (
       <div
         className="rounded-2xl border border-[#ded8cf] bg-white/72 p-3 md:p-4"
@@ -86,10 +90,12 @@ export default function ProductDetailPurchaseActions({
       >
         <p className="text-[11px] font-bold tracking-[0.08em] text-[#9b9287]">판매 정보</p>
         <h2 className="text-base font-bold text-[var(--foreground-muted)]" style={notYetOnCoupang ? { color: "var(--foreground)" } : undefined}>
-          {notYetOnCoupang ? "쿠팡 구매 링크를 준비 중입니다" : "현재 쿠팡에서 판매가 확인되지 않습니다"}
+          {officialHref ? "제조사 공식몰에서 판매하는 제품입니다" : notYetOnCoupang ? "쿠팡 구매 링크를 준비 중입니다" : "현재 쿠팡에서 판매가 확인되지 않습니다"}
         </h2>
         <p className="mt-2 text-xs leading-5 text-[var(--foreground-muted)] md:text-sm">
-          {linkPendingText
+          {officialHref
+            ? "가격과 재고는 공식몰에서 확인하세요. 이 링크로 ProteinLab이 받는 수수료는 없습니다."
+            : linkPendingText
             ? `성분 정보를 먼저 공개했고, 쿠팡 구매 링크는 확인되는 대로 연결합니다. 비슷한 조건의 ${productType === "soymilk" ? "두유는" : "제품은"} 아래 비교 제품이나 목록에서 확인해보세요.`
             : notYetOnCoupang
             ? "새로 나온 제품이라 아직 쿠팡에 들어오지 않았습니다. 성분 정보를 먼저 공개했고, 쿠팡에 판매가 확인되면 구매 링크를 연결합니다."
@@ -97,10 +103,21 @@ export default function ProductDetailPurchaseActions({
               ? "단종되었거나 판매가 중단된 제품이라 구매 링크를 제공하지 않습니다. 성분 정보는 참고용으로 남겨두었습니다."
               : "단종되었거나 판매가 중단된 제품으로 확인되어 구매 링크를 제공하지 않습니다. 성분 정보는 참고용으로 남겨두었으니, 비슷한 조건의 판매 중인 제품은 아래 비교 제품이나 카테고리 목록에서 확인해보세요."}
         </p>
+        {officialHref ? (
+          <a
+            href={officialHref}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            onClick={() => trackPurchase("official", officialHref, "공식몰에서 보기")}
+            className="mt-3 flex min-h-11 items-center justify-center rounded-full bg-[var(--accent)] px-4 text-sm font-bold text-white hover:opacity-90"
+          >
+            공식몰에서 보기 →
+          </a>
+        ) : null}
         {alternatives.length > 0 ? (
           <div className="mt-3 border-t border-dashed border-[#d6cfc4] pt-3">
             <p className="text-[11px] font-bold tracking-[0.08em] text-[var(--accent)]">판매 중인 비슷한 제품</p>
-            <h3 className="mb-2 mt-0.5 text-[15px] font-bold text-[var(--foreground)]">지금 살 수 있는 대체 후보</h3>
+            <h3 className="mb-2 mt-0.5 text-[15px] font-bold text-[var(--foreground)]">{officialHref ? "쿠팡에서 살 수 있는 비슷한 제품" : "지금 살 수 있는 대체 후보"}</h3>
             <div className="space-y-2">
               {alternatives.map((alt, index) => (
                 <div key={alt.slug} className="flex items-center gap-2.5 rounded-[14px] border border-[var(--border)] bg-white p-2">

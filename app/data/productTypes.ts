@@ -16,6 +16,8 @@ export interface ProductCardProps {
   coupangUrl?: string;
   naverUrl?: string | null;
   officialUrl?: string | null;
+  /** 제조사 공식몰에서 파는 것을 확인했고 쿠팡 링크는 없는 제품. 구매 칸에 공식몰 버튼을 보여준다. */
+  officialOnly?: boolean;
   gradeTags?: string[];
   slug?: string;
   priority?: boolean;

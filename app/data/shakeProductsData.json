@@ -5577,7 +5577,9 @@
       "sodiumMg": 304,
       "fiberG": 3.1
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%B9%B4%EC%9D%B8%EB%8B%A4%EB%B0%94%EC%9D%B4%ED%8A%B8%20%EC%B9%B4%EC%9D%B8%EB%8B%A4%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EC%B4%88%EC%BD%94%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8)"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%B9%B4%EC%9D%B8%EB%8B%A4%EB%B0%94%EC%9D%B4%ED%8A%B8%20%EC%B9%B4%EC%9D%B8%EB%8B%A4%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(%EC%B4%88%EC%BD%94%EB%B3%BC%EC%BC%80%EC%9D%B4%EB%85%B8)",
+    "officialUrl": "https://kindabite.com/product/detail.html?product_no=53",
+    "officialOnly": true
   },
   {
     "slug": "kindabite-protein-shake-19-grain-canyon-40",
@@ -5612,7 +5614,9 @@
       "sodiumMg": 185,
       "fiberG": 3.4
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%B9%B4%EC%9D%B8%EB%8B%A4%EB%B0%94%EC%9D%B4%ED%8A%B8%20%EC%B9%B4%EC%9D%B8%EB%8B%A4%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(19%EA%B7%B8%EB%A0%88%EC%9D%B8%EC%BA%90%EB%85%84)"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%B9%B4%EC%9D%B8%EB%8B%A4%EB%B0%94%EC%9D%B4%ED%8A%B8%20%EC%B9%B4%EC%9D%B8%EB%8B%A4%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EC%89%90%EC%9D%B4%ED%81%AC%20(19%EA%B7%B8%EB%A0%88%EC%9D%B8%EC%BA%90%EB%85%84)",
+    "officialUrl": "https://kindabite.com/product/detail.html?product_no=53",
+    "officialOnly": true
   },
   {
     "slug": "hymune-active-protein-shake-nutty-choco-45",

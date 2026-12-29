@@ -20,6 +20,7 @@ type Props = {
   productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
   alternatives?: DiscontinuedAlternative[];
   linkPending?: boolean;
+  officialOnly?: boolean;
 };
 
 export default function ProductDetailBuyWrapper(props: Props) {

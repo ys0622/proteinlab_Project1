@@ -66,7 +66,8 @@ export function getNutritionDetail(p: ProductDetailProps): NutritionDetailRow[] 
     rows.push({ label: "나트륨", value: formatValue(n.sodiumMg, "mg") });
     if (n.fiberG != null) rows.push({ label: "식이섬유", value: `${n.fiberG}g` });
     if (n.calciumMg != null) rows.push({ label: "칼슘", value: `${n.calciumMg}mg` });
-    rows.push({ label: "BCAA", value: `${n.bcaaMg ?? 0}mg` });
+    // 라벨에 없는 값은 0이 아니라 미표기("-")로 보여준다(2026-12-29 카인다바이트 제보).
+    rows.push({ label: "BCAA", value: n.bcaaMg != null ? `${n.bcaaMg}mg` : p.bcaa ?? "-" });
     if (n.eaaMg != null) rows.push({ label: "EAA", value: `${n.eaaMg}mg` });
     if (n.arginineMg != null) rows.push({ label: "아르기닌", value: `${n.arginineMg}mg` });
     return rows;
@@ -100,8 +101,8 @@ export function getNutritionDetail(p: ProductDetailProps): NutritionDetailRow[] 
       { label: "트랜스지방", value: formatValue(n.transFatG, "g") },
       { label: "콜레스테롤", value: formatValue(n.cholesterolMg, "mg") },
       { label: "나트륨", value: formatValue(n.sodiumMg, "mg") },
-      { label: "식이섬유", value: formatValue(n.fiberG ?? 0, "g") },
-      { label: "BCAA", value: formatValue(n.bcaaMg ?? 0, "mg") },
+      { label: "식이섬유", value: formatValue(n.fiberG, "g") },
+      { label: "BCAA", value: formatValue(n.bcaaMg, "mg") },
     ];
     return rows;
   }
