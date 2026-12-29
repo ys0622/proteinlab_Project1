@@ -65,7 +65,7 @@ const gainerKcalMin = gainers.length ? Math.min(...gainers.map((d) => d.kcal)) :
 const gainerKcalMax = gainers.length ? Math.max(...gainers.map((d) => d.kcal)) : 0;
 
 // 유형별 1회 열량·단백질 중앙값(게이너 제외).
-const typeOrder: PowderType[] = ["isolate", "whey", "blend", "plant", "senior", "meal"];
+const typeOrder: PowderType[] = ["isolate", "whey", "blend", "plant", "egg", "senior", "meal"];
 const typeBands = typeOrder
   .map((t) => {
     const rows = powders.filter((d) => d.powderType === t);

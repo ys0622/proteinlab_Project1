@@ -132,7 +132,7 @@ const card = (p: ProductDetailProps, rank?: number, extraBadges: string[] = []):
 });
 
 // ---------- 1) 단백질 파우더 추천 TOP 10 ----------
-const generalTypes: PowderType[] = ["whey", "isolate", "plant", "blend", "senior"];
+const generalTypes: PowderType[] = ["whey", "isolate", "plant", "egg", "blend", "senior"];
 const generalPool = ofType(...generalTypes);
 const top10Eligible = generalPool.filter(hasSugar).sort(byPctThenSugar);
 const top10 = top10Eligible.slice(0, 10);
@@ -331,7 +331,7 @@ export const wpiWpcIspPowderConfig: ComparePageConfig = {
 
 // ---------- 3) 목적별 ----------
 type PurposeGroup = { name: string; list: ProductDetailProps[] };
-const workout = ofType("whey", "isolate", "blend", "plant");
+const workout = ofType("whey", "isolate", "blend", "plant", "egg");
 const senior = ofType("senior");
 const meal = ofType("meal");
 const gainer = ofType("gainer");
@@ -357,7 +357,7 @@ export const proteinPowderByPurposeConfig: ComparePageConfig = {
   badge: "목적별 비교",
   readingTime: "5분 읽기",
   updatedAt: UPDATED,
-  methodologyNote: `ProteinLab 파우더 ${powder.length}종 성분표 1회 제공량 기준 · 운동용 = 웨이·아이솔레이트·혼합·식물성`,
+  methodologyNote: `ProteinLab 파우더 ${powder.length}종 성분표 1회 제공량 기준 · 운동용 = 웨이·아이솔레이트·혼합·식물성·난백`,
   intro: `단백질 파우더는 목적에 따라 1회 제공량부터 다릅니다. 등록 제품 기준 운동용 보충제는 1회 ${range(workout.map(serving), "g")}, 시니어 분말은 ${range(senior.map(serving), "g")}인데 게이너는 ${range(gainer.map(serving), "g")}입니다. 1회 열량도 게이너는 ${range(gainer.map(kcal), "kcal")}로, 같은 '단백질 파우더'라도 같은 기준으로 비교하기 어렵습니다.`,
   summary: [
     `게이너 ${gainer.length}종은 1회 제공량 ${range(gainer.map(serving), "g")}, 1회 열량 ${range(gainer.map(kcal), "kcal")}이고, 1,000kcal를 넘는 제품이 ${gainerOver1000.length}종입니다.`,

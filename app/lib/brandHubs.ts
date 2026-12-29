@@ -73,6 +73,7 @@ const BRAND_SLUG_MAP: Record<string, string> = {
   덴마크: "denmark",
   오뚜기: "ottogi",
   퓨어틴: "puretein",
+  프로게이너: "progainer",
   매일두유: "maeil-soymilk",
   베지밀: "vegemil",
   맛있는두유: "gt-soymilk",

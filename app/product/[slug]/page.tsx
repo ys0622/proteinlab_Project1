@@ -69,6 +69,8 @@ interface PageProps {
 }
 
 const NEW_PRODUCT_SLUGS = new Set((newProductsRaw as Array<{ slug: string }>).map((item) => item.slug));
+// 2026-12부터는 신제품을 쿠팡 링크 없이 먼저 등록한다. 링크가 없다고 '단종'으로 적지 않는다.
+const LINK_PENDING_SLUGS = new Set((newProductsRaw as Array<{ slug: string; addedAt: string }>).filter((item) => item.addedAt >= "2026-12-01").map((item) => item.slug));
 const TV_AD_PRODUCTS_MAP = new Map(
   (tvAdProductsRaw as Array<{ slug: string; model: string; year: number; adUrl?: string }>).map((item) => [
     item.slug,
@@ -183,6 +185,11 @@ type ProductEditorial = {
 const PRODUCT_EDITORIAL = productEditorialData as unknown as Record<string, ProductEditorial>;
 
 const PRODUCT_SEO_OVERRIDES: Record<string, { title: string; description: string }> = {
+  // 라벨에 1개 무게가 없어 35g 환산값 대신 라벨 그대로 100g당으로 적는다(2026-12-29).
+  "nobrand-proteinbar-mini": {
+    title: "노브랜드 단백질바 미니 100g당 단백질 20g · 당류 19g · 470kcal — 바 성분 비교",
+    description: "노브랜드 단백질바 미니(총 224g) 성분표는 100g당 단백질 20g·당류 19g·470kcal입니다. 1개 무게는 성분표에 없어, 35g으로 환산하면 단백질 7g·165kcal입니다. 다른 단백질 바와 비교하세요.",
+  },
   "labnosh-protein-perfect-choco-350": {
     title: "랩노쉬 프로틴 드링크 퍼펙트 초코 | 27g·125kcal·당류 0g",
     description: "랩노쉬 프로틴 드링크 퍼펙트 초코 350mL의 단백질 27g·125kcal·당류 0g 성분과 저당 운동 보충 적합성을 확인하고 다른 맛과 비교합니다.",
@@ -1218,6 +1225,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   imageUrl={productImageUrl ?? undefined}
                   description={buildProductDescription(product)}
                   productType={category}
+                  linkPending={LINK_PENDING_SLUGS.has(product.slug)}
                   alternatives={discontinuedAlternatives}
                 />
                 {(isChicken || isSnack) && product.setOnly ? <p className="mt-1 text-center text-xs text-[var(--foreground-muted)]">혼합 세트로 판매</p> : null}

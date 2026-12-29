@@ -34,6 +34,8 @@ type ProductDetailPurchaseActionsProps = {
   quickFacts?: string[];
   /** 판매 중단 제품일 때 보여줄 판매 중인 대체 후보(서버에서 계산). */
   alternatives?: DiscontinuedAlternative[];
+  /** 최근 등록해 쿠팡 링크를 아직 찾는 중인 제품(단종으로 쓰지 않는다, 2026-12-29). */
+  linkPending?: boolean;
   /** 제목 줄 오른쪽에 붙일 작은 버튼(카카오톡 공유 아이콘). */
   headerAction?: ReactNode;
 };
@@ -48,6 +50,7 @@ export default function ProductDetailPurchaseActions({
   productType,
   quickFacts,
   alternatives = [],
+  linkPending = false,
   headerAction,
 }: ProductDetailPurchaseActionsProps) {
   const placement = "product_detail_hero_purchase";
@@ -74,7 +77,8 @@ export default function ProductDetailPurchaseActions({
 
   if (!hasPurchaseLink) {
     // 막 출시돼 아직 쿠팡에 없는 제품(단종 아님). 쿠팡에 들어오면 링크를 넣고 여기서 뺀다.
-    const notYetOnCoupang = productType === "soymilk" || NOT_YET_ON_COUPANG.has(slug);
+    const linkPendingText = productType === "soymilk" || linkPending;
+    const notYetOnCoupang = linkPendingText || NOT_YET_ON_COUPANG.has(slug);
     return (
       <div
         className="rounded-2xl border border-[#ded8cf] bg-white/72 p-3 md:p-4"
@@ -85,8 +89,8 @@ export default function ProductDetailPurchaseActions({
           {notYetOnCoupang ? "쿠팡 구매 링크를 준비 중입니다" : "현재 쿠팡에서 판매가 확인되지 않습니다"}
         </h2>
         <p className="mt-2 text-xs leading-5 text-[var(--foreground-muted)] md:text-sm">
-          {productType === "soymilk"
-            ? "성분 정보를 먼저 공개했고, 쿠팡 구매 링크는 확인되는 대로 연결합니다. 비슷한 조건의 두유는 아래 비교 제품이나 목록에서 확인해보세요."
+          {linkPendingText
+            ? `성분 정보를 먼저 공개했고, 쿠팡 구매 링크는 확인되는 대로 연결합니다. 비슷한 조건의 ${productType === "soymilk" ? "두유는" : "제품은"} 아래 비교 제품이나 목록에서 확인해보세요.`
             : notYetOnCoupang
             ? "새로 나온 제품이라 아직 쿠팡에 들어오지 않았습니다. 성분 정보를 먼저 공개했고, 쿠팡에 판매가 확인되면 구매 링크를 연결합니다."
             : alternatives.length > 0

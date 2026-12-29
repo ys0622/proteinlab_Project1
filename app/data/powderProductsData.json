@@ -3650,5 +3650,79 @@
     },
     "productUrl": "#",
     "coupangUrl": "https://www.coupang.com/vp/products/9074739958?itemId=26873145012&vendorItemId=94666358278"
+  },
+  {
+    "slug": "progainer-egg-protein-choco-1000",
+    "brand": "프로게이너",
+    "name": "에그프로틴 (초코)",
+    "capacity": "1kg",
+    "variant": "통",
+    "tags": [
+      "난백",
+      "국내"
+    ],
+    "flavor": "초코",
+    "productType": "powder",
+    "nutritionBasis": "per_serving",
+    "servingSizeG": 35,
+    "servingsPerContainer": 28,
+    "proteinSource": "난백단백",
+    "powderType": "egg",
+    "origin": "domestic",
+    "proteinPerServing": 23,
+    "calories": 129,
+    "sugar": 0,
+    "fat": 1.1,
+    "sodium": 470,
+    "density": "17.8g/100kcal",
+    "nutritionPerBottle": {
+      "caloriesKcal": 129,
+      "proteinG": 23,
+      "carbsG": 6,
+      "sugarsG": 0,
+      "fatG": 1.1,
+      "satFatG": 0.7,
+      "transFatG": 0,
+      "cholesterolMg": 0.7,
+      "sodiumMg": 470
+    },
+    "productUrl": "#"
+  },
+  {
+    "slug": "progainer-egg-protein-cookiecream-1000",
+    "brand": "프로게이너",
+    "name": "에그프로틴 (쿠키앤크림)",
+    "capacity": "1kg",
+    "variant": "통",
+    "tags": [
+      "난백",
+      "국내"
+    ],
+    "flavor": "쿠키앤크림",
+    "productType": "powder",
+    "nutritionBasis": "per_serving",
+    "servingSizeG": 35,
+    "servingsPerContainer": 28,
+    "proteinSource": "난백단백",
+    "powderType": "egg",
+    "origin": "domestic",
+    "proteinPerServing": 23,
+    "calories": 135,
+    "sugar": 0.5,
+    "fat": 1.8,
+    "sodium": 95,
+    "density": "17.0g/100kcal",
+    "nutritionPerBottle": {
+      "caloriesKcal": 135,
+      "proteinG": 23,
+      "carbsG": 7.1,
+      "sugarsG": 0.5,
+      "fatG": 1.8,
+      "satFatG": 0.9,
+      "transFatG": 0,
+      "cholesterolMg": 20,
+      "sodiumMg": 95
+    },
+    "productUrl": "#"
   }
 ]

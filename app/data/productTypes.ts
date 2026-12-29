@@ -22,7 +22,7 @@ export interface ProductCardProps {
   productType?: "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack";
   yogurtType?: string;
   servingSizeG?: number;
-  powderType?: "whey" | "isolate" | "plant" | "blend" | "senior" | "gainer" | "meal";
+  powderType?: "whey" | "isolate" | "plant" | "egg" | "blend" | "senior" | "gainer" | "meal";
   origin?: "domestic" | "overseas";
   sodium?: number;
   proteinPer100g?: number;
@@ -96,7 +96,7 @@ export interface ProductDetailFields {
   soymilkType?: string;
   servingSizeG?: number;
   servingsPerContainer?: number;
-  powderType?: "whey" | "isolate" | "plant" | "blend" | "senior" | "gainer" | "meal";
+  powderType?: "whey" | "isolate" | "plant" | "egg" | "blend" | "senior" | "gainer" | "meal";
   origin?: "domestic" | "overseas";
   _temp?: boolean;
   storageType?: string;

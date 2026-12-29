@@ -171,7 +171,7 @@ export default function ProductCard({
     ? Math.round((proteinPerServing / servingSizeG) * 100)
     : null;
   const powderTypeLabel = powderType
-    ? ({ whey: "웨이", isolate: "아이솔레이트(WPI)", plant: "식물성", blend: "혼합", senior: "시니어", gainer: "게이너", meal: "식사대용" } as const)[powderType]
+    ? ({ whey: "웨이", isolate: "아이솔레이트(WPI)", plant: "식물성", egg: "난백(계란)", blend: "혼합", senior: "시니어", gainer: "게이너", meal: "식사대용" } as const)[powderType]
     : null;
   const chickenTypeLabel = chickenType ? ({ whole: "통살", steak: "스테이크", sausage: "소시지", cube: "큐브", ball: "볼", crispy: "크리스피", smoked: "훈제", steamed: "스팀", slice: "슬라이스" } as const)[chickenType] : null;
   const storageLabel = storage ? ({ frozen: "냉동", chilled: "냉장", ambient: "실온" } as const)[storage] : null;

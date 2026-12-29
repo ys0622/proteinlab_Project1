@@ -211,7 +211,7 @@ function calobyeFaq(items: ProductDetailProps[]) {
 function maeilBioDescription(items: ProductDetailProps[]) {
   const isDrink = (p: ProductDetailProps) => /Drink|드링크/.test(p.name);
   const kinds: [string, (p: ProductDetailProps) => boolean][] = [
-    ["떠먹는 무가당", (p) => !isDrink(p) && p.name.includes("무가당")],
+    ["떠먹는 무가당", (p) => !isDrink(p) && !p.name.includes("Delight") && p.name.includes("무가당")],
     ["딜라이트", (p) => p.name.includes("Delight")],
     ["투고", (p) => p.name.includes("to go")],
     ["드링크", isDrink],

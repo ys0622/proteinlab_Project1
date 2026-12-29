@@ -57,6 +57,8 @@
 | 파우더 | 칼로바이 밸런스 파워쉐이크 아이솔레이트 (딸기) 2kg | calobye-balance-powershake-isolate-strawberry-2000 | https://www.coupang.com/vp/products/9201140780?itemId=27467398453&vendorItemId=94432630143 | public/powder-image/calobye-balance-powershake-isolate-strawberry-2000.webp |
 | 파우더 | 옵티멈뉴트리션 골드스탠다드 100% 아이솔레이트 (초콜릿 블리스) 744g | on-goldstandard-isolate-chocolatebliss-744 | https://link.coupang.com/re/AFFSRP?lptag=AF2667911&subid=proteinlab&pageKey=%EC%98%B5%ED%8B%B0%EB%A9%88+%EB%89%B4%ED%8A%B8%EB%A6%AC%EC%85%98+%EA%B3%A8%EB%93%9C%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C+100%25+%EC%95%84%EC%9D%B4%EC%86%94%EB%A0%88%EC%9D%B4%ED%8A%B8+%EC%B4%88%EC%BD%9C%EB%A6%BF+744g | public/powder-image/on-goldstandard-isolate-chocolatebliss-744.webp |
 | 파우더 | 비에스엔 신타6 아이솔레이트 (초콜릿 밀크쉐이크) 1.82kg | syntha6-isolate-choco-1820 | https://www.coupang.com/vp/products/8289044097?itemId=15613366368&vendorItemId=3180839611 | public/powder-image/syntha6-isolate-choco-1820.webp |
+| 파우더 | 프로게이너 에그프로틴 (초코) 1kg | progainer-egg-protein-choco-1000 |  | public/powder-image/progainer-egg-protein-choco-1000.webp |
+| 파우더 | 프로게이너 에그프로틴 (쿠키앤크림) 1kg | progainer-egg-protein-cookiecream-1000 |  | public/powder-image/progainer-egg-protein-cookiecream-1000.webp |
 | 닭가슴살 | 하림 맛닭가슴살 (마라맛) 100g | harim-matdak-mala-100 |  | public/chicken-image/harim-matdak-mala-100.webp |
 | 닭가슴살 | 하림 맛닭가슴살 (바베큐맛) 100g | harim-matdak-bbq-100 | https://www.coupang.com/vp/products/8221841170?itemId=23800108660&vendorItemId=91269086805 | public/chicken-image/harim-matdak-bbq-100.webp |
 | 닭가슴살 | 하림 맛닭가슴살 (새우) 100g | harim-matdak-shrimp-100 |  | public/chicken-image/harim-matdak-shrimp-100.webp |

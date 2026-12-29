@@ -211,6 +211,7 @@ function applyConditionPrefilters(products: ProductDetailProps[], req: Recommend
         (product) =>
           product.powderType === "isolate" ||
           product.powderType === "plant" ||
+          product.powderType === "egg" ||
           /락토프리|lactose/i.test(`${product.name} ${product.flavor ?? ""}`),
       );
     }
@@ -596,7 +597,7 @@ function scorePowderProduct(product: ProductDetailProps, req: RecommendRequest):
   }
 
   if (req.conditions.includes("low_lactose")) {
-    reasons.push(product.powderType === "plant" ? "식물성 유형입니다" : "아이솔레이트(WPI) 유형입니다");
+    reasons.push(product.powderType === "plant" ? "식물성 유형입니다" : product.powderType === "egg" ? "계란 난백 단백질입니다" : product.powderType === "isolate" ? "아이솔레이트(WPI) 유형입니다" : "이름에 락토프리가 표시된 제품입니다");
   }
   if (req.conditions.includes("plant_only")) reasons.push("식물성 유형입니다");
   if (req.conditions.includes("sugar_0_1") && typeof sugar === "number") {

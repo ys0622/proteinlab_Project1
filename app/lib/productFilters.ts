@@ -229,6 +229,7 @@ export const POWDER_TYPE_LABELS = {
   whey: "웨이",
   isolate: "아이솔레이트(WPI)",
   plant: "식물성",
+  egg: "난백(계란)",
   blend: "혼합",
   senior: "시니어",
   gainer: "게이너",

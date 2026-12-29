@@ -152,7 +152,7 @@ function validateCategoryFields(item, where, errors) {
     if (present(item.proteinSource) && item.proteinSource !== "대두") errors.push(`${where}: soymilk proteinSource는 '대두'여야 함`);
   } else if (item.category === "powder") {
     requireFields(item, ["variant", "tags", "flavor", "servingSizeG", "servingsPerContainer", "proteinSource", "powderType", "origin"], where, errors);
-    if (!['whey', 'isolate', 'plant', 'blend', 'senior', 'gainer', 'meal'].includes(item.powderType)) errors.push(`${where}: powderType 값이 올바르지 않음`);
+    if (!['whey', 'isolate', 'plant', 'egg', 'blend', 'senior', 'gainer', 'meal'].includes(item.powderType)) errors.push(`${where}: powderType 값이 올바르지 않음`);
     if (!['domestic', 'overseas'].includes(item.origin)) errors.push(`${where}: origin 값이 올바르지 않음`);
   } else if (item.category === "chicken") {
     requireFields(item, ["chickenType", "storage", "flavor", "variant", "tags"], where, errors);
