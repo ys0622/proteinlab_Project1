@@ -120,7 +120,7 @@ const sources = [
   "Stephens TV et al., Protein requirements of healthy pregnant women during early and late gestation are higher than current recommendations. J Nutr 2015;145(1):73-78",
   "World Health Organization, WHO recommendations on antenatal care for a positive pregnancy experience. 2016 (A.1.2 균형 열량·단백질 보충, A.1.3 고단백 보충 비권고)",
   "식품의약품안전처, 카페인 일일 최대 섭취 권고량(임산부 300mg 이하)",
-  `ProteinLab 등록 두유 성분표: 한 팩 단백질 8g 이상·당류 5g 이하 ${soyCandidates.length}개, 2026-11-03 집계`,
+  `ProteinLab 등록 두유 성분표: 한 팩 단백질 8g 이상·당류 5g 이하 ${soyCandidates.length}개, 2026-12-29 집계`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]";

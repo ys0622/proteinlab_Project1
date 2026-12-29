@@ -138,7 +138,7 @@ const sources = [
   "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group, KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117-S314 (Table 2 사구체여과율 단계, 권고 3.3.1.1·실행 지침 3.3.1.1~3.3.1.5 단백질, 권고 3.3.2.1 나트륨)",
   "대한의학회·질병관리청, 일차 의료용 근거기반 만성콩팥병 임상진료지침(개발 주관 대한신장학회), 2022 (1~3기 대상: 단백질 0.8g/kg, 알부민뇨 300mg/일 이상 0.6~0.8g/kg 고려, 소금 5~6g 미만, 식물성 단백질 50% 이상)",
   "Kistler BM et al., The International Society of Renal Nutrition and Metabolism Commentary on the KDOQI Clinical Practice Guideline for Nutrition in CKD. J Ren Nutr 2021;31(2):116-120",
-  `ProteinLab 등록 단백질 음료 성분표: 250mL 이하·단백질 10~25g ${lowSodiumDrinks.length}개, 2026-11-03 집계 (칼륨·인은 미등록)`,
+  `ProteinLab 등록 단백질 음료 성분표: 250mL 이하·단백질 10~25g ${lowSodiumDrinks.length}개, 2026-12-29 집계 (칼륨·인은 미등록)`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]";

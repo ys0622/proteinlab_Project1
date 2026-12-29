@@ -30,7 +30,7 @@ const positionCards = [
   {
     title: "단백하니",
     tag: "균형형",
-    body: "단백질 22g에 칼로리가 낮은 편이라 밀도 기준이 좋습니다. 말차·초코·시그니처 등 맛 라인업이 다양해 취향 선택 폭이 넓습니다.",
+    body: "단백질 22g에 칼로리가 낮은 편이라 밀도 기준이 좋습니다. 맛은 말차·초코·시그니처 3종이고 모두 당류 2g입니다.",
   },
 ];
 
@@ -41,7 +41,7 @@ const recommendCards = [
   },
   {
     title: "단백하니가 더 맞는 경우",
-    items: ["칼로리를 낮추면서 단백질 밀도를 높이고 싶은 경우", "다양한 맛 라인업 중에서 고르고 싶은 경우", "말차·초코 등 특정 맛을 원하는 경우"],
+    items: ["칼로리를 낮추면서 단백질 밀도를 높이고 싶은 경우", "맛에 상관없이 단백질 22g·당류 2g으로 맞추고 싶은 경우", "말차·초코 등 특정 맛을 원하는 경우"],
   },
 ];
 
@@ -78,7 +78,7 @@ export default function FlymillVsDanbaekhaniPage() {
           </h1>
           <GuideDataAnswer slugs={["flymill-proteinshake-peanut-butter-45", "danbaekhani-proteinshake-signature-40", "flymill-proteinshake-choco-45"]} />
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            고단백을 우선하면 플라이밀, 칼로리와 맛 선택 폭까지 같이 보면 단백하니가 더 잘 맞을 수 있습니다.
+            고단백을 우선하면 플라이밀, 칼로리와 단백질 밀도까지 같이 보면 단백하니가 더 잘 맞을 수 있습니다.
             <br />
             단백질, 당류, 칼로리, 단백질 밀도를 직접 비교해서 운동 후 보충용인지, 식사 보완형인지까지 바로 가늠해보세요.
           </p>

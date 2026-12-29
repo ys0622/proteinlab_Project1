@@ -378,7 +378,7 @@ export default function GreekYogurtCaloriesPage() {
           <section className="rounded-2xl border border-[#e8e6e3] bg-white px-5 py-4">
             <h2 className="text-sm font-bold text-[var(--foreground)]">출처</h2>
             <ul className="mt-2 space-y-1 text-xs leading-5 text-[var(--foreground-muted)]">
-              <li>- ProteinLab 등록 그릭요거트 {greek.length}종({lines.length}개 제품) 성분표(제조사 표기), 2026-11-10 집계. 100g당 값은 1개(통) 표기 값을 내용량으로 나눠 계산</li>
+              <li>- ProteinLab 등록 그릭요거트 {greek.length}종({lines.length}개 제품) 성분표(제조사 표기), 2026-12-29 집계. 100g당 값은 1개(통) 표기 값을 내용량으로 나눠 계산</li>
             </ul>
           </section>
         </div>

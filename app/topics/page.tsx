@@ -67,13 +67,13 @@ const questionSeoLinks = [
   {
     href: "/guides/intake-strategy-health/protein-drink-sugar",
     title: "단백질 음료 당류 기준",
-    description: "당류 0g, 저당, 맛별 SKU 차이를 라벨 기준으로 읽습니다.",
+    description: "당류 0g, 저당, 맛별 차이를 라벨 기준으로 읽습니다.",
   },
 ];
 
 const metadataTitle = "단백질 검색 주제 모음 | 뉴케어·단백질 음료 추천·질문형 가이드";
 const metadataDescription =
-  "뉴케어 올프로틴, 단백질 음료 추천 TOP10, 설사, 살찌나요, 매일 마셔도 되나요, 공복, 당류 기준처럼 검색 수요가 큰 주제를 한곳에 모았습니다.";
+  "뉴케어 올프로틴, 단백질 음료 추천 TOP10, 설사, 살찌나요, 매일 마셔도 되나요, 공복, 당류 기준처럼 많이 찾는 주제를 한곳에 모았습니다.";
 
 export const metadata = {
   title: metadataTitle,
@@ -116,7 +116,7 @@ export default function TopicsPage() {
       "@type": "CollectionPage",
       name: "단백질 검색 주제 모음",
       description:
-        "뉴케어 올프로틴, 단백질 음료 추천, 저당, 다이어트, 식사대용, 고단백 바처럼 단백질 제품 검색 수요가 큰 주제를 모아둔 허브입니다.",
+        "뉴케어 올프로틴, 단백질 음료 추천, 저당, 다이어트, 식사대용, 고단백 바처럼 많이 찾는 주제를 모았습니다.",
       url: "https://proteinlab.kr/topics",
       inLanguage: "ko-KR",
       mainEntity: {
@@ -146,7 +146,7 @@ export default function TopicsPage() {
           </h1>
           <p className="mt-2 max-w-[760px] text-sm leading-6 text-[var(--foreground-muted)] md:text-[15px]">
             제품명을 아직 모르는 상태에서 먼저 많이 찾는 검색 주제를 모았습니다. 단백질 음료 추천,
-            뉴케어 올프로틴, 설사, 살찌나요, 매일 섭취, 공복, 당류 기준 같은 의도별로 바로 이동할 수 있습니다.
+            뉴케어 올프로틴, 설사, 살찌나요, 매일 섭취, 공복, 당류 기준별로 바로 이동할 수 있습니다.
           </p>
         </div>
       </section>
@@ -157,16 +157,16 @@ export default function TopicsPage() {
           <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
             제품명을 아직 모르고 조건만 정해진 상태라면 여기서 시작하는 편이 가장 빠릅니다. 단백질
             음료 추천, 다이어트, 식사대용처럼 먼저 조건을 좁힌 뒤 비교 페이지와 가이드로 들어가면
-            클릭 이후 탐색도 훨씬 자연스럽습니다.
+            후보를 빨리 줄일 수 있습니다.
           </p>
         </section>
 
         <section className="mt-6 rounded-2xl border border-[#d9e7dc] bg-white p-5">
           <div className="mb-4 space-y-1">
-            <h2 className="text-lg font-bold text-[var(--foreground)]">검색 노출을 먼저 밀어야 할 핵심 랜딩</h2>
+            <h2 className="text-lg font-bold text-[var(--foreground)]">많이 찾는 비교</h2>
             <p className="text-sm leading-6 text-[var(--foreground-muted)]">
-              제품명과 추천형 검색어를 동시에 받을 수 있는 페이지입니다. 처음 방문한 사용자가 여기서
-              상세·비교·구매처 확인으로 이어지도록 연결했습니다.
+              대표 제품의 단백질·당류·칼로리를 먼저 비교하고, 상세 페이지에서 성분표와 구매처를
+              확인할 수 있습니다.
             </p>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
@@ -185,10 +185,10 @@ export default function TopicsPage() {
 
         <section className="mt-6 rounded-2xl border border-[#d9e7dc] bg-[#f6fbf7] p-5">
           <div className="mb-4 space-y-1">
-            <h2 className="text-lg font-bold text-[var(--foreground)]">질문형 롱테일 가이드</h2>
+            <h2 className="text-lg font-bold text-[var(--foreground)]">자주 묻는 질문</h2>
             <p className="text-sm leading-6 text-[var(--foreground-muted)]">
-              케어맵처럼 노출을 빠르게 넓히기 위해 제품 추천 전 단계의 실전 질문을 모았습니다.
-              걱정·증상·섭취 루틴 검색어에서 들어와 제품 비교로 이어지는 구조입니다.
+              제품을 고르기 전에 많이 궁금해하는 소화 부담, 체중, 매일 섭취, 공복, 당류 기준을
+              정리했습니다.
             </p>
           </div>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -208,16 +208,13 @@ export default function TopicsPage() {
         <CommercialAdSection
           pageType="guide"
           className="mt-6"
-          title="주제 탐색 구간 안내 광고"
-          description="토픽 허브처럼 검색 의도를 모은 정보형 섹션에서만 광고를 노출합니다."
         />
 
         <section className="mt-6">
           <div className="mb-4 space-y-1">
             <h2 className="text-lg font-bold text-[var(--foreground)]">지금 가장 먼저 보기 좋은 주제</h2>
             <p className="text-sm leading-6 text-[var(--foreground-muted)]">
-              방문자가 실제로 많이 찾는 비교 의도를 먼저 모았습니다. 검색어가 길어질수록 세부 주제가
-              갈리기 때문에, 시작 지점을 먼저 정해두는 편이 유리합니다.
+              조건이 아직 정해지지 않았다면 아래 주제부터 시작해 보세요.
             </p>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

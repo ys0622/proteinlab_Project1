@@ -1,6 +1,7 @@
 import type { CategoryGuideConfig, CategoryMetricRow } from "./categoryGuideShared";
 import { getShakeProducts } from "@/app/data/shakeProductsData";
 import { formatProductLabel } from "@/app/lib/productLabel";
+import { hasNoPurchasableCoupangLink } from "@/app/lib/purchaseLinks";
 import { SEO_YEAR } from "@/app/lib/seoYear";
 
 // 첫 문단이 '추천' 검색에 바로 답하도록 상위 3개 제품명과 성분 수치를 쓴다(2026-10-31, ChatGPT·네이버 인용용).
@@ -99,7 +100,7 @@ const categoryRows: CategoryMetricRow[] = [
   { label: "편의성", values: ["최상", "상", "상", "중"] },
   { label: "포만감", values: ["중", "상", "상", "상"] },
   { label: "칼로리", values: ["낮음", "중간", "중간", "낮음"] },
-  { label: "평균 단백질", values: ["20~45g", "20~27g", "10~25g", "10~15g"] },
+  { label: "평균 단백질", values: ["약 24g (8~62g)", "약 20g (10~29g)", "약 14g (1~26g)", "약 10g (5~23g)"] },
   { label: "가격(1회)", values: ["1,500~3,000원", "2,000~3,500원", "1,500~3,000원", "2,000~4,000원"] },
   { label: "대표 브랜드", values: ["셀렉스·하이뮨·테이크핏", "랩노쉬·프로티원·플라이밀", "닥터유·베노프", "요프로·요플레·매일"] },
 ];
@@ -126,7 +127,7 @@ export const proteinCategoryGuideConfig: CategoryGuideConfig = {
     {
       title: "목적별 카테고리 추천",
       items: [
-        { title: "운동 후 빠른 보충", body: "바로 마실 수 있는 RTD 음료가 가장 편합니다. 20g대부터 40g대까지 폭이 넓어서 운동 강도에 맞춰 고르기 쉽습니다." },
+        { title: "운동 후 빠른 보충", body: "바로 마실 수 있는 RTD 음료가 가장 편합니다. 20g대부터 60g대까지 폭이 넓어서 운동 강도에 맞춰 고르기 쉽습니다." },
         { title: "식사 대용과 포만감", body: "파우치 쉐이크가 유리합니다. 칼로리와 식이섬유까지 같이 들어 있는 제품이 많아 아침 대용이나 다이어트 식대용으로 연결하기 쉽습니다." },
         { title: "간식처럼 챙기기", body: "단백질 바와 요거트가 맞습니다. 바는 휴대성이, 요거트는 가벼운 식사감과 맛 만족도가 강점입니다." },
       ],
@@ -289,7 +290,8 @@ export const proteinShakeTop7Config: CategoryGuideConfig = {
       { title: "쉐이크 성분표 보는 법", href: "/guides/product-selection-comparison/protein-shake-nutrition-label-guide", description: "단백질·당류·칼로리·식이섬유를 목적별 순서로 확인합니다." },
       { title: "랩노쉬 라인업", href: "/guides/product-selection-comparison/labnosh-lineup", description: "슬림쉐이크 중심으로 맛과 목적 차이를 더 자세히 봅니다." },
     ],
-  purchaseLinks: shakeTop7.slice(0, 3).map((product) => ({
+  // 구매 링크가 없는 신제품이 순위에 들면 버튼이 빈 곳으로 가므로 링크가 있는 상위 3개만 쓴다.
+  purchaseLinks: shakeTop7.filter((product) => !hasNoPurchasableCoupangLink(product.coupangUrl, product.slug)).slice(0, 3).map((product) => ({
     label: `${formatProductLabel(product.brand, product.name)} 보기`,
     slug: product.slug,
   })),
@@ -331,7 +333,7 @@ export const labnoshLineupConfig: CategoryGuideConfig = {
   summary: [
     "현재 판매·등록된 랩노쉬 슬림쉐이크 강점은 극단적인 고단백보다 맛 만족도와 식사대용 지속성에 있습니다.",
     "프로틴 MAX처럼 단백질 총량이 높은 제품은 기존 20g대 슬림쉐이크와 목적이 달라 별도 고단백 제품으로 비교해야 합니다.",
-    "대부분 20g 전후 단백질, 160~175kcal 구간이라 숫자보다 맛과 식이섬유 차이를 먼저 보는 편이 더 실용적입니다.",
+    "슬림쉐이크는 모두 단백질 20g, 160~175kcal 구간이라 숫자보다 맛과 식이섬유 차이를 먼저 보는 편이 더 실용적입니다. 프로틴쉐이크 라인은 단백질 21~24g, 180~195kcal로 조금 더 높습니다.",
     "첫 구매라면 더블초코, 얼그레이 밀크티, 제주말차 순서로 좁히는 방식이 가장 실패가 적습니다.",
   ],
   comparisonTitle: "랩노쉬 주요 라인업",
@@ -352,7 +354,7 @@ export const labnoshLineupConfig: CategoryGuideConfig = {
       title: "랩노쉬를 고를 때 보는 순서",
       items: [
         { title: "1단계: 맛부터 좁히기", body: `랩노쉬는 같은 20g대라도 맛 체감 차이가 큽니다. 현재 DB 기준 주요 맛은 ${labnoshFlavorList} 순으로 확인할 수 있습니다.` },
-        { title: "2단계: 식이섬유 확인", body: "아침 대용과 포만감이 중요하면 식이섬유가 높은 맛이 유리합니다. 제주말차, 얼그레이 밀크티, 딸기쿠키크럼블이 대표적입니다." },
+        { title: "2단계: 식이섬유 확인", body: "아침 대용과 포만감이 중요하면 식이섬유가 높은 맛이 유리합니다. 슬림쉐이크에서는 딸기쿠키크럼블, 제주말차, 얼그레이 밀크티가 대표적이고, 프로틴쉐이크 라인에서는 피넛버터(10.3g)가 가장 높습니다." },
         { title: "3단계: 고단백 MAX 제품은 별도 기준으로 보기", body: "프로틴 MAX 같은 고단백 제품은 기존 슬림쉐이크와 목적이 다릅니다. 단백질 총량뿐 아니라 칼로리, 당류, 용량과 한 번에 마시는 부담까지 따로 비교해야 합니다." },
       ],
     },
@@ -426,8 +428,8 @@ export const dietProteinShakeConfig: CategoryGuideConfig = {
   methodologyNote: "ProteinLab DB 파우치형 쉐이크 중 180kcal 이하 · 당류 5g 이하 · 단백질 20g 이상",
   intro: "다이어트용 쉐이크를 찾을 때 가장 많이 하는 실수가 칼로리만 보고 고르는 것입니다. 실제로는 칼로리가 낮아도 단백질과 식이섬유가 부족하면 금방 허기가 오고, 당류가 높으면 체감 만족도도 떨어집니다. 그래서 이 페이지는 살 빼면서도 오래 버티기 쉬운 후보를 빠르게 걸러낼 수 있도록 칼로리, 당류, 단백질, 식이섬유를 함께 보게 구성했습니다.",
   summary: [
-    "다이어트용 상위권은 110~170kcal 안에서 단백질 20g 이상을 확보한 제품들입니다.",
-    "극저칼로리만 보면 프로티원, 포만감까지 같이 보면 랩노쉬, 맛과 저당 균형은 단백하니와 플라이밀 쪽이 더 선명합니다.",
+    `다이어트용 상위 ${dietShakeTop.length}개는 ${dietShakeTop[0].calories}~${dietShakeTop[dietShakeTop.length - 1].calories}kcal 안에서 단백질 20g 이상을 확보한 제품들입니다.`,
+    "극저칼로리만 보면 린코어와 프로티원, 포만감까지 같이 보면 랩노쉬, 맛과 저당 균형은 단백하니와 플라이밀 쪽이 더 선명합니다.",
     "하루 두 끼 이상 대체보다 아침 한 끼나 간식 대체용으로 쓰는 방식이 실제 유지에 더 안정적입니다.",
   ],
   comparisonTitle: "다이어트 추천 쉐이크",
@@ -464,7 +466,7 @@ export const dietProteinShakeConfig: CategoryGuideConfig = {
     {
       title: "이 페이지를 어떻게 읽으면 좋은가",
       items: [
-        { title: "칼로리만 볼 사람", body: "프로티원, 더단백 파우더 계열부터 보면 됩니다. 숫자는 가장 가볍습니다." },
+        { title: "칼로리만 볼 사람", body: "린코어, 프로티원, 더단백 파우더 계열부터 보면 됩니다. 숫자는 가장 가볍습니다." },
         { title: "포만감도 중요", body: "랩노쉬처럼 식이섬유 높은 제품이 더 잘 맞습니다. 유지 난도가 훨씬 낮아집니다." },
         { title: "처음 시도", body: "박스보다 올리브영이나 소량 세트로 맛부터 확인하는 게 좋습니다. 맛이 안 맞으면 루틴 자체가 끊깁니다." },
       ],
@@ -499,6 +501,7 @@ export const dietProteinShakeConfig: CategoryGuideConfig = {
       { title: "식사대용 단백질쉐이크", href: "/guides/product-selection-comparison/meal-replacement-protein-shake-guide", description: "한 끼를 대신할 때 필요한 칼로리와 식이섬유 기준을 확인합니다." },
     ],
   purchaseLinks: [
+    { label: "린코어 제로슈거 초코 보기", slug: "leancore-zerosugar-choco-protein-30" },
     { label: "프로티원 커피맛 보기", slug: "proteone-proteinshake-coffee-40" },
     { label: "더단백 파우더 초코 보기", slug: "thedanbaek-proteinshake-powder-choco-32" },
     { label: "랩노쉬 제주말차 보기", slug: "labnosh-slimshake-jeju-matcha-45" },
@@ -591,6 +594,7 @@ export const proteinShakeCalorieRankingConfig: CategoryGuideConfig = {
     { title: "테이크핏 브레드밀 4종 비교", href: "/guides/product-selection-comparison/takefit-breadmeal-protein-shake", description: "170~176kcal 네 가지 맛의 단백질과 당류 차이를 비교합니다." },
   ],
   purchaseLinks: [
+    { label: "린코어 제로슈거 초코 보기", slug: "leancore-zerosugar-choco-protein-30" },
     { label: "프로티원 커피맛 보기", slug: "proteone-proteinshake-coffee-40" },
     { label: "더단백 파우더 초코 보기", slug: "thedanbaek-proteinshake-powder-choco-32" },
     { label: "더단백 파우더 곡물 보기", slug: "thedanbaek-proteinshake-powder-grain-32" },

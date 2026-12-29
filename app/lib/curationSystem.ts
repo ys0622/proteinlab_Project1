@@ -410,13 +410,13 @@ const curations: CurationDefinition[] = [
     routeMode: "category-query",
     heroTitle: "이번주 인기 큐레이션",
     heroDescription:
-      "다른 사용자가 많이 확인한 큐레이션을 모아 보여줍니다. ProteinLab에서는 인기 있는 큐레이션을 통해 제품 선택 기준을 빠르게 파악하고, 각 랜딩 페이지에서 음료와 단백질 바를 따로 비교할 수 있습니다.",
+      "다른 사용자가 많이 확인한 큐레이션을 모아 보여줍니다. ProteinLab에서는 인기 있는 큐레이션을 통해 제품 선택 기준을 빠르게 파악하고, 각 페이지에서 음료와 단백질 바를 따로 비교할 수 있습니다.",
     introText: "많이 보는 큐레이션부터 빠르게 살펴보세요.",
     infoSections: [],
     relatedLinksTitle: "이번주 인기 큐레이션",
     seoTitle: "인기 큐레이션 | ProteinLab",
     seoDescription:
-      "최근 많이 본 ProteinLab 큐레이션을 모아 보고, 각 랜딩 페이지에서 음료와 단백질 바를 따로 비교해보세요.",
+      "최근 많이 본 ProteinLab 큐레이션을 모아 보고, 각 페이지에서 음료와 단백질 바를 따로 비교해보세요.",
     categories: {
       drink: {
         category: "drink",

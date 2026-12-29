@@ -198,7 +198,7 @@ export const selexVsHimuneConfig: ComparePageConfig = {
         { title: "바나나·딸기 계열을 고를 때", body: "같은 브랜드라도 맛에 따라 당류와 칼로리가 더 올라갈 수 있습니다. 대표 RTD 1종 비교 결과를 전체 라인업 전체에 그대로 적용하면 안 됩니다." },
         { title: "식사대용으로 마실 때", body: "두 제품 모두 기본적으로는 보충용 RTD에 가깝습니다. 포만감과 총열량이 먼저라면 식사보완형 라인을 따로 보는 편이 더 정확합니다." },
         { title: "박스 가격을 중시할 때", body: "실구매가는 프로모션과 묶음 수량에 따라 변동폭이 큽니다. 그래서 이 페이지는 영양 기준 중심으로 먼저 비교하고, 가격은 구매 링크에서 최종 확인하는 흐름이 맞습니다." },
-        { title: "더 높은 단백질을 원할 때", body: "대표 제품은 20~25g이지만, 각 브랜드 라인업 안에는 셀렉스 당솔브(저당형)와 하이뮨 울트라(49g 초고단백)처럼 결이 다른 신규 라인도 있습니다. 대표 제품 비교만으로 부족하면 라인업 페이지로 넘어가는 편이 정확합니다." },
+        { title: "더 높은 단백질을 원할 때", body: "대표 제품은 20~25g이지만, 각 브랜드 라인업 안에는 셀렉스 프로핏 스포츠 와일드 초코(45g)와 하이뮨 울트라(49g)처럼 결이 다른 신규 라인도 있습니다. 대표 제품 비교만으로 부족하면 라인업 페이지로 넘어가는 편이 정확합니다." },
       ],
     },
   ],
@@ -256,7 +256,7 @@ export const highProtein40gConfig: ComparePageConfig = {
     { label: "지방", values: [`${takefitMonster.fat ?? "-"}g`, `${newcare41.fat ?? "-"}g`, `${dryou40.fat ?? "-"}g`] },
     { label: "칼로리", values: [`${takefitMonster.calories}kcal`, `${newcare41.calories}kcal`, `${dryou40.calories}kcal`] },
     { label: "나트륨", values: [`${takefitMonster.sodium ?? "-"}mg`, `${newcare41.sodium ?? "-"}mg`, `${dryou40.sodium ?? "-"}mg`] },
-    { label: "대표 맛 수", values: ["3종", "1종", "2종"] },
+    { label: "대표 맛 수", values: ["3종", "3종", "2종"] },
   ]),
   sections: [
     {
@@ -397,7 +397,7 @@ export const selexVsTakefitVsHimuneConfig: ComparePageConfig = {
     { label: "나트륨", values: [`${sellex.sodium ?? "-"}mg`, `${takefitMax.sodium ?? "-"}mg`, `${hymune.sodium ?? "-"}mg`] },
     { label: "100mL당 단백질", values: [formatDensity(sellex), formatDensity(takefitMax), formatDensity(hymune)] },
     { label: "100kcal당 단백질", values: [formatProteinCalorieDensity(sellex), formatProteinCalorieDensity(takefitMax), formatProteinCalorieDensity(hymune)] },
-    { label: "대표 맛 수", values: ["7종", "4종", "9종"] },
+    { label: "250mL 라인 맛 수", values: [`${count250("셀렉스", "프로핏")}종`, `${count250("테이크핏", "테이크핏 맥스")}종`, `${count250("하이뮨", "프로틴 밸런스 액티브")}종`] },
     { label: "제조사", values: [sellex.manufacturer ?? "-", takefitMax.manufacturer ?? "-", hymune.manufacturer ?? "-"] },
   ]),
   sections: [
@@ -423,7 +423,7 @@ export const selexVsTakefitVsHimuneConfig: ComparePageConfig = {
         { title: "열량 대비 단백질이면 테이크핏", body: "100kcal당 단백질은 테이크핏 맥스가 가장 높습니다. 1병 단백질 총량은 셀렉스 프로핏이 1g 많습니다." },
         { title: "지방·나트륨 우선이면 하이뮨", body: "당류는 셀렉스와 같은 0g이고, 나트륨은 하이뮨이 가장 낮습니다. 열량도 셀렉스보다 15kcal 낮습니다." },
         { title: "브랜드 안정감이면 셀렉스", body: "운동 후 보충용 이미지, 유통 인지도, 맛 무난함까지 포함하면 셀렉스가 가장 범용적입니다." },
-        { title: "20g급보다 더 높은 함량을 원하면", body: "세 브랜드 모두 최근 초고단백 라인이 추가됐습니다. 셀렉스는 당솔브(저당형), 테이크핏은 익스트림(60g), 하이뮨은 울트라(49g)로 확장돼 20g급 비교로 부족하면 각 라인업 페이지로 넘어가는 편이 좋습니다." },
+        { title: "20g급보다 더 높은 함량을 원하면", body: "세 브랜드 모두 최근 초고단백 라인이 추가됐습니다. 셀렉스는 프로핏 스포츠 와일드 초코(45g), 테이크핏은 익스트림(60g), 하이뮨은 울트라(49g)로 확장돼 20g급 비교로 부족하면 각 라인업 페이지로 넘어가는 편이 좋습니다." },
       ],
     },
   ],
@@ -619,17 +619,17 @@ export const proteinDrinkBoxValueConfig: ComparePageConfig = {
   badge: "가격 비교",
   readingTime: "5분 읽기",
   updatedAt: "2026-03-24",
-  methodologyNote: "최근 쿠팡 노출가 기준, 실제 판매 수량 기준",
-  intro: "시중 단백질 음료는 30팩보다 18개·24개·36개 구성이 더 흔합니다. 그래서 이 페이지는 이름은 박스 가성비로 두되, 실제 판매되는 대표 박스 수량 기준으로 개당 단가와 단백질 1g당 가격을 계산했습니다.",
+  methodologyNote: "2026년 3월 24일에 확인한 쿠팡 노출가, 실제 판매 수량 기준",
+  intro: "시중 단백질 음료는 30팩보다 18개·24개·36개 구성이 더 흔합니다. 그래서 이 페이지는 이름은 박스 가성비로 두되, 실제 판매되는 대표 박스 수량 기준으로 개당 단가와 단백질 1g당 가격을 계산했습니다. 가격은 2026년 3월에 확인한 값이라 지금과 다를 수 있습니다.",
   summary: [
-    "최근 쿠팡 노출가 기준으로 박스 구매는 단품 대비 개당 단가가 확실히 낮아집니다.",
+    "2026년 3월 쿠팡 노출가 기준으로 박스 구매는 단품 대비 개당 단가가 확실히 낮아집니다.",
     "테이크핏 맥스와 하이뮨 액티브는 24개 박스 기준 개당 1천원대 초중반으로 내려옵니다.",
     "단백질 1g당 가격까지 보면 박스 가성비 우열이 더 분명해집니다.",
   ],
   comparisonTitle: "대표 박스 가격 비교",
   comparisonColumns: ["셀렉스 프로핏", "하이뮨 액티브", "테이크핏 맥스", "더단백 드링크", "뉴케어 올프로틴"],
   comparisonRows: buildComparisonRows([
-    { label: "최근 확인 박스가", values: ["24개 55,500원", "24개 32,690원", "24개 32,500원", "18개 22,750원", "24개 36,950원"] },
+    { label: "박스가(2026년 3월)", values: ["24개 55,500원", "24개 32,690원", "24개 32,500원", "18개 22,750원", "24개 36,950원"] },
     { label: "대표 단품가", values: ["1개 2,075원", "1개 4,550원", "1개 5,400원", "1개 4,590원", "1개 1,540원 추정"] },
     { label: "개당 단가", values: ["2,313원", "1,362원", "1,354원", "1,264원", "1,540원"] },
     { label: "단백질(1병)", values: ["20g", "20g", "24g", "20g", "25g"] },
@@ -641,7 +641,7 @@ export const proteinDrinkBoxValueConfig: ComparePageConfig = {
       title: "가성비 해석",
       items: [
         { title: "개당 단가만 보면", body: "더단백 드링크 18개 박스와 테이크핏 맥스 24개 박스가 최근 확인가 기준으로 가장 공격적입니다." },
-        { title: "단백질 1g당 가격까지 보면", body: "테이크핏 맥스와 더단백이 강합니다. 같은 박스 가격이라도 1병 단백질 총량이 높을수록 실제 가성비가 좋아집니다." },
+        { title: "단백질 1g당 가격까지 보면", body: "테이크핏 맥스(56원)가 가장 낮고 뉴케어(62원), 더단백(63원)이 뒤를 잇습니다. 같은 박스 가격이라도 1병 단백질 총량이 높을수록 실제 가성비가 좋아집니다." },
         { title: "브랜드 체감가 차이", body: "뉴케어와 셀렉스는 개당 단가가 다소 높아도 락토프리, 맛, 브랜드 선호까지 고려하면 여전히 선택 이유가 있습니다." },
       ],
     },
@@ -774,7 +774,7 @@ export const proteinDrinkForDiabetesConfig: ComparePageConfig = {
     { label: "단백질", values: [`${sellex.proteinPerServing}g`, `${takefitMax.proteinPerServing}g`, `${newcareWater.proteinPerServing}g`, `${takefitMonster.proteinPerServing}g`] },
     { label: "당류", values: [`${sellex.sugar}g`, `${takefitMax.sugar}g`, `${newcareWater.sugar}g`, `${takefitMonster.sugar}g`] },
     { label: "칼로리", values: [`${sellex.calories}kcal`, `${takefitMax.calories}kcal`, `${newcareWater.calories}kcal`, `${takefitMonster.calories}kcal`] },
-    { label: "탄수화물", values: ["4g", "1g", "0g", "1.3g"] },
+    { label: "탄수화물", values: ["4g", "1g", "0g", "1.5g"] },
     { label: "해석", values: ["무난한 저당형", "고단백 저당형", "가장 가벼운 워터형", "고단백이지만 열량 높음"] },
   ]),
   sections: [
@@ -814,7 +814,7 @@ export const proteinDrinkForDiabetesConfig: ComparePageConfig = {
   faq: [
     { question: "당뇨가 있어도 단백질 음료를 마셔도 되나", answer: "대체로 가능합니다. 다만 당류, 전체 탄수화물, 칼로리를 먼저 확인하고 개인 혈당 반응을 같이 봐야 합니다." },
     { question: "당류 0g이면 무조건 안전한가", answer: "그렇지는 않습니다. 당류가 낮아도 칼로리나 전체 탄수화물이 높을 수 있어 함께 봐야 합니다." },
-    { question: "가장 가벼운 후보는 무엇인가", answer: "ProteinLab DB 기준으로는 뉴케어 올프로틴 워터가 가장 가볍고, 셀렉스 프로핏과 테이크핏 맥스도 저당형 후보로 보기 좋습니다." },
+    { question: "가장 가벼운 후보는 무엇인가", answer: "단백질 20g 이상인 등록 음료 중에서는 뉴케어 올프로틴 워터가 80kcal로 열량이 가장 낮고, 셀렉스 프로핏과 테이크핏 맥스도 저당형 후보로 보기 좋습니다." },
   ],
   relatedGuides: [
     { title: "셀렉스 vs 하이뮨 비교", href: "/guides/product-selection-comparison/selex-vs-himune", description: "브랜드 대표 RTD의 당류·칼로리 차이를 같이 봅니다." },
@@ -849,10 +849,10 @@ export const proteinDrinkBeginnersGuideConfig: ComparePageConfig = {
   comparisonColumns: ["운동 후 보충", "식사 보완", "다이어트 병행", "처음인데 맛있게"],
   comparisonRows: buildComparisonRows([
     { label: "추천 제품", values: ["셀렉스 프로핏", "하이뮨 액티브", "테이크핏 맥스", "닥터유 프로 단백질 드링크"] },
-    { label: "단백질", values: ["20g", "20g", "24g", "24g"] },
+    { label: "단백질", values: [`${sellex.proteinPerServing}g`, `${hymune.proteinPerServing}g`, `${takefitMax.proteinPerServing}g`, "24g"] },
     { label: "당류", values: ["0g", "0g", "0.7g", "0.9g"] },
-    { label: "칼로리", values: ["105kcal", "110kcal", "106kcal", "151kcal"] },
-    { label: "이유", values: ["저칼로리·무난한 맛", "가벼운 일상용", "저당·고밀도", "초코우유 스타일"] },
+    { label: "칼로리", values: [`${sellex.calories}kcal`, `${hymune.calories}kcal`, `${takefitMax.calories}kcal`, "151kcal"] },
+    { label: "이유", values: ["당류 0g·무난한 맛", "가벼운 일상용", "저당·고밀도", "초코우유 스타일"] },
   ]),
   sections: [
     {
@@ -904,6 +904,7 @@ const sellexLowsugar = getDrinkProduct("sellex-protein-lowsugar-190");
 const dryouChoco = getDrinkProduct("dryou-protein-drink-choco-250");
 const dryouBanana = getDrinkProduct("dryou-protein-drink-banana-250");
 const takefitMonsterChocobanana = getDrinkProduct("takefit-monster-chocobanana-350");
+const takefitMonsterGoso = getDrinkProduct("takefit-monster-goso-350");
 
 export const selexsLineupConfig: ComparePageConfig = {
   slug: "selexs-lineup",
@@ -915,11 +916,11 @@ export const selexsLineupConfig: ComparePageConfig = {
   readingTime: "5분 읽기",
   updatedAt: "2026-09-30",
   methodologyNote: "ProteinLab DB RTD 기준",
-  intro: "셀렉스 단백질음료는 이름이 비슷하지만 운동 후에는 프로핏, 가벼운 워터형은 웨이프로핏, 유당 부담은 락토프리, 당류 최소화는 당솔브처럼 목적별 추천이 달라집니다. ProteinLab DB의 RTD 라인업을 같은 표에 놓고 제품명보다 단백질·당류·칼로리와 음용 형태로 고를 수 있게 정리했습니다.",
+  intro: "셀렉스 단백질음료는 이름이 비슷하지만 운동 후에는 프로핏, 가벼운 워터형은 웨이프로핏, 유당 부담은 락토프리, 190mL 저당형은 당솔브처럼 목적별 추천이 달라집니다. ProteinLab DB의 RTD 라인업을 같은 표에 놓고 제품명보다 단백질·당류·칼로리와 음용 형태로 고를 수 있게 정리했습니다.",
   summary: [
     "운동 후 저칼로리 보충은 프로핏 웨이프로틴과 프로핏이 가장 직관적입니다.",
     "가볍고 상큼하게 마시려면 웨이프로핏, 우유 부담을 줄이고 싶다면 락토프리 라인이 먼저입니다.",
-    "당류를 최대한 낮추고 싶다면 신제품 당솔브가 로우슈거보다도 더 확실한 선택지입니다.",
+    "190mL 제품 중 당류가 가장 낮은 것은 당솔브(0.9g)이고, 당류 0g을 찾는다면 프로핏입니다.",
   ],
   comparisonTitle: "셀렉스 RTD 라인업 비교표",
   comparisonColumns: ["프로핏 웨이프로틴", "프로틴 웨이프로핏", "프로틴 락토프리", "프로틴 로우슈거", "프로틴 당솔브"],
@@ -930,7 +931,7 @@ export const selexsLineupConfig: ComparePageConfig = {
     { label: "칼로리", values: [`${sellexProfitSports.calories}kcal`, `${sellexAmericano.calories}kcal`, `${sellexLactoseFree.calories}kcal`, `${sellexLowsugar.calories}kcal`, `${sellexDangsolveFivegrain.calories}kcal`] },
     { label: "당류", values: [`${sellexProfitSports.sugar}g`, `${sellexAmericano.sugar}g`, `${sellexLactoseFree.sugar}g`, `${sellexLowsugar.sugar}g`, `${sellexDangsolveFivegrain.sugar}g`] },
     { label: "특징", values: ["WPI 20g·운동 보충형", "워터형·깔끔한 목넘김", "락토프리 표기", "일반 영양보완형", "오곡맛·당류 1g 미만"] },
-    { label: "추천 목적", values: ["운동 후·다이어트", "가벼운 보충·커피 대체", "유당 부담 낮추기", "일상 보충", "당류 최소화"] },
+    { label: "추천 목적", values: ["운동 후·다이어트", "가벼운 보충·커피 대체", "유당 부담 낮추기", "일상 보충", "190mL 저당형"] },
   ]),
   sections: [
     {
@@ -945,10 +946,10 @@ export const selexsLineupConfig: ComparePageConfig = {
     {
       title: "목적별 추천",
       items: [
-        { title: "운동 후 고단백", body: "프로핏 웨이프로틴이 1순위입니다. 20g, 99kcal, 당류 0g이라 목적이 가장 분명합니다.", slugs: ["sellex-profit-sports-choco-330"] },
+        { title: "운동 후 고단백", body: "가볍게 마시려면 20g, 99kcal, 당류 0g인 프로핏 스포츠 초콜릿이 맞습니다. 단백질을 더 원하면 25g인 프로핏 모카 초콜릿, 45g인 프로핏 스포츠 와일드 초코가 있습니다.", slugs: ["sellex-profit-sports-choco-330", "sellex-profit-mocha-chocolate-250", "sellex-profit-sports-wildchoco-350"] },
         { title: "출근길·외출 중 간편하게", body: "웨이프로핏 아메리카노나 복숭아 아이스티가 편합니다. 단백질은 20g으로 유지하면서 음용감이 훨씬 가볍습니다.", slugs: ["sellex-profit-whey-protein-americano-330", "sellex-profit-peach-icedtea-330"] },
         { title: "유당 부담이 걱정될 때", body: "프로틴 락토프리부터 보는 편이 안전합니다. 셀렉스 안에서도 일반 프로핏보다 우선순위가 올라갑니다.", slugs: ["sellex-protein-lactosefree-original-190"] },
-        { title: "당류를 최대한 줄이고 싶을 때", body: "프로틴 당솔브가 가장 확실합니다. 당류 1g 미만이면서 단백질 14g은 유지해 당류를 우선 낮추고 싶은 상황에서 선택지가 됩니다.", slugs: ["sellex-protein-dangsolve-corn-190", "sellex-protein-dangsolve-fivegrain-190"] },
+        { title: "당류를 최대한 줄이고 싶을 때", body: "190mL 제품 중에서는 프로틴 당솔브가 당류 0.9g으로 가장 낮고 단백질은 14g입니다. 당류 0g을 찾는다면 250mL 프로핏이 있습니다.", slugs: ["sellex-protein-dangsolve-corn-190", "sellex-protein-dangsolve-fivegrain-190"] },
       ],
     },
     {
@@ -1004,9 +1005,9 @@ export const proteinDrinkByFlavorConfig: ComparePageConfig = {
   comparisonTitle: "맛 카테고리별 추천표",
   comparisonColumns: ["초코", "복숭아", "바나나", "아메리카노", "고소한맛"],
   comparisonRows: buildComparisonRows([
-    { label: "추천 제품", values: [dryou40.name, sellexPeach.name, takefitMonsterChocobanana.name, sellexAmericano.name, takefitMonster.name] },
+    { label: "추천 제품", values: [dryou40.name, sellexPeach.name, takefitMonsterChocobanana.name, sellexAmericano.name, takefitMonsterGoso.name] },
     { label: "브랜드", values: [dryou40.brand, sellexPeach.brand, takefitMonsterChocobanana.brand, sellexAmericano.brand, takefitMonster.brand] },
-    { label: "단백질", values: [`${dryou40.proteinPerServing}g`, `${sellexPeach.proteinPerServing}g`, `${takefitMonsterChocobanana.proteinPerServing}g`, `${sellexAmericano.proteinPerServing}g`, `${takefitMonster.proteinPerServing}g`] },
+    { label: "단백질", values: [`${dryou40.proteinPerServing}g`, `${sellexPeach.proteinPerServing}g`, `${takefitMonsterChocobanana.proteinPerServing}g`, `${sellexAmericano.proteinPerServing}g`, `${takefitMonsterGoso.proteinPerServing}g`] },
     { label: "특징", values: ["초코우유 스타일", "상큼·가벼움", "고단백+디저트형", "커피 대체 감각", "담백한 곡물 느낌"] },
     { label: "추천 상황", values: ["처음 시작", "산뜻하게 마시고 싶을 때", "맛과 고단백을 같이 챙길 때", "아침·출근길", "단맛이 싫을 때"] },
   ]),
@@ -1204,7 +1205,7 @@ export const himuneLineupConfig: ComparePageConfig = {
       items: [
         { title: "일상에서 간편하게", body: "프로틴 밸런스 플러스가 무난합니다. 용량이 작고 단백질도 기본형보다 조금 높아 일상 보완용으로 쓰기 좋습니다.", slugs: ["hymune-protein-balance-plus-190"] },
         { title: "운동 후 빠른 보충", body: "액티브 오리지널이나 딥초코가 기준점입니다. 하이뮨 안에서 가장 표준적인 20g급 RTD입니다.", slugs: ["hymune-balance-active-original-250", "hymune-balance-active-deepchoco-250"] },
-        { title: "당류를 낮추고 싶을 때", body: "액티브 제로가 1순위입니다. 22g, 99kcal, 당류 0g이라 하이뮨 안에서 가장 가볍게 읽힙니다.", slugs: ["hymune-balance-active-vanilla-bonbon-zero-250", "hymune-balance-active-night-tiramisu-zero-250"] },
+        { title: "당류를 낮추고 싶을 때", body: "액티브 제로가 1순위입니다. 22g, 99kcal, 당류 0g으로 액티브 라인에서 열량이 가장 낮은 축입니다.", slugs: ["hymune-balance-active-vanilla-bonbon-zero-250", "hymune-balance-active-night-tiramisu-zero-250"] },
       ],
     },
     {
@@ -1226,7 +1227,7 @@ export const himuneLineupConfig: ComparePageConfig = {
   ],
   faq: [
     { question: "하이뮨에서 가장 무난한 첫 제품은 무엇인가", answer: "운동 보충이면 액티브 딥초코나 오리지널, 일상 보완이면 프로틴 밸런스 플러스가 무난합니다. 두 라인의 역할이 다르니 목적부터 정하는 편이 좋습니다." },
-    { question: "하이뮨 액티브 제로는 어떤 사람에게 맞나", answer: "당류와 칼로리를 더 낮게 보고 싶은 사람에게 맞습니다. 22g, 99kcal, 당류 0g이라 하이뮨 안에서 가장 가벼운 축입니다." },
+    { question: "하이뮨 액티브 제로는 어떤 사람에게 맞나", answer: "당류와 칼로리를 더 낮게 보고 싶은 사람에게 맞습니다. 22g, 99kcal, 당류 0g으로 액티브 라인에서 열량이 가장 낮은 축입니다." },
     { question: "하이뮨은 왜 시니어용 이미지가 강한가", answer: "산양유와 건강관리 메시지가 강하고, 프로틴 밸런스처럼 일상 보완형 제품 비중도 있기 때문입니다. 그래서 운동 전용 브랜드보다 폭이 넓게 읽힙니다." },
     { question: "하이뮨 울트라는 액티브랑 뭐가 다른가", answer: `단백질 총량 자체가 다릅니다. 액티브가 하이뮨의 표준 운동 보충형이라면, 울트라는 ${hymuneUltra.proteinPerServing}g으로 브랜드 내 가장 높은 총량을 채울 때 선택하는 라인입니다.` },
     { question: "하이뮨 RTD는 ProteinLab에 몇 종 등록되어 있나", answer: "하단 전체 수치표에는 ProteinLab에 등록된 하이뮨 음료 19종이 표시됩니다. 제품명에서 라인과 맛을, 옆 열에서 용량·단백질·당류·열량을 확인할 수 있습니다." },
@@ -1283,7 +1284,7 @@ export const takefitLineupConfig: ComparePageConfig = {
       title: "핵심 차이 한 줄 정리",
       items: [
         { title: "맥스", body: "250mL에 24g이라 테이크핏의 표준형입니다. 다이어트와 일반 운동용으로 가장 범용적입니다." },
-        { title: "몬스터", body: "350mL에 딸기맛 47g까지 확장된 함량 최우선 라인입니다. 40g대 비교군 안에서도 가장 공격적입니다." },
+        { title: "몬스터", body: "350mL에 딸기맛 47g까지 확장된 함량 최우선 라인입니다. 등록된 350mL 음료 중 단백질이 가장 많습니다." },
         { title: "프로", body: "500mL 워터형이라 마시는 느낌이 완전히 다릅니다. 단백질 25g인데도 100kcal라 가장 가볍습니다." },
         { title: "익스트림", body: `450mL에 단백질 ${takefitExtreme.proteinPerServing}g까지 올라간 브랜드 내 최상위 라인입니다. 몬스터보다 한 단계 위 총량이 필요할 때만 검토하는 편이 맞습니다.` },
       ],
@@ -1760,7 +1761,7 @@ export const newcareVsHymuneConfig: ComparePageConfig = {
       items: [
         { title: "뉴케어는 고단백 예외형", body: "41g급 뉴케어는 시니어·회복기 브랜드 이미지 안에서도 고단백 예외 케이스에 가깝습니다. 총량이 필요한 상황에서 강점이 큽니다." },
         { title: "하이뮨은 진입형 균형 라인", body: "하이뮨 프로틴 밸런스는 용량이 작고 접근성이 쉬워 처음 시작하는 사람에게 설명이 더 쉽습니다. 과한 총량보다 부담이 낮은 편이 중요할 때 맞습니다." },
-        { title: "검색 의도는 비슷해도 선택 기준은 다름", body: "브랜드만 보면 비슷해 보이지만, 실제로는 뉴케어는 총량, 하이뮨은 접근성이 먼저입니다. 이 차이를 먼저 보면 선택이 빨라집니다." },
+        { title: "비슷해 보여도 선택 기준은 다름", body: "브랜드만 보면 비슷해 보이지만, 실제로는 뉴케어는 총량, 하이뮨은 접근성이 먼저입니다. 이 차이를 먼저 보면 선택이 빨라집니다." },
       ],
     },
     {
@@ -1768,7 +1769,7 @@ export const newcareVsHymuneConfig: ComparePageConfig = {
       items: [
         { title: "뉴케어가 맞는 경우", body: "고단백 보충이 분명히 필요하고, 락토프리 성격까지 같이 보려는 경우입니다. 40g대 제품과 함께 비교해도 됩니다." },
         { title: "하이뮨이 맞는 경우", body: "처음 시작하거나 한 병이 너무 무거우면 부담스러운 경우입니다. 적응형 첫 제품 흐름으로는 하이뮨이 더 무난합니다." },
-        { title: "보호자 검색 의도", body: "보호자나 가족이 대신 찾는 경우엔 브랜드보다 실제 한 병의 무게감과 음용 부담을 같이 보는 편이 정확합니다." },
+        { title: "부모님 대신 고를 때", body: "보호자나 가족이 대신 찾는 경우엔 브랜드보다 실제 한 병의 무게감과 음용 부담을 같이 보는 편이 정확합니다." },
       ],
     },
     {
@@ -1782,7 +1783,7 @@ export const newcareVsHymuneConfig: ComparePageConfig = {
   ],
   faq: [
     { question: "50대나 시니어는 뉴케어와 하이뮨 중 뭘 먼저 보나요?", answer: "처음 시작이면 하이뮨이 더 무난하고, 고단백 보충이 분명하면 뉴케어 41g이 더 직접적입니다." },
-    { question: "뉴케어와 하이뮨은 같은 용도인가요?", answer: "검색 의도는 비슷할 수 있지만 결은 다릅니다. 뉴케어는 고단백 예외형, 하이뮨은 진입형 균형 라인에 가깝습니다." },
+    { question: "뉴케어와 하이뮨은 같은 용도인가요?", answer: "비슷해 보이지만 용도가 다릅니다. 뉴케어는 고단백 예외형, 하이뮨은 진입형 균형 라인에 가깝습니다." },
     { question: "유당 부담까지 보면 어느 쪽이 낫나요?", answer: "ProteinLab DB 기준으로는 뉴케어 41g이 락토프리 성격으로 읽히기 때문에 그 관점에서 우선순위가 올라갑니다." },
     { question: "열량 대비 단백질 차이는 얼마나 나나요?", answer: `100kcal당 단백질은 뉴케어 41g이 ${formatProteinCalorieDensity(newcare41)}, 하이뮨 프로틴 밸런스가 ${formatProteinCalorieDensity(hymuneBalance)}입니다. 단백질 총량뿐 아니라 열량 대비 밀도도 뉴케어가 높습니다.` },
     { question: "두 제품의 한 병 열량과 당류는 어떻게 다른가요?", answer: `뉴케어 41g은 ${newcare41.calories}kcal·당류 ${newcare41.sugar}g, 하이뮨 프로틴 밸런스는 ${hymuneBalance.calories}kcal·당류 ${hymuneBalance.sugar}g입니다.` },
@@ -1978,7 +1979,7 @@ export const newcarePlantVsLactoseFreeConfig: ComparePageConfig = {
       items: [
         { title: "뉴케어 식물성", body: "식물성 원료를 우선하는 흐름에 직접 맞는 SKU입니다. 유당 부담 회피보다 식물성 선택 자체가 중요한 경우에 더 선명합니다." },
         { title: "셀렉스 락토프리", body: "RTD 보충 음료 감각은 유지하면서 유당 부담만 덜고 싶은 경우에 자연스럽습니다. 익숙한 셀렉스 계열을 찾는 검색과도 잘 맞습니다." },
-        { title: "검색 의도 분리", body: "둘 다 부담을 낮추는 방향으로 보이지만, 식물성과 락토프리는 목적이 완전히 같지 않습니다. 이 차이를 먼저 구분해야 선택이 빨라집니다." },
+        { title: "식물성과 락토프리는 다른 기준", body: "둘 다 부담을 낮추는 방향으로 보이지만, 식물성과 락토프리는 목적이 완전히 같지 않습니다. 이 차이를 먼저 구분해야 선택이 빨라집니다." },
       ],
     },
     {
@@ -2052,7 +2053,7 @@ export const newcareWaterVsRtdConfig: ComparePageConfig = {
       items: [
         { title: "체감이 다름", body: "워터형은 일반 RTD보다 훨씬 가볍게 느껴집니다. 그래서 단백질 총량보다 마시기 편한지가 먼저 중요해집니다." },
         { title: "직접 대체가 아님", body: "한 병 단위 보충량은 일반 RTD가 더 낫습니다. 워터형을 같은 축에서만 보면 기대치가 어긋날 수 있습니다." },
-        { title: "검색 의도도 다름", body: "뉴케어 워터 검색은 '가볍게 마실 수 있나' 쪽이 강하고, 일반 RTD 검색은 '얼마나 채워지나' 쪽이 강합니다." },
+        { title: "고르는 이유도 다름", body: "뉴케어 워터는 가볍게 마실 수 있는지가, 일반 RTD는 단백질을 얼마나 채우는지가 기준입니다." },
       ],
     },
     {
@@ -2124,7 +2125,7 @@ export const newcareSugarGuideConfig: ComparePageConfig = {
       items: [
         { title: "워터는 저당 축", body: "당류 0g과 낮은 칼로리 구조가 가장 분명합니다. 대신 단백질 총량은 일반 RTD보다 가볍게 읽어야 합니다." },
         { title: "41g는 예외형", body: "고단백인데도 당류가 낮은 편이라 뉴케어 라인 중 눈여겨볼 만한 제품입니다." },
-        { title: "25g는 표준형", body: "저당만 보자면 워터나 41g보다 덜 강하지만, 브랜드 안에서 일상형 RTD 기준점 역할을 합니다." },
+        { title: "25g는 표준형", body: "당류는 워터와 같은 0g이고(41g 라인은 0.8g), 브랜드 안에서 일상형 RTD 기준점 역할을 합니다." },
       ],
     },
     {
@@ -2145,7 +2146,7 @@ export const newcareSugarGuideConfig: ComparePageConfig = {
     },
   ],
   faq: [
-    { question: "뉴케어에서 가장 저당으로 보기 쉬운 제품은 무엇인가요?", answer: "대표적으로는 뉴케어 워터가 가장 먼저 보입니다. 당류 0g 구조가 분명하기 때문입니다." },
+    { question: "뉴케어에서 가장 저당으로 보기 쉬운 제품은 무엇인가요?", answer: "당류 0g은 워터, 245mL, 식물성 라인이 같습니다. 그중 열량은 워터가 80kcal로 가장 낮습니다." },
     { question: "저당인데도 단백질을 많이 챙기고 싶다면요?", answer: "뉴케어 41g가 그 예외형에 가깝습니다. 고단백과 저당을 같이 읽을 수 있습니다." },
     { question: "혈당 관점이면 무조건 워터만 봐야 하나요?", answer: "반드시 그렇지는 않습니다. 총량 보충이 중요하면 41g도 충분히 같이 볼 만합니다." },
   ],
@@ -2462,7 +2463,7 @@ export const danbaekVsSelexsConfig: ComparePageConfig = {
     {
       title: "이 비교를 어떻게 읽으면 좋은가",
       items: [
-        { title: "숫자 우선이면 더단백", body: "저염, 저당, 낮은 지방처럼 라벨에서 바로 보이는 장점은 더단백 쪽이 더 분명합니다." },
+        { title: "숫자 우선이면 더단백", body: "저염, 낮은 지방처럼 라벨에서 바로 보이는 장점은 더단백 쪽이 더 분명합니다." },
         { title: "브랜드 친숙함과 스포츠 이미지면 셀렉스", body: "셀렉스는 유통 인지도와 운동 보충형 이미지가 강해 첫 선택에서 심리적 장벽이 낮습니다." },
         { title: "한 번에 결론이 안 나면 라인업으로 올라가기", body: "더단백은 밸런스 라인까지 더해 저나트륨과 식사 보완을 함께 커버하고, 셀렉스는 당솔브 라인이 추가되며 라인 다양성이 더 넓어졌습니다. 그래서 브랜드 비교 뒤에는 라인업 페이지로 이어보는 편이 좋습니다." },
       ],
@@ -2541,7 +2542,7 @@ export const danbaekVsHimuneConfig: ComparePageConfig = {
     },
   ],
   faq: [
-    { question: "숫자만 보면 어느 쪽이 더 좋은가", answer: "대표 초코 기준으로는 더단백이 더 낮은 칼로리, 당류, 지방, 나트륨을 보여줍니다." },
+    { question: "숫자만 보면 어느 쪽이 더 좋은가", answer: "표의 두 제품(더단백 초콜릿, 하이뮨 액티브 오리지널) 기준으로는 더단백이 칼로리, 당류, 지방, 나트륨 모두 더 낮습니다." },
     { question: "하이뮨은 왜 여전히 선택할 이유가 있나", answer: "산양유와 건강관리형 브랜드 이미지, 다양한 맛, 중장년 친화적 포지셔닝, 그리고 최근 추가된 울트라 초고단백 라인 때문입니다." },
     { question: "다이어트 중이면 어느 쪽이 낫나", answer: "일반적으로는 더단백이 더 유리합니다. 다만 개인 취향과 포만감 선호는 같이 보아야 합니다." },
     { question: "열량 대비 단백질은 어느 제품이 더 높은가", answer: `100kcal당 단백질은 더단백 ${formatProteinCalorieDensity(danbaekDrinkChoco)}, 하이뮨 액티브 ${formatProteinCalorieDensity(hymuneOriginal)}입니다.` },
@@ -2668,7 +2669,7 @@ export const danbaekLineupConfig: ComparePageConfig = {
   intro: "더단백은 조용하지만 숫자가 깔끔한 브랜드입니다. 20g대 일반 드링크, 35g 다크초코, 40g 더블초코, 워터형에 이어 밸런스 라인까지 나오면서 저나트륨과 가벼운 설계를 축으로 계속 확장하고 있습니다.",
   summary: [
     "더단백의 핵심 차별점은 낮은 나트륨과 무난한 수치입니다.",
-    "일반 보충은 20g 드링크, 고단백은 다크초코와 더블초코, 가볍게는 워터 프로틴으로 정리하면 쉽습니다.",
+    "일반 보충은 20g 드링크, 고단백은 다크초코(35g)와 더블초코·밤라떼(40g), 가볍게는 워터 프로틴으로 정리하면 쉽습니다.",
     "신제품 밸런스는 고단백보다 식사 보완 관점의 균형형 제품이라 다른 라인과 목적이 다릅니다.",
   ],
   comparisonTitle: "더단백 라인업 비교표",
@@ -2697,21 +2698,21 @@ export const danbaekLineupConfig: ComparePageConfig = {
       items: [
         { title: "나트륨 신경 쓰는 사람", body: "20g 드링크부터 워터 프로틴까지는 우선순위가 높습니다. 다만 밸런스는 상대적으로 나트륨이 높아 이 기준에서는 제외하는 편이 낫습니다.", slugs: ["danbaek-drink-banana-250", "danbaek-water-apple-400"] },
         { title: "일반 보충", body: "20g 드링크가 가장 무난합니다. 숫자와 음용감 균형이 좋습니다.", slugs: ["danbaek-drink-chocolate-250"] },
-        { title: "고단백 원할 때", body: "더블초코 40g이 답입니다. 다크초코 35g은 그 중간 단계로 보기 좋습니다.", slugs: ["danbaek-drink-doublechoco-350", "danbaek-drink-darkchoco-330"] },
+        { title: "고단백 원할 때", body: "40g인 더블초코와 밤라떼가 답입니다. 다크초코 35g은 그 중간 단계로 보기 좋습니다.", slugs: ["danbaek-drink-doublechoco-350", "danbaek-drink-darkchoco-330"] },
       ],
     },
     {
       title: "더단백 라인업을 보는 핵심 관점",
       items: [
         { title: "같은 브랜드라도 20g, 35g, 40g 역할이 다르다", body: "더단백은 함량대별 계단 구조가 분명합니다. 처음엔 20g, 더 높이고 싶으면 35g, 확실히 가려면 40g으로 이해하면 쉽습니다." },
-        { title: "저나트륨은 브랜드 전체 강점이다", body: "개별 SKU 하나의 우연한 장점이 아니라 브랜드 방향성입니다. 그래서 더단백은 비교 페이지에서도 강하게 드러납니다." },
+        { title: "저나트륨은 밸런스를 뺀 라인의 강점이다", body: "드링크·워터 라인은 나트륨이 낮지만 밸런스는 140mg입니다. 나트륨이 중요하면 라인 이름을 함께 확인하세요." },
         { title: "워터형은 별도 트랙으로 생각하기", body: "워터 프로틴은 가벼움과 수분형 보충이 핵심이라 밀크형 드링크와 직접 대체재처럼 보면 오해가 생길 수 있습니다." },
       ],
     },
   ],
   faq: [
     { question: "더단백에서 가장 무난한 첫 제품은 무엇인가", answer: "20g 드링크 초코가 가장 무난합니다. 숫자도 깔끔하고 일상 보충용으로 쓰기 쉽습니다." },
-    { question: "고단백으로 바로 가고 싶으면 무엇을 보면 되나", answer: "더블초코 40g을 보면 됩니다. 35g 다크초코는 그 사이 단계입니다." },
+    { question: "고단백으로 바로 가고 싶으면 무엇을 보면 되나", answer: "40g인 더블초코나 밤라떼를 보면 됩니다. 35g 다크초코는 그 사이 단계입니다." },
     { question: "더단백의 가장 큰 장점은 무엇인가", answer: "저나트륨과 전반적으로 깔끔한 영양 설계입니다. 다른 브랜드와 나란히 놓으면 이 점이 가장 먼저 보입니다." },
     { question: "더단백 밸런스는 다른 라인과 무엇이 다른가", answer: "단백질은 10g대로 낮은 대신 나트륨이 140mg으로 다른 더단백 제품보다 높습니다. 고단백 보충보다는 식사 대용에 가까운 포지션입니다." },
   ],

@@ -55,7 +55,7 @@ const yogurtTopPicks = [
   getBySlug("yoplait-protein-max-210"),
 ];
 
-const dietYogurtPicks = [getBySlug("yopro-plain-150"), getBySlug("lookt-icelandic-mild-100"), getBySlug("greekday-light-100")];
+const dietYogurtPicks = [getBySlug("yopro-plain-150"), getBySlug("lookt-icelandic-mild-100"), getBySlug("greekday-nofat-pro22-100")];
 
 // 범위는 1회분 제품만으로 낸다. 400~800g 통은 용기 전체 수치라 "96g" 같은 값이 섞였다(2026-11-04).
 const singleServingYogurts = yogurtProducts.filter((product) => isComparableServing(product) && !product.needsServingCheck);
@@ -228,7 +228,7 @@ proteinYogurtTop5Config.methodologyNote = `ProteinLab DB 요거트 ${yogurtProdu
 proteinYogurtTop5Config.summary = [
   "이번 TOP 5는 그릭요거트 전체가 아니라 프로틴 설계형 요거트와 드링크 SKU를 먼저 좁혀서 정리한 리스트입니다.",
   "요프로는 저당·플레인 쪽, 요플레 프로틴은 드링크와 떠먹는 타입을 함께 비교하기 좋다는 장점이 있습니다.",
-  "그릭요거트 비교가 목적이라면 별도 비교 페이지를 보는 편이 더 정확하고, 이 페이지는 프로틴 요거트 검색 의도에 맞춘 큐레이션으로 읽는 편이 맞습니다.",
+  "그릭요거트끼리 비교하려면 그릭요거트 가이드를 보세요. 이 페이지는 단백질을 보강한 프로틴 요거트와 드링크를 비교합니다.",
 ];
 proteinYogurtTop5Config.faq = [
   ...(proteinYogurtTop5Config.faq ?? []),
@@ -245,7 +245,7 @@ proteinYogurtTop5Config.faq = [
   {
     question: "프로틴 요거트 추천은 그릭요거트 추천과 어떻게 다른가요?",
     answer:
-      "프로틴 요거트 추천은 단백질 강화 설계와 1회 섭취 기준 숫자를 더 중요하게 봅니다. 그릭요거트 추천은 질감, 포만감, 원재료 단순성까지 함께 보는 경우가 많아 검색 의도가 조금 다릅니다.",
+      "프로틴 요거트 추천은 단백질 강화 설계와 1회 섭취 기준 숫자를 더 중요하게 봅니다. 그릭요거트 추천은 질감, 포만감, 원재료 단순성까지 함께 보는 경우가 많아 고르는 기준이 조금 다릅니다.",
   },
   {
     question: "다이어트 중 단백질 요거트는 당류를 얼마나 봐야 하나요?",
@@ -359,7 +359,7 @@ export const greekVsProteinYogurtConfig: CategoryGuideConfig = {
 greekVsProteinYogurtConfig.summary = [
   `ProteinLab DB의 1회분(250g 이하) 제품 기준으로 그릭·아이슬란딕 계열은 단백질 ${greekProteinRange.proteinMin.toFixed(1)}~${greekProteinRange.proteinMax.toFixed(1)}g, 프로틴 요거트 계열은 ${proteinYogurtRange.proteinMin.toFixed(1)}~${proteinYogurtRange.proteinMax.toFixed(1)}g 범위를 확인할 수 있습니다.`,
   "그릭요거트는 질감과 포만감이 강하고, 프로틴 요거트는 한 컵 기준으로 숫자를 읽기 쉬운 쪽에 가깝습니다.",
-  "TOP 5 페이지는 프로틴 요거트 검색 의도에 맞춘 큐레이션이고, 카테고리 차이는 이 페이지에서 보는 구조로 이해하면 됩니다.",
+  "TOP 5 페이지는 프로틴 요거트 제품을 순서대로 비교하고, 이 페이지는 그릭요거트와 프로틴 요거트의 차이를 설명합니다.",
 ];
 greekVsProteinYogurtConfig.jsonLd = [articleJsonLd(greekVsProteinYogurtConfig), faqJsonLd(greekVsProteinYogurtConfig)];
 
@@ -378,7 +378,7 @@ export const dietProteinYogurtConfig: CategoryGuideConfig = {
   intro:
     "다이어트용 요거트는 건강한 이미지보다 실제 숫자가 중요합니다. 이 페이지는 칼로리, 당류, 단백질 기준을 동시에 통과한 제품만 추려서, 아침 간식이나 운동 후 간식으로 쓰기 쉬운 후보만 보여줍니다.",
   summary: [
-    "조건을 동시에 만족하는 제품은 많지 않아서, 실제로는 요프로 플레인과 룩트 아이슬란딕 마일드가 대표 후보입니다.",
+    "조건을 동시에 만족하는 제품은 많지 않아서, 실제로는 요프로 플레인, 룩트 아이슬란딕 마일드, 그릭데이 무지방 프로 22가 대표 후보입니다.",
     "요거트는 가벼워 보이지만 토핑이 붙는 순간 다이어트용이라는 장점이 빠르게 약해집니다.",
     "다이어트 간식으로는 가볍고 좋지만, 식사 전부를 대신하는 용도로 과신하면 금방 허기가 올 수 있습니다.",
   ],

@@ -78,7 +78,7 @@ const barBrands = [
   },
   {
     title: "랩노쉬 프로틴바",
-    body: "단백질 밀도가 상대적으로 높은 편이며 편의점에서도 일부 매장 취급합니다. 음료와 함께 비교하면 편합니다.",
+    body: "푸드바와 단백쿠키바가 등록되어 있습니다. 1개 단백질이 4~12g으로 제품마다 달라 당류와 함께 확인합니다.",
   },
   {
     title: "롯데 프로틴바",
@@ -189,7 +189,7 @@ export default function ConvenienceStoreProteinGuidePage() {
           </p>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
             CU, GS25, 세븐일레븐에서 볼 수 있는 더단백·셀렉스·하이뮨·뉴케어 올프로틴·랩노쉬·닥터유(음료), 닥터유·랩노쉬·롯데(바)
-            브랜드의 등록 제품을 성분표 기준으로 셌습니다. 매장마다 입고 품목은 다릅니다. 기준일 2026-11-18.
+            브랜드의 등록 제품을 성분표 기준으로 셌습니다. 매장마다 입고 품목은 다릅니다. 기준일 2026-12-29.
           </p>
         </div>
       </section>

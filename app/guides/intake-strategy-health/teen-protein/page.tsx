@@ -117,7 +117,7 @@ const sources = [
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (Table 1 국민건강영양조사 2013~2017 연령별 섭취량·백분위, Table 2 성장 필요량, Table 3 연령별 기준·에너지적정비율)",
   "Jäger R et al., International Society of Sports Nutrition Position Stand: protein and exercise. J Int Soc Sports Nutr 2017;14:20",
   "식품의약품안전처, 카페인 일일 최대 섭취 권고량(어린이·청소년 체중 1kg당 2.5mg 이하)",
-  `ProteinLab 등록 단백질 음료 성분표: 250mL 이하·단백질 10~25g·당류 5g 이하·커피맛 제외 ${teenDrinks.length}개, 2026-11-03 집계`,
+  `ProteinLab 등록 단백질 음료 성분표: 250mL 이하·단백질 10~25g·당류 5g 이하·커피맛 제외 ${teenDrinks.length}개, 2026-12-29 집계`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]";

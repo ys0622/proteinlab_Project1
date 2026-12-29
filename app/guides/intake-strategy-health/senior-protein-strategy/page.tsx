@@ -149,7 +149,7 @@ const sources = [
   "Kortebein P et al., Effect of 10 days of bed rest on skeletal muscle in healthy older adults. JAMA 2007;297(16):1772-1774",
   "Chen LK et al., Asian Working Group for Sarcopenia: 2019 Consensus Update on Sarcopenia Diagnosis and Treatment. J Am Med Dir Assoc 2020;21(3):300-307",
   "Ikizler TA et al., KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update. Am J Kidney Dis 2020;76(3 Suppl 1):S1-S107",
-  `ProteinLab 등록 단백질 음료 성분표: 250mL 이하·단백질 10g 이상·당류 5g 이하 ${seniorDrinks.length}개, 2026-11-02 집계`,
+  `ProteinLab 등록 단백질 음료 성분표: 250mL 이하·단백질 10g 이상·당류 5g 이하 ${seniorDrinks.length}개, 2026-12-29 집계`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]";

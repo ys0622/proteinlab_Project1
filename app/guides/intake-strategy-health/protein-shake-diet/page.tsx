@@ -125,7 +125,7 @@ const sources = [
   "Leidy HJ et al., The role of protein in weight loss and maintenance. Am J Clin Nutr 2015;101(6):1320S-1329S",
   "식품의약품안전처, 체중조절용 조제식품 안내(1회 섭취 열량 200~400kcal, 하루 한 끼 이상 일반 식사 권고) — 식약처 웹진 2013-05 및 보도자료",
   "보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준",
-  `ProteinLab 등록 제품 성분표 데이터: 단백질 쉐이크 ${shakeStats.total}개(1포 기준), 단백질 음료 ${drinkStats.total}개(1병 기준), 2026-11-02 집계`,
+  `ProteinLab 등록 제품 성분표 데이터: 단백질 쉐이크 ${shakeStats.total}개(1포 기준), 단백질 음료 ${drinkStats.total}개(1병 기준), 2026-12-29 집계`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e5deca] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(38,28,18,0.05)]";

@@ -331,7 +331,7 @@ export default function ProteinBarProteinRankingPage() {
           <section className="rounded-2xl border border-[#e8e6e3] bg-white px-5 py-4">
             <h2 className="text-sm font-bold text-[var(--foreground)]">계산 기준</h2>
             <p className="mt-2 text-xs leading-5 text-[var(--foreground-muted)]">
-              ProteinLab 등록 단백질바 성분표(제조사 표기) {rows.length}개 제품, 2026-11-09 집계. 1개 단백질·당류·열량은 표기값이며, 100g당·100kcal당
+              ProteinLab 등록 단백질바 성분표(제조사 표기) {rows.length}개 제품, 2026-12-29 집계. 1개 단백질·당류·열량은 표기값이며, 100g당·100kcal당
               단백질은 1개 값을 중량·열량으로 나눠 소수 첫째 자리까지 계산했습니다. 1개 단백질 5g 미만인 일부 제품은 '단백질 보조 간식'으로 표시됩니다.
             </p>
           </section>

@@ -313,7 +313,7 @@ export default function MilkProteinMpcMpiGuidePage() {
                 </a>
               </li>
               <li>- 원재료명 표시 순서: 식품의약품안전처 「식품등의 표시기준」(많이 사용한 순서로 표시)</li>
-              <li>- ProteinLab 등록 단백질 파우더 성분표(제조사 표기 1회 제공량)와 원재료명, 2026-11-14 집계(게이너 제외)</li>
+              <li>- ProteinLab 등록 단백질 파우더 성분표(제조사 표기 1회 제공량)와 원재료명, 2026-12-29 집계(게이너 제외)</li>
             </ul>
           </section>
         </div>

@@ -213,7 +213,7 @@ export default function IsolatedSoyProteinGuidePage() {
           {notFirst.length > 0 && (
             <section className={cardClass}>
               <h2 className="text-xl font-bold text-[var(--foreground)]">분리대두단백이 두 번째 이후 원료인 프로틴 {notFirst.length}종</h2>
-              <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">유청·우유 단백이 주원료이고 분리대두단백이 함께 들어간 제품입니다.</p>
+              <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">유청·우유 단백 등이 먼저 적히고 분리대두단백이 함께 들어간 제품입니다.</p>
               <SourceProductTable rows={notFirst} highlight={/대두|ISP/} />
             </section>
           )}
@@ -248,7 +248,7 @@ export default function IsolatedSoyProteinGuidePage() {
               <li>- 원료 정의: Codex Alimentarius CXS 175-1989 「General Standard for Soy Protein Products」(분리대두단백 건조 기준 단백질 90% 이상, 농축 65~90%)</li>
               <li>- 원재료명 표시 순서: 식품의약품안전처 「식품등의 표시기준」(많이 사용한 순서로 표시)</li>
               <li>- 근단백 합성·근육량 연구: Tang 2009, Messina 2018(<Link href="/guides/basics/protein-source-types" className="underline">단백질 원료 차이</Link>에 정리)</li>
-              <li>- ProteinLab 등록 단백질 파우더 성분표(제조사 표기 1회 제공량)와 원재료명, 2026-11-14 집계</li>
+              <li>- ProteinLab 등록 단백질 파우더 성분표(제조사 표기 1회 제공량)와 원재료명, 2026-12-29 집계</li>
             </ul>
           </section>
         </div>

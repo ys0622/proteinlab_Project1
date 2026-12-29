@@ -135,7 +135,7 @@ const sources = [
   "보건복지부·한국영양학회, 「2025 한국인 영양소 섭취기준」(2025년 12월 31일 공개, 권장섭취량은 2020과 같은 값)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (연령별 권장섭취량, 국민건강영양조사 2013~2017 섭취량)",
   "Jäger R. et al., ISSN Position Stand: Protein and Exercise. J Int Soc Sports Nutr 2017;14:20",
-  `ProteinLab 등록 단백질바 ${bars.length}종(1개 단백질 ${BAR_MIN_PROTEIN_G}g 이상) 성분표(제조사 표기), 2026-11-09 집계`,
+  `ProteinLab 등록 단백질바 ${bars.length}종(1개 단백질 ${BAR_MIN_PROTEIN_G}g 이상) 성분표(제조사 표기), 2026-12-29 집계`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]";

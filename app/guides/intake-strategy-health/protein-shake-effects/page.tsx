@@ -120,7 +120,7 @@ const sources = [
   "Heymsfield SB et al., Weight management using a meal replacement strategy: meta and pooling analysis from six studies. Int J Obes 2003;27(5):537-549",
   "Bauer J et al., Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group. J Am Med Dir Assoc 2013;14(8):542-559",
   "보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준",
-  `ProteinLab 등록 제품 성분표 데이터: 단백질 쉐이크 ${shakeStats.total}개(1포 기준), 단백질 음료 ${drinkStats.total}개(1병 기준), 2026-11-02 집계`,
+  `ProteinLab 등록 제품 성분표 데이터: 단백질 쉐이크 ${shakeStats.total}개(1포 기준), 단백질 음료 ${drinkStats.total}개(1병 기준), 2026-12-29 집계`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e5deca] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(38,28,18,0.05)]";

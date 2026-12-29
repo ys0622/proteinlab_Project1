@@ -353,7 +353,7 @@ export default function ProteinDrinkCaloriesPage() {
           <section className="rounded-2xl border border-[#e8e6e3] bg-white px-5 py-4">
             <h2 className="text-sm font-bold text-[var(--foreground)]">출처</h2>
             <ul className="mt-2 space-y-1 text-xs leading-5 text-[var(--foreground-muted)]">
-              <li>- ProteinLab 등록 단백질 음료 {drinks.length}종(RTD 1병 단백질 8g 이상) 성분표(제조사 표기), 2026-11-10 집계</li>
+              <li>- ProteinLab 등록 단백질 음료 {drinks.length}종(RTD 1병 단백질 8g 이상) 성분표(제조사 표기), 2026-12-29 집계</li>
             </ul>
           </section>
         </div>

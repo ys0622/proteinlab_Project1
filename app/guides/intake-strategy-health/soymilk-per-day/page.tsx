@@ -139,7 +139,7 @@ const sources = [
   "보건복지부·한국영양학회, 「2025 한국인 영양소 섭취기준」(2025년 12월 31일 공개, 권장섭취량은 2020과 같은 값)",
   "김은정 외, 2020 한국인 영양소 섭취기준: 단백질. J Nutr Health 2022;55(1):10-29 (연령별 권장섭취량, 국민건강영양조사 2013~2017 섭취량)",
   "WHO, Guideline: Sugars intake for adults and children, 2015 (유리당 총열량의 10% 미만)",
-  `ProteinLab 등록 두유 ${soy.length}종(소포장, 1팩 단백질 5g 이상) 성분표(제조사 표기), 2026-11-09 집계`,
+  `ProteinLab 등록 두유 ${soy.length}종(소포장, 1팩 단백질 5g 이상) 성분표(제조사 표기), 2026-12-29 집계`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]";

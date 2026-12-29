@@ -111,7 +111,7 @@ const sources = [
   "Antonio J et al., The effects of consuming a high protein diet (4.4 g/kg/d) on body composition in resistance-trained individuals. J Int Soc Sports Nutr 2014;11:19",
   "Leidy HJ et al., The role of protein in weight loss and maintenance. Am J Clin Nutr 2015;101(6):1320S-1329S",
   "보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준(에너지 필요추정량)",
-  `ProteinLab 등록 제품 성분표 데이터: 단백질 쉐이크 ${shakeStats.total}개(1포 기준), 단백질 음료 ${drinkStats.total}개(1병 기준), 2026-11-02 집계`,
+  `ProteinLab 등록 제품 성분표 데이터: 단백질 쉐이크 ${shakeStats.total}개(1포 기준), 단백질 음료 ${drinkStats.total}개(1병 기준), 2026-12-29 집계`,
 ];
 
 // 2020 한국인 영양소 섭취기준 에너지 필요추정량(kcal/일)

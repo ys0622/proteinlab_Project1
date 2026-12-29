@@ -144,7 +144,7 @@ const productRecommendations = [
     productId: "sellex-profit-milk-vanilla-250",
     title: "셀렉스 프로핏 밀크 바닐라",
     label: "저당·저칼로리 확인",
-    body: "단백질 20g, 당류와 칼로리 부담을 함께 보는 사용자에게 비교 기준점으로 쓰기 좋은 RTD 후보입니다.",
+    body: "단백질 25g, 당류와 칼로리 부담을 함께 보는 사용자에게 비교 기준점으로 쓰기 좋은 RTD 후보입니다.",
   },
 ];
 const nightProducts = productRecommendations.map((item) => {
@@ -176,7 +176,7 @@ const faqItems = [
   },
   {
     question: "세 후보 중 열량이 가장 낮은 제품은 무엇인가요?",
-    answer: `셀렉스 프로핏 ${nightProducts[2].calories}kcal, 테이크핏 맥스 ${nightProducts[0].calories}kcal, 하이뮨 액티브 ${nightProducts[1].calories}kcal 순입니다.`,
+    answer: `테이크핏 맥스 ${nightProducts[0].calories}kcal, 하이뮨 액티브 ${nightProducts[1].calories}kcal, 셀렉스 프로핏 ${nightProducts[2].calories}kcal 순입니다.`,
   },
   {
     question: "밤 후보의 당류와 100kcal당 단백질은 어떻게 다른가요?",

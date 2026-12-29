@@ -117,7 +117,7 @@ const sources = [
   "Look M et al., Body composition changes during weight reduction with tirzepatide in the SURMOUNT-1 study of adults with obesity or overweight. Diabetes Obes Metab 2025",
   "Wilding JPH et al., Once-weekly semaglutide in adults with overweight or obesity (STEP 1). N Engl J Med 2021;384:989-1002 (DXA 하위 연구 포함)",
   "보건복지부·한국영양학회, 2020 한국인 영양소 섭취기준",
-  `ProteinLab 등록 단백질 음료 성분표: 250mL 이하·단백질 20g 이상·당류 3g 이하 ${smallDrinks.length}개, 2026-11-02 집계`,
+  `ProteinLab 등록 단백질 음료 성분표: 250mL 이하·단백질 20g 이상·당류 3g 이하 ${smallDrinks.length}개, 2026-12-29 집계`,
 ];
 
 const cardClass = "rounded-[28px] border border-[#e5deca] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(38,28,18,0.05)]";

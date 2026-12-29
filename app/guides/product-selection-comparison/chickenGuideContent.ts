@@ -144,7 +144,7 @@ export const chickenBreastTop10Config: ComparePageConfig = {
         { title: "나트륨을 줄이려면", body: `${pickLine(lowSodium[0])}. 단백질 1g당 나트륨이 ${naPerGText(lowSodium[0])}로 등록 ${chicken.length}종 중 가장 적습니다. 다음은 ${label(lowSodium[1])}(${naPerGText(lowSodium[1])}), ${label(lowSodium[2])}(${naPerGText(lowSodium[2])})입니다.` },
         { title: "열량을 줄이려면", body: lowKcal[0] ? `${pickLine(lowKcal[0])}. 1팩 단백질 20g 이상인 ${over20.length}종 중 1팩 열량이 가장 낮습니다.` : "1팩 단백질 20g 이상 제품이 없습니다." },
         { title: "100g당 단백질이 가장 높은 제품", body: `${pickLine(top10[0])}. 100g당 ${fmt(per100(top10[0]))}g은 등록 제품 중 가장 높은 값이고, 같은 값의 제품은 ${ranked.filter((p) => per100(p) === per100(top10[0])).length}종입니다.` },
-        { title: "소시지는 따로 봅니다", body: sausages.length ? `소시지 ${sausages.length}종(${sausages.map(label).join(", ")})은 100g당 단백질 ${range(sausages.map(per100), "g")}, 지방 ${range(sausages.map((p) => p.fat ?? 0), "g")}입니다. 통살·스테이크 등 ${nonSausage.length}종의 평균 지방 ${fmt(mean(nonSausage.map((p) => p.fat ?? 0)))}g보다 지방이 많아 TOP 10에는 들지 않았습니다.` : "등록된 소시지 제품이 없습니다." },
+        { title: "소시지는 따로 봅니다", body: sausages.length ? `소시지 ${sausages.length}종(${sausages.map(label).join(", ")})은 100g당 단백질 ${range(sausages.map(per100), "g")}, 지방 ${range(sausages.map((p) => p.fat ?? 0), "g")}입니다. 통살·스테이크 등 ${nonSausage.length}종의 평균 지방 ${fmt(mean(nonSausage.map((p) => p.fat ?? 0)))}g보다 지방이 많고, 100g당 단백질이 낮아 TOP 10에는 들지 않았습니다.` : "등록된 소시지 제품이 없습니다." },
       ],
     },
     {

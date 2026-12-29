@@ -10,12 +10,12 @@ export const metadata = {
   alternates: { canonical: "https://proteinlab.kr/guides/product-selection-comparison/nutrition-criteria" },
   title: "영양성분 기준 정리 | 단백질 제품 비교할 때 먼저 볼 숫자",
   description:
-    "단백질 제품을 고를 때 먼저 확인할 단백질, 당류, 칼로리, 단백질 바 기준을 목적별로 정리했습니다. 비교 전에 최소 기준부터 빠르게 잡아보세요.",
+    "단백질 제품을 고를 때 먼저 확인할 단백질, 당류, 칼로리, 단백질 밀도 기준을 목적별로 정리했습니다. 비교 전에 최소 기준부터 빠르게 잡아보세요.",
 };
 
 const criteria = [
   ["단백질 함량", "20g 전후", "일반 보충용과 고단백 제품을 구분할 때 가장 많이 쓰는 기본 기준입니다."],
-  ["단백질 바", "10~20g", "같은 칼로리에서 얼마나 효율적인지 볼 때 자주 쓰이는 기준입니다."],
+  ["단백질 밀도", "10~20g", "100kcal당 단백질 g입니다. 같은 칼로리에서 얼마나 효율적인지 볼 때 쓰는 기준입니다."],
   ["당류", "가능한 한 낮게", "다이어트나 저당 목적이라면 다른 숫자보다 먼저 확인하는 편이 실용적입니다."],
   ["칼로리", "용도별 허용 범위 설정", "아침 대용인지, 간식인지에 따라 먼저 허용 범위를 정해야 비교가 빨라집니다."],
 ];
@@ -29,7 +29,7 @@ const notes = [
 export default function NutritionCriteriaPage() {
   const jsonLd = buildGuideJsonLd({
     title: "영양성분 기준 정리 | 단백질 제품 비교할 때 먼저 볼 숫자",
-    description: "단백질 제품을 고를 때 먼저 확인할 단백질, 당류, 칼로리, 단백질 바 기준을 목적별로 정리했습니다. 비교 전에 최소 기준부터 빠르게 잡아보세요.",
+    description: "단백질 제품을 고를 때 먼저 확인할 단백질, 당류, 칼로리, 단백질 밀도 기준을 목적별로 정리했습니다. 비교 전에 최소 기준부터 빠르게 잡아보세요.",
     url: "https://proteinlab.kr/guides/product-selection-comparison/nutrition-criteria",
     datePublished: "2026-03-01",
     dateModified: "2026-05-29",
@@ -64,7 +64,7 @@ export default function NutritionCriteriaPage() {
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
             기준 없이 숫자만 보면 제품을 많이 볼수록 더 헷갈리기 쉽습니다.
             <br />
-            단백질, 당류, 칼로리, 단백질 바에서 최소 기준만 먼저 잡아도 불필요한 후보를 빠르게 줄일 수 있습니다.
+            단백질, 당류, 칼로리, 단백질 밀도에서 최소 기준만 먼저 잡아도 불필요한 후보를 빠르게 줄일 수 있습니다.
           </p>
         </div>
       </section>

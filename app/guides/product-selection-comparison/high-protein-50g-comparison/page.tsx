@@ -10,7 +10,7 @@ import type { ProductDetailProps } from "@/app/data/products";
 import { formatProductLabel } from "@/app/lib/productLabel";
 
 import GuideDataAnswer from "@/app/components/GuideDataAnswer";
-const pageTitle = "단백질 음료 50g 이상 비교 | 52g 초고함량 제품까지";
+const pageTitle = "단백질 음료 50g 이상 비교 | 62g 초고함량 제품까지";
 const pageDescription =
   "ProteinLab DB 기준 단백질 50g 이상 RTD 제품과 45g 이상 고함량 후보를 함께 비교합니다. 단백질 총량, 칼로리, 당류, 용량 기준으로 초고함량 제품을 고를 때의 판단 기준을 정리했습니다.";
 const canonical = "https://proteinlab.kr/guides/product-selection-comparison/high-protein-50g-comparison";
@@ -69,7 +69,7 @@ const focusProducts = [
     href: "/product/takefit-extreme-450",
     productId: "takefit-extreme-450",
     title: "테이크핏 익스트림",
-    body: "ProteinLab DB 기준 단백질 60g 구간 후보입니다. 총량은 높지만 칼로리와 섭취 목적을 함께 확인해야 합니다.",
+    body: "단백질 60g으로, 등록 음료 중 닥터유 프로 62g(말차맛) 다음으로 많습니다. 총량은 높지만 칼로리와 섭취 목적을 함께 확인해야 합니다.",
   },
   {
     href: "/product/labnosh-protein-max-choco-400",

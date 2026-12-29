@@ -139,7 +139,7 @@ const compareLandings: CompareLanding[] = [
     slug: "sellex-vs-hymune-drink",
     title: "셀렉스 프로핏 vs 하이뮨 액티브 비교",
     description: "셀렉스 프로핏과 하이뮨 액티브를 단백질, 당류, 칼로리 기준으로 비교합니다.",
-    intro: "브랜드 검색량이 높은 셀렉스와 하이뮨의 대표 RTD 제품을 직접 비교하는 페이지입니다.",
+    intro: "셀렉스와 하이뮨의 대표 RTD 제품을 직접 비교하는 페이지입니다.",
     bullets: ["브랜드 검색 유입 대응", "퍼포먼스/일상 보충 비교에 적합", "브랜드 허브로 확장하기 좋은 조합"],
     productSlugs: ["sellex-profit-milk-vanilla-250", "hymune-balance-active-deepchoco-250"],
     relatedLinks: [
@@ -163,7 +163,7 @@ const compareLandings: CompareLanding[] = [
     slug: "doctoru-vs-benof-bar",
     title: "닥터유 프로틴바 vs 베노프 소프트바 비교",
     description: "닥터유와 베노프 대표 단백질 바를 단백질 함량, 당류, 칼로리 기준으로 비교합니다.",
-    intro: "바 카테고리에서 가장 검색량이 큰 두 브랜드를 직접 비교하는 랜딩입니다.",
+    intro: "닥터유 프로 단백질바와 베노프 소프트바를 1개 기준으로 비교하는 랜딩입니다.",
     bullets: ["대표 바 브랜드 비교", "간식형 vs 보충형 체감 차이 확인", "브랜드 허브로 이어지기 좋음"],
     productSlugs: ["dryou-proteinbar-pro-crunch", "benof-softbar-cookie-cream"],
     relatedLinks: [
@@ -212,7 +212,7 @@ const compareLandings: CompareLanding[] = [
     slug: "labnosh-vs-flymill-shake",
     title: "랩노쉬 vs 플라이밀 단백질 쉐이크 비교",
     description: "랩노쉬와 플라이밀 쉐이크를 식이섬유, 당류, 단백질, 칼로리 기준으로 비교합니다.",
-    intro: "쉐이크 카테고리에서 가장 자주 비교되는 두 브랜드를 직접 비교하는 랜딩입니다.",
+    intro: "랩노쉬와 플라이밀 쉐이크를 1포 기준으로 비교하는 랜딩입니다.",
     bullets: ["쉐이크 브랜드 검색 대응", "식사대용 탐색에 적합", "브랜드 허브와 상세 페이지 연결이 좋음"],
     productSlugs: ["labnosh-slimshake-double-choco-45", "flymill-proteinshake-choco-45"],
     relatedLinks: [
@@ -284,7 +284,7 @@ const compareLandings: CompareLanding[] = [
     slug: "yopro-vs-maeilbio-yogurt",
     title: "요프로 vs 매일 바이오 단백질 요거트 비교",
     description: "요프로와 매일 바이오 그릭 요거트를 단백질, 당류, 용량 기준으로 비교합니다.",
-    intro: "마시는 타입과 그릭 타입 사이에서 고민하는 사용자가 많이 찾는 요거트 비교 조합입니다.",
+    intro: "떠먹는 프로틴 요거트와 그릭 요거트를 함께 놓고 보는 비교 조합입니다.",
     bullets: ["브랜드 검색 유입 대응", "떠먹는 타입과 그릭 타입 비교", "요거트 허브 페이지로 이어지기 좋음"],
     productSlugs: ["yopro-plain-150", "maeil-bio-greek-unsweetened-150"],
     relatedLinks: [
@@ -313,7 +313,7 @@ const compareLandings: CompareLanding[] = [
     bullets: ["그릭요거트 입문 비교", "브랜드명 검색 유입 대응", "요거트 상세 페이지 유입에 적합"],
     productSlugs: ["greekday-light-450", "who-greek-plain-450"],
     relatedLinks: [
-      { href: "/topics/low-sugar-yogurt", title: "저당 요거트 주제 랜딩", description: "당류 기준으로 다시 제품을 추립니다." },
+      { href: "/topics/low-sugar-yogurt", title: "저당 요거트", description: "당류 기준으로 다시 제품을 추립니다." },
       { href: "/brands/maeil-bio", title: "매일계 요거트 허브", description: "매일 바이오와 연관 제품군을 같이 확인합니다." },
     ],
   },
@@ -353,7 +353,7 @@ const compareLandings: CompareLanding[] = [
     bullets: ["더블초코 동일 맛 비교", "165kcal와 122kcal 열량 차이", "단백질과 당류를 함께 보는 선택 기준"],
     productSlugs: ["labnosh-slimshake-double-choco-45", "itthefit-proteinshake-double-choco-40"],
     relatedLinks: [
-      { href: "/brands/labnosh", title: "랩노쉬 쉐이크 9종", description: "랩노쉬 슬림쉐이크 전체 맛을 비교합니다." },
+      { href: "/brands/labnosh", title: "랩노쉬 슬림쉐이크 9종", description: "랩노쉬 슬림쉐이크 전체 맛을 비교합니다." },
       { href: "/brands/itthefit", title: "잇더핏 쉐이크 9종", description: "잇더핏 전체 맛과 성분을 비교합니다." },
       { href: "/curation/shake-low-sugar", title: "저당 쉐이크", description: "당류 3g 이하 쉐이크를 다시 좁혀봅니다." },
     ],
@@ -366,8 +366,8 @@ const compareLandings: CompareLanding[] = [
     bullets: ["커피맛 쉐이크 직접 비교", "단백질 16g와 20g 차이", "당류 1.9g와 1.1g 비교"],
     productSlugs: ["milit-proteinshake-coffee-40", "kkobak-kobab-high-protein-low-sugar-coffee-40"],
     relatedLinks: [
-      { href: "/brands/milit", title: "밀잇 쉐이크 7종", description: "밀잇 맛별 성분을 비교합니다." },
-      { href: "/brands/kkobak-kobab", title: "꼬박꼬밥 쉐이크 6종", description: "꼬박꼬밥 고단저당 라인을 비교합니다." },
+      { href: "/brands/milit", title: "밀잇 쉐이크 전체", description: "밀잇 맛별 성분을 비교합니다." },
+      { href: "/brands/kkobak-kobab", title: "꼬박꼬밥 쉐이크 전체", description: "꼬박꼬밥 고단저당·플러스 라인을 비교합니다." },
       { href: "/curation/shake-coffee-latte", title: "커피·라떼 쉐이크", description: "커피 계열 쉐이크 전체 후보를 확인합니다." },
     ],
   },
@@ -376,7 +376,7 @@ const compareLandings: CompareLanding[] = [
     title: "딜라이트 프로젝트 vs 쉐이크베이비 단백질 쉐이크 비교",
     description: "딜라이트 프로젝트 너티초코와 쉐이크베이비 초코맛을 단백질, 당류, 칼로리 기준으로 비교합니다.",
     intro: "맛 선택 폭이 넓은 두 브랜드의 초코 계열 제품을 단백질 보충과 디저트 만족감 관점에서 비교합니다.",
-    bullets: ["초코 계열 신제품 비교", "단백질 19g와 22g 차이", "당류와 칼로리 부담 비교"],
+    bullets: ["초코 계열 쉐이크 비교", "단백질 19g와 22g 차이", "당류와 칼로리 부담 비교"],
     productSlugs: ["delight-project-shake-nutty-choco-45", "shakebaby-proteinshake-choco-45"],
     relatedLinks: [
       { href: "/brands/delight-project", title: "딜라이트 프로젝트 8종", description: "딜라이트 프로젝트 맛별 성분을 비교합니다." },
@@ -424,7 +424,7 @@ const compareLandings: CompareLanding[] = [
   {
     slug: "takefit-vs-newcare",
     title: "테이크핏 vs 뉴케어 올프로틴 비교",
-    description: "테이크핏 맥스와 뉴케어 올프로틴을 단백질 함량, 당류, 칼로리, 가격 기준으로 비교합니다.",
+    description: "테이크핏 맥스와 뉴케어 올프로틴을 단백질 함량, 당류, 칼로리 기준으로 비교합니다.",
     intro: "편의점·마트에서 쉽게 볼 수 있는 두 RTD 단백질 음료를 성분 기준으로 직접 비교합니다.",
     bullets: ["국내 대표 RTD 단백질 음료 비교", "남양유업 vs 대상웰라이프 브랜드 대결", "운동 후 보충·일상 섭취 관점 모두 제시"],
     productSlugs: ["takefit-max-goso-250", "newcare-all-protein-choco-245"],
@@ -455,7 +455,7 @@ const compareLandings: CompareLanding[] = [
     relatedLinks: [
       { href: "/brands/newcare", title: "뉴케어 브랜드 허브", description: "뉴케어 전 제품을 확인합니다." },
       { href: "/brands/hymune", title: "하이뮨 브랜드 허브", description: "하이뮨 전 제품을 확인합니다." },
-      { href: "/guides/product-selection-comparison/newcare-vs-hymune", title: "뉴케어 41g vs 하이뮨 10g 시니어 비교", description: "부모님·50대 검색 의도라면 고단백형과 일상 영양보완형 차이를 확인합니다." },
+      { href: "/guides/product-selection-comparison/newcare-vs-hymune", title: "뉴케어 41g vs 하이뮨 10g 시니어 비교", description: "부모님·50대가 마실 음료라면 고단백형과 일상 영양보완형 차이를 확인합니다." },
     ],
   },
   {
@@ -492,7 +492,7 @@ const compareLandings: CompareLanding[] = [
     slug: "high-protein-vs-moderate-protein",
     title: "고단백 52g vs 중단백 25g, 나는 어느 쪽이 맞을까",
     description: "초고단백 52g 음료와 중단백 25g 음료를 비교하며 내게 맞는 단백질 함량 구간을 판단하는 기준을 정리했습니다.",
-    intro: "40g 이상 초고단백 제품이 늘고 있지만, 실제로는 소수의 헤비 유저가 반복 구매하고 대다수는 과다 섭취·소화 부담·맛 피로감 때문에 망설입니다. 두 구간을 직접 비교해 내게 맞는 쪽을 판단해보세요.",
+    intro: "40g 이상 초고단백 제품이 늘고 있지만, 용량과 열량도 함께 늘어납니다. 두 구간을 직접 비교해 내게 맞는 쪽을 판단해보세요.",
     bullets: ["초고단백 vs 중단백 판단 기준 제시", "운동 강도·하루 목표량 기준으로 구분", "부담 없이 꾸준히 마실 수 있는 구간 안내"],
     productSlugs: ["labnosh-protein-max-choco-400", "newcare-all-protein-choco-245"],
     relatedLinks: [

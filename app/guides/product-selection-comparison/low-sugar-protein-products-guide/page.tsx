@@ -60,12 +60,12 @@ const config: CategoryGuideConfig = {
   comparisonTitle: "저당 기준 카테고리 비교",
   comparisonColumns: ["RTD 음료", "파우치 쉐이크", "단백질 요거트", "단백질 바"],
   comparisonRows: [
-    { label: "당류 범위", values: ["0~4g", "1~5g", "3~8g", "1~8g"] },
+    { label: "당류(중간 절반 구간)", values: ["0~4g", "1~3g", "2~10g", "1~7g"] },
     { label: "저당 제품 찾기", values: ["가장 쉬움", "쉬운 편", "제품 편차 큼", "제품 편차 큼"] },
     { label: "맛 진입 장벽", values: ["중간", "중간", "낮음", "중간"] },
     { label: "추천 상황", values: ["운동 후, 저녁 보충", "아침 대용, 다이어트", "가벼운 간식", "이동 중 저당 간식"] },
     { label: "주의 포인트", values: ["나트륨 확인", "칼로리 확인", "토핑·혼합당 확인", "코팅·당알코올 확인"] },
-    { label: "대표 후보", values: ["셀렉스 프로핏", "랩노쉬 슬림쉐이크", "요프로 플레인", "닥터유 프로틴바"] },
+    { label: "대표 후보", values: ["셀렉스 프로핏", "랩노쉬 슬림쉐이크", "요프로 플레인", "닥터유 단백질바 저당"] },
   ],
   sections: [
     {
@@ -184,7 +184,7 @@ const config: CategoryGuideConfig = {
     { label: "저당 RTD 대표 후보", slug: "sellex-profit-milk-vanilla-250" },
     { label: "저당 쉐이크 대표 후보", slug: "labnosh-slimshake-double-choco-45" },
     { label: "저당 요거트 대표 후보", slug: "yopro-plain-150" },
-    { label: "저당 바 대표 후보", slug: "dryou-proteinbar-pro-choco-classic" },
+    { label: "저당 바 대표 후보", slug: "dryou-proteinbar-lowsugar-50" },
   ],
   faq: [
     {

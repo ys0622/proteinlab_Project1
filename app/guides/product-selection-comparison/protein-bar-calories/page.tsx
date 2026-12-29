@@ -301,7 +301,7 @@ export default function ProteinBarCaloriesPage() {
           <section className="rounded-2xl border border-[#e8e6e3] bg-white px-5 py-4">
             <h2 className="text-sm font-bold text-[var(--foreground)]">출처</h2>
             <ul className="mt-2 space-y-1 text-xs leading-5 text-[var(--foreground-muted)]">
-              <li>- ProteinLab 등록 단백질바 {bars.length}종(1개 단백질 {BAR_MIN_PROTEIN_G}g 이상) 성분표(제조사 표기), 2026-11-10 집계</li>
+              <li>- ProteinLab 등록 단백질바 {bars.length}종(1개 단백질 {BAR_MIN_PROTEIN_G}g 이상) 성분표(제조사 표기), 2026-12-29 집계</li>
             </ul>
           </section>
         </div>

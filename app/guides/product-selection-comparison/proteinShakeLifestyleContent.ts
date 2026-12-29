@@ -481,7 +481,7 @@ export const oliveYoungProteinShakeConfig: CategoryGuideConfig = {
         },
         {
           title: "여성·다이어트 타깃",
-          body: "올리브영 채널은 여성과 입문자 유입이 많아, 다이어트·아침 대용용 쉐이크를 찾는 검색 의도와도 잘 맞습니다.",
+          body: "올리브영에서는 1포씩 사서 맛을 먼저 확인할 수 있어, 다이어트나 아침 대용으로 처음 고를 때 편합니다.",
         },
       ],
     },

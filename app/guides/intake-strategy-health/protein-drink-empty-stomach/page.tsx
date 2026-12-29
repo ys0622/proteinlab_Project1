@@ -80,7 +80,7 @@ const faq = [
   },
   {
     question: "20g대 제품 세 가지 중 열량이 가장 낮은 것은 무엇인가요?",
-    answer: `비교 제품 기준 셀렉스 프로핏 ${emptyStomachCandidates[0].calories}kcal, 테이크핏 맥스 ${emptyStomachCandidates[2].calories}kcal, 하이뮨 액티브 ${emptyStomachCandidates[1].calories}kcal입니다.`,
+    answer: `비교 제품 기준 테이크핏 맥스 ${emptyStomachCandidates[2].calories}kcal, 하이뮨 액티브 ${emptyStomachCandidates[1].calories}kcal, 셀렉스 프로핏 ${emptyStomachCandidates[0].calories}kcal 순입니다.`,
   },
   {
     question: "공복용 후보의 당류와 단백질 밀도는 어떻게 비교하나요?",

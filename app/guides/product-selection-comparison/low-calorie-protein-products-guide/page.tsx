@@ -60,12 +60,12 @@ const config: CategoryGuideConfig = {
   comparisonTitle: "저칼로리 기준 카테고리 비교",
   comparisonColumns: ["RTD 음료", "파우치 쉐이크", "단백질 요거트", "단백질 바"],
   comparisonRows: [
-    { label: "칼로리 범위", values: ["90~140kcal", "120~200kcal", "80~150kcal", "150~220kcal"] },
+    { label: "칼로리(중간 절반 구간)", values: ["105~150kcal", "150~175kcal", "120~195kcal", "150~205kcal"] },
     { label: "포만감", values: ["낮음~중간", "높음", "중간", "중간"] },
     { label: "당류 관리", values: ["제품 편차 큼", "낮은 제품 고르기 쉬움", "저당 제품 다양", "바별 편차 큼"] },
     { label: "섭취 속도", values: ["가장 빠름", "천천히 마시기 좋음", "가볍게 먹기 좋음", "씹는 간식형"] },
     { label: "추천 상황", values: ["운동 후, 출근길", "아침 대용, 다이어트", "가벼운 아침, 간식", "이동 중 간식"] },
-    { label: "대표 후보", values: ["셀렉스 프로핏", "랩노쉬 슬림쉐이크", "요프로 플레인", "닥터유 프로틴바"] },
+    { label: "대표 후보", values: ["셀렉스 프로핏", "랩노쉬 슬림쉐이크", "요프로 플레인", "마이프로틴 소프트 단백질바"] },
   ],
   sections: [
     {
@@ -184,7 +184,7 @@ const config: CategoryGuideConfig = {
     { label: "저칼로리 RTD 대표 후보", slug: "sellex-profit-milk-vanilla-250" },
     { label: "저칼로리 쉐이크 대표 후보", slug: "labnosh-slimshake-double-choco-45" },
     { label: "저칼로리 요거트 대표 후보", slug: "yopro-plain-150" },
-    { label: "저칼로리 바 대표 후보", slug: "dryou-proteinbar-pro-choco-classic" },
+    { label: "저칼로리 바 대표 후보", slug: "myprotein-soft-caramel-choco" },
   ],
   faq: [
     {
@@ -195,7 +195,7 @@ const config: CategoryGuideConfig = {
     {
       question: "가장 칼로리가 낮은 카테고리는 무엇인가요?",
       answer:
-        "대체로 RTD 음료와 요거트 쪽이 시작점이 낮습니다. 다만 한 끼 대체 체감은 쉐이크가 더 강한 경우가 많아서 목적에 따라 달라집니다.",
+        "등록 제품 중앙값은 RTD 음료가 가장 낮고, 요거트는 제품별 차이가 큽니다. 다만 한 끼 대체 체감은 쉐이크가 더 강한 경우가 많아서 목적에 따라 달라집니다.",
     },
     {
       question: "저칼로리 제품이면 바도 아침 대용으로 괜찮나요?",

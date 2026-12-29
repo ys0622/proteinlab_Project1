@@ -47,7 +47,7 @@ const faqItems = [
   },
   {
     question: "단백하니와 플라이밀 중 어느 쪽이 더 가벼운가요?",
-    answer: "칼로리 기준으로는 단백하니가 더 가볍습니다. 플라이밀은 피넛버터맛처럼 고단백 강점이 있고, 단백하니는 칼로리와 맛 선택 폭이 더 강점입니다.",
+    answer: "칼로리 기준으로는 단백하니가 더 가볍습니다. 플라이밀은 피넛버터맛처럼 고단백 강점이 있고, 단백하니는 낮은 칼로리와 단백질 밀도가 더 강점입니다.",
   },
 ];
 
@@ -90,7 +90,7 @@ export default function DanbaekhaniProteinShakePage() {
           </h1>
           <GuideDataAnswer slugs={["danbaekhani-proteinshake-signature-40", "danbaekhani-proteinshake-choco-40", "danbaekhani-proteinshake-matcha-40"]} />
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            단백하니는 저당 기준을 유지하면서도 칼로리와 맛 선택 폭 균형이 좋아 처음 고르는 사람에게 자주 비교됩니다.
+            단백하니는 저당 기준을 유지하면서도 칼로리와 단백질 균형이 좋아 처음 고르는 사람에게 자주 비교됩니다.
             <br />
             시그니처, 초코, 말차 중 어떤 맛이 더 가볍고 저당 기준에 잘 맞는지 성분 기준으로 바로 확인해보세요.
           </p>

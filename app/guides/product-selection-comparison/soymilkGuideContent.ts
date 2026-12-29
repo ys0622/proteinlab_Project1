@@ -96,7 +96,7 @@ export const lowSugarSoymilkConfig: ComparePageConfig = {
   intro: `이름에 '무가당'이 붙은 두유 ${unsweetenedNamed.length}종 가운데 단백질이 가장 많은 제품은 1팩 ${fmt(proteinOf(unsweetenedNamed[0]))}g인 ${unsweetenedTop.map(label).join(", ")}입니다. 무가당 ${unsweetenedNamed.length}종의 당류는 1팩 ${unsweetenedSugar}, 단백질은 ${fmt(Math.min(...unsweetenedNamed.map(proteinOf)))}~${fmt(proteinOf(unsweetenedNamed[0]))}g입니다. 무가당이 아니어도 당류가 낮은 두유가 있습니다. 두유는 이름이 비슷해도 1팩 당류가 ${fmt(Math.min(...soy.map(sugarOf)))}g부터 ${fmt(Math.max(...soy.map(sugarOf)))}g까지 차이가 납니다. 등록된 ${soy.length}종의 당류 중앙값은 ${fmt(sugarMedianAll)}g이고, 7g 이상인 제품도 ${highSugar.length}종 있습니다. 저당을 찾는다면 단백질 총량보다 당류를 먼저 걸러내는 편이 빠릅니다.`,
   summary: [
     `당류 2g 이하 두유는 등록 ${soy.length}종 중 ${lowSugar.length}종이고, 이 중 단백질 11g 이상은 ${lowSugarHighProtein}종입니다.`,
-    `당류가 가장 낮은 제품은 ${label(lowSugarBest)}(${fmt(sugarOf(lowSugarBest))}g)입니다.`,
+    `당류가 가장 낮은 제품은 ${label(lowSugarBest)} 등 ${lowSugar.filter((p) => sugarOf(p) === sugarOf(lowSugarBest)).length}종(${fmt(sugarOf(lowSugarBest))}g)입니다.`,
     "무가당 표기와 당류 수치는 별개이므로, 성분표의 당류 줄과 알룰로오스 표기를 같이 확인해야 합니다.",
   ],
   comparisonTitle: "당류 2g 이하 · 단백질 상위 3종",
@@ -114,7 +114,7 @@ export const lowSugarSoymilkConfig: ComparePageConfig = {
       items: [
         { title: "1. 1팩 당류부터", body: `성분표의 당류 줄을 기준으로 2g 이하만 남기면 ${soy.length}종이 ${lowSugar.length}종으로 줄어듭니다. 같은 브랜드 안에서도 맛에 따라 당류가 크게 달라집니다.` },
         { title: "2. 단백질은 그다음", body: `당류 2g 이하 ${lowSugar.length}종의 단백질은 ${fmt(Math.min(...lowSugar.map(proteinOf)))}~${fmt(Math.max(...lowSugar.map(proteinOf)))}g입니다. 단백질을 우선하면 위 비교표처럼 상위 제품부터 보면 됩니다.` },
-        { title: "3. 열량과 용량 확인", body: "190mL와 240mL 팩은 같은 단백질이라도 열량이 다릅니다. 용량이 다른 제품은 1팩 총량과 함께 100mL당 값도 비교하세요." },
+        { title: "3. 열량과 용량 확인", body: "팩 용량이 다르면 단백질과 열량도 함께 달라집니다. 용량이 다른 제품은 1팩 총량과 함께 100mL당 값도 비교하세요." },
       ],
     },
     {
@@ -150,7 +150,7 @@ export const lowSugarSoymilkConfig: ComparePageConfig = {
 lowSugarSoymilkConfig.jsonLd = [articleJsonLd(lowSugarSoymilkConfig), faqJsonLd(lowSugarSoymilkConfig)];
 
 // ---------- 2) 검은콩 두유 ----------
-const black = soy.filter((p) => p.flavor === "검은콩");
+const black = soy.filter((p) => /검은콩|서리태/.test(`${p.name} ${p.flavor ?? ""}`));
 const blackByProtein = [...black].sort((a, b) => proteinOf(b) - proteinOf(a) || sugarOf(a) - sugarOf(b));
 const blackTop = blackByProtein.slice(0, 3);
 const plain = soy.filter((p) => p.flavor === "플레인");
@@ -162,7 +162,7 @@ export const blackbeanSoymilkConfig: ComparePageConfig = {
   dataSection: { category: "soymilk", mode: "protein", limit: 12 },
   title: "검은콩 두유 추천 비교 | 단백질·당류 차이",
   seoTitle: `검은콩 두유 ${black.length}종 비교 | 단백질·당류 차이`,
-  description: `검은콩·서리태 두유 ${black.length}종의 1팩 단백질과 당류를 플레인 두유와 비교합니다. 같은 검은콩이라도 당류가 0.5g부터 10g까지 벌어지는 이유를 성분표 기준으로 정리했습니다.`,
+  description: `검은콩·서리태 두유 ${black.length}종의 1팩 단백질과 당류를 플레인 두유와 비교합니다. 같은 검은콩이라도 당류가 ${fmt(Math.min(...black.map(sugarOf)))}g부터 ${fmt(Math.max(...black.map(sugarOf)))}g까지 벌어지는 이유를 성분표 기준으로 정리했습니다.`,
   keywords: ["검은콩 두유", "서리태 두유", "검은콩 두유 단백질", "검은콩 두유 당류", "검은콩 두유 추천"],
   badge: "검은콩 두유",
   readingTime: "4분 읽기",
@@ -186,8 +186,8 @@ export const blackbeanSoymilkConfig: ComparePageConfig = {
     {
       title: "검은콩 두유에서 먼저 볼 수치",
       items: [
-        { title: "당류 편차가 가장 큽니다", body: `검은콩 두유의 당류는 ${fmt(Math.min(...black.map(sugarOf)))}g부터 ${fmt(Math.max(...black.map(sugarOf)))}g까지 벌어집니다. 고칼슘 계열(${blackHigh.map(label).join(", ")})은 당류가 7g 이상입니다.` },
-        { title: "단백질은 제품군에 따라 갈립니다", body: `고단백 라인은 12g, 일반 라인은 5~6g 안팎입니다. 같은 검은콩 맛이라도 라인 이름(고단백·고칼슘·저당)을 구분해서 봐야 합니다.` },
+        { title: "당류 편차가 가장 큽니다", body: `검은콩 두유의 당류는 ${fmt(Math.min(...black.map(sugarOf)))}g부터 ${fmt(Math.max(...black.map(sugarOf)))}g까지 벌어집니다. ${blackHigh.map(label).join(", ")}은 당류가 7g 이상입니다.` },
+        { title: "단백질은 제품군에 따라 갈립니다", body: `고단백 라인은 12~13g, 일반 라인은 5~7g이 많습니다. 같은 검은콩 맛이라도 라인 이름(고단백·고칼슘·저당)을 구분해서 봐야 합니다.` },
         { title: "열량도 같이", body: `검은콩 두유 열량은 ${Math.min(...black.map((p) => p.calories ?? 0))}~${Math.max(...black.map((p) => p.calories ?? 0))}kcal입니다. 당류가 높은 제품이 열량도 높은 경향이 있습니다.` },
       ],
     },
@@ -203,7 +203,7 @@ export const blackbeanSoymilkConfig: ComparePageConfig = {
   faq: [
     { question: "검은콩 두유와 서리태 두유는 같은 건가요?", answer: "ProteinLab은 검은콩과 서리태 두유를 같은 맛 유형(검은콩)으로 묶어 비교합니다. 원료 표기는 제품마다 다르니 성분표의 원재료명을 확인하세요." },
     { question: "검은콩 두유는 단백질이 더 높나요?", answer: `맛 유형만으로는 아닙니다. 등록 제품 기준 검은콩 두유 단백질 중앙값은 ${fmt(median(black.map(proteinOf)))}g, 플레인은 ${fmt(median(plain.map(proteinOf)))}g입니다. 제품 라인(고단백 여부)이 더 크게 좌우합니다.` },
-    { question: "당류가 낮은 검은콩 두유가 있나요?", answer: `당류 2g 이하 검은콩 두유는 ${blackLow.length}종입니다. 반대로 고칼슘 계열은 7g 이상이므로 성분표의 당류 줄을 먼저 확인하세요.` },
+    { question: "당류가 낮은 검은콩 두유가 있나요?", answer: `당류 2g 이하 검은콩 두유는 ${blackLow.length}종입니다. 반대로 7g 이상인 제품도 ${blackHigh.length}종 있으므로 성분표의 당류 줄을 먼저 확인하세요.` },
   ],
   relatedGuides: related([
     { title: "저당 두유 추천", href: `${BASE}/low-sugar-soymilk-guide`, description: "당류 2g 이하 두유를 단백질·열량과 함께 봅니다." },
@@ -234,7 +234,7 @@ export const soymilkVsProteinDrinkConfig: ComparePageConfig = {
   readingTime: "4분 읽기",
   updatedAt: UPDATED,
   methodologyNote: `ProteinLab 두유 ${soy.length}종 · 단백질 음료 ${drinks.length}종(1회 제공량 비교 가능 제품) 중앙값 기준`,
-  intro: `두유와 단백질 음료는 둘 다 마시는 단백질 보충 제품이지만, 등록 데이터로 보면 평균적인 단백질 수준이 두 배 가까이 다릅니다. 1팩 단백질 중앙값은 두유 ${fmt(soyMedProtein)}g, 단백질 음료 ${fmt(drinkMedProtein)}g입니다. 다만 두유 중에도 20g 이상인 제품이 ${soyHigh.length}종 있어 제품 단위로 봐야 합니다.`,
+  intro: `두유와 단백질 음료는 둘 다 마시는 단백질 보충 제품이지만, 등록 데이터로 보면 단백질 수준이 크게 다릅니다. 1팩 단백질 중앙값은 두유 ${fmt(soyMedProtein)}g, 단백질 음료 ${fmt(drinkMedProtein)}g입니다. 다만 두유 중에도 20g 이상인 제품이 ${soyHigh.length}종 있어 제품 단위로 봐야 합니다.`,
   summary: [
     `단백질 중앙값은 두유 ${fmt(soyMedProtein)}g, 음료 ${fmt(drinkMedProtein)}g로 음료가 높습니다.`,
     `열량 중앙값은 두유 ${fmt(soyMedKcal)}kcal, 음료 ${fmt(drinkMedKcal)}kcal이고, 당류 중앙값은 두유 ${fmt(soyMedSugar)}g, 음료 ${fmt(drinkMedSugar)}g입니다.`,
@@ -256,13 +256,13 @@ export const soymilkVsProteinDrinkConfig: ComparePageConfig = {
       items: [
         { title: "단백질 총량", body: `단백질 음료는 중앙값이 ${fmt(drinkMedProtein)}g이고 최고 ${fmt(Math.max(...drinks.map(proteinOf)))}g까지 있습니다. 두유는 중앙값 ${fmt(soyMedProtein)}g, 최고 ${fmt(Math.max(...soy.map(proteinOf)))}g입니다.` },
         { title: "열량", body: `1회 열량 중앙값은 두유 ${fmt(soyMedKcal)}kcal, 음료 ${fmt(drinkMedKcal)}kcal입니다. 단, 음료는 용량이 큰 제품이 섞여 있어 단순 비교에는 한계가 있습니다.` },
-        { title: "용량 구성", body: "두유는 140~250mL 소포장이 대부분이고, 단백질 음료는 190mL부터 450mL 이상까지 다양합니다. 용량이 다르면 100mL당 값도 같이 보세요." },
+        { title: "용량 구성", body: "두유는 140~250mL 소포장이 대부분이고, 단백질 음료는 125mL부터 500mL까지 다양합니다. 용량이 다르면 100mL당 값도 같이 보세요." },
       ],
     },
     {
       title: "이럴 때는 이쪽",
       items: [
-        { title: "가볍게 단백질을 채우고 싶다면", body: `소포장 두유 중 1팩 단백질 8~12g 제품이 많습니다. 등록 두유의 열량 중앙값은 ${fmt(soyMedKcal)}kcal입니다.` },
+        { title: "가볍게 단백질을 채우고 싶다면", body: `등록 두유 중 1팩 단백질 8~12g 제품은 ${soy.filter((p) => proteinOf(p) >= 8 && proteinOf(p) <= 12).length}종입니다. 등록 두유의 열량 중앙값은 ${fmt(soyMedKcal)}kcal입니다.` },
         { title: "한 번에 많은 단백질이 필요하다면", body: `단백질 음료가 선택지가 넓습니다. 다만 두유 중에도 ${soyHigh.map(label).join(", ")}처럼 20g 이상 제품이 있습니다.` },
         { title: "원료 기준으로 고르고 싶다면", body: "두유는 대두 기반, 단백질 음료는 우유 단백질·분리대두 등 원료가 다양합니다. 원료는 제품별 성분표의 원재료명으로 확인하세요." },
       ],
@@ -308,7 +308,7 @@ export const dietSoymilkConfig: ComparePageConfig = {
   summary: [
     `1팩 100kcal 이하 두유는 ${soy.length}종 중 ${lowKcal.length}종이고, 이 중 당류 2g 이하는 ${lowKcalLowSugar.length}종입니다.`,
     `열량이 가장 낮은 제품은 ${label(lowKcalSorted[0])}(${lowKcalSorted[0].calories}kcal, 단백질 ${fmt(proteinOf(lowKcalSorted[0]))}g)입니다.`,
-    `150kcal 이상 두유는 ${highKcal.length}종으로, 단백질이 높은 제품들입니다.`,
+    `150kcal 이상 두유는 ${highKcal.length}종으로, 1팩 단백질은 ${fmt(Math.min(...highKcal.map(proteinOf)))}~${fmt(Math.max(...highKcal.map(proteinOf)))}g입니다.`,
   ],
   comparisonTitle: "100kcal 이하 · 단백질 상위 3종",
   comparisonColumns: lowKcalTop.map(label),
@@ -331,7 +331,7 @@ export const dietSoymilkConfig: ComparePageConfig = {
     {
       title: "열량이 높은 두유는 무엇이 다른가",
       items: [
-        { title: "용량이 큽니다", body: `150kcal 이상 ${highKcal.length}종은 ${highKcal.map(label).join(", ")}입니다. 단백질 12~24g 제품이라 열량도 함께 높습니다.` },
+        { title: "용량이 크거나 성분이 다릅니다", body: `150kcal 이상 ${highKcal.length}종은 ${highKcal.map(label).join(", ")}입니다. 이 중 240mL 이상 팩은 ${highKcal.filter((p) => parseFloat(p.capacity ?? "190") >= 240).length}종입니다.` },
         { title: "1팩 열량만 비교하지 마세요", body: "190mL와 240mL 제품은 팩 크기가 달라 1팩 열량을 그대로 비교하기 어렵습니다. 100mL당 열량도 같이 보세요." },
       ],
     },
@@ -379,7 +379,7 @@ export const proteinRankSoymilkConfig: ComparePageConfig = {
   readingTime: "4분 읽기",
   updatedAt: "2026-11-09",
   methodologyNote: `ProteinLab 두유 ${soy.length}종 1팩 단백질(g) 기준 · 성분표 수치`,
-  intro: `두유 1팩 단백질은 ${fmt(Math.min(...soy.map(proteinOf)))}g부터 ${fmt(Math.max(...soy.map(proteinOf)))}g까지입니다. 등록 ${soy.length}종 중 20g 이상은 ${protein24.length}종, 11g 이상은 ${protein11.length}종입니다. 용량이 190mL부터 250mL까지 달라서, 1팩 단백질 순위와 100mL당 단백질을 같이 봐야 합니다.`,
+  intro: `두유 1팩 단백질은 ${fmt(Math.min(...soy.map(proteinOf)))}g부터 ${fmt(Math.max(...soy.map(proteinOf)))}g까지입니다. 등록 ${soy.length}종 중 20g 이상은 ${protein24.length}종, 11g 이상은 ${protein11.length}종입니다. 용량이 140mL부터 250mL까지 달라서, 1팩 단백질 순위와 100mL당 단백질을 같이 봐야 합니다.`,
   summary: [
     `1팩 단백질 1위는 ${label(proteinTop[0])}(${fmt(proteinOf(proteinTop[0]))}g, ${proteinTop[0].capacity})입니다.`,
     `단백질 20g 이상 두유는 ${protein24.length}종이고 모두 240mL 이상 팩입니다. 가장 흔한 190mL 팩에서 가장 높은 제품은 ${std190Top.map(label).join("·")}(${fmt(std190Max)}g)입니다.`,
@@ -453,10 +453,10 @@ export const soymilkBrandCompareConfig: ComparePageConfig = {
   readingTime: "4분 읽기",
   updatedAt: UPDATED,
   methodologyNote: "ProteinLab 등록 두유 중 4개 브랜드 성분표 기준(브랜드별 등록 제품 수는 표 참조)",
-  intro: "고단백 두유를 고를 때 브랜드부터 정하는 경우가 많지만, 같은 브랜드 안에서도 단백질은 6~24g, 당류는 0.8~10g처럼 크게 갈립니다. 4개 브랜드의 등록 제품 수치 범위를 나란히 놓고, 브랜드보다 제품 라인을 봐야 하는 이유를 정리했습니다.",
+  intro: `고단백 두유를 고를 때 브랜드부터 정하는 경우가 많지만, 4개 브랜드 등록 제품의 단백질은 ${range(brandItems.flatMap((b) => b.list), proteinOf, "g")}, 당류는 ${range(brandItems.flatMap((b) => b.list), sugarOf, "g")}으로 크게 갈립니다. 브랜드별 수치 범위를 나란히 놓고, 브랜드보다 제품 라인을 봐야 하는 이유를 정리했습니다.`,
   summary: [
     "브랜드별 수치 범위가 넓어서, 브랜드명보다 제품 라인(고단백·저당·고칼슘)을 먼저 봐야 합니다.",
-    `1팩 단백질 최고는 ${label([...soy].filter((p) => brandNames.includes(p.brand)).sort((a, b) => proteinOf(b) - proteinOf(a))[0])}입니다.`,
+    `1팩 단백질 최고는 ${brandItems.flatMap((b) => b.list).filter((p, _i, list) => proteinOf(p) === Math.max(...list.map(proteinOf))).map(label).join("·")}입니다.`,
     "단백질 24g 제품은 연세두유와 이롬에 있고, 190mL 12g 제품은 네 브랜드 모두 있습니다.",
   ],
   comparisonTitle: "브랜드별 등록 두유 수치 범위",

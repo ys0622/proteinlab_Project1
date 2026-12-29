@@ -35,7 +35,7 @@ const rows = [
 
 const nextLinks = [
   { href: "/guides/product-selection-comparison/low-sugar-protein-drink-guide", title: "저당 단백질 음료 가이드", body: "당류 기준으로 제품 후보를 바로 좁힙니다." },
-  { href: "/topics/low-sugar-protein-drink", title: "저당 단백질 음료 추천", body: "저당 검색 의도에 맞는 토픽 허브로 이동합니다." },
+  { href: "/topics/low-sugar-protein-drink", title: "저당 단백질 음료 추천", body: "당류 1g 이하 음료의 개수와 수치를 봅니다." },
   { href: "/guides/intake-strategy-health/protein-drink-weight-gain", title: "단백질 음료 살찌나요", body: "당류와 칼로리를 체중 관리 관점에서 함께 봅니다." },
   { href: "/guides/intake-strategy-health/protein-drink-daily", title: "매일 마셔도 되나요", body: "매일 섭취할 때 당류 누적을 같이 확인합니다." },
   { href: "/guides/intake-strategy-health/protein-drink-diarrhea", title: "단백질 음료 설사", body: "저당 제품의 감미료가 불편한지도 함께 봅니다." },

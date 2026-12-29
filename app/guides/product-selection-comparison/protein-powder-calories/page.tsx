@@ -345,7 +345,7 @@ export default function ProteinPowderCaloriesPage() {
           <section className="rounded-2xl border border-[#e8e6e3] bg-white px-5 py-4">
             <h2 className="text-sm font-bold text-[var(--foreground)]">출처</h2>
             <ul className="mt-2 space-y-1 text-xs leading-5 text-[var(--foreground-muted)]">
-              <li>- ProteinLab 등록 단백질 파우더 {all.length}종(게이너 {gainers.length}종 포함) 성분표(제조사 표기 1회 제공량), 2026-11-12 집계</li>
+              <li>- ProteinLab 등록 단백질 파우더 {all.length}종(게이너 {gainers.length}종 포함) 성분표(제조사 표기 1회 제공량), 2026-12-29 집계</li>
             </ul>
           </section>
         </div>

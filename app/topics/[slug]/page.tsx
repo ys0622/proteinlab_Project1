@@ -6,6 +6,7 @@ import CommercialAdSection from "../../components/CommercialAdSection";
 import RelatedLinkCards from "../../components/RelatedLinkCards";
 import TrackedLink from "../../components/TrackedLink";
 import { getAllSearchTopics, getSearchTopicBySlug } from "../../data/searchTopics";
+import { resolveTopicCopy } from "../../lib/topicCopy";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -136,6 +137,7 @@ export default async function TopicLandingPage({ params }: PageProps) {
 
   if (!topic) notFound();
 
+  const copy = resolveTopicCopy(topic);
   const quickLinks = getTopicQuickLinks(topic.slug);
 
   const topicUrl = `https://proteinlab.kr/topics/${topic.slug}`;
@@ -165,7 +167,7 @@ export default async function TopicLandingPage({ params }: PageProps) {
           name: `${topic.title}을 고를 때 가장 중요한 기준은 무엇인가요?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `${topic.intro} ${topic.bullets[0] ?? "단백질 함량, 당류, 칼로리를 함께 비교하는 것이 좋습니다."}`,
+            text: `${copy.intro} ${copy.bullets[0] ?? "단백질 함량, 당류, 칼로리를 함께 비교하는 것이 좋습니다."}`,
           },
         },
         {
@@ -242,9 +244,9 @@ export default async function TopicLandingPage({ params }: PageProps) {
       <main className="mx-auto max-w-[1200px] px-4 pb-12 pt-6 md:px-6">
         <section className="rounded-2xl border border-[#e8e6e3] bg-[#FFFDF8] p-5">
           <h2 className="text-base font-semibold text-[var(--foreground)]">이 페이지에서 보는 기준</h2>
-          <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">{topic.intro}</p>
+          <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">{copy.intro}</p>
           <ul className="mt-4 space-y-2">
-            {topic.bullets.map((bullet) => (
+            {copy.bullets.map((bullet) => (
               <li
                 key={bullet}
                 className="flex items-start gap-2 text-sm leading-6 text-[var(--foreground-muted)]"
@@ -261,7 +263,7 @@ export default async function TopicLandingPage({ params }: PageProps) {
             <div>
               <h2 className="text-base font-semibold text-[var(--foreground)]">바로 비교하러 가기</h2>
               <p className="mt-1 text-sm leading-6 text-[var(--foreground-muted)]">
-                조건 설명만 보고 끝나지 않도록 가장 가까운 실제 비교 페이지로 바로 연결합니다.
+                같은 조건의 제품을 한 화면에서 비교합니다.
               </p>
             </div>
             <TrackedLink
@@ -289,7 +291,7 @@ export default async function TopicLandingPage({ params }: PageProps) {
               >
                 <p className="text-sm font-semibold text-[var(--foreground)]">{item.title}</p>
                 <p className="mt-2 text-xs leading-5 text-[var(--foreground-muted)]">
-                  조건만 확인하고 끝나지 않도록 제품 목록과 비교 흐름으로 바로 이어집니다.
+                  제품 목록과 비교 화면에서 조건을 바꿔 가며 볼 수 있습니다.
                 </p>
               </TrackedLink>
             ))}
@@ -298,7 +300,7 @@ export default async function TopicLandingPage({ params }: PageProps) {
 
         <RelatedLinkCards
           title="같이 보면 좋은 비교 허브"
-          description="검색 의도가 비슷한 가이드와 허브 페이지를 묶어 다음 클릭으로 바로 이어지도록 정리했습니다."
+          description="함께 보면 고르기 쉬운 가이드와 비교 페이지를 모았습니다."
           links={topic.relatedLinks}
           sectionId={`topic-${topic.slug}-related`}
         />

@@ -46,7 +46,7 @@ const newSugarFreeItems = [
   { slug: "labnosh-protein-salted-caramel-350", label: "랩노쉬 프로틴 드링크 (솔티드카라멜)", protein: "27g", sugar: "0g", calories: "130kcal" },
   { slug: "labnosh-protein-sweet-corn-350", label: "랩노쉬 프로틴 드링크 (초당옥수수)", protein: "27g", sugar: "0g", calories: "125kcal" },
   { slug: "labnosh-protein-perfect-melon-350", label: "랩노쉬 프로틴 드링크 퍼펙트 (메론)", protein: "27g", sugar: "0g", calories: "130kcal" },
-  { slug: "labnosh-protein-perfect-cookie-cream-350", label: "랩노쉬 프로틴 드링크 퍼펙트 (쿠키앤크림)", protein: "27g", sugar: "0g", calories: "135kcal" },
+  { slug: "labnosh-protein-perfect-cookie-cream-350", label: "랩노쉬 프로틴 드링크 퍼펙트 (쿠키앤크림)", protein: "27g", sugar: "0g", calories: "135kcal" }, { slug: "labnosh-protein-perfect-strawberry-350", label: "랩노쉬 프로틴 드링크 퍼펙트 (딸기)", protein: "27g", sugar: "0g", calories: "120kcal" },
 ];
 
 export default function LowSugarProteinDrinkGuidePage() {
@@ -168,7 +168,7 @@ export default function LowSugarProteinDrinkGuidePage() {
           <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
             <h2 className="text-xl font-bold text-[var(--foreground)]">최근 늘어난 당류 0g 신제품</h2>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              27g대 단백질을 유지하면서 당류 0g으로 나온 신제품이 늘고 있습니다. 랩노쉬가 솔티드카라멜, 초당옥수수, 퍼펙트 멜론, 퍼펙트 쿠키앤크림 4종을 당류 0g으로 새로 내면서 저당 RTD 안에서도 맛 선택 폭이 넓어졌습니다.
+              27g대 단백질을 유지하면서 당류 0g으로 나온 신제품이 늘고 있습니다. 랩노쉬가 솔티드카라멜, 초당옥수수, 퍼펙트 멜론, 퍼펙트 쿠키앤크림, 퍼펙트 딸기 5종을 당류 0g으로 새로 내면서 저당 RTD 안에서도 맛 선택 폭이 넓어졌습니다.
             </p>
             <div className="mt-5 overflow-x-auto">
               <table className="min-w-full border-collapse text-left text-sm">

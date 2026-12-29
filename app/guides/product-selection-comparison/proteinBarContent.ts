@@ -286,7 +286,7 @@ proteinBarTop10Config.faq = [
   {
     question: "프로틴바 추천과 단백질 바 추천은 같은 의미인가요?",
     answer:
-      "대부분 같은 검색 의도로 쓰입니다. 이 페이지에서는 프로틴바, 단백질바, 단백질 바를 모두 같은 카테고리로 보고 단백질 함량과 당류, 칼로리 기준으로 다시 좁혔습니다.",
+      "대부분 같은 뜻으로 쓰입니다. 이 페이지에서는 프로틴바, 단백질바, 단백질 바를 모두 같은 카테고리로 보고 단백질 함량과 당류, 칼로리 기준으로 다시 좁혔습니다.",
   },
   {
     question: "다이어트 단백질 바는 어떤 기준으로 골라야 하나요?",
@@ -451,7 +451,7 @@ proteinBarTop10Config.faq = [
   {
     question: "프로틴바와 단백질바는 같은 뜻인가요?",
     answer:
-      "검색어는 다르지만 대부분 같은 카테고리로 쓰입니다. 이 페이지에서는 프로틴바와 단백질바를 같은 단백질 보충 간식으로 보고 비교합니다.",
+      "부르는 이름은 다르지만 대부분 같은 제품을 가리킵니다. 이 페이지에서는 프로틴바와 단백질바를 같은 단백질 보충 간식으로 보고 비교합니다.",
   },
   {
     question: "처음 구매할 때 박스로 사도 되나요?",
@@ -624,10 +624,10 @@ export const dietProteinBarConfig: CategoryGuideConfig = {
   updatedAt: "2026-09-30",
   methodologyNote: "ProteinLab DB 필터 · 당류 5g 이하 + 칼로리 200kcal 이하 + 단백질 15g 이상",
   intro:
-    "이 페이지는 전체 단백질바 인기 순위가 아니라 다이어트 조건을 통과한 제품만 보여주는 필터형 순위입니다. ProteinLab DB에서 200kcal 이하·당류 5g 이하·단백질 15g 이상을 모두 충족한 후보를 추려, 간식으로 꾸준히 먹기 좋은 순서로 비교했습니다.",
+    "이 페이지는 전체 단백질바 인기 순위가 아니라 다이어트 조건을 통과한 제품만 보여주는 필터형 순위입니다. ProteinLab DB에서 200kcal 이하·당류 5g 이하·단백질 15g 이상을 모두 충족한 후보를 추려, 칼로리가 낮은 순서로 앞의 8개를 비교했습니다.",
   summary: [
-    "이 조건을 통과한 바는 생각보다 많지 않습니다. 그래서 다이어트 바는 일반 단백질 바보다 선택지가 좁습니다.",
-    "프로틴방앗간, 오늘단백처럼 160~175kcal 구간의 제품이 다이어트 간식용으로 균형이 좋습니다.",
+    `이 조건을 통과한 바는 등록 ${barProducts.length}개 중 ${barProducts.filter((product) => product.proteinPerServing >= 15 && (product.calories ?? 999) <= 200 && (product.sugar ?? 99) <= 5).length}개입니다. 순위표에는 이 중 칼로리가 가장 낮은 ${dietBarProducts.length}개를 올렸습니다.`,
+    "프로틴방앗간 하루단백바 흑임자(116kcal)와 마이프로틴 소프트 단백질바(125~127kcal)가 가장 가볍고, 오늘단백·베노프 소프트바는 단백질 16~20g에 161~180kcal 구간입니다.",
     "단백질 바도 과식하면 충분히 칼로리가 높아지므로 하루 1개 전후 기준으로 보는 편이 현실적입니다.",
   ],
   comparisonTitle: "다이어트 조건 통과 추천 순위",
@@ -763,4 +763,4 @@ proteinBarTop10Config.description =
   `${leadBrands(barTop10)} 등 단백질바 ${barProducts.length}개의 단백질·칼로리·당류를 1개 기준 성분표로 비교한 추천 순위 TOP 10. 운동 후·다이어트·편의점용 후보를 따로 정리했습니다.`;
 dietProteinBarConfig.seoTitle = `다이어트 단백질바 추천 (${SEO_YEAR}) | ${leadBrands(dietBarProducts)} 등 200kcal·당류 5g 이하 ${dietBarProducts.length}종`;
 dietProteinBarConfig.description =
-  `${leadBrands(dietBarProducts)} 등 200kcal 이하·당류 5g 이하·단백질 15g 이상을 모두 충족한 단백질바 ${dietBarProducts.length}종만 추려 칼로리 낮은 순으로 비교했습니다.`;
+  `${leadBrands(dietBarProducts)} 등 200kcal 이하·당류 5g 이하·단백질 15g 이상을 모두 충족한 단백질바 중 칼로리가 가장 낮은 ${dietBarProducts.length}종을 순서대로 비교했습니다.`;

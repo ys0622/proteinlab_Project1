@@ -287,7 +287,7 @@ export default function GreekYogurtGuidePage() {
           <section className="rounded-2xl border border-[#e8e6e3] bg-white px-5 py-4">
             <h2 className="text-sm font-bold text-[var(--foreground)]">계산 기준</h2>
             <p className="mt-2 text-xs leading-5 text-[var(--foreground-muted)]">
-              ProteinLab 등록 그릭요거트 성분표(제조사 표기) {greek.length}개 제품, 2026-11-08 집계. 100g당 단백질은 표기값, 당류·열량은 한 통
+              ProteinLab 등록 그릭요거트 성분표(제조사 표기) {greek.length}개 제품, 2026-12-29 집계. 100g당 단백질은 표기값, 당류·열량은 한 통
               값을 용량으로 나눠 소수 첫째 자리까지 계산했습니다.
             </p>
           </section>
