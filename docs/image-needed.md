@@ -19,7 +19,6 @@
 | 요거트 | 어니스트그릭 피스타치오 그릭요거트 100g 100g | honestgreek-pistachio-100 |  | public/protein-yogurt-image/honestgreek-pistachio-100.webp |
 | 요거트 | 아프로그릭 유당제로 그릭요거트 100g 100g | aphrogreek-lactosefree-greek-100 |  | public/protein-yogurt-image/aphrogreek-lactosefree-greek-100.webp |
 | 요거트 | 아프로그릭 유당제로 시그니처 그릭요거트 450g 450g | aphrogreek-lactosefree-signature-450 |  | public/protein-yogurt-image/aphrogreek-lactosefree-signature-450.webp |
-| 요거트 | 매일 바이오 매일 바이오 그릭요거트 Delight 무가당 플레인 80g 80g | maeil-bio-greek-delight-unsweetened-80 | https://www.coupang.com/vp/products/9373343204?itemId=27867766011&vendorItemId=94827024283 | public/protein-yogurt-image/maeil-bio-greek-delight-unsweetened-80.webp |
 | 요거트 | 파스퇴르 락토프리 그릭요거트 플레인 400g 400g | pasteur-greek-plain-lactosefree-400 |  | public/protein-yogurt-image/pasteur-greek-plain-lactosefree-400.webp |
 | 쉐이크 | 풀무원 프로틴 솔루션 (블랙7곡) 45g | pulmuone-protein-solution-black7-45 |  | public/shake-image/pulmuone-protein-solution-black7-45.webp |
 | 쉐이크 | 풀무원 프로틴 솔루션 (리얼초코) 45g | pulmuone-protein-solution-realchoco-45 |  | public/shake-image/pulmuone-protein-solution-realchoco-45.webp |
