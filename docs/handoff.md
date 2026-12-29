@@ -22,7 +22,7 @@
 2. (보류) 봇 차단 규칙 — 12/29 Scott: 일단 그대로 둔다
 3. 이너플로 브이시너지 성분표 사진
 4. 제품 사진 25개 — 운영실 사진 표
-5. 카인다바이트에 브랜드 커넥트 계정 알려 주기(이미 가입돼 있음). 네이버 링크를 받으면 쿠키 5개에 연결하고 수수료 고지 문구도 바꾼다. 그 전까지 쿠키 2개는 쿠팡, 새 쿠키 3개와 쉐이크 2개는 공식몰 버튼(`officialOnly`)
+5. 카인다바이트 회신 대기 — 12/29 Scott이 답장 보냄(브랜드 커넥트 채널명 proteinlab, 웹사이트에도 수수료 5%가 적용되는지 질문). 상품 찾기에는 아직 없음. 네이버 링크를 받으면 쿠키 5개에 연결하고 수수료 고지 문구도 바꾼다. 그 전까지 쿠키 2개는 쿠팡, 새 쿠키 3개와 쉐이크 2개는 공식몰 버튼(`officialOnly`)
 
 ## 다음 할 일 (Scott이 시키면 이 순서로)
 1. 구글 색인 요청 7쪽(Scott 승인됨, 크롬5): zero-sugar-protein-drink, selex-vs-hymune, high-protein-bar, protein-powder-ratio, iso100-vs-elite-whey, high-protein-soymilk, greek-yogurt-protein
