@@ -6309,7 +6309,8 @@
       "sodiumMg": 335,
       "fiberG": 6
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%EB%89%B4%ED%8A%B8%EB%A6%AC%EC%85%98%20%EB%93%9C%EB%A7%81%ED%81%AC%20(%EC%B4%88%EC%BD%94)%20350mL"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%EB%89%B4%ED%8A%B8%EB%A6%AC%EC%85%98%20%EB%93%9C%EB%A7%81%ED%81%AC%20(%EC%B4%88%EC%BD%94)%20350mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/9744282678?itemId=29168857019&vendorItemId=96090545265"
   },
   {
     "slug": "macplan-daily-nutrition-drink-almond-350",
@@ -6346,7 +6347,8 @@
       "sodiumMg": 335,
       "fiberG": 6
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%EB%89%B4%ED%8A%B8%EB%A6%AC%EC%85%98%20%EB%93%9C%EB%A7%81%ED%81%AC%20(%EC%95%84%EB%AA%AC%EB%93%9C)%20350mL"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%EB%89%B4%ED%8A%B8%EB%A6%AC%EC%85%98%20%EB%93%9C%EB%A7%81%ED%81%AC%20(%EC%95%84%EB%AA%AC%EB%93%9C)%20350mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/9744285936?itemId=29168868822&vendorItemId=96090555859"
   },
   {
     "slug": "macplan-daily-nutrition-drink-blacksesame-350",
@@ -6383,7 +6385,8 @@
       "sodiumMg": 335,
       "fiberG": 6
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%EB%89%B4%ED%8A%B8%EB%A6%AC%EC%85%98%20%EB%93%9C%EB%A7%81%ED%81%AC%20(%ED%9D%91%EC%9E%84%EC%9E%90)%20350mL"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%A7%A5%ED%94%8C%EB%9E%9C%20%EB%8D%B0%EC%9D%BC%EB%A6%AC%20%EB%89%B4%ED%8A%B8%EB%A6%AC%EC%85%98%20%EB%93%9C%EB%A7%81%ED%81%AC%20(%ED%9D%91%EC%9E%84%EC%9E%90)%20350mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/9744288020?itemId=29168877400&vendorItemId=96090563902"
   },
   {
     "slug": "ultive-protein-blacksesame-250",
@@ -6419,7 +6422,8 @@
       "cholesterolMg": 0,
       "sodiumMg": 460
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%96%BC%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20(%ED%9D%91%EC%9E%84%EC%9E%90%EB%A7%9B)%20250mL"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EC%96%BC%ED%8B%B0%EB%B8%8C%20%ED%94%84%EB%A1%9C%ED%8B%B4%20(%ED%9D%91%EC%9E%84%EC%9E%90%EB%A7%9B)%20250mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/9884153957?itemId=29614030699&vendorItemId=96516380479"
   },
   {
     "slug": "labnosh-protein-perfect-strawberry-350",
@@ -6454,6 +6458,7 @@
       "cholesterolMg": 5,
       "sodiumMg": 280
     },
-    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9E%A9%EB%85%B8%EC%89%AC%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EB%93%9C%EB%A7%81%ED%81%AC%20%ED%8D%BC%ED%8E%99%ED%8A%B8%20(%EB%94%B8%EA%B8%B0)%20350mL"
+    "naverUrl": "https://search.shopping.naver.com/search/all?query=%EB%9E%A9%EB%85%B8%EC%89%AC%20%ED%94%84%EB%A1%9C%ED%8B%B4%20%EB%93%9C%EB%A7%81%ED%81%AC%20%ED%8D%BC%ED%8E%99%ED%8A%B8%20(%EB%94%B8%EA%B8%B0)%20350mL",
+    "coupangUrl": "https://www.coupang.com/vp/products/9740254371?itemId=29243361679&vendorItemId=96161763715"
   }
 ]

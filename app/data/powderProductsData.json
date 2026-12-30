@@ -3686,7 +3686,8 @@
       "cholesterolMg": 0.7,
       "sodiumMg": 470
     },
-    "productUrl": "#"
+    "productUrl": "#",
+    "coupangUrl": "https://www.coupang.com/vp/products/9860404141?itemId=29532851998&vendorItemId=96411068357"
   },
   {
     "slug": "progainer-egg-protein-cookiecream-1000",
@@ -3723,6 +3724,7 @@
       "cholesterolMg": 20,
       "sodiumMg": 95
     },
-    "productUrl": "#"
+    "productUrl": "#",
+    "coupangUrl": "https://www.coupang.com/vp/products/7719862184?itemId=20715907731&vendorItemId=89185553052"
   }
 ]
