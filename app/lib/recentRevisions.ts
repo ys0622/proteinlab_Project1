@@ -3,6 +3,15 @@
 // 제목·설명은 app/data/feedPageMeta.json에서 가져온다.
 export const RECENT_REVISIONS: { date: string; paths: string[] }[] = [
   {
+    // 네이버 '종류' 검색에 맞춰 바·분말·쉐이크까지 넣은 브랜드 글 3개
+    date: "2026-12-30",
+    paths: [
+      "/guides/product-selection-comparison/selexs-lineup",
+      "/guides/product-selection-comparison/takefit-lineup",
+      "/compare/benof-proteinbar-flavor-comparison",
+    ],
+  },
+  {
     // 파우더 브랜드 종류별 비교 3개
     date: "2026-12-26",
     paths: [

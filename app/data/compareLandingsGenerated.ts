@@ -260,6 +260,29 @@ function maeilBioFaq(items: ProductDetailProps[]) {
   return faq;
 }
 const maeilBioVerdict = (items: ProductDetailProps[]) => maeilBioFaq(items).map((f) => f.answer).join(" ");
+
+// 2026-12-30 네이버 '베노프 단백질바 종류': AI 브리핑은 소프트바(60g)와 50g 바를 나눠 답하는데 기본 설명은 둘을 섞은 범위였다.
+const BENOF_KINDS = [["소프트바", "소프트바 ("], ["단백질바", "단백질바 ("]] as const;
+const benofFlavors = (list: ProductDetailProps[]) => list.map((p) => p.name.replace(/^[^(]*\(|\)$/g, "")).join("·");
+const benofFacts = (list: ProductDetailProps[]) =>
+  `단백질 ${range(list, (p) => p.proteinPerServing)}g·당류 ${range(list, (p) => p.sugar)}g·${range(list, (p) => p.calories)}kcal`;
+function benofDescription(items: ProductDetailProps[]) {
+  const kinds = BENOF_KINDS.map(([name, word]) => ({ name, list: byName(items, word) }));
+  return `베노프 단백질바 종류는 ${kinds.map(({ name, list }) => `${name}(${list[0].capacity}) ${list.length}종`).join(", ")}입니다. 1개 기준 ${kinds.map(({ name, list }) => `${withTopic(name)} ${benofFacts(list)}`).join(", ")}입니다.`;
+}
+function benofFaq(items: ProductDetailProps[]) {
+  const kinds = BENOF_KINDS.map(([name, word]) => ({ name, list: byName(items, word) }));
+  return [
+    {
+      question: "베노프 단백질바 종류는 무엇이 있나요?",
+      answer: `ProteinLab에 등록된 베노프 단백질바는 ${items.length}종입니다. ${kinds.map(({ name, list }) => `${name}(${list[0].capacity})는 ${benofFlavors(list)} ${list.length}가지`).join(", ")}입니다.`,
+    },
+    {
+      question: "베노프 소프트바와 단백질바는 무엇이 다른가요?",
+      answer: `크기와 수치가 다릅니다. 1개 기준 ${kinds.map(({ name, list }) => `${withTopic(name)} ${list[0].capacity}에 ${benofFacts(list)}`).join(", ")}입니다.`,
+    },
+  ];
+}
 const PAIRS: PairSpec[] = [
   { slug: "maeil-vs-yonsei-protein-soymilk", a: "maeil-soymilk-protein-plain-190", b: "yonsei-protein-plain-unsweetened-190", titleA: "매일두유 고단백", titleB: "연세두유 고단백" },
   { slug: "erom-vs-vegemil-protein-soymilk", a: "erom-protein-plain-190", b: "vegemil-protein-plain-190", titleA: "이롬 고단백 두유", titleB: "베지밀 고단백두유" },
@@ -304,7 +327,7 @@ const LINES: LineSpec[] = [
   { slug: "proteone-shake-flavor-comparison", title: "프로티원 쉐이크 맛별 비교", lineName: "프로티원 쉐이크", filter: (p) => p.productType === "shake" && p.brand === "프로티원" },
   { slug: "itthefit-shake-flavor-comparison", title: "잇더핏 단백질 쉐이크 맛별 비교", lineName: "잇더핏 쉐이크", filter: (p) => p.productType === "shake" && p.brand === "잇더핏" },
   { slug: "soyjoy-flavor-comparison", title: "소이조이 맛별 비교", lineName: "소이조이", filter: (p) => p.productType === "bar" && p.brand === "소이조이" },
-  { slug: "benof-proteinbar-flavor-comparison", title: "베노프 단백질바 맛별 비교", lineName: "베노프 단백질바", filter: (p) => p.productType === "bar" && p.brand === "베노프" },
+  { slug: "benof-proteinbar-flavor-comparison", title: "베노프 단백질바 종류·맛별 비교 (소프트바·단백질바)", lineName: "베노프 단백질바", byCapacity: { "60g": "소프트바 60g", "50g": "단백질바 50g" }, describe: benofDescription, faqOf: benofFaq, filter: (p) => p.productType === "bar" && p.brand === "베노프" },
   { slug: "ultive-protein-flavor-comparison", title: "얼티브 프로틴 맛별 비교", lineName: "얼티브 프로틴", filter: (p) => p.productType === "drink" && p.brand === "얼티브" },
   { slug: "vegemil-soymilk-flavor-comparison", title: "베지밀 두유 맛별 비교", lineName: "베지밀 두유", filter: (p) => p.productType === "soymilk" && p.brand === "베지밀" },
   // 2026-10-20 네이버 자동완성(닥터유 단백질바 미니·24g·칼로리, 하이뮨 액티브, 더단백 초코·커피·딸기, 마이밀 뉴프로틴·퓨로틴,

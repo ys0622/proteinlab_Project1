@@ -906,23 +906,64 @@ const dryouBanana = getDrinkProduct("dryou-protein-drink-banana-250");
 const takefitMonsterChocobanana = getDrinkProduct("takefit-monster-chocobanana-350");
 const takefitMonsterGoso = getDrinkProduct("takefit-monster-goso-350");
 
+// 브랜드 '종류' 답(2026-12-30): 네이버 '셀렉스 종류'·'테이크핏 종류' AI 브리핑은 음료·바·분말을 나눠 답하는데
+// 두 글은 음료만 다뤘다. 개수와 수치는 모두 등록 제품 데이터에서 계산한다.
+type LineupProduct = ReturnType<typeof getDrinkProduct>;
+const brandItems = (category: ProductCategory, brand: string, prefix = "") =>
+  getStaticProductsByCategory(category).filter((p) => p.brand === brand && p.name.startsWith(prefix));
+const proteinRange = (items: LineupProduct[]) => rangeText(items.map((p) => p.proteinPerServing), "g");
+const sugarRange = (items: LineupProduct[]) => rangeText(items.map((p) => p.sugar).filter((v): v is number => v != null), "g");
+const kcalRange = (items: LineupProduct[]) => rangeText(items.map((p) => p.calories).filter((v): v is number => v != null), "kcal");
+const lineupCard = (p: LineupProduct) => ({
+  slug: p.slug,
+  metrics: [
+    { label: p.productType === "powder" ? "1회 제공량" : "용량", value: p.productType === "powder" ? `${p.servingSizeG}g` : (p.capacity ?? "-") },
+    { label: "단백질", value: `${p.proteinPerServing}g` },
+    { label: "당류", value: p.sugar == null ? "표에 없음" : `${p.sugar}g` },
+    { label: "열량", value: `${p.calories}kcal` },
+  ],
+});
+const sellexDrinks = brandItems("drink", "셀렉스");
+const sellexBars = brandItems("bar", "셀렉스");
+const sellexPowders = brandItems("powder", "셀렉스");
+const sellexProfit250 = brandItems("drink", "셀렉스", "프로핏 (");
+const sellex190 = sellexDrinks.filter((p) => p.capacity === "190mL");
+const sellexWildchoco = getDrinkProduct("sellex-profit-sports-wildchoco-350");
+const sellexPowderSports = getDrinkProduct("selex-profit-sports-powder-choco-1035");
+const sellexDailyPowders = sellexPowders.filter((p) => p.slug !== sellexPowderSports.slug);
+const sellexKinds = `단백질음료 ${sellexDrinks.length}종, 프로틴바 ${sellexBars.length}종, 분말 ${sellexPowders.length}종`;
+
 export const selexsLineupConfig: ComparePageConfig = {
   slug: "selexs-lineup",
   dataSection: { category: "drink", brand: "셀렉스", limit: 20 },
-  title: `셀렉스 단백질음료 추천 (${SEO_YEAR}) | 프로핏·락토프리·당솔브 비교`,
-  description: "셀렉스 프로핏, 웨이프로핏, 락토프리, 로우슈거, 당솔브의 단백질·당류·칼로리를 비교해 운동 후·저당·유당 부담 목적별 추천을 정리했습니다.",
-  keywords: ["셀렉스 종류", "셀렉스 라인업", "셀렉스 프로핏 차이", "셀렉스 코어프로틴", "셀렉스 제품 비교", "셀렉스 당솔브"],
+  title: "셀렉스 종류별 성분 비교 | 단백질음료(프로핏·락토프리·당솔브)·바·분말",
+  description: `셀렉스 종류는 ${sellexKinds}입니다. 음료는 프로핏 ${proteinRange(sellexProfit250)}, 190mL 프로틴(오리지널·로우슈거·락토프리·당솔브) ${proteinRange(sellex190)}, 바는 ${proteinRange(sellexBars)}, 분말은 1회 ${proteinRange(sellexPowders)}으로 단백질이 다릅니다(등록 제품 성분표 기준).`,
+  keywords: ["셀렉스 종류", "셀렉스 라인업", "셀렉스 단백질음료 추천", "셀렉스 프로핏 차이", "셀렉스 프로틴바", "셀렉스 분말", "셀렉스 제품 비교", "셀렉스 당솔브"],
   badge: "브랜드 라인업",
   readingTime: "5분 읽기",
-  updatedAt: "2026-09-30",
+  updatedAt: "2026-12-30",
   methodologyNote: "ProteinLab DB RTD 기준",
-  intro: "셀렉스 단백질음료는 이름이 비슷하지만 운동 후에는 프로핏, 가벼운 워터형은 웨이프로핏, 유당 부담은 락토프리, 190mL 저당형은 당솔브처럼 목적별 추천이 달라집니다. ProteinLab DB의 RTD 라인업을 같은 표에 놓고 제품명보다 단백질·당류·칼로리와 음용 형태로 고를 수 있게 정리했습니다.",
+  intro: `셀렉스 종류는 ${sellexKinds}으로 나뉩니다(ProteinLab 등록 제품 기준). 음료는 프로핏 250mL(단백질 ${proteinRange(sellexProfit250)}·당류 ${sugarRange(sellexProfit250)}), 330mL 프로핏 스포츠와 웨이프로핏(${sellexProfitSports.proteinPerServing}g), 350mL 와일드 초코(${sellexWildchoco.proteinPerServing}g), 190mL 프로틴 오리지널·로우슈거·락토프리·당솔브(${proteinRange(sellex190)})가 있습니다. 프로틴바는 1개에 ${proteinRange(sellexBars)}, 물에 타는 분말은 1회에 ${proteinRange(sellexPowders)}입니다. 운동 후에는 프로핏, 유당 부담을 줄이려면 락토프리, 190mL 저당형은 당솔브부터 보면 됩니다.`,
   summary: [
     "운동 후 저칼로리 보충은 프로핏 웨이프로틴과 프로핏이 가장 직관적입니다.",
     "가볍고 상큼하게 마시려면 웨이프로핏, 우유 부담을 줄이고 싶다면 락토프리 라인이 먼저입니다.",
     "190mL 제품 중 당류가 가장 낮은 것은 당솔브(0.9g)이고, 당류 0g을 찾는다면 프로핏입니다.",
+    `씹는 간식은 프로틴바(1개 ${proteinRange(sellexBars)}·당류 ${sugarRange(sellexBars)}), 물에 타서 매일 마시려면 분말(1회 ${proteinRange(sellexPowders)})을 보면 됩니다.`,
   ],
-  comparisonTitle: "셀렉스 RTD 라인업 비교표",
+  productCards: [
+    {
+      title: "셀렉스 프로틴바 종류",
+      caption: `1개 기준 단백질 ${proteinRange(sellexBars)}, 당류 ${sugarRange(sellexBars)}, ${kcalRange(sellexBars)}입니다. 크기가 20g·40g·50g으로 달라 용량을 같이 보세요.`,
+      items: sellexBars.map(lineupCard),
+    },
+    {
+      title: "셀렉스 분말 종류",
+      caption: "1회 제공량 기준입니다. '표에 없음'은 성분표에 당류가 따로 적혀 있지 않다는 뜻이고, 0g이라는 뜻이 아닙니다.",
+      items: sellexPowders.map(lineupCard),
+      moreLink: { href: "/compare/selex-protein-powder-lineup-comparison", label: "셀렉스 분말 종류별 비교 보기 →" },
+    },
+  ],
+  comparisonTitle: "셀렉스 단백질음료 종류 비교표",
   comparisonColumns: ["프로핏 웨이프로틴", "프로틴 웨이프로핏", "프로틴 락토프리", "프로틴 로우슈거", "프로틴 당솔브"],
   comparisonRows: buildComparisonRows([
     { label: "대표 제품", values: [sellexProfitSports.name, sellexAmericano.name, sellexLactoseFree.name, sellexLowsugar.name, sellexDangsolveFivegrain.name] },
@@ -958,11 +999,12 @@ export const selexsLineupConfig: ComparePageConfig = {
         { title: "이름만 보고 전부 운동용으로 생각하기 쉽다", body: "셀렉스는 같은 브랜드 안에서도 스포츠형과 일반 영양보완형이 섞여 있습니다. 제품명보다 단백질 g와 칼로리를 같이 봐야 합니다." },
         { title: "워터형과 밀크형은 체감이 완전히 다르다", body: "웨이프로핏은 밀크형 RTD와 다르게 깔끔한 음용감이 강합니다. 맛 취향이 갈리면 영양 수치보다 이 차이가 더 크게 느껴집니다." },
         { title: "로우슈거와 당솔브는 이름이 비슷해도 다르다", body: "둘 다 당류를 낮춘 라인이지만 당솔브가 더 최근에 나온 제품으로 당류 수치가 더 낮습니다. 당류를 우선으로 보면 당솔브부터 확인하는 편이 정확합니다." },
-        { title: "분말형·스틱형은 별도 카테고리로 보는 편이 맞다", body: "이 페이지는 ProteinLab DB에 잡힌 RTD 중심 정리입니다. 코어프로틴 같은 분말·스틱형은 음용 맥락이 달라 따로 비교하는 편이 정확합니다." },
+        { title: "분말도 운동용과 일상용이 나뉜다", body: `프로핏 스포츠 파우더는 1회 ${sellexPowderSports.servingSizeG}g에 단백질 ${sellexPowderSports.proteinPerServing}g·${sellexPowderSports.calories}kcal인 운동용이고, 락토프리·고소한맛·락토프리 플러스는 1회 ${sellexDailyPowders[0].servingSizeG}g에 ${proteinRange(sellexDailyPowders)}·${kcalRange(sellexDailyPowders)}인 일상 보충용입니다.` },
       ],
     },
   ],
   faq: [
+    { question: "셀렉스 종류는 무엇이 있나요?", answer: `ProteinLab에 등록된 셀렉스 종류는 ${sellexKinds}입니다. 음료는 프로핏, 프로핏 스포츠, 웨이프로핏, 190mL 프로틴(오리지널·로우슈거·락토프리·당솔브)으로 나뉘고, 바는 ${sellexBars.map((p) => p.name.replace(/^프로틴(바)?\s*/, "")).join("·")}, 분말은 락토프리·락토프리 플러스·고소한맛·프로핏 스포츠가 있습니다.` },
     { question: "셀렉스에서 가장 무난한 첫 제품은 무엇인가", answer: "운동 보충이면 프로핏 웨이프로틴, 가볍게 시작하려면 웨이프로핏 아메리카노가 가장 무난합니다. 둘 다 단백질 20g급이라 출발점으로 좋습니다." },
     { question: "셀렉스 프로핏과 웨이프로핏 차이는 무엇인가", answer: "프로핏은 밀크형 스포츠 보충 RTD에 가깝고, 웨이프로핏은 워터형 감각이 강합니다. 단백질 총량은 비슷해도 마시는 느낌과 사용 장면이 다릅니다." },
     { question: "유당불내증이면 셀렉스에서 무엇부터 봐야 하나", answer: "가장 먼저 볼 것은 프로틴 락토프리입니다. 웨이프로핏도 상대적으로 가볍게 느껴질 수 있지만, 락토프리 표기 제품보다 우선 추천하지는 않습니다." },
@@ -1251,24 +1293,38 @@ export const himuneLineupConfig: ComparePageConfig = {
 };
 himuneLineupConfig.jsonLd = [articleJsonLd(himuneLineupConfig), faqJsonLd(himuneLineupConfig)];
 
+const takefitDrinks = brandItems("drink", "테이크핏");
+const takefitShakes = brandItems("shake", "테이크핏");
+const takefitLine = (line: string) => brandItems("drink", "테이크핏", `테이크핏 ${line}`);
+const takefitShakeFlavors = takefitShakes.map((p) => p.flavor).join("·");
+const takefitKinds = `음료 ${takefitDrinks.length}종(맥스 ${takefitLine("맥스").length}·몬스터 ${takefitLine("몬스터").length}·프로 ${takefitLine("프로").length}·익스트림 ${takefitLine("익스트림").length})과 브레드밀 쉐이크 ${takefitShakes.length}종`;
+
 export const takefitLineupConfig: ComparePageConfig = {
   slug: "takefit-lineup",
   dataSection: { category: "drink", brand: "테이크핏", limit: 20 },
-  title: "테이크핏 맥스·몬스터·프로 성분 비교 | 라인업별 단백질·당류 차이",
-  description: "테이크핏 맥스, 몬스터, 프로, 익스트림의 성분(단백질·칼로리·당류)과 맛별 차이를 표로 비교합니다. 어떤 라인을 골라야 하는지 목적별로 정리했습니다.",
-  keywords: ["테이크핏 맥스", "테이크핏 맥스 성분", "테이크핏 몬스터 성분", "테이크핏 종류", "테이크핏 맥스 몬스터 차이", "테이크핏 라인업", "테이크핏 프로", "테이크핏 익스트림"],
+  title: "테이크핏 종류별 성분 비교 | 맥스·몬스터·프로·익스트림 단백질·당류 차이",
+  description: `테이크핏 종류는 ${takefitKinds}입니다. 단백질은 맥스 ${proteinRange(takefitLine("맥스"))}, 몬스터 ${proteinRange(takefitLine("몬스터"))}, 프로 ${proteinRange(takefitLine("프로"))}, 익스트림 ${proteinRange(takefitLine("익스트림"))}, 쉐이크 ${proteinRange(takefitShakes)}입니다(등록 제품 성분표 기준).`,
+  keywords: ["테이크핏 맥스", "테이크핏 맥스 성분", "테이크핏 몬스터 성분", "테이크핏 종류", "테이크핏 맥스 몬스터 차이", "테이크핏 라인업", "테이크핏 프로", "테이크핏 익스트림", "테이크핏 브레드밀"],
   badge: "브랜드 라인업",
   readingTime: "5분 읽기",
-  updatedAt: "2026-09-30",
+  updatedAt: "2026-12-30",
   methodologyNote: "ProteinLab DB RTD 기준",
-  intro: "테이크핏 종류는 맥스, 몬스터, 프로, 익스트림으로 나뉘며 용량과 단백질·당류·칼로리 차이가 큽니다. 맥스는 표준 고단백, 몬스터는 40g대, 프로는 워터형, 익스트림은 60g대이므로 같은 브랜드라도 운동량과 음용 부담에 맞춰 골라야 합니다.",
+  intro: `테이크핏 종류는 ${takefitKinds}입니다(ProteinLab 등록 제품 기준). 단백질은 맥스 250mL ${proteinRange(takefitLine("맥스"))}, 몬스터 350mL ${proteinRange(takefitLine("몬스터"))}, 프로 500mL ${proteinRange(takefitLine("프로"))}, 익스트림 450mL ${proteinRange(takefitLine("익스트림"))}, 물에 타는 브레드밀 쉐이크 45g은 ${proteinRange(takefitShakes)}입니다. 맥스는 표준 고단백, 프로는 가벼운 워터형이고 몬스터와 익스트림은 한 병에 단백질을 크게 채우는 라인이라, 운동량과 마시는 부담에 맞춰 고르면 됩니다.`,
   summary: [
     "처음 시작하기 가장 무난한 건 테이크핏 맥스입니다.",
     "단백질 함량을 극대화하려면 몬스터나 익스트림이 답이고, 가볍게 마시고 싶다면 프로가 가장 편합니다.",
     "익스트림은 60g대로 몬스터보다 한 단계 위 초고단백 구간이라 매일용보다는 목적형으로 접근하는 편이 맞습니다.",
-    "테이크핏 라인업은 숫자와 용량이 다르면 사실상 용도도 달라진다고 보면 됩니다.",
+    `브레드밀은 음료가 아니라 물에 타 먹는 쉐이크로, ${takefitShakeFlavors} ${takefitShakes.length}가지 맛이 있습니다.`,
   ],
-  comparisonTitle: "테이크핏 라인업 비교표",
+  productCards: [
+    {
+      title: "테이크핏 브레드밀 쉐이크 종류",
+      caption: `1회 45g 기준 단백질 ${proteinRange(takefitShakes)}, 당류 ${sugarRange(takefitShakes)}, ${kcalRange(takefitShakes)}입니다.`,
+      items: takefitShakes.map(lineupCard),
+      moreLink: { href: "/compare/takefit-breadmeal-shake-flavor-comparison", label: "브레드밀 쉐이크 맛별 비교 보기 →" },
+    },
+  ],
+  comparisonTitle: "테이크핏 음료 종류 비교표",
   comparisonColumns: ["맥스", "몬스터", "프로", "익스트림"],
   comparisonRows: buildComparisonRows([
     { label: "대표 제품", values: [takefitMax.name, takefitMonster.name, takefitPro.name, takefitExtreme.name] },
@@ -1316,6 +1372,7 @@ export const takefitLineupConfig: ComparePageConfig = {
     },
   ],
   faq: [
+    { question: "테이크핏 종류는 무엇이 있나요?", answer: `ProteinLab에 등록된 테이크핏 종류는 ${takefitKinds}입니다. 음료는 용량과 단백질이 라인마다 다르고, 쉐이크는 ${takefitShakeFlavors} 맛이 있습니다. 에너지젤이나 건강기능식품처럼 등록하지 않은 제품은 이 개수에 넣지 않았습니다.` },
     { question: "테이크핏에서 가장 무난한 첫 제품은 무엇인가", answer: "맥스입니다. 24g급 저당형이라 일반 운동과 다이어트 병행에 가장 무난합니다." },
     { question: "테이크핏 몬스터는 누구에게 맞나", answer: "한 병에 단백질을 크게 채우고 싶은 사람에게 맞습니다. 딸기맛 리뉴얼 후 47g이라 고강도 운동이나 집중 보충용으로 읽는 편이 맞습니다." },
     { question: "테이크핏 프로는 운동용으로도 괜찮나", answer: "괜찮습니다. 다만 워터형이라 포만감보다 가벼운 수분형 보충에 더 가깝습니다. 밀크형 RTD와는 사용감이 다릅니다." },
