@@ -3,9 +3,10 @@
 // 제목·설명은 app/data/feedPageMeta.json에서 가져온다.
 export const RECENT_REVISIONS: { date: string; paths: string[] }[] = [
   {
-    // 네이버 '종류' 검색에 맞춰 바·분말·쉐이크까지 넣은 브랜드 글 3개
+    // 네이버 '종류' 검색에 맞춰 바·분말·쉐이크까지 넣은 브랜드 글 3개, 당류 1g 이하 제품을 모두 넣은 임산부 두유 글
     date: "2026-12-30",
     paths: [
+      "/guides/product-selection-comparison/pregnancy-soymilk-guide",
       "/guides/product-selection-comparison/selexs-lineup",
       "/guides/product-selection-comparison/takefit-lineup",
       "/compare/benof-proteinbar-flavor-comparison",

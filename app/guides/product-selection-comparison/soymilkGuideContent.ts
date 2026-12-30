@@ -564,34 +564,70 @@ const pregnancyExampleText = pregnancySoymilkExamples
   .map((p) => `${label(p)}(당류 ${fmt(sugarOf(p))}g·단백질 ${fmt(proteinOf(p))}g)`)
   .join(", ");
 
+// 2026-12-30: 제목은 '당류 1g 이하 N종'을 약속하는데 본문은 3종만 보여 줬다(네이버 30일 노출 3,734·클릭 11). 같은 조건의 제품을 모두 카드로 보여 준다.
+const pregnancyLowSugar = [...pregnancyPlainSoy]
+  .filter((p) => sugarOf(p) <= 1)
+  .sort((a, b) => sugarOf(a) - sugarOf(b) || proteinOf(b) - proteinOf(a));
+const sugarText = (p: { sugar?: number; sugarLabel?: string }) => p.sugarLabel ?? `${fmt(sugarOf(p))}g`;
+const pregnancyFacts = (p: (typeof soy)[number]) => `${label(p)}(단백질 ${fmt(proteinOf(p))}g·당류 ${sugarText(p)}·${p.calories}kcal)`;
+const pregnancyHighProtein = pregnancyLowSugar.filter((p) => proteinOf(p) >= 11).sort((a, b) => proteinOf(b) - proteinOf(a) || sugarOf(a) - sugarOf(b));
+const pregnancyBySodium = [...pregnancyLowSugar].sort((a, b) => (a.sodium ?? 9999) - (b.sodium ?? 9999));
+const pregnancyHighSugar = [...pregnancyPlainSoy].sort((a, b) => sugarOf(b) - sugarOf(a))[0];
+
 export const pregnancySoymilkConfig: ComparePageConfig = {
   slug: "pregnancy-soymilk-guide",
   dataSection: { category: "soymilk", mode: "lowSugar", limit: 12 },
-  title: "임산부 두유 추천 검색 가이드 | 원재료·당류 비교",
+  title: "임산부 두유 추천 | 당류·단백질 성분표 비교",
   // 네이버에서는 AI 브리핑 출처 목록에 제목만 보인다(2026-12-25 확인, 7일 노출 768·클릭 1). 브리핑이 답하지 않는 '당류 1g 이하 몇 종'을 제목에 둔다.
   seoTitle: `임산부 두유 추천 — 당류 1g 이하 ${pregnancyLowSugarCount}종, 플레인 두유 ${pregnancyPlainSoy.length}종 성분표 비교`,
   description: `플레인 두유 ${pregnancyPlainSoy.length}종 중 ${pregnancyLowSugarCount}종이 한 팩 당류 1g 이하입니다. 당류가 낮은 순으로 ${pregnancyExampleText}. 단백질 ${pregnancyPlainRange(pregnancyPlainProtein, "g")}·대두 알레르기 표시·원재료를 성분표로 비교했고, 섭취 여부와 양은 담당 의료진 안내를 따르세요.`,
   keywords: ["임산부 두유 추천", "임신 중 두유", "임산부 두유 성분", "무가당 두유", "두유 원재료"],
   badge: "성분표 확인",
   readingTime: "4분 읽기",
-  updatedAt: KEYWORD_UPDATED,
+  updatedAt: "2026-12-30",
   methodologyNote: `ProteinLab 등록 두유 ${soy.length}종 중 플레인 제품 성분표 비교 · 개인별 섭취 권고 아님`,
-  intro: "임신 중 식품 선택은 개인의 알레르기, 식사 구성, 진료 내용에 따라 달라질 수 있습니다. 이 페이지는 의학적 판단이나 특정 제품의 섭취 권고를 제공하지 않고, 두유 라벨에서 원재료와 영양정보를 비교하는 방법만 정리합니다.",
+  intro: `플레인 두유 ${pregnancyPlainSoy.length}종을 성분표로 비교하면 한 팩 당류가 1g 이하인 제품은 ${pregnancyLowSugar.length}종입니다. 당류가 가장 낮은 것은 ${pregnancyFacts(pregnancyLowSugar[0])}이고, ${pregnancyLowSugar.length}종 중 단백질이 가장 많은 것은 ${pregnancyFacts(pregnancyHighProtein[0])}입니다. 이 글은 제품 성분을 비교한 정보이며, 임신 중 섭취 여부와 양은 담당 의료진 안내를 따르세요.`,
   summary: [
+    `플레인 두유 ${pregnancyPlainSoy.length}종의 한 팩 당류는 ${pregnancyPlainRange(pregnancyPlainSugar, "g")}로, 같은 플레인이라도 차이가 큽니다. 1g 이하는 ${pregnancyLowSugar.length}종입니다.`,
+    `당류 1g 이하이면서 단백질이 11g 이상인 제품은 ${pregnancyHighProtein.length}종입니다: ${pregnancyHighProtein.map((p) => (label(p).includes(`${fmt(proteinOf(p))}g`) ? label(p) : `${label(p)} ${fmt(proteinOf(p))}g`)).join(", ")}.`,
     "대두 알레르기 표시와 원재료명을 먼저 확인합니다.",
-    "무가당·플레인 같은 제품명과 실제 당류 수치는 별개이므로 영양정보를 직접 봅니다.",
     "개인별 섭취 가능 여부나 양은 제품 비교표로 판단하지 말고 담당 의료진의 안내를 따릅니다.",
   ],
-  comparisonTitle: "플레인 두유 성분표 확인 예시",
+  comparisonTitle: "당류가 가장 낮은 플레인 두유 3종",
   comparisonColumns: pregnancySoymilkExamples.map(label),
   comparisonRows: [
     { label: "단백질 원료", values: pregnancySoymilkExamples.map((p) => p.proteinSource ?? "대두") },
     { label: "한 팩 단백질", values: pregnancySoymilkExamples.map((p) => `${fmt(proteinOf(p))}g`) },
     { label: "당류", values: pregnancySoymilkExamples.map((p) => `${fmt(sugarOf(p))}g`) },
     { label: "열량", values: pregnancySoymilkExamples.map((p) => `${p.calories}kcal`) },
+    { label: "나트륨", values: pregnancySoymilkExamples.map((p) => (p.sodium == null ? "-" : `${p.sodium}mg`)) },
     { label: "용량", values: pregnancySoymilkExamples.map((p) => p.capacity ?? "-") },
   ],
+  productCards: [
+    {
+      title: `당류 1g 이하 플레인 두유 ${pregnancyLowSugar.length}종`,
+      caption: "한 팩 기준이며 당류가 낮은 순서입니다. 성분 비교용 목록이고 임신 중 섭취 권고가 아닙니다.",
+      items: pregnancyLowSugar.map((p) => ({
+        slug: p.slug,
+        metrics: [
+          { label: "용량", value: p.capacity ?? "-" },
+          { label: "단백질", value: `${fmt(proteinOf(p))}g` },
+          { label: "당류", value: sugarText(p) },
+          { label: "열량", value: `${p.calories}kcal` },
+        ],
+      })),
+      moreLink: { href: "/soymilk", label: `두유 ${soy.length}종 전체 비교 보기 →` },
+    },
+  ],
   sections: [
+    {
+      title: "무엇을 먼저 보느냐에 따라 달라지는 후보",
+      items: [
+        { title: "단백질을 같이 챙길 때", body: `당류 1g 이하 ${pregnancyLowSugar.length}종 중 단백질이 11g 이상인 제품은 ${pregnancyHighProtein.map(pregnancyFacts).join(", ")}입니다.` },
+        { title: "나트륨이 신경 쓰일 때", body: `같은 ${pregnancyLowSugar.length}종의 나트륨은 한 팩 ${pregnancyBySodium[0].sodium}~${pregnancyBySodium[pregnancyBySodium.length - 1].sodium}mg입니다. 가장 낮은 제품은 ${label(pregnancyBySodium[0])}(${pregnancyBySodium[0].sodium}mg), 가장 높은 제품은 ${label(pregnancyBySodium[pregnancyBySodium.length - 1])}(${pregnancyBySodium[pregnancyBySodium.length - 1].sodium}mg)입니다.` },
+        { title: "플레인이라도 당류가 높은 제품", body: `플레인 ${pregnancyPlainSoy.length}종 중 당류가 가장 높은 제품은 ${label(pregnancyHighSugar)}로 한 팩 ${sugarText(pregnancyHighSugar)}입니다. 이름만 보고 고르지 말고 영양정보의 당류 줄을 확인하세요.` },
+      ],
+    },
     {
       title: "임신 중 두유 라벨에서 확인할 항목",
       items: [
@@ -602,11 +638,14 @@ export const pregnancySoymilkConfig: ComparePageConfig = {
     },
   ],
   faq: [
+    { question: "당류가 낮은 플레인 두유는 어떤 제품인가요?", answer: `등록된 플레인 두유 ${pregnancyPlainSoy.length}종 중 한 팩 당류가 1g 이하인 제품은 ${pregnancyLowSugar.map((p) => `${label(p)}(당류 ${sugarText(p)}·단백질 ${fmt(proteinOf(p))}g)`).join(", ")}입니다. 성분 비교 결과이며 섭취 권고가 아닙니다.` },
+    { question: "두유 한 팩이면 임신 중 단백질 권장량의 얼마나 되나요?", answer: `2020 한국인 영양소 섭취기준으로 30~49세 여성의 임신 3분기 단백질 권장섭취량은 하루 80g(50g+30g)입니다. 단백질 12g 두유 한 팩은 이 가운데 ${Math.round((12 / 80) * 100)}%, 6g 두유 한 팩은 약 ${Math.round((6 / 80) * 100)}%입니다. 필요한 양은 개인마다 다르니 담당 의료진과 확인하세요.` },
     { question: "임산부에게 특정 두유를 추천하나요?", answer: "아니요. 이 페이지는 특정 제품의 섭취를 권하지 않고 등록 제품의 원재료와 영양성분을 비교하는 일반 정보만 제공합니다." },
     { question: "임신 중에는 무가당 두유만 골라야 하나요?", answer: "무가당 여부만으로 개인에게 맞는 제품을 정할 수 없습니다. 실제 당류, 원재료, 알레르기 표시와 개인별 식사 안내를 함께 확인하세요." },
     { question: "대두 알레르기가 있으면 어떻게 확인하나요?", answer: "제품의 원재료명과 알레르기 표시를 확인하고, 섭취 가능 여부는 담당 의료진과 상의하세요." },
   ],
   relatedGuides: related([
+    { title: "임산부 단백질 하루 권장량", href: "/guides/intake-strategy-health/pregnancy-protein", description: "임신 시기별 단백질 권장섭취량을 표로 정리했습니다." },
     { title: "무가당 두유 추천", href: `${BASE}/low-sugar-soymilk-guide`, description: "무가당 표시와 실제 당류 수치를 구분해 비교합니다." },
     { title: "아침 두유 추천", href: `${BASE}/morning-soymilk-guide`, description: "아침에 마실 두유를 단백질·당류·열량 기준으로 비교합니다." },
   ]),
