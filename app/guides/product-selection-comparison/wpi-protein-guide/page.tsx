@@ -179,7 +179,7 @@ const relatedLinks = [
   { href: "/guides/product-selection-comparison/milk-protein-mpc-mpi-guide", title: "MPC·MPI 단백질이란", body: "농축·분리우유단백 뜻과 차이." },
   { href: "/guides/product-selection-comparison/wpi-wpc-isp-powder-guide", title: "WPI·WPC·분리대두 파우더 차이", body: "유형별 평균 함량과 당류." },
   { href: "/guides/product-selection-comparison/protein-powder-top10", title: "단백질 파우더 추천 TOP 10", body: "함량·당류로 고른 보충제." },
-  { href: "/guides/product-selection-comparison/protein-powder-calories", title: "프로틴 칼로리 비교", body: "1스쿱 열량 낮은 순." },
+  { href: "/guides/product-selection-comparison/protein-powder-calories", title: "프로틴 칼로리 비교", body: "1회분·1스쿱 열량 낮은 순." },
   { href: "/powder", title: "단백질 파우더 전체 비교", body: "유형·함량으로 전체 보기." },
 ];
 

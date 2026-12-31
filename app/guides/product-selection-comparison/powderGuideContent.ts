@@ -89,12 +89,12 @@ const seniorCompareLink: RelatedGuideLink = {
 const caloriesLink: RelatedGuideLink = {
   title: "프로틴 칼로리 비교",
   href: `${BASE}/protein-powder-calories`, // 11/19 수정: `/protein-powder-calories`는 404였다(11/12~)
-  description: "단백질 보충제 1스쿱 열량 낮은 순 전체 순위와 유형별 열량입니다.",
+  description: "단백질 보충제 1회분·1스쿱 열량 낮은 순 전체 순위와 유형별 열량입니다.",
 };
 const perDayLink: RelatedGuideLink = {
   title: "단백질 보충제 하루 섭취량",
   href: "/guides/intake-strategy-health/protein-powder-per-day",
-  description: "1스쿱·2스쿱이 하루 권장량의 몇 %인지, 운동할 때 체중별 기준과 함께 계산했습니다.",
+  description: "1회분·2회분이 하루 권장량의 몇 %인지, 운동할 때 체중별 기준과 함께 계산했습니다.",
 };
 // 2026-11-14 원료 질문 허브 2개(분리유청단백질·분리대두단백).
 const wpiLink: RelatedGuideLink = {
