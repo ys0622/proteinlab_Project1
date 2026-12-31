@@ -17,7 +17,8 @@ import {
 import { proteinDrinkTop10Config } from "./guides/product-selection-comparison/proteinDrinkTop10Content";
 import { convenienceProteinBarConfig, dietProteinBarConfig, proteinBarTop10Config } from "./guides/product-selection-comparison/proteinBarContent";
 import { dietProteinYogurtConfig, greekVsProteinYogurtConfig, proteinYogurtTop5Config } from "./guides/product-selection-comparison/proteinYogurtContent";
-import { morningProteinShakeConfig, oliveYoungProteinShakeConfig, proteinShakeForWomenConfig } from "./guides/product-selection-comparison/proteinShakeLifestyleContent";
+import { morningProteinShakeConfig, proteinShakeForWomenConfig } from "./guides/product-selection-comparison/proteinShakeLifestyleContent";
+import { oliveYoungProteinShakeConfig } from "./guides/product-selection-comparison/oliveYoungShakeContent";
 import {
   mockProducts,
   barProductsWithGrades,

@@ -1,5 +1,5 @@
 import { buildCategoryGuideMetadata, CategoryGuidePage } from "../categoryGuideShared";
-import { oliveYoungProteinShakeConfig } from "../proteinShakeLifestyleContent";
+import { oliveYoungProteinShakeConfig } from "../oliveYoungShakeContent";
 
 export const metadata = buildCategoryGuideMetadata(oliveYoungProteinShakeConfig);
 
