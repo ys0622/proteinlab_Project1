@@ -480,3 +480,6 @@ date,query,found,section,rank_in_section,url,note
 2026-12-30,브레드밀,Y,-,1,https://proteinlab.kr/,chrome repl DOM
 2026-12-30,브레드밀 단백질쉐이크,N,-,-,-,chrome repl DOM
 2026-12-30,임산부 두유,Y,AI 브리핑,2,https://proteinlab.kr/guides/product-selection-comparison/pregnancy-soymilk-guide,chrome repl DOM · AI 브리핑 출처
+2026-12-31,편의점 단백질 음료 추천,N,-,-,-,chrome repl DOM
+2026-12-31,편의점 단백질 음료,N,-,-,-,chrome repl DOM
+2026-12-31,편의점 단백질 음료 순위,N,-,-,-,chrome repl DOM

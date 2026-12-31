@@ -1,7 +1,7 @@
 # 구글 유입 열기: 새 도메인 시험 (안, 2026-12-28)
 
 상태(12/29): **도메인은 사지 않는다.** Scott이 12/29 "그렇게 해"로 8쪽을 proteinlab.kr의 새 주소에서 먼저 시험하는 안을 승인했다(사이트 두 개는 비효율적).
-진행: 12/29 `/label/*` 8쪽 공개(e324dc73, 코드 `sites/label/`). 구글만 읽고 네이버·다음은 robots.txt, 빙은 응답 헤더로 막았다. 색인 요청은 12/29에 1쪽(newyork-whey-types)만 접수되고 2쪽은 구글 하루 할당량 초과로 거절됐다. 12/30에 2쪽(zero-sugar-protein-drink, selex-vs-hymune) 접수, high-protein-bar는 눌렀으나 접수 미확인, protein-powder-ratio에서 할당량 초과. 남은 5쪽(미확인 1쪽 포함)은 12/31부터 낸다.
+진행: 12/29 `/label/*` 8쪽 공개(e324dc73, 코드 `sites/label/`). 구글만 읽고 네이버·다음은 robots.txt, 빙은 응답 헤더로 막았다. 색인 요청은 12/29에 1쪽(newyork-whey-types)만 접수되고 2쪽은 구글 하루 할당량 초과로 거절됐다. 12/30에 2쪽(zero-sugar-protein-drink, selex-vs-hymune) 접수, high-protein-bar는 눌렀으나 접수 미확인, protein-powder-ratio에서 할당량 초과. 12/31에 남은 4쪽 접수, high-protein-bar는 12/30 요청으로 이미 읽어 간 것을 확인해 8쪽 요청이 끝났다. 먼저 낸 4쪽은 모두 '크롤링됨 - 현재 색인이 생성되지 않음'(12/31).
 판정(1/12쯤): 3쪽 이상 색인되면 도메인이 막힌 것이 아니므로 proteinlab.kr을 키운다. 0쪽이면 그때 새 도메인을 다시 정한다. 1~2쪽이면 2주 더 본다.
 아래는 12/28에 쓴 새 도메인 안이다(보류).
 
