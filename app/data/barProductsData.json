@@ -1184,15 +1184,15 @@
     "slug": "danbaekhani-protein-bar-berry-30",
     "brand": "단백하니",
     "name": "프로틴바 (베리)",
-    "capacity": "30g",
+    "capacity": "33g",
     "variant": "일반",
     "tags": [
       "바"
     ],
     "proteinPerServing": 12,
-    "calories": 120,
+    "calories": 125,
     "sugar": 1,
-    "density": "10.00g/100kcal",
+    "density": "9.60g/100kcal",
     "productUrl": "#",
     "productType": "bar",
     "gradeTags": [],
@@ -1205,22 +1205,21 @@
     "slug": "danbaekhani-protein-bar-peanutbutter-38",
     "brand": "단백하니",
     "name": "프로틴바 (피넛버터)",
-    "capacity": "38g",
+    "capacity": "34g",
     "variant": "일반",
     "tags": [
       "바"
     ],
     "proteinPerServing": 12,
-    "calories": 170,
-    "sugar": 1,
-    "sugarLabel": "1g 미만",
-    "density": "7.06g/100kcal",
+    "calories": 140,
+    "sugar": 1.5,
+    "density": "8.57g/100kcal",
     "productUrl": "#",
     "productType": "bar",
     "gradeTags": [],
     "coupangUrl": "https://link.coupang.com/a/iUgMStw0Oa",
-    "fat": 6,
-    "sodium": 180
+    "fat": 4.7,
+    "sodium": 190
   },
   {
     "slug": "danbaekhani-protein-bar-matcha-choco-38",

@@ -28,6 +28,8 @@ const groups = oliveYoungShakeBrands
   .filter((g) => g.items.length > 0);
 const infoOf = new Map<string, OliveYoungShakeBrand>(oliveYoungShakeBrands.map((b) => [b.brand, b]));
 const pool = groups.flatMap((g) => g.items);
+/** 올리브영 바·간식 글에서 쉐이크 수치를 인용할 때 쓴다. */
+export const oliveYoungShakePool = pool;
 const ownItems = groups.filter((g) => g.info.own).flatMap((g) => g.items);
 
 const byKcal = [...pool].sort((a, b) => kcal(a) - kcal(b) || b.proteinPerServing - a.proteinPerServing);
@@ -132,6 +134,7 @@ export const oliveYoungProteinShakeConfig: CategoryGuideConfig = {
     },
   ],
   relatedGuides: [
+    { title: "올리브영 단백질바·간식 추천", href: "/guides/product-selection-comparison/oliveyoung-protein-products-guide", description: "올리브영에서 파는 단백질바·쿠키·칩을 성분표로 비교합니다." },
     { title: "플라이밀 단백질 쉐이크 추천", href: "/guides/product-selection-comparison/flymill-protein-shake", description: "플라이밀 파우치의 맛별 단백질·칼로리·당류를 비교합니다." },
     { title: "단백하니 단백질 쉐이크 추천", href: "/guides/product-selection-comparison/danbaekhani-protein-shake", description: "시그니처·초코·말차 3종의 차이를 정리했습니다." },
     { title: "쉐이크베이비 단백질 쉐이크", href: "/guides/product-selection-comparison/shakebaby-protein-shake", description: "쉐이크베이비 5가지 맛을 성분표로 비교합니다." },

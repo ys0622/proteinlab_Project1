@@ -3,6 +3,11 @@
 // 제목·설명은 app/data/feedPageMeta.json에서 가져온다.
 export const RECENT_REVISIONS: { date: string; paths: string[] }[] = [
   {
+    // 올리브영 글을 단백질바·쿠키·칩·음료 비교표로 다시 씀
+    date: "2027-01-01",
+    paths: ["/guides/product-selection-comparison/oliveyoung-protein-products-guide"],
+  },
+  {
     // 단백질 많은 음식 25→65가지·종류별 순위, 편의점 글에 CU·세븐일레븐에서 확인한 음료 30개·바·쉐이크 11개 비교표, 파우더 스쿱·칼로리·하루 섭취량 글에 라벨 스쿱 수, 올리브영 쉐이크 글에 자체 브랜드 포함 10개 브랜드
     date: "2026-12-31",
     paths: ["/guides/product-selection-comparison/oliveyoung-protein-shake", "/guides/product-selection-comparison/protein-powder-calories", "/guides/intake-strategy-health/protein-powder-per-day", "/guides/product-selection-comparison/protein-powder-scoop-guide", "/guides/product-selection-comparison/convenience-store-protein-guide", "/guides/basics/high-protein-foods"],
