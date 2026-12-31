@@ -991,7 +991,8 @@
     },
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EB%A6%BC%20%EB%A7%9B%EB%8B%AD%EA%B0%80%EC%8A%B4%EC%82%B4%20(%EC%83%88%EC%9A%B0)%20100g",
     "productUrl": "#",
-    "manufacturer": "(주)하림"
+    "manufacturer": "(주)하림",
+    "coupangUrl": "https://www.coupang.com/vp/products/8616443975?itemId=24995370507&vendorItemId=92000628023"
   },
   {
     "slug": "harim-matdak-squid-ink-100",
@@ -1443,7 +1444,8 @@
     },
     "naverUrl": "https://search.shopping.naver.com/search/all?query=%ED%95%98%EB%A6%BC%20%EB%A7%9B%EB%8B%AD%EA%B0%80%EC%8A%B4%EC%82%B4%20(%ED%94%BC%EC%9E%90%EB%A7%9B)%20100g",
     "productUrl": "#",
-    "manufacturer": "(주)하림"
+    "manufacturer": "(주)하림",
+    "coupangUrl": "https://www.coupang.com/vp/products/9889146738?itemId=29630205356&vendorItemId=96531134297"
   },
   {
     "slug": "goobne-crispy-corncheese-110",

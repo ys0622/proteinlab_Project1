@@ -4,7 +4,7 @@
 
 | 카테고리 | 제품(브랜드 이름 용량) | slug | 쿠팡 링크 | 넣을 파일 경로 |
 |---|---|---|---|---|
-| 음료 | 노브랜드 프로틴드링크 (초코) 250mL | nobrand-protein-drink-choco-250 |  | public/rtd-drink-image/nobrand-protein-drink-choco-250.webp |
+| 음료 | 노브랜드 프로틴드링크 (초코) 250mL | nobrand-protein-drink-choco-250 | https://www.coupang.com/vp/products/9864664663?itemId=29546852330&vendorItemId=96485568996 | public/rtd-drink-image/nobrand-protein-drink-choco-250.webp |
 | 음료 | 맥플랜 데일리 뉴트리션 드링크 (초코) 350mL | macplan-daily-nutrition-drink-choco-350 | https://www.coupang.com/vp/products/9744282678?itemId=29168857019&vendorItemId=96090545265 | public/rtd-drink-image/macplan-daily-nutrition-drink-choco-350.webp |
 | 음료 | 맥플랜 데일리 뉴트리션 드링크 (아몬드) 350mL | macplan-daily-nutrition-drink-almond-350 | https://www.coupang.com/vp/products/9744285936?itemId=29168868822&vendorItemId=96090555859 | public/rtd-drink-image/macplan-daily-nutrition-drink-almond-350.webp |
 | 음료 | 맥플랜 데일리 뉴트리션 드링크 (흑임자) 350mL | macplan-daily-nutrition-drink-blacksesame-350 | https://www.coupang.com/vp/products/9744288020?itemId=29168877400&vendorItemId=96090563902 | public/rtd-drink-image/macplan-daily-nutrition-drink-blacksesame-350.webp |
@@ -13,13 +13,13 @@
 | 바 | 플라이밀 단백질바 크런치 (화이트초코) 40g | flymill-proteinbar-crunch-white-choco-40 |  | public/bar-image/flymill-proteinbar-crunch-white-choco-40.webp |
 | 바 | 뉴케어 올프로틴 크런치 단백질바 (더블초코맛) 70g | newcare-allprotein-crunch-bar-doublechoco-70 |  | public/bar-image/newcare-allprotein-crunch-bar-doublechoco-70.webp |
 | 바 | 뉴케어 올프로틴 크런치 단백질바 (피넛버터맛) 70g | newcare-allprotein-crunch-bar-peanutbutter-70 |  | public/bar-image/newcare-allprotein-crunch-bar-peanutbutter-70.webp |
-| 바 | CJ제일제당 밸런스밀 프로틴바 (초코) 38g | balance-meal-protein-bar-choco-38 |  | public/bar-image/balance-meal-protein-bar-choco-38.webp |
+| 바 | CJ제일제당 밸런스밀 프로틴바 (초코) 38g | balance-meal-protein-bar-choco-38 | https://www.coupang.com/vp/products/9591606837?itemId=29074468072&vendorItemId=96165596844 | public/bar-image/balance-meal-protein-bar-choco-38.webp |
 | 요거트 | 볼비 두유 그릭요거트 클래식 100g 100g | bowlb-soy-greek-classic-100 | https://www.coupang.com/vp/products/7212502014?itemId=18256299024&vendorItemId=85402907394 | public/protein-yogurt-image/bowlb-soy-greek-classic-100.webp |
 | 요거트 | 어니스트그릭 무화과 그릭요거트 100g 100g | honestgreek-fig-100 |  | public/protein-yogurt-image/honestgreek-fig-100.webp |
 | 요거트 | 어니스트그릭 피스타치오 그릭요거트 100g 100g | honestgreek-pistachio-100 |  | public/protein-yogurt-image/honestgreek-pistachio-100.webp |
 | 요거트 | 아프로그릭 유당제로 그릭요거트 100g 100g | aphrogreek-lactosefree-greek-100 |  | public/protein-yogurt-image/aphrogreek-lactosefree-greek-100.webp |
 | 요거트 | 아프로그릭 유당제로 시그니처 그릭요거트 450g 450g | aphrogreek-lactosefree-signature-450 |  | public/protein-yogurt-image/aphrogreek-lactosefree-signature-450.webp |
-| 요거트 | 파스퇴르 락토프리 그릭요거트 플레인 400g 400g | pasteur-greek-plain-lactosefree-400 |  | public/protein-yogurt-image/pasteur-greek-plain-lactosefree-400.webp |
+| 요거트 | 파스퇴르 락토프리 그릭요거트 플레인 400g 400g | pasteur-greek-plain-lactosefree-400 | https://www.coupang.com/vp/products/9642489212?itemId=28812919502&vendorItemId=95747862943 | public/protein-yogurt-image/pasteur-greek-plain-lactosefree-400.webp |
 | 쉐이크 | 풀무원 프로틴 솔루션 (블랙7곡) 45g | pulmuone-protein-solution-black7-45 | https://www.coupang.com/vp/products/9889866502?itemId=29632271354&vendorItemId=96533074134 | public/shake-image/pulmuone-protein-solution-black7-45.webp |
 | 쉐이크 | 풀무원 프로틴 솔루션 (리얼초코) 45g | pulmuone-protein-solution-realchoco-45 |  | public/shake-image/pulmuone-protein-solution-realchoco-45.webp |
 | 쉐이크 | 마이옵티멀 단백질쉐이크 (쑥라떼맛) 40g | myoptimal-protein-shake-mugwort-40 |  | public/shake-image/myoptimal-protein-shake-mugwort-40.webp |
@@ -46,11 +46,11 @@
 | 파우더 | 프로게이너 에그프로틴 (초코) 1kg | progainer-egg-protein-choco-1000 | https://www.coupang.com/vp/products/9860404141?itemId=29532851998&vendorItemId=96411068357 | public/powder-image/progainer-egg-protein-choco-1000.webp |
 | 파우더 | 프로게이너 에그프로틴 (쿠키앤크림) 1kg | progainer-egg-protein-cookiecream-1000 | https://www.coupang.com/vp/products/7719862184?itemId=20715907731&vendorItemId=89185553052 | public/powder-image/progainer-egg-protein-cookiecream-1000.webp |
 | 닭가슴살 | 하림 맛닭가슴살 (마라맛) 100g | harim-matdak-mala-100 |  | public/chicken-image/harim-matdak-mala-100.webp |
-| 닭가슴살 | 하림 맛닭가슴살 (새우) 100g | harim-matdak-shrimp-100 |  | public/chicken-image/harim-matdak-shrimp-100.webp |
+| 닭가슴살 | 하림 맛닭가슴살 (새우) 100g | harim-matdak-shrimp-100 | https://www.coupang.com/vp/products/8616443975?itemId=24995370507&vendorItemId=92000628023 | public/chicken-image/harim-matdak-shrimp-100.webp |
 | 닭가슴살 | 하림 맛닭가슴살 (오징어 먹물) 100g | harim-matdak-squid-ink-100 |  | public/chicken-image/harim-matdak-squid-ink-100.webp |
 | 닭가슴살 | 하림 맛닭가슴살 (엽떡맛) 100g | harim-matdak-yupdduk-100 |  | public/chicken-image/harim-matdak-yupdduk-100.webp |
 | 닭가슴살 | 하림 칼집 닭가슴살 (사천짜장맛) 100g | harim-kaljip-sacheon-jjajang-100 |  | public/chicken-image/harim-kaljip-sacheon-jjajang-100.webp |
-| 닭가슴살 | 하림 맛닭가슴살 (피자맛) 100g | harim-matdak-pizza-100 |  | public/chicken-image/harim-matdak-pizza-100.webp |
+| 닭가슴살 | 하림 맛닭가슴살 (피자맛) 100g | harim-matdak-pizza-100 | https://www.coupang.com/vp/products/9889146738?itemId=29630205356&vendorItemId=96531134297 | public/chicken-image/harim-matdak-pizza-100.webp |
 | 닭가슴살 | 굽네 크리스피 닭가슴살 (콘치즈바사삭) 110g | goobne-crispy-corncheese-110 | https://www.coupang.com/vp/products/9752095900?itemId=29201226942&vendorItemId=96121574264 | public/chicken-image/goobne-crispy-corncheese-110.webp |
 | 닭가슴살 | 더건강한 저당 닭가슴살 볼 (데리야끼맛) 120g | thehealthy-lowsugar-chicken-ball-teriyaki-120 | https://www.coupang.com/vp/products/9774215325?itemId=29258685815&vendorItemId=96176597081 | public/chicken-image/thehealthy-lowsugar-chicken-ball-teriyaki-120.webp |
 | 닭가슴살 | 더건강한 저당 닭가슴살 볼 (숯불치킨맛) 120g | thehealthy-lowsugar-chicken-ball-charcoal-chicken-120 | https://www.coupang.com/vp/products/9774216759?itemId=29258689333&vendorItemId=96184834063 | public/chicken-image/thehealthy-lowsugar-chicken-ball-charcoal-chicken-120.webp |

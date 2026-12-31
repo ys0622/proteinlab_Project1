@@ -4,7 +4,11 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import GuideCompareListCta from "@/app/components/GuideCompareListCta";
 import ConvenienceStoreDeals from "@/app/components/ConvenienceStoreDeals";
-import { mockProducts, mockBarProducts } from "@/app/data/products";
+import GuideProductPhotoCards, { type GuideProductCardItem } from "@/app/components/GuideProductPhotoCards";
+import { buildGuideRankingList } from "@/app/components/GuideRankingList";
+import { CONVENIENCE_SEEN_AS_OF, convenienceSeenProducts } from "@/app/data/convenienceSeenProducts";
+import { getProductBySlug, mockProducts, mockBarProducts } from "@/app/data/products";
+import { formatProductLabel } from "@/app/lib/productLabel";
 
 // 편의점 큐레이션(app/lib/curationSystem.ts matchesConvenienceDrink/Bar)과 같은 브랜드 기준.
 // 브랜드 기준이라 매장 재고를 뜻하지 않는다. 숫자는 등록 성분표에서 계산한다(2026-11-18, 빙 '편의점 단백질 음료' 6위).
@@ -33,6 +37,127 @@ const listSlugs = [...dTop, ...dLowSugarPick, ...d20LowSugar]
   .filter((s, i, arr) => arr.indexOf(s) === i)
   .slice(0, 3);
 
+// CU·세븐일레븐 공식 목록에 실제로 있던 제품(2026-12-31). 네이버 AI 브리핑이 '목적별 제품 + 수치 표'로 답하는데
+// 이 글에는 제품 표가 없었다. 수치는 등록 성분표, 값은 편의점 정상가에서 계산한다.
+const seen = convenienceSeenProducts.flatMap((row) => {
+  const product = getProductBySlug(row.slug);
+  return product ? [{ ...row, product, name: formatProductLabel(product.brand, product.name), perThousandWon: (product.proteinPerServing / row.price) * 1000 }] : [];
+});
+type SeenProduct = (typeof seen)[number];
+const seenDrinks = seen.filter((row) => row.group === "drink");
+const seenBars = seen.filter((row) => row.group === "bar-shake");
+const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
+const range = (values: number[], unit: string) => {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  return min === max ? `${min}${unit}` : `${min}~${max}${unit}`;
+};
+/** 이름을 제품 라인과 맛으로 나눈다: "더단백 드링크 (멜론)", "오늘단백 밀크초코 카라멜 바". */
+const splitName = (name: string) => {
+  const paren = name.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+  if (paren) return { base: paren[1], flavor: paren[2] };
+  const bar = name.match(/^(오늘단백 밀크초코) (\S+) 바$/);
+  return bar ? { base: `${bar[1]} 바`, flavor: bar[2] } : { base: name, flavor: "" };
+};
+/** 기준값이 가장 큰(또는 작은) 제품. 같으면 단백질이 많은 쪽, 그다음 열량이 낮은 쪽. */
+const pickBy = (score: (row: SeenProduct) => number) =>
+  [...seenDrinks].sort(
+    (a, b) => score(b) - score(a) || b.product.proteinPerServing - a.product.proteinPerServing || (a.product.calories ?? 999) - (b.product.calories ?? 999),
+  )[0];
+const sodiumOf = (row: SeenProduct) => ("sodium" in row.product && typeof row.product.sodium === "number" ? row.product.sodium : null);
+/** 1위 제품과, 같은 값인 같은 라인의 맛을 모두 적은 이름. */
+const pickWithTies = (score: (row: SeenProduct) => number) => {
+  const row = pickBy(score);
+  const { base } = splitName(row.name);
+  const flavors = seenDrinks
+    .filter((item) => score(item) === score(row) && splitName(item.name).base === base)
+    .map((item) => splitName(item.name).flavor);
+  return { row, tied: `${base} ${flavors.join("·")}` };
+};
+const { row: pickProtein, tied: proteinName } = pickWithTies((row) => row.product.proteinPerServing);
+const { row: pickValue, tied: valueName } = pickWithTies((row) => row.perThousandWon);
+const { row: pickCalorie, tied: calorieName } = pickWithTies((row) => -(row.product.calories ?? 999));
+const { row: pickSodium, tied: sodiumName } = pickWithTies((row) => -(sodiumOf(row) ?? 9999));
+const seenZeroSugar = seenDrinks.filter((row) => row.product.sugar === 0);
+const purposeCards: GuideProductCardItem[] = [
+  { row: pickProtein, badge: "단백질 가장 많음" },
+  { row: pickValue, badge: "값 대비 단백질" },
+  { row: pickCalorie, badge: "열량 가장 낮음" },
+  { row: pickSodium, badge: "나트륨 가장 낮음" },
+].map(({ row, badge }) => ({
+  slug: row.slug,
+  badges: [badge],
+  metrics: [
+    { label: "단백질", value: `${row.product.proteinPerServing}g` },
+    { label: "당류", value: `${row.product.sugar ?? "-"}g` },
+    { label: "열량", value: `${row.product.calories ?? "-"}kcal` },
+    { label: "나트륨", value: `${sodiumOf(row) ?? "-"}mg` },
+    { label: "편의점 정상가", value: won(row.price) },
+  ],
+}));
+
+/** 같은 브랜드의 맛을 한 줄로 묶는다. 맛마다 다르면 범위로 적는다. */
+const TABLE_COLUMNS = ["단백질", "당류", "열량", "정상가", "확인한 맛"];
+function buildBrandRows(rows: SeenProduct[], unitName: string) {
+  const byBrand = new Map<string, SeenProduct[]>();
+  for (const row of rows) byBrand.set(row.product.brand, [...(byBrand.get(row.product.brand) ?? []), row]);
+  return [...byBrand.values()]
+    .map((items) => {
+      const flavors = items.map((item) => splitName(item.name).flavor.replace(/맛$/, "")).filter(Boolean);
+      const stores = ["CU", "세븐일레븐"].filter((store) => items.some((item) => item.stores.some((s) => s === store)));
+      const { base } = splitName(items[0].name);
+      const capacity = "capacity" in items[0].product && unitName === "음료" ? items[0].product.capacity : undefined;
+      return {
+        top: Math.max(...items.map((item) => item.product.proteinPerServing)),
+        value: Math.max(...items.map((item) => item.perThousandWon)),
+        label: capacity ? `${base} ${capacity}` : base,
+        slug: items[0].slug,
+        values: [
+          range(items.map((item) => item.product.proteinPerServing), "g"),
+          range(items.map((item) => item.product.sugar ?? 0), "g"),
+          range(items.map((item) => item.product.calories ?? 0), "kcal"),
+          range(items.map((item) => item.price), "원").replace(/\d+/g, (n) => Number(n).toLocaleString("ko-KR")),
+          `${flavors.length ? `${flavors.join("·")} · ` : ""}${stores.join("·")}`,
+        ],
+      };
+    })
+    .sort((a, b) => b.top - a.top || b.value - a.value);
+}
+const drinkRows = buildBrandRows(seenDrinks, "음료");
+const barRows = buildBrandRows(seenBars, "바");
+
+function StoreTable({ rows }: { rows: ReturnType<typeof buildBrandRows> }) {
+  return (
+    <>
+      {buildGuideRankingList({ columns: TABLE_COLUMNS, rows })}
+      <div className="mt-4 hidden overflow-x-auto md:block">
+        <table className="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-[#dce8df] text-[var(--foreground-muted)]">
+              <th className="px-3 py-2 font-semibold">제품</th>
+              {TABLE_COLUMNS.map((column) => (
+                <th key={column} className="whitespace-nowrap px-3 py-2 font-semibold">{column}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.slug} className="border-b border-[#eef3ef] align-top">
+                <td className="px-3 py-3 font-semibold text-[var(--foreground)]">
+                  <Link href={`/product/${row.slug}`} className="underline-offset-4 hover:underline">{row.label}</Link>
+                </td>
+                {row.values.map((value, index) => (
+                  <td key={TABLE_COLUMNS[index]} className={`px-3 py-3 ${index < 4 ? "whitespace-nowrap font-semibold" : "text-[var(--foreground-muted)]"}`}>{value}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
 const PAGE_TITLE = `편의점 단백질 음료 추천 | 편의점 브랜드 ${convDrinks.length}종 비교 · 20g 이상 ${d20.length}종·당류 3g 이하 ${d20LowSugar.length}종`;
 const PAGE_DESC = `더단백·셀렉스·하이뮨·뉴케어 올프로틴·랩노쉬·닥터유 등 편의점 유통 브랜드의 단백질 음료 ${convDrinks.length}종을 성분표로 비교했습니다. 한 병 단백질 ${dMin}~${dMax}g, 20g 이상 ${d20.length}종, 그중 당류 3g 이하 ${d20LowSugar.length}종. 가장 높은 제품은 ${dTop.map(label).join("·")}(${dMax}g)입니다. 단백질바 ${convBars.length}종도 함께 정리했습니다.`;
 const PAGE_URL = "https://proteinlab.kr/guides/product-selection-comparison/convenience-store-protein-guide";
@@ -47,44 +172,6 @@ export const metadata = {
   description: PAGE_DESC,
   alternates: { canonical: PAGE_URL },
 };
-
-const drinkBrands = [
-  {
-    title: "더단백",
-    body: "빙그레 브랜드입니다. 제품별 용량과 단백질·당류·열량이 다르므로 매장에 놓인 제품의 영양정보를 기준으로 비교합니다.",
-  },
-  {
-    title: "셀렉스",
-    body: "매일유업 브랜드입니다. 같은 브랜드 안에서도 제품 라인에 따라 단백질과 당류가 달라 개별 성분표 확인이 필요합니다.",
-  },
-  {
-    title: "하이뮨",
-    body: "일동후디스 브랜드입니다. 제품 이름이나 대상 표현보다 한 병의 단백질·당류·열량과 원재료를 확인합니다.",
-  },
-  {
-    title: "랩노쉬",
-    body: "음료와 바 제품이 등록되어 있습니다. 서로 형태가 다르므로 같은 카테고리 안에서 단백질·당류·열량을 비교합니다.",
-  },
-  {
-    title: "닥터유 프로틴 드링크",
-    body: "오리온 브랜드입니다. 용량 대비 단백질과 한 병의 당류·열량을 함께 확인합니다.",
-  },
-];
-
-const barBrands = [
-  {
-    title: "닥터유 단백질바",
-    body: "오리온 브랜드입니다. 맛과 제품 규격에 따라 당류와 열량이 달라 개별 영양정보를 확인합니다.",
-  },
-  {
-    title: "랩노쉬 프로틴바",
-    body: "푸드바와 단백쿠키바가 등록되어 있습니다. 1개 단백질이 4~12g으로 제품마다 달라 당류와 함께 확인합니다.",
-  },
-  {
-    title: "롯데 프로틴바",
-    body: "롯데웰푸드 브랜드입니다. 중량 대비 단백질과 한 개당 당류·열량을 함께 비교합니다.",
-  },
-];
 
 const selectionSteps = [
   {
@@ -127,7 +214,15 @@ const commonMistakes = [
 const faqItems = [
   {
     question: "편의점 단백질 음료 중 단백질이 가장 많은 제품은?",
-    answer: `등록된 편의점 유통 브랜드 음료 ${convDrinks.length}종 중 한 병 단백질이 가장 높은 제품은 ${dTop.map(label).join("·")}(${dMax}g)입니다. 20g 이상은 ${d20.length}종이고, 그중 당류 3g 이하는 ${d20LowSugar.length}종입니다. 매장마다 입고 품목이 다르니 진열된 제품의 라벨로 다시 확인하세요.`,
+    answer: `CU·세븐일레븐 ${CONVENIENCE_SEEN_AS_OF} 공식 행사 목록에서 확인한 음료 ${seenDrinks.length}개 중에서는 ${proteinName}(${pickProtein.product.capacity}, ${pickProtein.product.proteinPerServing}g)입니다. 목록에 없던 제품까지 넓히면, 등록된 편의점 유통 브랜드 음료 ${convDrinks.length}종 중 한 병 단백질이 가장 높은 제품은 ${dTop.map(label).join("·")}(${dMax}g)입니다. 20g 이상은 ${d20.length}종이고, 그중 당류 3g 이하는 ${d20LowSugar.length}종입니다. 매장마다 입고 품목이 다르니 진열된 제품의 라벨로 다시 확인하세요.`,
+  },
+  {
+    question: "편의점 단백질 음료 중 값 대비 단백질이 많은 것은?",
+    answer: `편의점 정상가 기준 1위는 ${valueName}입니다. ${won(pickValue.price)}에 단백질 ${pickValue.product.proteinPerServing}g으로, 1,000원당 ${pickValue.perThousandWon.toFixed(1)}g입니다. 확인한 음료 ${seenDrinks.length}개의 정상가는 ${won(Math.min(...seenDrinks.map((row) => row.price)))}~${won(Math.max(...seenDrinks.map((row) => row.price)))}이고, 1+1·2+1 행사를 하면 순서가 달라집니다.`,
+  },
+  {
+    question: "다이어트할 때 편의점에서 고를 만한 단백질 음료는?",
+    answer: `열량이 가장 낮은 제품은 ${calorieName}(${pickCalorie.product.calories}kcal·단백질 ${pickCalorie.product.proteinPerServing}g·당류 ${pickCalorie.product.sugar}g)입니다. 확인한 ${seenDrinks.length}개는 모두 당류가 1g보다 적고, 그중 당류 0g은 ${seenZeroSugar.length}개입니다.`,
   },
   {
     question: "편의점 단백질 음료는 무엇부터 비교하나요?",
@@ -149,7 +244,7 @@ export default function ConvenienceStoreProteinGuidePage() {
     description: PAGE_DESC,
     url: PAGE_URL,
     datePublished: "2026-03-01",
-    dateModified: "2026-11-18",
+    dateModified: "2026-12-31",
     faq: faqItems,
   });
 
@@ -180,7 +275,12 @@ export default function ConvenienceStoreProteinGuidePage() {
             편의점 단백질 음료 추천: 편의점 브랜드 음료 {convDrinks.length}종·바 {convBars.length}종 성분 비교
           </h1>
           <p className="mt-2 max-w-3xl break-keep text-sm font-semibold leading-6 text-[#2F3B33]">
-            편의점 유통 브랜드 음료 {convDrinks.length}종의 한 병 단백질은 {dMin}~{dMax}g이고, 20g 이상은 {d20.length}종,
+            {CONVENIENCE_SEEN_AS_OF} CU·세븐일레븐 공식 행사 목록에서 확인한 단백질 음료 {seenDrinks.length}개를 비교하면, 단백질이 가장 많은 것은 {proteinName}({pickProtein.product.proteinPerServing}g),
+            값 대비 단백질이 많은 것은 {valueName}({won(pickValue.price)}에 {pickValue.product.proteinPerServing}g), 열량이 가장 낮은 것은 {calorieName}({pickCalorie.product.calories}kcal),
+            나트륨이 가장 낮은 것은 {sodiumName}({sodiumOf(pickSodium)}mg)입니다.
+          </p>
+          <p className="mt-2 max-w-3xl break-keep text-sm leading-6 text-[#2F3B33]">
+            목록에 없던 제품까지 넓혀 편의점 유통 브랜드 음료 {convDrinks.length}종을 보면 한 병 단백질은 {dMin}~{dMax}g이고, 20g 이상은 {d20.length}종,
             그중 당류 3g 이하는 {d20LowSugar.length}종입니다. 단백질이 가장 높은 제품은 {dTop.map(label).join("·")}({dMax}g)
             {dLowSugarPick[0]
               ? `, 20g 이상 중 당류가 가장 낮은 제품은 ${label(dLowSugarPick[0])}(단백질 ${dLowSugarPick[0].proteinPerServing}g·당류 ${dLowSugarPick[0].sugar ?? "-"}g)`
@@ -189,15 +289,34 @@ export default function ConvenienceStoreProteinGuidePage() {
           </p>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
             CU, GS25, 세븐일레븐에서 볼 수 있는 더단백·셀렉스·하이뮨·뉴케어 올프로틴·랩노쉬·닥터유(음료), 닥터유·랩노쉬·롯데(바)
-            브랜드의 등록 제품을 성분표 기준으로 셌습니다. 매장마다 입고 품목은 다릅니다. 기준일 2026-12-29.
+            브랜드의 등록 제품을 성분표 기준으로 셌습니다. 매장마다 입고 품목은 다릅니다. 기준일 2026-12-31.
           </p>
         </div>
       </section>
 
       <main className="mx-auto max-w-[1200px] px-4 py-8 md:px-6">
         <div className="space-y-6">
-          <GuideCompareListCta category="drink" slugs={listSlugs} />
+          <GuideProductPhotoCards
+            contentId="guide:convenience-store-protein-guide"
+            group={{
+              title: "목적별로 고르면",
+              caption: `CU·세븐일레븐 ${CONVENIENCE_SEEN_AS_OF} 공식 행사 목록에 있던 단백질 음료 ${seenDrinks.length}개 가운데 기준마다 1위입니다. 수치는 한 병 기준 성분표, 값은 편의점 정상가입니다.`,
+              items: purposeCards,
+            }}
+          />
+
+          <section id="store-drinks" className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
+            <h2 className="text-xl font-bold text-[var(--foreground)]">
+              편의점에서 파는 단백질 음료 {drinkRows.length}개 브랜드 비교표
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
+              CU·세븐일레븐 공식 행사 목록에서 확인한 {seenDrinks.length}개를 브랜드로 묶어 단백질이 많은 순서로 놓았습니다. 맛마다 다르면 범위로 적었습니다. GS25는 웹에 목록이 없어 확인하지 못했습니다.
+            </p>
+            <StoreTable rows={drinkRows} />
+          </section>
+
           <ConvenienceStoreDeals />
+          <GuideCompareListCta category="drink" slugs={listSlugs} />
 
           {/* 빠른 이동 */}
           <section className="grid gap-3 md:grid-cols-3">
@@ -224,52 +343,15 @@ export default function ConvenienceStoreProteinGuidePage() {
             </Link>
           </section>
 
-          {/* 브랜드 현황 — 음료 */}
-          <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
-            <h2 className="text-xl font-bold text-[var(--foreground)]">편의점 단백질 음료 브랜드</h2>
+          <section id="store-bars" className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
+            <h2 className="text-xl font-bold text-[var(--foreground)]">편의점에서 파는 단백질 바·쉐이크 비교표</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-              ProteinLab 편의점 큐레이션에는 편의점 유통이 확인된 브랜드 제품이 포함되어 있습니다.
+              같은 목록에서 확인한 바·쉐이크 {seenBars.length}개입니다. 바는 1개, 쉐이크는 1봉 기준입니다.
             </p>
-            <div className="mt-5 grid gap-3 md:grid-cols-3 lg:grid-cols-5">
-              {drinkBrands.map((item) => (
-                <article key={item.title} className="rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4">
-                  <h3 className="text-sm font-semibold text-[#24543d]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">{item.body}</p>
-                </article>
-              ))}
-            </div>
-            <div className="mt-4">
-              <Link
-                href="/?curation=convenience"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#24543d] underline underline-offset-4"
-              >
-                편의점 단백질 음료 성분 비교 바로가기 →
-              </Link>
-            </div>
-          </section>
-
-          {/* 브랜드 현황 — 바 */}
-          <section className="rounded-[28px] border border-[#e2ebe4] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(20,32,24,0.04)]">
-            <h2 className="text-xl font-bold text-[var(--foreground)]">편의점 단백질 바 브랜드</h2>
-            <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-              편의점에서 볼 수 있는 단백질 바는 음료보다 브랜드 수가 적지만 중량 대비 단백질 효율 차이가 있어 비교가 필요합니다.
-            </p>
-            <div className="mt-5 grid gap-3 md:grid-cols-3">
-              {barBrands.map((item) => (
-                <article key={item.title} className="rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4">
-                  <h3 className="text-sm font-semibold text-[#24543d]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">{item.body}</p>
-                </article>
-              ))}
-            </div>
-            <div className="mt-4">
-              <Link
-                href="/bars?curation=convenience"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-[#24543d] underline underline-offset-4"
-              >
-                편의점 단백질 바 성분 비교 바로가기 →
-              </Link>
-            </div>
+            <StoreTable rows={barRows} />
+            <Link href="/bars?curation=convenience" className="mt-4 inline-flex text-sm font-semibold text-[#24543d] underline underline-offset-4">
+              편의점 단백질 바 성분 비교 바로가기 →
+            </Link>
           </section>
 
           {/* 고르는 순서 */}
