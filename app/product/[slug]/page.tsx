@@ -63,6 +63,7 @@ import {
 import { isComparableServing } from "../../lib/servingScope";
 import { brandHeadingName, labelWithSearchAlias } from "@/app/lib/brandSearchAliases";
 import { formatSugar } from "@/app/lib/sugarLabel";
+import { POWDER_SCOOPS_PER_SERVING } from "@/app/data/powderScoopCounts";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -255,7 +256,7 @@ function buildProductDescription(product: ProductDetailProps): string {
           : product.productType === "soymilk"
             ? "단백질·당류 기준으로 비슷한 두유와 한눈에 비교하세요."
             : product.productType === "powder"
-              ? "1회 제공량(1스쿱) 기준으로 비슷한 단백질 파우더와 한눈에 비교하세요."
+              ? "1회 제공량 기준으로 비슷한 단백질 파우더와 한눈에 비교하세요."
               : product.productType === "chicken"
                 ? "1팩 단백질·100g당 단백질·단백질 1g당 나트륨 기준으로 다른 닭가슴살과 비교하세요."
                 : product.productType === "snack"
@@ -1545,7 +1546,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
               <div className="mb-4">
                 <p className="mb-0.5 text-[12px] font-bold uppercase tracking-wider" style={{ color: "#1F5A3D" }}>ProteinLab 분석</p>
                 <h2 className="font-bold" style={{ fontSize: "17px", color: "#1E2A22" }}>카테고리 내 위치</h2>
-                <p className="mt-0.5 text-[13px]" style={{ color: "#5F6B61" }}>1회 제공량({isPowder ? "1스쿱" : isBar ? "1개" : isYogurt ? "1컵" : isShake ? "1포" : product.productType === "soymilk" ? "1팩" : "1병"}) 기준, 같은 카테고리 {position.total}종{isPowder ? "(게이너 제외)" : ""}과 비교한 순위입니다.</p>
+                <p className="mt-0.5 text-[13px]" style={{ color: "#5F6B61" }}>1회 제공량({isPowder ? `${product.servingSizeG ?? "-"}g${POWDER_SCOOPS_PER_SERVING[product.slug] ? `, 라벨 표기 ${POWDER_SCOOPS_PER_SERVING[product.slug]}스푼` : ""}` : isBar ? "1개" : isYogurt ? "1컵" : isShake ? "1포" : product.productType === "soymilk" ? "1팩" : "1병"}) 기준, 같은 카테고리 {position.total}종{isPowder ? "(게이너 제외)" : ""}과 비교한 순위입니다.</p>
               </div>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 {position.rows.map((row) => (

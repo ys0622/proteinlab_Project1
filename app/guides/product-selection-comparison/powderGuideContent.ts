@@ -4,6 +4,7 @@ import { formatProductLabel } from "../../lib/productLabel";
 import { powderProducts, type ProductDetailProps } from "@/app/data/products";
 import { getPowderProteinPercentage, POWDER_TYPE_LABELS } from "@/app/lib/productFilters";
 import { SEO_YEAR } from "@/app/lib/seoYear";
+import { POWDER_SCOOPS_PER_SERVING } from "@/app/data/powderScoopCounts";
 
 // 단백질 파우더 가이드 3편(2026-11-03). 수치는 전부 powderProductsData.json(성분표 대조값)에서 계산한다.
 // 가격·판매량·외부 순위·효능 표현은 쓰지 않는다. 당류가 표에 없는 제품(null)은 0g으로 보지 않는다.
@@ -454,6 +455,40 @@ const median = (values: number[]) => {
   const m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
+// 2026-12-31: 1회분이 스쿱 몇 개인지(라벨 표기). NS 웨이 2스푼·셀렉스 4스푼인데 모두 "1스쿱"으로 답하던 오류를 고쳤다. 라벨에 없으면 추정하지 않는다.
+const scoops = (p: ProductDetailProps): number | undefined => POWDER_SCOOPS_PER_SERVING[p.slug];
+const scoopKnown = scoopPool.filter((p) => scoops(p) != null);
+const scoopSingle = scoopKnown.filter((p) => scoops(p) === 1);
+const scoopMulti = scoopKnown.filter((p) => (scoops(p) ?? 0) > 1);
+const perScoop = (p: ProductDetailProps, value: number) => value / (scoops(p) ?? 1);
+const scoopCell = (p: ProductDetailProps) => {
+  const n = scoops(p);
+  if (n == null) return "표기 없음";
+  return n === 1 ? "1스쿱" : `${n}스쿱(1스쿱 단백질 약 ${fmt(perScoop(p, p.proteinPerServing))}g)`;
+};
+const lineName = (p: ProductDetailProps) => p.name.replace(/\s*\([^)]*\)/g, "").trim();
+const groupByLine = (list: ProductDetailProps[]) => {
+  const lines = new Map<string, ProductDetailProps[]>();
+  for (const p of list) {
+    const key = `${p.brand}|${lineName(p)}`;
+    lines.set(key, [...(lines.get(key) ?? []), p]);
+  }
+  return [...lines.values()];
+};
+// 라인 하나의 스쿱 표기. 일부 맛의 라벨에만 적혀 있으면 어느 맛 라벨인지 밝힌다.
+const scoopLineNote = (list: ProductDetailProps[]) => {
+  const known = list.filter((p) => scoops(p) != null);
+  if (!known.length) return "";
+  const n = scoops(known[0]) as number;
+  if (known.some((p) => scoops(p) !== n)) return "";
+  const from = known.length < list.length ? `, ${known.map((p) => p.flavor ?? p.name).join("·")} 라벨` : "";
+  if (n === 1) return ` = 1스쿱${from ? `(${from.slice(2)})` : ""}`;
+  return ` = ${n}스쿱(1스쿱 약 ${range(known.map((p) => perScoop(p, serving(p))), "g")}·단백질 약 ${range(known.map((p) => perScoop(p, p.proteinPerServing)), "g")}${from})`;
+};
+const scoopMultiShort = (brand: string, line: string) => {
+  const list = scoopMulti.filter((p) => p.brand === brand && lineName(p) === line);
+  return list.length ? `${brand} ${line}은 ${range(list.map(serving), "g")}이 ${scoops(list[0])}스쿱` : null;
+};
 const scoopTypical = scoopPool.filter((p) => serving(p) >= 25 && serving(p) <= 35);
 const scoopExamples = [
   { brand: "옵티멈뉴트리션", line: "골드스탠다드 웨이" },
@@ -477,7 +512,7 @@ const scoopBrands = [...new Set(scoopPool.map((p) => p.brand))]
     return {
       brand,
       count: items.length,
-      text: [...lines].map(([line, list]) => `${line} ${range(list.map(serving), "g")}(단백질 ${range(list.map((p) => p.proteinPerServing), "g")})`).join(", "),
+      text: [...lines].map(([line, list]) => `${line} 1회 ${range(list.map(serving), "g")}${scoopLineNote(list)}, 1회 단백질 ${range(list.map((p) => p.proteinPerServing), "g")}`).join(" / "),
       short: `${brand} ${range(items.map(serving), "g")}`,
     };
   })
@@ -496,25 +531,27 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
   slug: "protein-powder-scoop-guide",
   title: "단백질 보충제 1스쿱 단백질 비교 | 1회 제공량·칼로리",
   seoTitle: `단백질 보충제 1스쿱 단백질 몇 g? 파우더 ${scoopPool.length}종 1회 제공량·칼로리 비교`,
-  description: `단백질 보충제 1스쿱(1회 제공량)은 등록 파우더 ${scoopPool.length}종(게이너 제외) 중 ${scoopTypical.length}종이 25~35g이고, 1회 단백질 중앙값은 ${fmt(median(scoopPool.map((p) => p.proteinPerServing)))}g입니다.${scoopExamples.length ? ` ${scoopExamples.join(", ")}.` : ""} ${scoopPool.length}종의 1회 제공량·단백질·열량·한 통 회분을 성분표로 비교합니다.`,
+  description: `단백질 보충제 1회 제공량은 등록 파우더 ${scoopPool.length}종(게이너 제외) 중 ${scoopTypical.length}종이 25~35g이고, 1회 단백질 중앙값은 ${fmt(median(scoopPool.map((p) => p.proteinPerServing)))}g입니다.${scoopExamples.length ? ` ${scoopExamples.join(", ")}.` : ""} 1회분이 2~4스쿱인 ${scoopMulti.length}종은 1스쿱 단백질을 따로 계산했습니다.`,
   keywords: ["단백질 보충제 1스쿱 단백질", "프로틴 1스쿱 몇 g", "단백질 파우더 1회 제공량", "보충제 1스쿱 칼로리", "단백질 보충제 한 통 몇 회분", "단백질 20g 보충제"],
   badge: "1스쿱 비교",
   readingTime: "4분 읽기",
-  updatedAt: "2026-12-23",
-  methodologyNote: `ProteinLab 파우더 ${powder.length}종 중 게이너 ${ofType("gainer").length}종 제외 ${scoopPool.length}종 · 제조사 표기 1회 제공량 기준`,
-  intro: `단백질 보충제 1스쿱(1회 제공량)은 30~40g인 제품이 가장 많고(${scoopPool.length}종 중 ${scoopPool.filter((p) => serving(p) >= 30 && serving(p) <= 40).length}종), 그 안에 든 단백질은 중앙값 ${fmt(median(scoopPool.map((p) => p.proteinPerServing)))}g입니다. 보충제 통에 들어 있는 스쿱 1개가 곧 1회 제공량인 제품이 많지만, 성분표에 적히는 것은 '1스쿱'이 아니라 1회 제공량(g)입니다. 그래서 이 페이지는 성분표의 1회 제공량을 1스쿱 기준으로 봅니다. 등록 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량은 ${range(scoopPool.map(serving), "g")}, 1회 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}으로 제품마다 꽤 다릅니다.`,
+  updatedAt: "2026-12-31",
+  methodologyNote: `ProteinLab 파우더 ${powder.length}종 중 게이너 ${ofType("gainer").length}종 제외 ${scoopPool.length}종 · 제조사 표기 1회 제공량 기준 · 스쿱 수는 성분표에 적힌 ${scoopKnown.length}종만`,
+  intro: `단백질 보충제 1회 제공량은 30~40g인 제품이 가장 많고(${scoopPool.length}종 중 ${scoopPool.filter((p) => serving(p) >= 30 && serving(p) <= 40).length}종), 그 안에 든 단백질은 중앙값 ${fmt(median(scoopPool.map((p) => p.proteinPerServing)))}g입니다. 1스쿱이 곧 1회분인지는 제품마다 다릅니다. 성분표에 스쿱(스푼) 수가 적힌 ${scoopKnown.length}종 중 ${scoopSingle.length}종은 1스쿱이 1회분이고, ${scoopMulti.length}종은 2~4스쿱을 넣어야 1회분입니다. ${[scoopMultiShort("NS", "웨이 프로틴"), scoopMultiShort("셀렉스", "프로틴")].filter(Boolean).join(", ")}입니다. 등록 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량은 ${range(scoopPool.map(serving), "g")}, 1회 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}으로 제품마다 꽤 다릅니다.`,
   summary: [
-    `브랜드별 1회 제공량(1스쿱 기준): ${scoopBrandShort.join(", ")}입니다.`,
+    `1스쿱이 1회분인 ${scoopSingle.length}종은 1스쿱 ${range(scoopSingle.map(serving), "g")}에 단백질 ${range(scoopSingle.map((p) => p.proteinPerServing), "g")}(중앙값 ${fmt(median(scoopSingle.map((p) => p.proteinPerServing)))}g)입니다.`,
+    `2~4스쿱이 1회분인 ${scoopMulti.length}종은 1스쿱 단백질이 ${range(scoopMulti.map((p) => perScoop(p, p.proteinPerServing)), "g")}입니다. 1스쿱만 넣으면 표에 적힌 1회 단백질의 절반 이하입니다.`,
+    `브랜드별 1회 제공량: ${scoopBrandShort.join(", ")}입니다.`,
     `1회 단백질이 가장 많은 제품은 ${scoopTopAll.map((p) => `${label(p)}(1회 ${fmt(serving(p))}g에 ${fmt(p.proteinPerServing)}g)`).join(", ")}입니다.`,
     `${scoopPool.length}종 중 1회 단백질 20g 이상은 ${scoopOver20.length}종, 25g 이상은 ${scoopOver25.length}종입니다.`,
     `단백질 함량(1회 제공량 대비 %)은 ${scoopMinPctAll.map(label).join("·")} ${pctText(scoopMinPct)}부터 ${scoopMaxPctAll.map(label).join("·")} ${pctText(scoopMaxPct)}까지입니다. 같은 1스쿱이라도 단백질 비율이 다릅니다.`,
     `한 통 회분은 제조사 표기 기준 ${range(withServings.map((p) => p.servingsPerContainer as number), "회")}입니다.`,
   ],
-  comparisonTitle: `파우더 ${scoopPool.length}종 1회 제공량(1스쿱 기준) 단백질 많은 순`,
-  comparisonColumns: ["1회 제공량", "1회 단백질", "단백질 함량", "열량", "한 통"],
+  comparisonTitle: `파우더 ${scoopPool.length}종 1회 제공량·스쿱 수, 단백질 많은 순`,
+  comparisonColumns: ["1회 제공량", "스쿱 수(라벨)", "1회 단백질", "단백질 함량", "열량", "한 통"],
   comparisonRows: scoopSorted.map((p) => ({
     label: `${label(p)}${p.origin === "overseas" ? " (해외 직구)" : ""}`,
-    values: [`${fmt(serving(p))}g`, `${fmt(p.proteinPerServing)}g`, pctText(p), kcalText(p), `${p.capacity ?? "-"} · ${servingsText(p)}`],
+    values: [`${fmt(serving(p))}g`, scoopCell(p), `${fmt(p.proteinPerServing)}g`, pctText(p), kcalText(p), `${p.capacity ?? "-"} · ${servingsText(p)}`],
   })),
   // 2026-12-03 시안(#28): 11/21~27 11세션·쿠팡 클릭 0. 6종 사진 카드가 70여 줄 표 뒤에 있어 표 앞으로 올린다.
   firstProductCardsBeforeTable: true,
@@ -533,15 +570,22 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
   ],
   sections: [
     {
+      title: `1스쿱이 1회분이 아닌 제품 ${scoopMulti.length}종`,
+      items: groupByLine([...scoopMulti].sort((a, b) => (scoops(b) ?? 0) - (scoops(a) ?? 0) || a.brand.localeCompare(b.brand, "ko"))).map((list) => ({
+        title: `${list[0].brand} ${lineName(list[0])}: ${scoops(list[0])}스쿱이 1회분`,
+        body: `1회 ${range(list.map(serving), "g")}에 단백질 ${range(list.map((p) => p.proteinPerServing), "g")}입니다. 1스쿱으로 나누면 약 ${range(list.map((p) => perScoop(p, serving(p))), "g")}, 단백질 약 ${range(list.map((p) => perScoop(p, p.proteinPerServing)), "g")}입니다.`,
+      })),
+    },
+    {
       title: "브랜드별 1스쿱 용량(1회 제공량)과 단백질",
       items: scoopBrands.filter((b) => b.count >= 2).map((b) => ({ title: b.brand, body: b.text })),
     },
     {
       title: "1스쿱과 1회 제공량",
       items: [
-        { title: "성분표의 기준은 1회 제공량(g)", body: "영양정보 표는 '1회 제공량 ○○g당'으로 적힙니다. 동봉 스쿱 1개와 1회 제공량이 같은지는 제품마다 다를 수 있으니 통의 섭취 방법 문구를 함께 확인하세요." },
+        { title: "성분표의 기준은 1회 제공량(g)", body: "영양정보 표는 '1회 제공량 ○○g당'으로 적힙니다. 스쿱 수가 함께 적힌 제품은 '1스푼(30g)', '2스푼(30g)', '1 Scoop (31g)'처럼 표시됩니다. 국내 라벨은 대개 스쿱을 '스푼'이라고 씁니다. 표에서 '표기 없음'인 제품은 성분표에 개수가 없으니 통의 섭취 방법 문구를 확인하세요." },
         { title: "1회 제공량이 큰 제품 = 단백질이 많은 제품은 아닙니다", body: `1회 단백질은 1회 제공량에 비례해 커집니다. 1회 제공량 대비 단백질 비율(함량 %)이 가장 높은 제품은 ${scoopMaxPctAll.map(label).join("·")}(${pctText(scoopMaxPct)})입니다.` },
-        { title: "게이너는 따로 봅니다", body: `게이너 ${ofType("gainer").length}종은 1회 제공량이 ${range(ofType("gainer").map(serving), "g")}으로 커서 이 표에서 뺐습니다. 목적별 가이드에서 열량과 함께 비교합니다.` },
+        { title: "게이너는 따로 봅니다", body: `게이너 ${ofType("gainer").length}종은 1회 제공량이 ${range(ofType("gainer").map(serving), "g")}으로 커서 이 표에서 뺐습니다. 100g으로 나누면 ${ofType("gainer").map((p) => `${label(p)} 단백질 ${fmt(pct(p))}g`).join(", ")}입니다. 성분표에 스쿱 수가 없으니 1스쿱 단백질은 동봉 스쿱에 담기는 무게(g)에 이 비율을 곱해 계산하세요.` },
       ],
     },
     {
@@ -563,13 +607,13 @@ export const proteinPowderScoopConfig: ComparePageConfig = {
     },
   ],
   faq: [
-    { question: "단백질 보충제 1스쿱에는 단백질이 몇 g 들어 있나요?", answer: `등록 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량 기준 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}, 평균 ${fmt(mean(scoopPool.map((p) => p.proteinPerServing)))}g입니다. 1회 제공량은 ${range(scoopPool.map(serving), "g")}입니다.` },
-    { question: "마이프로틴·NS 프로틴 1스쿱은 몇 g인가요?", answer: `성분표 1회 제공량 기준으로 마이프로틴은 ${scoopBrandText("마이프로틴")}, NS는 ${scoopBrandText("NS")}입니다.` },
+    { question: "단백질 보충제 1스쿱에는 단백질이 몇 g 들어 있나요?", answer: `1스쿱이 1회분인 ${scoopSingle.length}종은 1스쿱에 ${range(scoopSingle.map((p) => p.proteinPerServing), "g")}(중앙값 ${fmt(median(scoopSingle.map((p) => p.proteinPerServing)))}g)이고, 2~4스쿱이 1회분인 ${scoopMulti.length}종은 1스쿱에 ${range(scoopMulti.map((p) => perScoop(p, p.proteinPerServing)), "g")}입니다. 등록 파우더 ${scoopPool.length}종(게이너 제외)의 1회 제공량 기준 단백질은 ${range(scoopPool.map((p) => p.proteinPerServing), "g")}, 평균 ${fmt(mean(scoopPool.map((p) => p.proteinPerServing)))}g입니다. 1회 제공량은 ${range(scoopPool.map(serving), "g")}입니다.` },
+    { question: "마이프로틴·NS 프로틴 1스쿱은 몇 g인가요?", answer: `마이프로틴: ${scoopBrandText("마이프로틴")}. NS: ${scoopBrandText("NS")}. 등호 뒤 스쿱 수는 성분표에 적힌 값이고, 없는 제품은 1회 제공량만 적었습니다.` },
     { question: "스쿱에 적힌 mL와 g은 같은가요?", answer: "다릅니다. mL는 스쿱의 부피이고 성분표의 1회 제공량은 무게(g)입니다. 분말은 입자와 눌러 담은 정도에 따라 같은 부피라도 무게가 달라지니, 정확히 맞추려면 주방 저울로 1회 제공량(g)을 재는 편이 확실합니다." },
-    { question: "1스쿱 칼로리는 얼마인가요?", answer: `같은 ${scoopPool.length}종의 1회 열량은 ${range(scoopPool.map(kcal), "kcal")}, 평균 ${fmt(mean(scoopPool.map(kcal)))}kcal입니다. 게이너는 1회 ${range(ofType("gainer").map(kcal), "kcal")}로 따로 봐야 합니다.` },
+    { question: "1스쿱 칼로리는 얼마인가요?", answer: `1스쿱이 1회분인 ${scoopSingle.length}종은 1스쿱에 ${range(scoopSingle.map(kcal), "kcal")}입니다. 전체 ${scoopPool.length}종의 1회 열량은 ${range(scoopPool.map(kcal), "kcal")}, 평균 ${fmt(mean(scoopPool.map(kcal)))}kcal입니다. 게이너는 1회 ${range(ofType("gainer").map(kcal), "kcal")}로 따로 봐야 합니다.` },
     { question: "1회 단백질 20g 이상인 보충제는 몇 종인가요?", answer: `${scoopPool.length}종 중 ${scoopOver20.length}종입니다. 1회 제공량이 큰 혼합·식사대용 제품도 포함되니 단백질 함량(%)과 열량을 함께 보세요.` },
     { question: "단백질 보충제 한 통은 몇 회분인가요?", answer: `제조사 표기 기준 ${range(withServings.map((p) => p.servingsPerContainer as number), "회")}입니다. 같은 2kg 통이라도 1회 제공량이 다르면 회분이 달라집니다.` },
-    { question: "1스쿱이 1회 제공량과 다른 제품도 있나요?", answer: "제품마다 다를 수 있습니다. 그래서 이 페이지는 스쿱 개수가 아니라 성분표의 1회 제공량(g)으로 비교했습니다. 섭취 방법은 제품 포장의 문구를 확인하세요." },
+    { question: "1스쿱이 1회 제공량과 다른 제품도 있나요?", answer: `있습니다. 성분표에 스쿱 수가 적힌 ${scoopKnown.length}종 중 ${scoopMulti.length}종이 그렇습니다. ${groupByLine([...scoopMulti].sort((a, b) => (scoops(b) ?? 0) - (scoops(a) ?? 0))).map((list) => `${list[0].brand} ${lineName(list[0])} ${scoops(list[0])}스쿱(${range(list.map(serving), "g")})`).join(", ")}입니다.` },
   ],
   relatedGuides: [perDayLink, caloriesLink, powderListLink, top10Link, sourceLink, purposeLink, dailyLink],
   purchaseLinks: scoopSorted.slice(0, 3).map((p) => ({ label: `${label(p)} 보기`, slug: p.slug })),
