@@ -15,9 +15,9 @@ import chickenProducts from "@/app/data/chickenProductsData.json";
 // 음식 수치는 식품의약품안전처 식품영양성분 데이터베이스(various.foodsafetykorea.go.kr/nutrient)의
 // '원재료성 식품' 상세 화면에서 식품코드별로 2026-11-03에 직접 확인한 100g당 값이다(자료원 표기: 국립식량과학원·국립수산과학원).
 // 그릭요거트는 원재료성 식품에 일반 항목이 없고 개별 제품만 있어 음식 표에서 뺐다(제품 표에서 성분표 값으로 비교).
-const pageTitle = "단백질 많은 음식 순위 — 100g당·한 번 먹는 양·열량 대비, 식약처 식품영양성분 DB 25가지";
+const pageTitle = "단백질 많은 음식 순위 — 100g당·한 번 먹는 양·열량 대비, 식약처 식품영양성분 DB 65가지";
 const pageDescription =
-  "단백질 많은 음식 25가지를 식약처 식품영양성분 데이터베이스 100g당 값으로 정리했습니다. 황태포 79g·건멸치 60.3g, 구운 돼지 안심 30.2g·구운 소고기 설도 28.45g·삶은 닭가슴살 28.1g, 삶은 달걀 13.5g, 두부 9.6g, 우유 3.1g. 한 번 먹는 양으로 계산한 단백질, 열량 100kcal당 단백질 순위, 편의점에서 살 수 있는 음식과 단백질 음료·바·요거트 비교까지.";
+  "단백질 많은 음식 65가지를 식약처 식품영양성분 데이터베이스 100g당 값으로 비교했습니다. 고기는 구운 닭가슴살 35.5g·돼지 등심 32.1g, 생선은 구운 참치 29.9g·연어 28.5g, 콩은 템페 20.3g·서리태 17.9g, 달걀 13.5g, 두부 9.6g입니다. 생선·고기·콩 종류별 순위와 한 번 먹는 양, 100kcal당 순위, 편의점 음식까지 정리했습니다.";
 const canonical = "https://proteinlab.kr/guides/basics/high-protein-foods";
 
 export const metadata = {
@@ -50,23 +50,25 @@ type Food = {
   protein: number; // 100g당 g
   kcal: number; // 100g당 kcal
   fat: number; // 100g당 g
-  sodium: number; // 100g당 mg
+  sodium: number | null; // 100g당 mg (DB에 값이 없으면 null)
   portionG: number; // 계산용 양(g)
   portionLabel: string;
   store?: boolean; // 편의점에서 흔히 파는 형태
+  dried?: boolean; // 말린 것(수분이 빠져 100g당 값이 크다)
+  groupOnly?: boolean; // 생선·고기·콩 종류별 순위와 100kcal당 순위에만 나온다
 };
 
 const DB_DETAIL = "https://various.foodsafetykorea.go.kr/nutrient/general/food/detail.do";
 
-// 식약처 식품영양성분 DB(원재료성 식품) 100g당 값. 2026-11-03 확인.
+// 식약처 식품영양성분 DB(원재료성 식품) 100g당 값. 2026-11-03 확인, 2026-12-31 전체 재확인.
 const foods: Food[] = [
   { name: "닭가슴살, 삶은 것", dbName: "닭고기, 가슴, 삶은것", code: "R109-008000446-0000", group: "고기", protein: 28.09, kcal: 127, fat: 0.93, sodium: 40, portionG: 100, portionLabel: "100g" },
   { name: "닭가슴살, 조미 훈제", dbName: "닭가슴살, 조미훈제", code: "R109-008000417-0000", group: "고기", protein: 24.11, kcal: 114, fat: 1.62, sodium: 466, portionG: 100, portionLabel: "100g", store: true },
   { name: "소고기 설도(수입), 구운 것", dbName: "소고기, 수입산, 설도, 구운것(석쇠)", code: "R109-027011352-0000", group: "고기", protein: 28.45, kcal: 164, fat: 4.67, sodium: 38, portionG: 100, portionLabel: "100g" },
   { name: "소고기 우둔(한우 1등급), 생것", dbName: "소고기, 한우(1등급), 우둔, 생것", code: "R109-027066201-0000", group: "고기", protein: 23.0, kcal: 162, fat: 6.92, sodium: 50, portionG: 100, portionLabel: "100g(생것)" },
   { name: "돼지 안심, 구운 것", dbName: "돼지고기, 안심, 구운것(팬)", code: "R109-014008751-0000", group: "고기", protein: 30.23, kcal: 172, fat: 4.76, sodium: 57, portionG: 100, portionLabel: "100g" },
-  { name: "황태포", dbName: "명태, 황태, 포, 말린것", code: "R211-107033937-0001", group: "생선·해산물", protein: 79.0, kcal: 349, fat: 0.4, sodium: 438, portionG: 20, portionLabel: "20g" },
-  { name: "건멸치", dbName: "건멸치", code: "R211-105030102-0000", group: "생선·해산물", protein: 60.29, kcal: 310, fat: 5.42, sodium: 1455, portionG: 15, portionLabel: "15g" },
+  { name: "황태포", dbName: "명태, 황태, 포, 말린것", code: "R211-107033937-0001", group: "생선·해산물", protein: 79.0, kcal: 349, fat: 0.4, sodium: 438, portionG: 20, portionLabel: "20g", dried: true },
+  { name: "건멸치", dbName: "건멸치", code: "R211-105030102-0000", group: "생선·해산물", protein: 60.29, kcal: 310, fat: 5.42, sodium: 1455, portionG: 15, portionLabel: "15g", dried: true },
   { name: "연어, 생것", dbName: "연어, 생것", code: "R211-201093901-0000", group: "생선·해산물", protein: 20.6, kcal: 106, fat: 1.9, sodium: 95, portionG: 100, portionLabel: "100g" },
   { name: "고등어, 구운 것", dbName: "고등어, 구운것", code: "R211-021013950-0000", group: "생선·해산물", protein: 25.2, kcal: 264, fat: 22.4, sodium: 120, portionG: 100, portionLabel: "100g" },
   { name: "참치통조림", dbName: "참치통조림", code: "R211-059070128-0000", group: "생선·해산물", protein: 23.0, kcal: 197, fat: 10.63, sodium: 219, portionG: 100, portionLabel: "100g", store: true },
@@ -85,6 +87,47 @@ const foods: Food[] = [
   { name: "요구르트(떠먹는, 플레인)", dbName: "요구르트, 호상, 플레인", code: "R121-026061100-0000", group: "우유·유제품", protein: 4.53, kcal: 86, fat: 3.21, sodium: 56, portionG: 100, portionLabel: "100g", store: true },
   { name: "체다 치즈", dbName: "치즈, 체다", code: "R121-038070000-0000", group: "우유·유제품", protein: 18.76, kcal: 298, fat: 21.3, sodium: 928, portionG: 20, portionLabel: "20g", store: true },
   { name: "코티지 치즈", dbName: "치즈, 카테지", code: "R121-038090000-0000", group: "우유·유제품", protein: 13.3, kcal: 99, fat: 4.5, sodium: 400, portionG: 100, portionLabel: "100g" },
+  // 2026-12-31 추가: 식약처 DB에 값이 있는데 순위에서 빠져 있던 익힌 고기와 생선·콩. groupOnly는 종류별 순위에만 나온다.
+  { name: "닭가슴살, 구운 것", dbName: "닭고기, 가슴, 구운것(팬)", code: "R109-008000451-0000", group: "고기", protein: 35.47, kcal: 164, fat: 1.48, sodium: 61, portionG: 100, portionLabel: "100g" },
+  { name: "돼지 등심, 구운 것", dbName: "돼지고기, 등심, 구운것(팬)", code: "R109-014008351-0000", group: "고기", protein: 32.06, kcal: 184, fat: 5.18, sodium: 49, portionG: 100, portionLabel: "100g" },
+  { name: "육포(소고기)", dbName: "소고기, 육포", code: "R121-001040100-0000", group: "고기", protein: 49, kcal: 351, fat: 8.2, sodium: 2180, portionG: 20, portionLabel: "20g", store: true, dried: true },
+  { name: "말린 오징어", dbName: "오징어, 말린것", code: "R211-667113902-0000", group: "생선·해산물", protein: 67.8, kcal: 352, fat: 6.9, sodium: 980, portionG: 20, portionLabel: "20g", dried: true },
+  { name: "서리태(검은콩), 삶은 것", dbName: "대두, 검은색, 서리태, 삶은것", code: "R104-012050046-0000", group: "콩·두부", protein: 17.93, kcal: 184, fat: 7.58, sodium: 2, portionG: 50, portionLabel: "50g" },
+  { name: "돼지 뒷다리, 구운 것", dbName: "돼지고기, 뒷다리, 구운것(팬)", code: "R109-014001051-0000", group: "고기", protein: 30.21, kcal: 212, fat: 8.93, sodium: 63, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "삼겹살, 구운 것", dbName: "돼지고기, 삼겹살, 구운것(팬)", code: "R109-014006651-0000", group: "고기", protein: 22.78, kcal: 484, fat: 41.2, sodium: 80, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "닭다리(넓적다리), 구운 것", dbName: "닭고기, 다리(넓적다리), 구운것(팬)", code: "R109-008000751-0000", group: "고기", protein: 26.33, kcal: 238, fat: 13.53, sodium: 88, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "오리고기(껍질 포함), 구운 것", dbName: "오리고기, 구운것(팬), 껍질 포함", code: "R109-040007351-0000", group: "고기", protein: 28.98, kcal: 308, fat: 19.76, sodium: 89, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "참치(참다랑어 붉은살), 생것", dbName: "다랑어, 참다랑어, 붉은살, 생것", code: "R211-059078701-0000", group: "생선·해산물", protein: 26.4, kcal: 115, fat: 1.4, sodium: 49, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "꽁치, 생것", dbName: "꽁치, 생것", code: "R211-037013901-0000", group: "생선·해산물", protein: 22.7, kcal: 142, fat: 4.7, sodium: 80, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "광어, 생것", dbName: "넙치(광어), 생것", code: "R211-043013901-0001", group: "생선·해산물", protein: 22.36, kcal: 125, fat: 3.28, sodium: 49, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "방어, 생것", dbName: "방어, 자연산, 어린것, 생것", code: "R211-127013901-0000", group: "생선·해산물", protein: 21, kcal: 165, fat: 8, sodium: 37, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "고등어, 생것", dbName: "고등어, 생것", code: "R211-021013901-0001", group: "생선·해산물", protein: 20.2, kcal: 183, fat: 10.4, sodium: 75, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "삼치, 생것", dbName: "삼치, 생것", code: "R211-171013901-0000", group: "생선·해산물", protein: 20.08, kcal: 112, fat: 2.93, sodium: 39, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "대구, 생것", dbName: "대구, 생것", code: "R211-065033901-0000", group: "생선·해산물", protein: 19.5, kcal: 86, fat: 0.3, sodium: null, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "참가자미, 생것", dbName: "가자미, 참가자미, 생것", code: "R211-009273901-0000", group: "생선·해산물", protein: 19.4, kcal: 85, fat: 0.2, sodium: null, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "조기, 생것", dbName: "조기(참조기), 생것", code: "R211-227013901-0000", group: "생선·해산물", protein: 19.02, kcal: 118, fat: 4.04, sodium: 51, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "오징어, 생것", dbName: "오징어, 생것", code: "R211-667113901-0000", group: "생선·해산물", protein: 18.84, kcal: 94, fat: 1.44, sodium: 199, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "갈치, 생것", dbName: "갈치, 생것", code: "R211-011013901-0000", group: "생선·해산물", protein: 18.5, kcal: 149, fat: 7.5, sodium: 100, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "우럭, 생것", dbName: "볼락, 조피볼락(우럭), 생것", code: "R211-151133901-0000", group: "생선·해산물", protein: 18.41, kcal: 92, fat: 2.26, sodium: 47, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "명태, 생것", dbName: "명태, 생것", code: "R211-107033901-0000", group: "생선·해산물", protein: 17.5, kcal: 80, fat: 0.7, sodium: 132, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "낙지, 생것", dbName: "낙지, 생것", code: "R211-665013901-0000", group: "생선·해산물", protein: 16.3, kcal: 73, fat: 0.43, sodium: 479, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "장어(뱀장어), 생것", dbName: "장어, 뱀장어, 생것", code: "R211-217073901-0000", group: "생선·해산물", protein: 14.4, kcal: 223, fat: 17.1, sodium: 65, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "굴, 생것", dbName: "굴, 참굴, 생것", code: "R211-473073901-0000", group: "생선·해산물", protein: 9.66, kcal: 83, fat: 2.19, sodium: 480, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "참치(참다랑어), 구운 것", dbName: "다랑어, 참다랑어, 구운것", code: "R211-059073950-0000", group: "생선·해산물", protein: 29.91, kcal: 184, fat: 6.28, sodium: 50, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "연어(홍연어), 구운 것", dbName: "연어, 홍연어, 구운것", code: "R211-201173950-0000", group: "생선·해산물", protein: 28.5, kcal: 163, fat: 6, sodium: 72, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "대구, 구운 것", dbName: "대구, 구운것", code: "R211-065033950-0000", group: "생선·해산물", protein: 25.2, kcal: 103, fat: 0.2, sodium: 140, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "장어(뱀장어), 구운 것", dbName: "장어, 뱀장어, 구운것", code: "R211-217073950-0000", group: "생선·해산물", protein: 23.65, kcal: 236, fat: 14.95, sodium: 65, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "삼치, 구운 것", dbName: "삼치, 구운것", code: "R211-171013950-0000", group: "생선·해산물", protein: 23.6, kcal: 184, fat: 10.8, sodium: 90, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "오징어, 구운 것", dbName: "오징어, 구운것", code: "R211-667113950-0000", group: "생선·해산물", protein: 23.6, kcal: 108, fat: 1, sodium: 330, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "꽁치, 구운 것", dbName: "꽁치, 구운것", code: "R211-037013950-0000", group: "생선·해산물", protein: 23.3, kcal: 281, fat: 22.8, sodium: 130, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "문어, 삶은 것", dbName: "문어, 삶은것", code: "R211-665053946-0000", group: "생선·해산물", protein: 21.7, kcal: 91, fat: 0.7, sodium: 230, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "북어", dbName: "명태, 북어, 말린것", code: "R211-107053902-0000", group: "생선·해산물", protein: 73.18, kcal: 339, fat: 3.09, sodium: 464, portionG: 100, portionLabel: "100g", groupOnly: true, dried: true },
+  { name: "굴비", dbName: "조기(참조기), 굴비, 소금에 절여 말린것", code: "R211-227013911-0000", group: "생선·해산물", protein: 44.4, kcal: 332, fat: 15.2, sodium: 412, portionG: 100, portionLabel: "100g", groupOnly: true, dried: true },
+  { name: "템페", dbName: "템페", code: "R121-043050000-0000", group: "콩·두부", protein: 20.29, kcal: 192, fat: 10.8, sodium: 9, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "녹두, 삶은 것", dbName: "녹두, 삶은것", code: "R104-002000046-0000", group: "콩·두부", protein: 11.29, kcal: 158, fat: 0.67, sodium: 2, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "강낭콩, 삶은 것", dbName: "강낭콩, 삶은것", code: "R104-001000046-0000", group: "콩·두부", protein: 8.46, kcal: 171, fat: 0.9, sodium: 3, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "팥, 삶은 것", dbName: "팥, 적색, 삶은것", code: "R104-018020046-0000", group: "콩·두부", protein: 7.91, kcal: 113, fat: 0.32, sodium: 1, portionG: 100, portionLabel: "100g", groupOnly: true },
+  { name: "완두, 삶은 것", dbName: "완두, 삶은것", code: "R104-008000046-0000", group: "콩·두부", protein: 7.27, kcal: 123, fat: 1.1, sodium: 2, portionG: 100, portionLabel: "100g", groupOnly: true },
 ];
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -92,9 +135,20 @@ const portionProtein = (f: Food) => round1((f.protein * f.portionG) / 100);
 const portionKcal = (f: Food) => Math.round((f.kcal * f.portionG) / 100);
 const proteinPer100kcal = (f: Food) => round1((f.protein / f.kcal) * 100);
 
-const byProtein100g = [...foods].sort((a, b) => b.protein - a.protein);
-const byPortion = [...foods].sort((a, b) => portionProtein(b) - portionProtein(a));
-const byEfficiency = [...foods].sort((a, b) => proteinPer100kcal(b) - proteinPer100kcal(a));
+const byProtein = (list: Food[]) => [...list].sort((a, b) => b.protein - a.protein);
+const mainFoods = foods.filter((f) => !f.groupOnly);
+const byProtein100g = byProtein(mainFoods);
+const byPortion = [...mainFoods].sort((a, b) => portionProtein(b) - portionProtein(a));
+const byEfficiency = [...foods].sort((a, b) => b.protein / b.kcal - a.protein / a.kcal).slice(0, 20);
+const driedFoods = byProtein(foods.filter((f) => f.dried));
+const mealFoods = byProtein(foods.filter((f) => !f.dried));
+// 종류별 순위. 생선은 생것·익힌 것·말린 것의 수분이 달라 따로 줄을 세운다.
+const seafood = byProtein(foods.filter((f) => f.group === "생선·해산물"));
+const seafoodRaw = seafood.filter((f) => !f.dried && f.name.includes("생것"));
+const seafoodCooked = seafood.filter((f) => !f.dried && !f.name.includes("생것"));
+const seafoodDried = seafood.filter((f) => f.dried);
+const meats = byProtein(foods.filter((f) => f.group === "고기"));
+const beans = byProtein(foods.filter((f) => f.group === "콩·두부"));
 const storeFoods = foods.filter((f) => f.store).sort((a, b) => portionProtein(b) - portionProtein(a));
 
 const findFood = (code: string) => foods.find((f) => f.code === code)!;
@@ -102,6 +156,7 @@ const chickenBoiled = findFood("R109-008000446-0000");
 const chickenSmoked = findFood("R109-008000417-0000");
 const egg = findFood("R110-003000046-0000");
 const tofu = findFood("R121-043020300-0000");
+const chickenGrilled = findFood("R109-008000451-0000");
 const milk = findFood("R113-009000000-0000");
 const anchovy = findFood("R211-105030102-0000");
 const pollock = findFood("R211-107033937-0001");
@@ -143,29 +198,61 @@ const productRows: Array<{ kind: string; row: ProductRow }> = [
 ];
 
 // 검색어 '단백질 많은 음식 순위'·'편의점 단백질 음식'에 첫 문장으로 답한다(2026-11-07, AI 브리핑 인용용).
-const foodLabel = (f: Food) => f.name.replace(/, /g, " ");
-const heroAnswer =
-  `단백질 많은 음식 순위는 100g당 ${byProtein100g
-    .slice(0, 6)
+// 문장용 이름: '닭가슴살, 구운 것' → '구운 닭가슴살', '광어, 생것' → '광어'(생것이라는 말은 문장이 따로 밝힌다)
+const foodLabel = (f: Food) => {
+  const [base, state] = f.name.split(", ");
+  if (state === "구운 것" || state === "삶은 것" || state === "볶은 것") return `${state.slice(0, 2)} ${base}`;
+  if (state === "조미 훈제") return `훈제 ${base}`;
+  return base;
+};
+const topText = (list: Food[], count: number) =>
+  list
+    .slice(0, count)
     .map((f) => `${foodLabel(f)} ${round1(f.protein)}g`)
-    .join(", ")} 순입니다(식약처 식품영양성분 DB). ` +
+    .join(", ");
+const heroAnswer =
+  `식사로 먹는 단백질 많은 음식 순위는 100g당 ${topText(mealFoods, 5)} 순입니다(식약처 식품영양성분 DB). ` +
+  `말린 음식까지 넣으면 ${topText(driedFoods, 3)}이 더 높습니다. ` +
   `편의점에서 살 수 있는 음식은 한 번 먹는 양 기준 ${storeFoods
     .slice(0, 3)
     .map((f) => `${foodLabel(f)}(${f.portionLabel}) ${portionProtein(f)}g`)
     .join(", ")}이 단백질이 많습니다.`;
 
+const mg = (n: number | null) => (n === null ? "-" : `${n.toLocaleString()}mg`);
+const porkBelly = findFood("R109-014006651-0000");
 const quickAnswer = [
-  `100g당 단백질이 가장 많은 음식은 말린 수산물입니다. 식약처 식품영양성분 DB 기준 황태포 ${pollock.protein}g, 건멸치 ${anchovy.protein}g입니다. 다만 한 번에 먹는 양이 적고 건멸치는 나트륨이 100g당 ${anchovy.sodium.toLocaleString()}mg입니다.`,
-  `식사로 먹는 음식 중에서는 익힌 살코기가 100g당 28~30g으로 가장 많습니다(구운 돼지 안심 30.2g, 구운 소고기 설도 28.45g, 삶은 닭가슴살 ${chickenBoiled.protein}g). 삶은 달걀 ${egg.protein}g, 두부 ${tofu.protein}g, 우유 ${milk.protein}g이 뒤를 잇습니다.`,
-  `편의점에서 바로 살 수 있는 것 중에는 훈제 닭가슴살(100g당 ${chickenSmoked.protein}g, 나트륨 ${chickenSmoked.sodium}mg)과 단백질 음료(350mL 이하 한 병에 최대 ${drinkPicks[0]?.proteinPerServing ?? "-"}g, ProteinLab 등록 성분표 기준)가 단백질이 가장 많습니다. 열량 대비로는 달걀흰자·황태포·닭가슴살·새우가 앞섭니다.`,
+  `100g당 단백질이 가장 많은 음식은 말린 수산물입니다. 식약처 식품영양성분 DB 기준 황태포 ${pollock.protein}g, 건멸치 ${anchovy.protein}g입니다. 다만 한 번에 먹는 양이 적고 건멸치는 나트륨이 100g당 ${mg(anchovy.sodium)}입니다.`,
+  `고기는 ${topText(meats.filter((f) => !f.dried), 4)} 순입니다. 삼겹살은 구운 것 100g에 단백질 ${porkBelly.protein}g이지만 열량이 ${porkBelly.kcal}kcal입니다.`,
+  `생선·해산물은 생것 기준 ${topText(seafoodRaw, 5)} 순입니다. 익힌 것은 수분이 빠져 값이 더 크고 ${topText(seafoodCooked, 3)} 순입니다.`,
+  `콩류는 ${topText(beans, 4)} 순이고 두부는 ${tofu.protein}g입니다. 삶은 달걀은 ${egg.protein}g, 우유는 ${milk.protein}g입니다.`,
+  `편의점에서 바로 살 수 있는 것 중에는 훈제 닭가슴살(100g당 ${chickenSmoked.protein}g, 나트륨 ${chickenSmoked.sodium}mg)과 단백질 음료(350mL 이하 한 병에 최대 ${drinkPicks[0]?.proteinPerServing ?? "-"}g, ProteinLab 등록 성분표 기준)가 단백질이 가장 많습니다. 열량 100kcal당으로는 ${byEfficiency.slice(0, 4).map((f) => `${foodLabel(f)} ${proteinPer100kcal(f)}g`).join(", ")} 순입니다.`,
 ];
+
+const topEfficiencyText = (list: Food[], count: number) =>
+  [...list]
+    .sort((a, b) => b.protein / b.kcal - a.protein / a.kcal)
+    .slice(0, count)
+    .map((f) => `${foodLabel(f)} ${proteinPer100kcal(f)}g`)
+    .join(", ");
 
 // 라면 질문(2026-12-23 Scott 승인): 수치는 k-ramenlab.kr/report/ramen-protein(라면 388개 표시값 집계)에서 확인.
 // 답 글자는 구조화 데이터에도 들어가므로 링크는 link로 따로 둔다.
 const faqItems: { question: string; answer: string; link?: { href: string; label: string } }[] = [
   {
     question: "단백질이 가장 많은 음식은 무엇인가요?",
-    answer: `100g당으로는 황태포(${pollock.protein}g)와 건멸치(${anchovy.protein}g) 같은 말린 수산물이 가장 많습니다(식약처 식품영양성분 DB). 물기를 뺀 만큼 농축된 값이라 한 번에 먹는 양은 적습니다. 식사로 먹는 음식 중에서는 익힌 돼지 안심·소고기·닭가슴살이 100g당 28~30g입니다.`,
+    answer: `100g당으로는 황태포(${pollock.protein}g)와 건멸치(${anchovy.protein}g) 같은 말린 수산물이 가장 많습니다(식약처 식품영양성분 DB). 물기를 뺀 만큼 농축된 값이라 한 번에 먹는 양은 적습니다. 식사로 먹는 음식 중에서는 ${topText(mealFoods, 3)} 순입니다.`,
+  },
+  {
+    question: "단백질 많은 생선은 무엇인가요?",
+    answer: `생것 100g 기준으로 ${topText(seafoodRaw, 6)} 순입니다(식약처 식품영양성분 DB). 열량 100kcal당으로 보면 ${topEfficiencyText(seafoodRaw, 4)}으로 지방이 적은 생선이 앞섭니다.`,
+  },
+  {
+    question: "고기 중에서 단백질이 가장 많은 부위는 어디인가요?",
+    answer: `구운 것 100g 기준으로 닭가슴살 ${chickenGrilled.protein}g이 가장 많고, 돼지 등심 32.06g, 돼지 안심 30.23g, 돼지 뒷다리 30.21g이 뒤를 잇습니다. 삼겹살은 ${porkBelly.protein}g으로 적은 편이고 지방이 ${porkBelly.fat}g입니다. 굽는 방법과 익힌 정도에 따라 수분이 달라져 값도 달라집니다.`,
+  },
+  {
+    question: "단백질 많은 콩은 무엇인가요?",
+    answer: `삶은 콩 100g 기준으로 ${topText(beans.filter((f) => f.name.includes("삶은 것")), 4)} 순입니다. 콩을 가공한 음식은 템페, 낫토, 두부 순으로 많습니다. 마른 콩은 물을 흡수하기 전이라 100g당 값이 삶은 콩보다 크게 나옵니다.`,
   },
   {
     question: "달걀 한 개에 단백질이 몇 g인가요?",
@@ -173,7 +260,7 @@ const faqItems: { question: string; answer: string; link?: { href: string; label
   },
   {
     question: "닭가슴살 100g에 단백질은 얼마나 있나요?",
-    answer: `식약처 DB 기준 생 닭가슴살은 100g당 22.97g, 삶은 닭가슴살은 ${chickenBoiled.protein}g, 조미 훈제 닭가슴살은 ${chickenSmoked.protein}g입니다. 익히면 수분이 빠져 같은 100g에 단백질이 더 많아집니다. 훈제 제품은 나트륨이 100g당 ${chickenSmoked.sodium}mg으로 삶은 것(${chickenBoiled.sodium}mg)보다 많습니다.`,
+    answer: `식약처 DB 기준 생 닭가슴살은 100g당 22.97g, 삶은 닭가슴살은 ${chickenBoiled.protein}g, 팬에 구운 닭가슴살은 ${chickenGrilled.protein}g, 조미 훈제 닭가슴살은 ${chickenSmoked.protein}g입니다. 익히면 수분이 빠져 같은 100g에 단백질이 더 많아집니다. 훈제 제품은 나트륨이 100g당 ${chickenSmoked.sodium}mg으로 삶은 것(${chickenBoiled.sodium}mg)보다 많습니다.`,
   },
   {
     question: "편의점에서 단백질 많은 음식은 무엇이 있나요?",
@@ -205,7 +292,7 @@ const relatedLinks = [
 ];
 
 const sources = [
-  "식품의약품안전처 식품영양성분 데이터베이스(various.foodsafetykorea.go.kr/nutrient), 원재료성 식품 상세 화면 100g당 함량. 자료원 표기: 국립식량과학원(참치통조림·건멸치는 국립수산과학원). 2026-11-03 확인, 식품코드는 각 표에 표기",
+  "식품의약품안전처 식품영양성분 데이터베이스(various.foodsafetykorea.go.kr/nutrient), 원재료성 식품 상세 화면 100g당 함량. 자료원 표기: 국립식량과학원(참치통조림·건멸치는 국립수산과학원). 2026-12-31 65가지 전체 확인, 식품코드는 음식 이름을 누르면 열리는 화면에 표기",
   "보건복지부·한국영양학회, 2025 한국인 영양소 섭취기준(2025년 12월 31일 공개) 성인 단백질 권장섭취량",
   `ProteinLab 등록 성분표: 단백질 음료 ${drinkProducts.length}개·바 ${barProducts.length}개·요거트 ${yogurtProducts.length}개 중 한 번 먹는 단위 제품, 2026-12-29 집계`,
 ];
@@ -229,13 +316,45 @@ function FoodName({ food }: { food: Food }) {
   );
 }
 
+function FoodRankTable({ rows }: { rows: Food[] }) {
+  // 휴대폰에서 옆으로 밀지 않고 단백질 값까지 보이게 칸을 좁히고, 첫 칸 최소 폭(globals.css 8rem)을 이름이 쓰도록 순위를 합친다.
+  const cell = "px-2 py-3 font-semibold md:px-3";
+  const cellBody = "px-2 py-3 text-[var(--foreground-muted)] md:px-3";
+  return (
+    <div className="mt-3 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
+      <table className="min-w-full border-collapse text-left text-sm">
+        <thead>
+          <tr className="border-b border-[#e2ebe4] text-[var(--foreground)]">
+            <th className={cell}>순위·음식</th>
+            <th className={cell}>단백질</th>
+            <th className={cell}>열량</th>
+            <th className={cell}>100kcal당</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((f, i) => (
+            <tr key={f.code} className="border-b border-[#eef3ef] last:border-b-0">
+              <td className={`${cellBody} font-semibold`}>
+                {i + 1}. <FoodName food={f} />
+              </td>
+              <td className={`${cellBody} font-semibold text-[var(--foreground)]`}>{f.protein}g</td>
+              <td className={cellBody}>{f.kcal}kcal</td>
+              <td className={cellBody}>{proteinPer100kcal(f)}g</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function HighProteinFoodsPage() {
   const jsonLd = buildGuideJsonLd({
     title: pageTitle,
     description: pageDescription,
     url: canonical,
     datePublished: "2026-11-03",
-    dateModified: "2026-12-23",
+    dateModified: "2026-12-31",
     faq: faqItems.map(({ question, answer }) => ({ question, answer })),
   });
 
@@ -263,12 +382,12 @@ export default function HighProteinFoodsPage() {
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="rounded-md bg-[#f5f0ea] px-2 py-0.5 text-[11px] font-semibold tracking-wide text-[#7a5230]">음식 질문</span>
-            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-12-23</span>
+            <span className="text-[11px] font-medium text-[var(--foreground-muted)]">업데이트 2026-12-31</span>
           </div>
-          <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">단백질 많은 음식 순위 25가지</h1>
+          <h1 className="mt-3 text-2xl font-bold leading-tight text-[#16412D] md:text-3xl">단백질 많은 음식 순위 {foods.length}가지</h1>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--foreground-muted)]">
-            {heroAnswer} 식약처 식품영양성분 데이터베이스에서 음식마다 100g당 단백질·열량·지방을 직접 찾아 정리했고, 한 번 먹는
-            양으로 계산한 단백질, 열량 대비 순위, 단백질 제품도 따로 비교합니다.
+            {heroAnswer} 식약처 식품영양성분 데이터베이스에서 음식마다 100g당 단백질·열량·지방을 직접 찾아 정리했고, 생선·고기·콩
+            종류별 순위와 한 번 먹는 양, 열량 대비 순위, 단백질 제품도 따로 비교합니다.
           </p>
         </div>
       </section>
@@ -290,10 +409,10 @@ export default function HighProteinFoodsPage() {
           <GuideBuySection topic="highProtein" variant="top" />
 
           <section className={cardClass}>
-            <h2 className="text-xl font-bold text-[var(--foreground)]">100g당 단백질 순위 (식약처 식품영양성분 DB)</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">자주 먹는 음식 {mainFoods.length}가지 100g당 단백질 순위 (식약처 식품영양성분 DB)</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
               모두 같은 100g으로 맞춘 값입니다. 음식 이름을 누르면 식약처 데이터베이스의 해당 식품 화면이 열립니다. 익힌 것과 생것은
-              수분이 달라 값이 다릅니다(예: 닭가슴살 생것 22.97g, 삶은 것 {chickenBoiled.protein}g).
+              수분이 달라 값이 다릅니다(예: 닭가슴살 생것 22.97g, 삶은 것 {chickenBoiled.protein}g, 구운 것 {chickenGrilled.protein}g).
             </p>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
               <table className="min-w-full border-collapse text-left text-sm">
@@ -320,7 +439,7 @@ export default function HighProteinFoodsPage() {
                       <td className={`${tdClass} font-semibold text-[var(--foreground)]`}>{f.protein}g</td>
                       <td className={tdClass}>{f.kcal}kcal</td>
                       <td className={tdClass}>{f.fat}g</td>
-                      <td className={tdClass}>{f.sodium.toLocaleString()}mg</td>
+                      <td className={tdClass}>{mg(f.sodium)}</td>
                       <td className={`${tdClass} whitespace-nowrap text-xs`}>{f.code}</td>
                     </tr>
                   ))}
@@ -328,7 +447,7 @@ export default function HighProteinFoodsPage() {
               </table>
             </div>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              황태포·건멸치는 말려서 수분이 빠진 만큼 100g당 값이 크게 나옵니다. 실제로 한 번에 먹는 양은 아래 표에서 보세요. 그릭요거트는
+              황태포·말린 오징어·건멸치·육포는 말려서 수분이 빠진 만큼 100g당 값이 크게 나옵니다. 실제로 한 번에 먹는 양은 아래 표에서 보세요. 그릭요거트는
               데이터베이스에 일반 항목이 없고 개별 제품만 있어 이 표에서 뺐습니다. 제품별 값은{" "}
               <Link href="/yogurt" className={linkClass}>
                 단백질 요거트 비교
@@ -337,11 +456,42 @@ export default function HighProteinFoodsPage() {
             </p>
           </section>
 
+          <section id="fish" className={cardClass}>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">단백질 많은 생선·해산물 순위 {seafood.length}가지</h2>
+            <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
+              생것끼리 비교하면 {topText(seafoodRaw, 3)} 순입니다. 같은 생선도 굽거나 말리면 수분이 빠져 100g당 값이 커지므로 상태별로
+              나눠 순위를 매겼습니다. 표의 단백질과 열량은 100g당 값, 마지막 칸은 열량 100kcal당 단백질입니다.
+            </p>
+            <h3 className="mt-5 text-base font-bold text-[var(--foreground)]">생것</h3>
+            <FoodRankTable rows={seafoodRaw} />
+            <h3 className="mt-5 text-base font-bold text-[var(--foreground)]">익힌 것·통조림</h3>
+            <FoodRankTable rows={seafoodCooked} />
+            <h3 className="mt-5 text-base font-bold text-[var(--foreground)]">말린 것</h3>
+            <FoodRankTable rows={seafoodDried} />
+          </section>
+
+          <section id="meat" className={cardClass}>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">단백질 많은 고기 순위 {meats.length}가지</h2>
+            <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
+              육포는 말린 고기라 값이 크지만 나트륨도 100g당 2,180mg입니다. 육포를 빼면 {topText(meats.filter((f) => !f.dried), 3)}{" "}
+              순입니다. 소고기 우둔은 생것 값이라 구운 고기보다 낮게 나옵니다.
+            </p>
+            <FoodRankTable rows={meats} />
+          </section>
+
+          <section id="bean" className={cardClass}>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">단백질 많은 콩·콩 식품 순위 {beans.length}가지</h2>
+            <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
+              콩은 모두 삶은 것 기준이고, 두부·낫토·템페처럼 콩으로 만든 식품도 함께 넣었습니다. 삶은 대두와 서리태는 같은 양의 두부보다 단백질이 많고, 팥·완두·강낭콩은 두부보다 적습니다.
+            </p>
+            <FoodRankTable rows={beans} />
+          </section>
+
           <section className={cardClass}>
             <h2 className="text-xl font-bold text-[var(--foreground)]">한 번 먹는 양으로 계산하면</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
               100g당 값에 아래 양을 곱했습니다. 양은 비교하기 쉽게 이 페이지가 정한 계산용 양입니다(고기·생선·달걀 100g, 두부 150g,
-              우유 200mL, 견과 30g, 치즈 20g, 말린 수산물 15~20g). 공식 1회 분량이 아니며, 실제로 먹는 무게를 재서 같은 방법으로
+              우유 200mL, 견과 30g, 치즈 20g, 삶은 대두·서리태와 낫토 50g, 육포와 말린 수산물 15~20g). 공식 1회 분량이 아니며, 실제로 먹는 무게를 재서 같은 방법으로
               계산하면 됩니다.
             </p>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
@@ -378,10 +528,10 @@ export default function HighProteinFoodsPage() {
           </section>
 
           <section className={cardClass}>
-            <h2 className="text-xl font-bold text-[var(--foreground)]">열량 대비 단백질 순위 — 100kcal당</h2>
+            <h2 className="text-xl font-bold text-[var(--foreground)]">열량 대비 단백질 순위 — 100kcal당 상위 {byEfficiency.length}가지</h2>
             <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
               다이어트 중이라면 100g당 값보다 열량 100kcal에 단백질이 얼마나 들어 있는지가 더 중요합니다. 100g당 단백질 ÷ 100g당 열량
-              × 100으로 계산했습니다.
+              × 100으로 계산해 {foods.length}가지 중 상위 {byEfficiency.length}가지를 실었습니다.
             </p>
             <div className="mt-4 overflow-x-auto rounded-2xl border border-[#e2ebe4] bg-[#f7fbf8]">
               <table className="min-w-full border-collapse text-left text-sm">
@@ -410,7 +560,8 @@ export default function HighProteinFoodsPage() {
               </table>
             </div>
             <p className="mt-3 text-sm leading-6 text-[var(--foreground-muted)]">
-              지방이 적은 달걀흰자·말린 생선·닭가슴살·새우가 위에 있고, 지방이 많은 견과·치즈·고등어는 아래에 있습니다. 같은 단백질을
+              지방이 적은 흰살생선·달걀흰자·닭가슴살·새우가 위에 있고, 지방이 많은 견과·체다 치즈·삼겹살·고등어는 상위 {byEfficiency.length}가지에
+              들지 못했습니다. 같은 단백질을
               얻을 때 열량이 그만큼 더 따라옵니다.
             </p>
           </section>
@@ -441,7 +592,7 @@ export default function HighProteinFoodsPage() {
                       <td className={tdClass}>{f.portionLabel}</td>
                       <td className={`${tdClass} font-semibold text-[var(--foreground)]`}>{portionProtein(f)}g</td>
                       <td className={tdClass}>{portionKcal(f)}kcal</td>
-                      <td className={tdClass}>{Math.round((f.sodium * f.portionG) / 100)}mg</td>
+                      <td className={tdClass}>{f.sodium === null ? "-" : `${Math.round((f.sodium * f.portionG) / 100)}mg`}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -501,7 +652,7 @@ export default function HighProteinFoodsPage() {
               <article className="rounded-2xl border border-[#dce8df] bg-[#f6fbf7] p-4">
                 <h3 className="text-sm font-semibold text-[#24543d]">나트륨</h3>
                 <p className="mt-2 text-sm leading-6 text-[var(--foreground-muted)]">
-                  건멸치(100g당 {anchovy.sodium.toLocaleString()}mg), 체다 치즈(928mg), 훈제 닭가슴살({chickenSmoked.sodium}mg)은 같은
+                  육포(100g당 2,180mg), 건멸치({mg(anchovy.sodium)}), 체다 치즈(928mg), 훈제 닭가슴살({chickenSmoked.sodium}mg)은 같은
                   단백질을 얻을 때 나트륨이 많이 따라옵니다. 같은 닭가슴살이라도 삶은 것은 {chickenBoiled.sodium}mg입니다. 포장 닭가슴살
                   제품은 ProteinLab에 등록된 {chickenStats.count}종 기준 100g당 단백질 {chickenStats.proteinMin}~{chickenStats.proteinMax}g,
                   나트륨 {chickenStats.sodiumMin}~{chickenStats.sodiumMax}mg으로 제품마다 차이가 큽니다(

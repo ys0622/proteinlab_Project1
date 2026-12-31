@@ -3,6 +3,11 @@
 // 제목·설명은 app/data/feedPageMeta.json에서 가져온다.
 export const RECENT_REVISIONS: { date: string; paths: string[] }[] = [
   {
+    // 단백질 많은 음식 25→65가지, 생선·고기·콩 종류별 순위 추가, 빠져 있던 구운 닭가슴살·돼지 등심 반영
+    date: "2026-12-31",
+    paths: ["/guides/basics/high-protein-foods"],
+  },
+  {
     // 네이버 '종류' 검색에 맞춰 바·분말·쉐이크까지 넣은 브랜드 글 3개, 당류 1g 이하 제품을 모두 넣은 임산부 두유 글
     date: "2026-12-30",
     paths: [

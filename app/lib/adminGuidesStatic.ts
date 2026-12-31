@@ -85,7 +85,7 @@ const sections: AdminGuideSection[] = [
       article("muscle", "근육 합성과 단백질", "근단백질 합성을 높이는 한 끼 양·하루 총량·나누기·자기 전·나이별 차이를 연구로 정리합니다.", "/guides/basics/muscle", { emoji: "💪", tags: ["근육", "회복"] }),
       article("immunity-hormone", "면역·호르몬과 단백질", "항체, 면역세포, 호르몬과 단백질의 연결을 설명합니다.", "/guides/basics/immunity-hormone", { emoji: "🛡️", tags: ["면역", "호르몬"] }),
       article("deficiency-symptoms", "단백질 부족 신호", "피로, 근육 감소, 부종 등 부족 신호를 정리합니다.", "/guides/basics/deficiency-symptoms", { emoji: "🚨", tags: ["결핍", "증상"] }),
-      article("high-protein-foods", "단백질 많은 음식", "식약처 식품영양성분 DB 100g당 값으로 음식 25가지의 단백질·열량 대비 순위와 편의점 음식을 정리합니다.", "/guides/basics/high-protein-foods", { emoji: "🍗", tags: ["음식", "순위"] }),
+      article("high-protein-foods", "단백질 많은 음식", "식약처 식품영양성분 DB 100g당 값으로 음식 65가지의 단백질·열량 대비 순위와 편의점 음식을 정리합니다.", "/guides/basics/high-protein-foods", { emoji: "🍗", tags: ["음식", "순위"] }),
       article("daily-requirement", "하루 단백질 섭취량", "체중과 활동량 기준으로 하루 단백질 권장량을 설명합니다.", "/guides/basics/daily-requirement", { emoji: "📏", tags: ["섭취량", "권장량"] }),
       article("digestion", "단백질 소화와 흡수", "단백질이 소화되고 흡수되는 과정을 설명합니다.", "/guides/basics/digestion", { emoji: "🥛", tags: ["소화", "흡수"] }),
       article("protein-drink-vs-powder", "단백질 음료 vs 프로틴 파우더", "간편함, 가성비, 입문 난이도로 두 제품군을 비교합니다.", "/guides/basics/protein-drink-vs-powder", { emoji: "🥤", tags: ["비교", "입문"] }),

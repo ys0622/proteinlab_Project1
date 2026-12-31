@@ -533,7 +533,7 @@ export const guideTracks: GuideTrack[] = [
       {
         slug: "high-protein-foods",
         title: "단백질 많은 음식",
-        description: "식약처 식품영양성분 DB 100g당 값으로 단백질 많은 음식 25가지와 한 번 먹는 양·열량 대비 순위, 편의점 음식을 정리합니다.",
+        description: "식약처 식품영양성분 DB 100g당 값으로 단백질 많은 음식 65가지의 생선·고기·콩 종류별 순위와 한 번 먹는 양·열량 대비 순위, 편의점 음식을 정리합니다.",
         searchIntent: "단백질 많은 음식",
         futureFocus: ["100g당 단백질 순위", "열량 대비 단백질", "편의점 단백질 음식"],
         internalLinkTargets: [
