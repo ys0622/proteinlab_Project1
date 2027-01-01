@@ -5,7 +5,8 @@ import type { CurationDefinition, CurationGuideLink, CurationInfoSection } from 
 import type { CurationCategory } from "./curationSystem";
 import { getCurationDefinition, getPopularCurations, getRecommendedProductsForCuration } from "./curationSystem";
 import { isPlaceholderImage } from "./productImage";
-import { hasDirectCoupangProductLink } from "./purchaseLinks";
+import { BAR_MIN_PROTEIN_G, isProteinSnackBar } from "./categories";
+import { hasDirectCoupangProductLink, hasNoPurchasableCoupangLink } from "./purchaseLinks";
 
 type CategoryKey = "drink" | "bar" | "yogurt" | "shake" | "soymilk" | "powder" | "chicken" | "snack" | "both";
 
@@ -648,7 +649,37 @@ const fmtRange = (values: number[], unit: string) => {
   return min === max ? `${fmtNum(min)}${unit}` : `${fmtNum(min)}~${fmtNum(max)}${unit}`;
 };
 
-function buildCurationAnswer(label: string, groups: Array<[string, ProductDetailProps[]]>) {
+interface AnswerRanking {
+  slug: RegExp;
+  order: string;
+  ascending?: boolean;
+  /** 수치가 없는 제품은 null을 돌려 순서에서 뺀다. */
+  value: (p: ProductDetailProps) => number | null;
+  /** 단백질·당류·열량 말고 더 적을 수치 */
+  figure?: (p: ProductDetailProps) => string;
+}
+
+const positive = (v: number | null | undefined) => (typeof v === "number" && v > 0 ? v : null);
+const firstNumber = (text?: string | null) => {
+  const match = text?.match(/\d+(?:\.\d+)?/);
+  return match ? positive(parseFloat(match[0])) : null;
+};
+const PROTEIN_RANKING: AnswerRanking = {
+  slug: /./,
+  order: "단백질이 많은 순으로",
+  value: (p) => positive(p.proteinPerServing),
+};
+// 이름에 다른 수치가 들어간 큐레이션만 적는다. 나머지는 단백질이 많은 순이다.
+const ANSWER_RANKINGS: AnswerRanking[] = [
+  { slug: /low-sugar|sugar-0-1/, order: "당류가 낮은 순(같으면 단백질이 많은 순)으로", ascending: true, value: (p) => (typeof p.sugar === "number" ? p.sugar : null) },
+  { slug: /low-calorie|kcal/, order: "열량이 낮은 순(같으면 단백질이 많은 순)으로", ascending: true, value: (p) => positive(p.calories) },
+  { slug: /sodium/, order: "나트륨이 적은 순(같으면 단백질이 많은 순)으로", ascending: true, value: (p) => (typeof p.sodium === "number" ? p.sodium : null), figure: (p) => `나트륨 ${fmtNum(p.sodium ?? 0)}mg` },
+  { slug: /fiber/, order: "식이섬유가 많은 순(같으면 단백질이 많은 순)으로", value: (p) => positive(p.nutritionPerBottle?.fiberG), figure: (p) => `식이섬유 ${fmtNum(p.nutritionPerBottle?.fiberG ?? 0)}g` },
+  { slug: /bcaa/, order: "BCAA가 많은 순(같으면 단백질이 많은 순)으로", value: (p) => firstNumber(p.bcaa), figure: (p) => `BCAA ${p.bcaa}` },
+  { slug: /density/, order: "단백질 밀도가 높은 순(같으면 단백질이 많은 순)으로", value: (p) => firstNumber(p.density), figure: (p) => `밀도 ${p.density}` },
+];
+
+function buildCurationAnswer(label: string, groups: Array<[string, ProductDetailProps[]]>, slug: string) {
   const present = groups.filter(([, list]) => list.length > 0);
   const all = present.flatMap(([, list]) => list);
   if (all.length === 0) return null;
@@ -661,14 +692,47 @@ function buildCurationAnswer(label: string, groups: Array<[string, ProductDetail
     sugars.length ? `당류 ${fmtRange(sugars, "g")}` : "",
     kcals.length ? fmtRange(kcals, "kcal") : "",
   ].filter(Boolean).join("·");
-  const top = [...all]
-    .filter((p) => !p.needsServingCheck)
-    .sort((a, b) => b.proteinPerServing - a.proteinPerServing || (a.sugar ?? 99) - (b.sugar ?? 99))[0];
-  const topLabel = top
-    ? `${(top.name.startsWith(top.brand) ? top.name : `${top.brand} ${top.name}`).replace(/\s*\(([^)]*)\)$/, " $1")}(단백질 ${fmtNum(top.proteinPerServing)}g${typeof top.sugar === "number" ? `·당류 ${top.sugarLabel ?? `${fmtNum(top.sugar)}g`}` : ""}${typeof top.calories === "number" ? `·${fmtNum(top.calories)}kcal` : ""})`
-    : "";
+  // 답에 제품 3개를 수치와 함께 적는다(2027-01, ChatGPT로 들어오는 방문이 이 페이지들에 가장 많다).
+  // 페이지 이름이 가리키는 수치로 줄을 세우고(ANSWER_RANKINGS), 같으면 단백질이 많은 순이다. 전에는 저당 페이지도 단백질 1위 한 개만 답했다.
+  // 구매 링크가 없는(판매 확인 안 됨) 제품과 등록 기준보다 단백질이 적은 미니바는 건너뛰고, 건너뛴 이유를 문장에 적는다.
+  const ranking = ANSWER_RANKINGS.find((entry) => entry.slug.test(slug)) ?? PROTEIN_RANKING;
+  const ranked = all
+    .filter((p) => !p.needsServingCheck && ranking.value(p) !== null)
+    .sort(
+      (x, y) =>
+        (ranking.value(x)! - ranking.value(y)!) * (ranking.ascending ? 1 : -1) ||
+        y.proteinPerServing - x.proteinPerServing ||
+        (x.sugar ?? 99) - (y.sugar ?? 99),
+    );
+  const picks: string[] = [];
+  let skippedUnavailable = false;
+  let skippedSnackBar = false;
+  for (const p of ranked) {
+    if (picks.length === 3) break;
+    if (hasNoPurchasableCoupangLink(p.coupangUrl, p.slug)) {
+      skippedUnavailable = true;
+      continue;
+    }
+    if (isProteinSnackBar(p)) {
+      skippedSnackBar = true;
+      continue;
+    }
+    const figures = [
+      ranking.figure?.(p),
+      `단백질 ${fmtNum(p.proteinPerServing)}g`,
+      typeof p.sugar === "number" ? `당류 ${p.sugarLabel ?? `${fmtNum(p.sugar)}g`}` : "",
+      typeof p.calories === "number" ? `${fmtNum(p.calories)}kcal` : "",
+    ].filter(Boolean);
+    picks.push(`${(p.name.startsWith(p.brand) ? p.name : `${p.brand} ${p.name}`).replace(/\s*\(([^)]*)\)$/, " $1")}(${figures.join("·")})`);
+  }
+  const scope = skippedSnackBar
+    ? `단백질 ${BAR_MIN_PROTEIN_G}g 이상이고 구매 링크가 있는 제품 중 `
+    : skippedUnavailable
+      ? "구매 링크가 있는 제품 중 "
+      : "";
+  const topLabel = picks.length ? `${scope}${ranking.order} ${picks.join(", ")}` : "";
   const lead = `${label} 조건에 맞는 ProteinLab 등록 제품은 ${counts}이며, 성분표 1회 기준 ${ranges}입니다.`;
-  const full = topLabel ? `${lead} 단백질이 가장 많은 제품은 ${topLabel}입니다.` : lead;
+  const full = topLabel ? `${lead} ${topLabel}입니다.` : lead;
   return { full, short: `${lead} 성분표 수치로 비교하고 쿠팡 가격까지 확인할 수 있습니다.` };
 }
 
@@ -766,7 +830,7 @@ export function getCurationLandingData(slug: string, views?: Record<string, Reco
       ["닭가슴살", chickenProductsForCuration],
       // 시리얼·그래놀라는 100g당 수치라 '성분표 1회 기준' 범위에 넣지 않는다(시리얼만 있는 큐레이션은 답 문장 없이 둔다).
       ["과자", snackProductsForCuration.filter((product) => product.nutritionBasis !== "per_100g")],
-    ]);
+    ], slug);
     if (answer) {
       const intro = curation.introText ?? "";
       const keepIntro = intro && !intro.includes("데이터 기준으로 확인하세요") ? ` ${intro}` : "";
