@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
+import { getSessionSecret } from "@/app/lib/session";
 
-async function createSessionToken(): Promise<string> {
+async function createSessionToken(secret: string): Promise<string> {
   const timestamp = Date.now().toString();
-  const secret = process.env.SESSION_SECRET ?? "proteinlab-session-secret-change-me";
   const encoder = new TextEncoder();
   const keyData = encoder.encode(secret);
   const key = await crypto.subtle.importKey(
@@ -32,6 +32,14 @@ export async function POST(request: Request) {
       );
     }
 
+    const sessionSecret = getSessionSecret();
+    if (!sessionSecret) {
+      return NextResponse.json(
+        { error: "서버 설정 오류: SESSION_SECRET 환경변수가 설정되지 않아 로그인할 수 없습니다." },
+        { status: 500 }
+      );
+    }
+
     if (!password || password !== adminPassword) {
       // Short delay to slow brute force
       await new Promise((r) => setTimeout(r, 400));
@@ -41,7 +49,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const token = await createSessionToken();
+    const token = await createSessionToken(sessionSecret);
     const response = NextResponse.json({ ok: true });
     response.cookies.set("proteinlab_session", token, {
       httpOnly: true,

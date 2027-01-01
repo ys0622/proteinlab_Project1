@@ -243,7 +243,7 @@ export const proteinShakeTop7Config: CategoryGuideConfig = {
       items: [
         { title: "아침 식사 대용", body: "식이섬유가 높은 랩노쉬 슬림쉐이크 계열이 안정적입니다. 공복 허기를 다루기 쉽고 맛 선택 폭도 넓습니다.", slugs: ["labnosh-slimshake-strawberry-cookie-crumble-45", "labnosh-slimshake-jeju-matcha-45"] },
         { title: "칼로리 우선 다이어트", body: "프로티원 커피, 더단백 파우더처럼 110kcal 전후 제품이 유리합니다. 다만 포만감은 식이섬유 높은 제품보다 약할 수 있습니다.", slugs: ["proteone-proteinshake-coffee-40", "thedanbaek-proteinshake-powder-choco-32"] },
-        { title: "단백질도 놓치고 싶지 않을 때", body: "잇더핏, 단백하니 같은 21~22g 구간이 무난합니다. 쉐이크치고 단백질이 높은 편이라 운동 병행 루틴과도 연결됩니다.", slugs: ["itthefit-proteinshake-double-choco-40", "danbaekhani-proteinshake-choco-40"] },
+        { title: "단백질도 놓치고 싶지 않을 때", body: "1회 40g에 단백질이 잇더핏은 맛에 따라 21~28.7g, 단백하니는 22g입니다. 쉐이크치고 단백질이 높은 편이라 운동 병행 루틴과도 연결됩니다.", slugs: ["itthefit-proteinshake-double-choco-40", "danbaekhani-proteinshake-choco-40"] },
       ],
     },
     {

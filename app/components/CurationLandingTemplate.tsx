@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AffiliateDisclosure from "./AffiliateDisclosure";
 import ProductCard from "./ProductCard";
 import TrackedLink from "./TrackedLink";
 import type { ProductDetailProps } from "../data/products";
@@ -165,6 +166,8 @@ export default function CurationLandingTemplate({
       </section>
 
       <main className="mx-auto max-w-[1200px] px-4 pb-2 pt-4 md:px-6">
+        {/* 광고 고지는 첫 구매 링크보다 위에 둔다(2027-01-01). */}
+        <AffiliateDisclosure className="mb-0 md:mb-0" />
         {isPopularLanding && curation.relatedGuideLinks?.length ? (
           <section className="mt-6 md:mt-8">
             <div className="mb-3 space-y-1 md:mb-4">

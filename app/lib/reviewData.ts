@@ -79,29 +79,119 @@ export async function getReviews(slug: string, fresh = false): Promise<ProductRe
   }
 }
 
-export async function saveReview(slug: string, review: ProductReview) {
-  const kv = await getKV();
-  if (!kv) {
-    return { ok: true, review };
-  }
+// ---- 검수 뒤 공개 (2027-01-01) ----
+// 새 후기는 review-pending:<slug>:<id>에 따로 두고, 관리자 화면에서 공개를 눌러야 review:<slug>로 옮긴다.
+// 공개 경로(getReviews)는 review:<slug>만 읽으므로 대기 중인 후기가 화면이나 API로 새지 않는다. 그 전에 공개된 후기는 그대로다.
+const PENDING_KEY_PREFIX = "review-pending:";
+const LIMIT_KEY_PREFIX = "review-limit:";
+const MAX_PENDING = 300;
+const LIMIT_PER_WINDOW = 5;
+const LIMIT_WINDOW_SECONDS = 60 * 60;
 
-  const existing = await getReviews(slug, true);
-  const updated = [review, ...existing].slice(0, MAX_REVIEWS_PER_PRODUCT);
-  await kv.put(`${REVIEW_KEY_PREFIX}${slug}`, JSON.stringify(updated));
-  reviewCache.set(slug, { at: Date.now(), value: updated });
-  // 리뷰가 있는 slug 목록에 추가한다(다른 인스턴스에는 최대 10분 뒤 보인다).
+export type PendingReview = ProductReview & { slug: string };
+
+type ModerationKV = {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
+  delete(key: string): Promise<void>;
+  list(options: { prefix: string; limit?: number }): Promise<{ keys: { name: string }[] }>;
+};
+
+async function getModerationKV(): Promise<ModerationKV | null> {
+  return (await getKV()) as unknown as ModerationKV | null;
+}
+
+/** IP는 그대로 저장하지 않는다. 서버 키를 섞은 해시만 1시간 둔다. */
+async function hashClient(clientIp: string): Promise<string> {
+  const bytes = new TextEncoder().encode(`${process.env.SESSION_SECRET ?? ""}:review:${clientIp}`);
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  return Array.from(digest.slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/**
+ * 새 후기를 검수 대기로 저장한다. 한 사람(IP)이 1시간에 5개까지, 대기가 300개 쌓이면 더 받지 않는다.
+ * KV는 다른 지역에 최대 60초 늦게 퍼지므로 횟수 제한은 정확한 상한이 아니라 도배를 막는 정도다.
+ */
+export async function submitPendingReview(
+  slug: string,
+  review: ProductReview,
+  clientIp: string,
+): Promise<"saved" | "limited" | "unavailable"> {
+  const kv = await getModerationKV();
+  if (!kv) return "unavailable";
   try {
-    const raw = await kv.get(REVIEW_INDEX_KEY);
-    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
-    const slugs = new Set(Array.isArray(parsed) ? parsed.filter((s): s is string => typeof s === "string") : []);
+    const limitKey = `${LIMIT_KEY_PREFIX}${await hashClient(clientIp)}`;
+    const used = Number(await kv.get(limitKey)) || 0;
+    if (used >= LIMIT_PER_WINDOW) return "limited";
+    const pending = await kv.list({ prefix: PENDING_KEY_PREFIX, limit: MAX_PENDING });
+    if (pending.keys.length >= MAX_PENDING) return "limited";
+    await kv.put(limitKey, String(used + 1), { expirationTtl: LIMIT_WINDOW_SECONDS });
+    await kv.put(`${PENDING_KEY_PREFIX}${slug}:${review.id}`, JSON.stringify(review));
+    return "saved";
+  } catch (error) {
+    console.error("[reviews] pending save failed", error);
+    return "unavailable";
+  }
+}
+
+/** 관리자 화면용: 검수 대기 후기(오래된 것부터). KV를 못 읽으면 예외를 던져 '0개'로 보이지 않게 한다. */
+export async function listPendingReviews(): Promise<PendingReview[]> {
+  const kv = await getModerationKV();
+  if (!kv) throw new Error("KV unavailable");
+  const { keys } = await kv.list({ prefix: PENDING_KEY_PREFIX, limit: MAX_PENDING });
+  const items: PendingReview[] = [];
+  for (const { name } of keys) {
+    const raw = await kv.get(name);
+    if (!raw) continue;
+    const rest = name.slice(PENDING_KEY_PREFIX.length);
+    items.push({ ...(JSON.parse(raw) as ProductReview), slug: rest.slice(0, rest.lastIndexOf(":")) });
+  }
+  return items.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
+
+/** 대기 후기를 공개한다. 기존 후기를 읽지 못하면 예외로 멈춘다(빈 목록으로 보고 덮어쓰면 공개된 후기가 사라진다). */
+export async function approvePendingReview(slug: string, id: string): Promise<boolean> {
+  const kv = await getModerationKV();
+  if (!kv) throw new Error("KV unavailable");
+  const pendingKey = `${PENDING_KEY_PREFIX}${slug}:${id}`;
+  const rawPending = await kv.get(pendingKey);
+  if (!rawPending) return false;
+  const review = JSON.parse(rawPending) as ProductReview;
+
+  const rawExisting = await kv.get(`${REVIEW_KEY_PREFIX}${slug}`);
+  const existing = rawExisting ? (JSON.parse(rawExisting) as ProductReview[]) : [];
+  if (!Array.isArray(existing)) throw new Error("review list is not an array");
+  // 같은 제품을 연달아 공개할 때 KV가 직전 값을 늦게 돌려줘도 빠지지 않게, 이 인스턴스가 알고 있는 목록과 합친다.
+  const byId = new Map<string, ProductReview>();
+  for (const item of [review, ...existing, ...(reviewCache.get(slug)?.value ?? [])]) {
+    if (!byId.has(item.id)) byId.set(item.id, item);
+  }
+  const updated = [...byId.values()]
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, MAX_REVIEWS_PER_PRODUCT);
+
+  // 목록 키를 먼저 고친다. 후기만 쓰이고 목록이 빠지면 화면에 안 나온다(getReviews가 목록으로 거른다).
+  const rawIndex = await kv.get(REVIEW_INDEX_KEY);
+  if (rawIndex) {
+    const slugs = new Set(JSON.parse(rawIndex) as string[]);
     if (!slugs.has(slug)) {
       slugs.add(slug);
       await kv.put(REVIEW_INDEX_KEY, JSON.stringify([...slugs].sort()));
     }
     reviewIndexCache = { at: Date.now(), value: slugs };
-  } catch {
-    // 목록 갱신 실패 시에도 리뷰 자체는 저장됐다. 다음 저장 때 다시 시도된다.
   }
+  await kv.put(`${REVIEW_KEY_PREFIX}${slug}`, JSON.stringify(updated));
+  reviewCache.set(slug, { at: Date.now(), value: updated });
+  await kv.delete(pendingKey); // 공개 저장이 끝난 뒤에만 대기에서 뺀다
+  return true;
+}
 
-  return { ok: true, review };
+/** 대기 후기를 지운다. 공개된 후기는 건드리지 않는다. */
+export async function rejectPendingReview(slug: string, id: string): Promise<boolean> {
+  const kv = await getModerationKV();
+  if (!kv) throw new Error("KV unavailable");
+  const pendingKey = `${PENDING_KEY_PREFIX}${slug}:${id}`;
+  if (!(await kv.get(pendingKey))) return false;
+  await kv.delete(pendingKey);
+  return true;
 }

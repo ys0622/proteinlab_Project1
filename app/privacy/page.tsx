@@ -26,7 +26,7 @@ export default function PrivacyPage() {
             개인정보 처리방침
           </h1>
           <p className="mt-1 text-sm text-[var(--foreground-muted)]">Privacy Policy</p>
-          <p className="mt-1 text-xs text-[var(--foreground-muted)]">최종 업데이트: 2026년 3월 4일</p>
+          <p className="mt-1 text-xs text-[var(--foreground-muted)]">최종 업데이트: 2027년 1월 1일</p>
         </div>
       </section>
 
@@ -45,6 +45,9 @@ export default function PrivacyPage() {
           <h3 className="mt-4 text-base font-semibold text-[var(--foreground)]">직접 제공 정보</h3>
           <p className="mt-2 text-[14px] leading-relaxed text-[var(--foreground-muted)]">
             이메일 문의 시 이메일 주소 및 문의 내용이 수집됩니다. 수집 목적은 문의 답변에 한정되며, 처리 완료 후 파기됩니다.
+          </p>
+          <p className="mt-2 text-[14px] leading-relaxed text-[var(--foreground-muted)]">
+            제품 페이지에 남긴 익명 의견은 확인 뒤 공개됩니다. 반복 등록을 막기 위해 IP 주소를 알아볼 수 없는 값으로 바꿔 1시간 동안만 보관합니다.
           </p>
 
           <h2 className="mt-8 text-lg font-bold text-[var(--foreground)]">3. 쿠키(Cookie) 사용</h2>

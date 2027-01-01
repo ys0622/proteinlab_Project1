@@ -57,7 +57,6 @@ export default function ProductReviewSection({ slug }: Props) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "등록 실패");
-      setReviews((prev) => [data.review, ...prev]);
       setSubmitted(true);
       setComment("");
       setSelectedTags(new Set());
@@ -90,7 +89,7 @@ export default function ProductReviewSection({ slug }: Props) {
 
       {submitted ? (
         <p className="mt-4 rounded-lg bg-[var(--accent-light)] px-4 py-3 text-sm font-medium text-[var(--accent)]">
-          의견을 남겨주셔서 감사합니다!{" "}
+          의견을 남겨주셔서 감사합니다. 확인 뒤 공개됩니다.{" "}
           <button type="button" className="ml-2 underline" onClick={() => setSubmitted(false)}>
             추가 작성
           </button>

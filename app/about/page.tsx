@@ -219,7 +219,7 @@ export default async function AboutPage() {
             <h2 className="text-lg font-bold text-[var(--foreground)]">광고 및 제휴 안내</h2>
             <p className="mt-3 text-[14px] leading-7 text-[var(--foreground-muted)]">
               ProteinLab은 사이트 운영을 위해 Google AdSense 등 제3자 광고 서비스와 쿠팡 파트너스 제휴 링크를 사용합니다.
-              일부 구매 링크를 통해 소정의 수수료가 발생할 수 있으나, 이는 제품의 노출 순서나 평가 기준에 영향을 주지 않습니다.
+              구매 링크로 구매가 일어나면 이에 따른 일정액의 수수료를 제공받으며, 이는 제품의 노출 순서나 평가 기준에 영향을 주지 않습니다.
             </p>
             <p className="mt-3 text-[14px] leading-7 text-[var(--foreground-muted)]">
               광고 게재 여부와 제품 정보는 완전히 독립적으로 운영됩니다.

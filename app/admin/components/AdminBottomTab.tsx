@@ -12,6 +12,7 @@ const primaryTabs = [
 ];
 
 const moreTabs = [
+  { href: "/admin/reviews", label: "후기 검수" },
   { href: "/admin/stats", label: "통계" },
   { href: "/admin/settings", label: "설정" },
 ];
