@@ -74,6 +74,7 @@ const PAGE_DATES: Record<string, string> = {
   "/guides/product-selection-comparison/protein-snack-top10": "2026-12-04",
   "/guides/product-selection-comparison/wpi-wpc-isp-powder-guide": "2026-11-03",
   "/guides/product-selection-comparison/protein-powder-by-purpose": "2027-01-01",
+  "/guides/product-selection-comparison/protein-shake-nutrition-label-guide": "2027-01-01",
   "/guides/product-selection-comparison/protein-powder-scoop-guide": "2026-11-04",
   "/guides/basics/high-protein-foods": "2026-11-03",
   "/guides/intake-strategy-health/senior-protein-strategy": "2026-11-02",
