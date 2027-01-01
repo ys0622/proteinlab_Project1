@@ -8,6 +8,7 @@ import { getProductsByCategoryAsync } from "../lib/productData";
 import { formatProductLabel } from "../lib/productLabel";
 import { isComparableServing } from "../lib/servingScope";
 import RankingClient from "./RankingClient";
+import { buildRankingText } from "./rankingText";
 import { notFound } from "next/navigation";
 import { SEO_YEAR } from "@/app/lib/seoYear";
 
@@ -60,7 +61,8 @@ function prepareRankingData(products: ProductDetailProps[], metric: "density" | 
   });
 
   const higherIsBetter = metric !== "diet";
-  scored.sort((a, b) => (higherIsBetter ? b.rawScore - a.rawScore : a.rawScore - b.rawScore));
+  // 점수가 같으면 1회 단백질이 많은 제품을 앞에 둔다(2027-01-01, 예전에는 데이터 파일 순서였다).
+  scored.sort((a, b) => (higherIsBetter ? b.rawScore - a.rawScore : a.rawScore - b.rawScore) || b.product.proteinPerServing - a.product.proteinPerServing);
   const scoreByRawValue = new Map<number, number>();
   const denominator = Math.max(scored.length - 1, 1);
 
@@ -98,6 +100,11 @@ export type RankingItem = {
   rank: number;
 };
 
+/** 검색 제목·설명용. 페이지와 같은 순위 계산을 쓴다. */
+export async function getRankingText(category: FullCatalogProductCategory, metric: GradeMetric, page: number) {
+  return buildRankingText(category, metric, page, prepareRankingData(await getProductsByCategoryAsync(category), metric));
+}
+
 export async function renderRankingPage(category: FullCatalogProductCategory, metric: GradeMetric, requestedPage: number) {
   const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const [drinkProducts, barProducts, yogurtProducts, shakeProducts, soymilkProducts, powderProducts, chickenProducts, snackProducts] = await Promise.all([
@@ -125,37 +132,26 @@ export async function renderRankingPage(category: FullCatalogProductCategory, me
   const currentPage = page;
   const items = allItems.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const categoryLabelMap: Record<FullCatalogProductCategory, string> = {
-    drink: "단백질 음료",
-    bar: "단백질 바",
-    yogurt: "단백질 요거트",
-    shake: "단백질 쉐이크",
-    soymilk: "두유",
-    powder: "단백질 파우더",
-    chicken: "닭가슴살",
-    snack: "단백질 과자",
+  const text = buildRankingText(category, metric, currentPage, allItems);
+  const pageUrl = category === "drink" && metric === "density" && currentPage === 1
+    ? "https://proteinlab.kr/ranking"
+    : `https://proteinlab.kr/ranking/${category}/${metric}/${currentPage}`;
+  // 화면에 보이는 순위만 넣는다(예전에는 모든 순위 페이지가 8개 카테고리의 밀도 순위를 똑같이 담았다).
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: text.heading,
+    description: text.description,
+    url: pageUrl,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: items.length,
+    itemListElement: items.map((item) => ({
+      "@type": "ListItem",
+      position: item.rank,
+      name: formatProductLabel(item.product.brand, item.product.name),
+      url: `https://proteinlab.kr/product/${item.product.slug}`,
+    })),
   };
-
-  const itemListJsonLd = (Object.entries(productsByCategory) as [FullCatalogProductCategory, ProductDetailProps[]][]).map(
-    ([categoryKey, products]) => {
-      const top = prepareRankingData(products, "density").slice(0, 10);
-      return {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      name: `${categoryLabelMap[categoryKey]} 단백질 랭킹`,
-      description: `단백질 밀도 기준으로 계산한 ${categoryLabelMap[categoryKey]} 추천 순위`,
-      url: "https://proteinlab.kr/ranking",
-      itemListOrder: "https://schema.org/ItemListOrderDescending",
-      numberOfItems: top.length,
-      itemListElement: top.map((item) => ({
-        "@type": "ListItem",
-        position: item.rank,
-        name: formatProductLabel(item.product.brand, item.product.name),
-        url: `https://proteinlab.kr/product/${item.product.slug}`,
-      })),
-      };
-    },
-  );
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -163,6 +159,7 @@ export async function renderRankingPage(category: FullCatalogProductCategory, me
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "ProteinLab", item: "https://proteinlab.kr/" },
       { "@type": "ListItem", position: 2, name: "단백질 랭킹", item: "https://proteinlab.kr/ranking" },
+      ...(pageUrl === "https://proteinlab.kr/ranking" ? [] : [{ "@type": "ListItem", position: 3, name: text.heading, item: pageUrl }]),
     ],
   };
 
@@ -187,6 +184,8 @@ export async function renderRankingPage(category: FullCatalogProductCategory, me
       <RankingClient
         category={category}
         metric={metric}
+        heading={text.heading}
+        answer={text.answer}
         items={items}
         categoryCounts={categoryCounts}
         totalCount={allItems.length}

@@ -1,11 +1,17 @@
-import { SEO_YEAR } from "@/app/lib/seoYear";
 import { notFound } from "next/navigation";
-import { renderRankingPage } from "../../../RankingContent";
+import { getRankingText, renderRankingPage } from "../../../RankingContent";
 import type { FullCatalogProductCategory } from "../../../../lib/categories";
 
 type GradeMetric = "density" | "diet" | "performance";
 interface PageProps {
   params: Promise<{ category: string; metric: string; page: string }>;
+}
+
+function isValidRanking(category: string, metric: string, pageNumber: number) {
+  return ["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken", "snack"].includes(category)
+    && ["density", "diet", "performance"].includes(metric)
+    && !(category === "soymilk" && metric !== "density")
+    && Number.isSafeInteger(pageNumber) && pageNumber >= 1;
 }
 
 export const revalidate = 300;
@@ -17,20 +23,27 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps) {
   const { category, metric, page } = await params;
+  const pageNumber = Number(page);
+  if (!isValidRanking(category, metric, pageNumber)) return {};
+  const { title, description } = await getRankingText(category as FullCatalogProductCategory, metric as GradeMetric, pageNumber);
+  // 음료 밀도 1쪽은 /ranking과 같은 화면이라 그쪽을 대표 주소로 둔다.
+  const url = category === "drink" && metric === "density" && pageNumber === 1
+    ? "https://proteinlab.kr/ranking"
+    : `https://proteinlab.kr/ranking/${category}/${metric}/${pageNumber}`;
+  const images = [{ url: "https://proteinlab.kr/og-image.jpg", width: 1200, height: 630, alt: "ProteinLab 단백질 제품 비교" }];
   return {
-    title: `단백질 랭킹 ${SEO_YEAR} — 밀도·다이어트·퍼포먼스 기준 순위`,
-    description: "단백질 음료, 바, 요거트, 쉐이크, 두유, 파우더, 닭가슴살, 단백질 과자를 영양성분 기준으로 계산한 순위입니다.",
-    alternates: { canonical: `https://proteinlab.kr/ranking/${category}/${metric}/${page}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "website", locale: "ko_KR", siteName: "ProteinLab", images },
+    twitter: { card: "summary", title, description, images: ["https://proteinlab.kr/og-image.jpg"] },
   };
 }
 
 export default async function RankingDetailPage({ params }: PageProps) {
   const { category, metric, page } = await params;
   const pageNumber = Number(page);
-  if (!["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken", "snack"].includes(category)
-    || !["density", "diet", "performance"].includes(metric)
-    || (category === "soymilk" && metric !== "density")
-    || !Number.isSafeInteger(pageNumber) || pageNumber < 1) notFound();
+  if (!isValidRanking(category, metric, pageNumber)) notFound();
 
   return renderRankingPage(category as FullCatalogProductCategory, metric as GradeMetric, pageNumber);
 }

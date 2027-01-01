@@ -10,6 +10,8 @@ interface RankingItem { product: ProductDetailProps; score: number; grade: strin
 interface RankingClientProps {
   category: ProductCategory;
   metric: GradeMetric;
+  heading: string;
+  answer: string;
   items: RankingItem[];
   categoryCounts: Record<ProductCategory, number>;
   totalCount: number;
@@ -44,8 +46,8 @@ function getMetricGuide(category: ProductCategory, metric: GradeMetric) {
   }
   if (category === "shake") {
     if (metric === "density") return "칼로리 대비 단백질 함량이 높은 쉐이크를 먼저 보고 싶을 때 확인하면 좋습니다.";
-    if (metric === "diet") return "당류, 칼로리, 단백질 균형을 함께 반영한 다이어트 중심 점수입니다.";
-    return "단백질 총량과 밀도를 중심으로 운동 직후 보충 효율을 계산한 점수입니다.";
+    if (metric === "diet") return "1포의 칼로리와 당류가 낮을수록 점수가 높습니다. 단백질 양은 점수에 넣지 않으니 카드에서 함께 보세요.";
+    return "1포 단백질 양을 칼로리·당류와 함께 계산한 점수입니다.";
   }
   return metric === "diet"
     ? "점수가 높을수록 다이어트 기준에서 더 유리한 제품입니다."
@@ -53,17 +55,17 @@ function getMetricGuide(category: ProductCategory, metric: GradeMetric) {
 }
 function getCategoryRankingDescription(category: ProductCategory, metric: GradeMetric) {
   if (category === "soymilk") return "두유는 1팩 용량 대비 단백질(g/100mL)이 높은 순서로 정리했습니다. 단백질 구간(고단백·강화·일반)은 상품 카드와 목록 필터에서 확인할 수 있습니다.";
-  if (category === "powder") return "파우더는 1회 제공량(스쿱) 기준 성분표로 계산했습니다. 웨이·아이솔레이트·식물성·게이너가 함께 있으니 종류는 상품 카드에서 확인하세요.";
+  if (category === "powder") return "파우더는 1회 제공량 기준 성분표로 계산했습니다. 웨이·아이솔레이트·식물성·게이너가 함께 있으니 종류는 상품 카드에서 확인하세요.";
   if (category === "chicken") return "닭가슴살은 1팩(100~120g) 성분표로 닭가슴살끼리 비교했습니다. 통살·스테이크·소시지·큐브가 함께 있으니 종류는 상품 카드에서 확인하세요.";
   if (category === "snack") return "단백질 과자는 1봉(1개) 성분표가 있는 칩·퍼프·쿠키·웨하스끼리 비교했습니다. 100g당 수치만 있는 시리얼·그래놀라는 1봉 기준이 없어 순위에서 뺐습니다.";
   if (category === "shake") {
     if (metric === "density") return "쉐이크는 칼로리 대비 단백질 함량 차이가 커서, 같은 파우치형이어도 실제 체감이 크게 갈립니다.";
-    if (metric === "diet") return "쉐이크 다이어트 점수는 당류뿐 아니라 칼로리, 단백질, 포만감 균형까지 함께 봅니다.";
-    return "쉐이크 퍼포먼스 점수는 단백질 총량과 밀도를 기준으로 운동 후 보충 효율을 계산합니다.";
+    if (metric === "diet") return "쉐이크 다이어트 점수는 1포의 칼로리와 당류로 계산합니다. 1포 용량이 작은 제품이 유리하니 용량도 함께 보세요.";
+    return "쉐이크 퍼포먼스 점수는 1포 단백질 양이 많고 칼로리·당류가 낮을수록 높습니다.";
   }
   return "단백질 밀도, 다이어트, 퍼포먼스 세 기준을 100점 환산으로 비교해 바로 고를 수 있게 정리했습니다.";
 }
-export default function RankingClient({ category, metric, items, categoryCounts, totalCount, currentPage, totalPages }: RankingClientProps) {
+export default function RankingClient({ category, metric, heading, answer, items, categoryCounts, totalCount, currentPage, totalPages }: RankingClientProps) {
   // 두유는 단백질 밀도 기준만 제공한다(다이어트·퍼포먼스 점수와 A~D 등급은 음료·바 기준이라 두유에는 쓰지 않는다).
   const metrics = category === "soymilk" ? METRICS.filter((item) => item.id === "density") : METRICS;
   const metricLabel = METRICS.find((item) => item.id === metric)?.label ?? "점수";
@@ -71,7 +73,8 @@ export default function RankingClient({ category, metric, items, categoryCounts,
     <>
       <section className="w-full border-b border-t" style={{ background: "#FAF8F3", borderColor: "#E7DFC9" }}>
         <div className="mx-auto max-w-[1200px] px-4 py-4 md:px-6 md:py-5">
-          <h1 className="text-2xl font-bold md:text-3xl" style={{ color: "#16412D" }}>단백질 제품 순위</h1>
+          <h1 className="text-2xl font-bold md:text-3xl" style={{ color: "#16412D" }}>{heading}</h1>
+          {answer ? <p className="mt-2 max-w-3xl break-keep text-sm font-semibold leading-6 text-[#2F3B33]">{answer}</p> : null}
           <p className="mt-1 text-sm text-[var(--foreground-muted)]">{getCategoryRankingDescription(category, metric)}</p>
           <p className="mt-2 text-xs leading-5 text-[var(--foreground-muted)]">판매량이나 구매 건수 순위가 아닌 등록된 영양성분 기준의 객관적 비교입니다. 행동 기반 관심도는 실시간 인기에서 별도로 확인할 수 있습니다.</p>
           <AffiliateDisclosure className="mb-0 mt-2" />

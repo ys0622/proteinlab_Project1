@@ -205,6 +205,13 @@ const CATEGORY_GUIDE_CONFIGS = [
   oliveYoungProteinShakeConfig,
 ];
 
+// 카테고리·기준별 순위 1쪽(2027-01-01). 음료 밀도 1쪽은 /ranking과 같은 화면이라 뺀다. 두유는 밀도만 있다.
+const RANKING_ROUTES = ["drink", "bar", "yogurt", "shake", "soymilk", "powder", "chicken", "snack"].flatMap((category) =>
+  (category === "soymilk" ? ["density"] : ["density", "diet", "performance"])
+    .filter((metric) => !(category === "drink" && metric === "density"))
+    .map((metric) => `/ranking/${category}/${metric}/1`),
+);
+
 const staticRoutes = [
   "/",
   "/about",
@@ -439,6 +446,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allRoutes = Array.from(
     new Set([
       ...staticRoutes,
+      ...RANKING_ROUTES,
       ...STATIC_GUIDE_ROUTES,
       ...STATIC_CURATION_ROUTES,
       ...curationRoutes,
@@ -476,7 +484,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const configDate = compareGuideLastModified.get(route);
     const knownDate = PAGE_DATES[route];
     // Google only uses lastmod when it reflects a real content update. Omit unknown dates.
-    const lastModified = RECENT_REVISION_DATES.get(route) ?? (REVISED_2026_10_09.has(route) ? REVISED_DATE : (configDate ?? (knownDate ? new Date(knownDate) : undefined)));
+    const lastModified = RECENT_REVISION_DATES.get(route) ?? (route.startsWith("/ranking/") ? new Date("2027-01-01") : undefined) ?? (REVISED_2026_10_09.has(route) ? REVISED_DATE : (configDate ?? (knownDate ? new Date(knownDate) : undefined)));
     return {
       url: `${SITE_URL}${route}`,
       lastModified,
