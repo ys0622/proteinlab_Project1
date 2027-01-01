@@ -494,3 +494,19 @@ date,query,found,section,rank_in_section,url,note
 2027-01-01,올리브영 단백질바,N,-,-,-,chrome repl DOM
 2027-01-01,올리브영 단백질 간식,N,-,-,-,chrome repl DOM
 2027-01-01,올리브영 단백질 음료,N,-,-,-,chrome repl DOM
+2027-01-01,목적별 단백질 파우더,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2027-01-01,게이너 추천,N,-,-,-,chrome repl DOM
+2027-01-01,게이너 칼로리,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2027-01-01,게이너 프로틴 차이,N,-,-,-,chrome repl DOM
+2027-01-01,식사대용 단백질 파우더,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2027-01-01,시니어 단백질 분말 추천,N,-,-,-,chrome repl DOM
+2027-01-01,단백질 파우더 종류,N,-,-,-,chrome repl DOM
+2027-01-01,운동용 단백질 보충제,N,-,-,-,chrome repl DOM
+2027-01-01,벌크업 보충제 추천,N,-,-,-,chrome repl DOM
+2027-01-01,살찌는 프로틴,N,-,-,-,chrome repl DOM
+2027-01-01,단백질쉐이크 순위,Y,AI 브리핑,4,https://proteinlab.kr/ranking/shake/density/1,chrome repl DOM · AI 브리핑 출처
+2027-01-01,프로틴 쉐이크 순위,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2027-01-01,단백질 파우더 순위,Y,AI 브리핑,2,https://proteinlab.kr/guides/product-selection-comparison/protein-powder-top10,chrome repl DOM · AI 브리핑 출처
+2027-01-01,두유 단백질 순위,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2027-01-01,단백질바 순위,Y,-,1,https://proteinlab.kr/,chrome repl DOM
+2027-01-01,닭가슴살 단백질 순위,Y,AI 브리핑,6,https://proteinlab.kr/guides/basics/high-protein-foods,chrome repl DOM · AI 브리핑 출처
