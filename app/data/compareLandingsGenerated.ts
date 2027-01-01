@@ -122,6 +122,8 @@ type LineSpec = {
   describe?: (items: ProductDetailProps[]) => string;
   // slugs: 표에 넣을 제품과 순서를 직접 정한다(첫 두 제품이 첫 화면 사진·차이 카드에 나온다).
   slugs?: string[];
+  // lead: 나머지는 그대로 두고 맨 앞 두 제품만 정한다. 크기가 섞인 요거트는 첫 화면 카드·차이 카드가 같은 용량끼리 비교되게 한다.
+  lead?: [string, string];
   // 파우더 전용: 어떤 제품을 고를지 답하는 결론과 추가 질문(데이터로 계산).
   verdictOf?: (items: ProductDetailProps[]) => string;
   faqOf?: (items: ProductDetailProps[]) => { question: string; answer: string }[];
@@ -259,6 +261,48 @@ function maeilBioFaq(items: ProductDetailProps[]) {
   });
   return faq;
 }
+
+// 2027-01-01 요즘(YOZM) 그릭요거트: 100g 컵부터 800g 통까지 섞여 기본 설명(단백질 8~96g·열량 180~1440kcal)이 크기 차이만 보여 줬다.
+// 한 번에 먹는 컵을 종류별로 나누고, 큰 통은 플레인·소프트를 100g당으로 비교한다.
+const isYozmLarge = (p: ProductDetailProps) => Number.parseFloat(String(p.capacity ?? "")) > 200;
+const YOZM_CUPS: [string, (p: ProductDetailProps) => boolean][] = [
+  ["100g 컵(플레인·말차·카페라떼·알룰로스)", (p) => p.capacity === "100g"],
+  ["과일이 든 130g 컵", (p) => p.capacity === "130g"],
+  ["그래놀라가 든 115~120g 컵", (p) => /그래놀라|크래놀라/.test(p.name)],
+];
+function yozmCupFacts(items: ProductDetailProps[]) {
+  const cups = items.filter((p) => !isYozmLarge(p));
+  return YOZM_CUPS.flatMap(([name, match]) => {
+    const group = cups.filter(match);
+    return group.length
+      ? [`${name}은 단백질 ${range(group, (p) => p.proteinPerServing)}g·당류 ${range(group, (p) => p.sugar)}g·${range(group, (p) => p.calories)}kcal`]
+      : [];
+  });
+}
+function yozmDescription(items: ProductDetailProps[]) {
+  return `요즘(YOZM) 그릭요거트 ${items.length}종 비교. ${yozmCupFacts(items).join(", ")}입니다.`;
+}
+function yozmFaq(items: ProductDetailProps[]) {
+  const faq: { question: string; answer: string }[] = [];
+  const cup = bySlugs(items, ["yozm-plain-greek-100", "yozm-low-sugar-matcha-100"]);
+  if (cup) faq.push({
+    question: "요즘 그릭요거트 플레인과 저당 말차는 어떤 차이가 있나요?",
+    answer: `100g 컵 기준 플레인은 ${nutritionText(cup[0])}, 저당 말차는 ${nutritionText(cup[1])}입니다.`,
+  });
+  const tub = bySlugs(items, ["yozm-plain-greek-450", "yozm-soft-plain-500"]);
+  if (tub) {
+    const per100 = (p: ProductDetailProps) => {
+      const of = (v: number | null | undefined) => fmt(((v ?? 0) * 100) / Number.parseFloat(String(p.capacity)));
+      return `단백질 ${of(p.proteinPerServing)}g·당류 ${of(p.sugar)}g·${of(p.calories)}kcal`;
+    };
+    faq.push({
+      question: "요즘 그릭요거트 플레인과 소프트 플레인은 무엇이 다른가요?",
+      answer: `큰 통을 100g당으로 환산하면 플레인(450g)은 ${per100(tub[0])}, 소프트 플레인(500g)은 ${per100(tub[1])}입니다.`,
+    });
+  }
+  return faq;
+}
+const yozmVerdict = (items: ProductDetailProps[]) => yozmFaq(items).map((f) => f.answer).join(" ");
 const maeilBioVerdict = (items: ProductDetailProps[]) => maeilBioFaq(items).map((f) => f.answer).join(" ");
 
 // 2026-12-30 네이버 '베노프 단백질바 종류': AI 브리핑은 소프트바(60g)와 50g 바를 나눠 답하는데 기본 설명은 둘을 섞은 범위였다.
@@ -340,7 +384,7 @@ const LINES: LineSpec[] = [
   { slug: "danbaek-drink-flavor-comparison", title: "더단백 드링크 맛별 비교", lineName: "더단백 드링크", filter: (p) => p.productType === "drink" && p.brand === "더단백" && p.name.includes("더단백 드링크") },
   { slug: "mymil-protein-lineup-comparison", title: "마이밀 뉴프로틴·퓨로틴 종류별 비교", lineName: "마이밀 프로틴 음료", itemWord: "제품", filter: (p) => p.productType === "drink" && p.brand === "마이밀" },
   { slug: "oatmont-protein-flavor-comparison", title: "오트몬드 프로틴 맛별 비교", lineName: "오트몬드 프로틴", filter: (p) => p.productType === "drink" && p.brand === "오트몬드" },
-  { slug: "yozm-greek-yogurt-flavor-comparison", title: "요즘(YOZM) 그릭요거트 맛별 비교", lineName: "요즘(YOZM) 그릭요거트", filter: (p) => p.productType === "yogurt" && p.brand === "YOZM" },
+  { slug: "yozm-greek-yogurt-flavor-comparison", title: "요즘(YOZM) 그릭요거트 맛별 비교", lineName: "요즘(YOZM) 그릭요거트", lead: ["yozm-plain-greek-100", "yozm-low-sugar-matcha-100"], describe: yozmDescription, verdictOf: yozmVerdict, faqOf: yozmFaq, filter: (p) => p.productType === "yogurt" && p.brand === "YOZM" },
   { slug: "greekday-greek-yogurt-lineup-comparison", title: "그릭데이 그릭요거트 종류별 비교 (시그니처·라이트·유자)", lineName: "그릭데이 그릭요거트", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "그릭데이" },
   { slug: "maeil-soymilk-lineup-comparison", title: "매일두유 종류별 비교 (고단백·99.9·렌틸콩)", lineName: "매일두유", itemWord: "제품", filter: (p) => p.productType === "soymilk" && p.brand === "매일두유" },
   // 2026-10-20 2차 자동완성(쉐이크·바·요거트·두유 브랜드 + 맛/성분/종류) 묶음. 랩노쉬 슬림쉐이크는 전용 가이드(labnoshe-slim-shake)가 있어 뺐다.
@@ -366,7 +410,7 @@ const LINES: LineSpec[] = [
   { slug: "myprotein-bar-comparison", title: "마이프로틴 프로틴바 종류별 비교", lineName: "마이프로틴 프로틴바", itemWord: "제품", filter: (p) => p.productType === "bar" && p.brand === "마이프로틴" },
   { slug: "ppaeba-proteinbar-flavor-comparison", title: "빼바 프로틴바 맛별 비교", lineName: "빼바 프로틴바", filter: (p) => p.productType === "bar" && p.brand === "빼바" },
   { slug: "kellogg-proteinbar-comparison", title: "켈로그 프로틴바 종류별 비교", lineName: "켈로그 프로틴바", itemWord: "제품", filter: (p) => p.productType === "bar" && p.brand === "켈로그" },
-  { slug: "maeilbio-greek-yogurt-lineup-comparison", title: "매일 바이오 그릭요거트 종류별 비교 (무가당·투고·드링크)", lineName: "매일 바이오 그릭요거트", itemWord: "제품", describe: maeilBioDescription, verdictOf: maeilBioVerdict, faqOf: maeilBioFaq, filter: (p) => p.productType === "yogurt" && p.brand === "매일 바이오" },
+  { slug: "maeilbio-greek-yogurt-lineup-comparison", title: "매일 바이오 그릭요거트 종류별 비교 (무가당·투고·드링크)", lineName: "매일 바이오 그릭요거트", itemWord: "제품", lead: ["maeil-bio-greek-unsweetened-400", "maeil-bio-greek-unsweetened-lowfat-400"], describe: maeilBioDescription, verdictOf: maeilBioVerdict, faqOf: maeilBioFaq, filter: (p) => p.productType === "yogurt" && p.brand === "매일 바이오" },
   { slug: "yoplait-protein-yogurt-comparison", title: "요플레 프로틴 종류별 비교 (떠먹는·드링크·MAX)", lineName: "요플레 프로틴", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "요플레" },
   { slug: "foodis-greek-yogurt-comparison", title: "후디스 그릭요거트 종류별 비교", lineName: "후디스 그릭요거트", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "후디스" },
   { slug: "sangha-greek-yogurt-comparison", title: "상하목장 그릭요거트 종류별 비교", lineName: "상하목장 그릭요거트", itemWord: "제품", filter: (p) => p.productType === "yogurt" && p.brand === "상하목장" },
@@ -479,7 +523,8 @@ function capacityGroupLines(items: ProductDetailProps[], labels: Record<string, 
 
 function buildLine(spec: LineSpec, products: ProductDetailProps[]): CompareLanding | null {
   const matched = products.filter(spec.filter);
-  const items = spec.slugs ? spec.slugs.flatMap((slug) => matched.filter((p) => p.slug === slug)) : matched;
+  const lead = (spec.lead ?? []).flatMap((slug) => matched.filter((p) => p.slug === slug));
+  const items = spec.slugs ? spec.slugs.flatMap((slug) => matched.filter((p) => p.slug === slug)) : [...lead, ...matched.filter((p) => !lead.includes(p))];
   if (items.length < 3) return null;
   const brand = items[0].brand;
   const category = CATEGORY_PAGE[items[0].productType ?? "drink"];
