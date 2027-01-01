@@ -8,7 +8,6 @@ import { POWDER_SCOOPS_PER_SERVING } from "@/app/data/powderScoopCounts";
 
 // 단백질 파우더 가이드 3편(2026-11-03). 수치는 전부 powderProductsData.json(성분표 대조값)에서 계산한다.
 // 가격·판매량·외부 순위·효능 표현은 쓰지 않는다. 당류가 표에 없는 제품(null)은 0g으로 보지 않는다.
-const UPDATED = "2026-11-03";
 const BASE = "/guides/product-selection-comparison";
 
 type PowderType = NonNullable<ProductDetailProps["powderType"]>;
@@ -346,6 +345,30 @@ const gainerOver1000 = gainer.filter((p) => kcal(p) >= 1000);
 const gainerSorted = [...gainer].sort((a, b) => serving(b) - serving(a));
 const seniorNoSugar = senior.filter((p) => !hasSugar(p));
 const mealNoSugar = meal.filter((p) => !hasSugar(p));
+// 2027-01-01: 네이버 30일 노출 410·클릭 6. 평균·범위만 있고 목적별로 고른 제품이 없었고, 계산 문장이 게이너를 빼고 "단백질이 가장 많은 제품은 34g"이라고 답했다.
+// 목적별 제품을 성분표 수치로 골라 첫 답·카드에 둔다. 게이너는 1회 양이 달라 100g 기준을 같이 쓴다.
+const per100 = (p: ProductDetailProps, value: number) => (serving(p) > 0 ? (value / serving(p)) * 100 : 0);
+const sugar100 = (p: ProductDetailProps) => per100(p, p.sugar ?? 0);
+const mean100 = (list: ProductDetailProps[], value: (p: ProductDetailProps) => number | undefined | null) => {
+  const known = list.filter((p) => typeof value(p) === "number");
+  return fmt(mean(known.map((p) => per100(p, value(p) as number))));
+};
+const purposeWorkout = [...workout].filter(hasSugar).sort(byPctThenSugar)[0];
+const purposeGainer = [...gainer].filter(hasSugar).sort((a, b) => sugar100(a) - sugar100(b))[0];
+const purposeGainerProtein = [...gainer].sort((a, b) => pct(b) - pct(a))[0];
+const purposeGainerSmall = [...gainer].sort((a, b) => serving(a) - serving(b))[0];
+const purposeSenior = [...senior].sort((a, b) => b.proteinPerServing - a.proteinPerServing || kcal(a) - kcal(b))[0];
+const purposeMeal = [...meal].sort((a, b) => b.proteinPerServing - a.proteinPerServing || kcal(a) - kcal(b))[0];
+const unflavored = workout.filter((p) => p.flavor === "무맛" || p.name.includes("무맛")).sort(byPctThenSugar);
+const purposeUnflavored = unflavored.filter((p) => p.powderType === "plant" && hasSugar(p))[0];
+const purposeCards: { item: ProductDetailProps; badge: string }[] = [
+  { item: purposeWorkout, badge: "운동용 · 함량 1위" },
+  { item: purposeGainer, badge: "게이너 · 100g당 당류 최저" },
+  { item: purposeGainerSmall, badge: `게이너 · 1회 ${fmt(serving(purposeGainerSmall))}g` },
+  { item: purposeSenior, badge: "시니어 · 단백질 최다 중 최저 열량" },
+  { item: purposeMeal, badge: "식사대용 · 1회 단백질 1위" },
+  { item: purposeUnflavored, badge: "무맛 · 유청 없음" },
+];
 
 export const proteinPowderByPurposeConfig: ComparePageConfig = {
   slug: "protein-powder-by-purpose",
@@ -357,14 +380,17 @@ export const proteinPowderByPurposeConfig: ComparePageConfig = {
   keywords: ["목적별 단백질 파우더", "시니어 단백질 분말", "게이너 칼로리", "식사대용 쉐이크 파우더", "운동용 단백질 보충제", "단백질 파우더 종류"],
   badge: "목적별 비교",
   readingTime: "5분 읽기",
-  updatedAt: UPDATED,
+  updatedAt: "2027-01-01",
   methodologyNote: `ProteinLab 파우더 ${powder.length}종 성분표 1회 제공량 기준 · 운동용 = 웨이·아이솔레이트·혼합·식물성·난백`,
-  intro: `단백질 파우더는 목적에 따라 1회 제공량부터 다릅니다. 등록 제품 기준 운동용 보충제는 1회 ${range(workout.map(serving), "g")}, 시니어 분말은 ${range(senior.map(serving), "g")}인데 게이너는 ${range(gainer.map(serving), "g")}입니다. 1회 열량도 게이너는 ${range(gainer.map(kcal), "kcal")}로, 같은 '단백질 파우더'라도 같은 기준으로 비교하기 어렵습니다.`,
+  intro: `목적별로 하나씩 고르면 운동용은 ${label(purposeWorkout)}(1회 ${fmt(serving(purposeWorkout))}g에 단백질 ${fmt(purposeWorkout.proteinPerServing)}g·${kcalText(purposeWorkout)}), 체중을 늘리려는 게이너는 ${label(purposeGainer)}(1회 ${fmt(serving(purposeGainer))}g에 ${kcalText(purposeGainer)}), 시니어는 ${label(purposeSenior)}(단백질 ${fmt(purposeSenior.proteinPerServing)}g·${kcalText(purposeSenior)}), 식사대용은 ${label(purposeMeal)}(단백질 ${fmt(purposeMeal.proteinPerServing)}g·${kcalText(purposeMeal)})입니다. 등록 파우더 ${powder.length}종의 성분표로 골랐고, 고른 기준은 아래에 적었습니다.`,
   summary: [
-    `게이너 ${gainer.length}종은 1회 제공량 ${range(gainer.map(serving), "g")}, 1회 열량 ${range(gainer.map(kcal), "kcal")}이고, 1,000kcal를 넘는 제품이 ${gainerOver1000.length}종입니다.`,
-    `시니어 분말 ${senior.length}종 중 ${seniorNoSugar.length}종은 건강기능식품 표시 등으로 성분표에 당류 줄이 없습니다. 이 경우 당류를 0g으로 보지 않습니다.`,
+    `게이너 ${gainer.length}종은 1회 열량이 ${range(gainer.map(kcal), "kcal")}지만 100g으로 맞추면 평균 ${mean100(gainer, kcal)}kcal로, 운동용 평균 ${mean100(workout, kcal)}kcal와 비슷합니다. 차이는 1회에 먹는 양(${range(gainer.map(serving), "g")})과 탄수화물입니다.`,
+    `게이너는 당류 차이가 큽니다. 100g당 ${[...gainer].sort((a, b) => sugar100(a) - sugar100(b)).map((p) => `${label(p)} ${fmt(sugar100(p))}g`).join(", ")}입니다.`,
+    `시니어 분말 ${senior.length}종 중 ${seniorNoSugar.length}종은 성분표에 당류 줄이 없습니다. 이 경우 당류를 0g으로 보지 않습니다.`,
+    `식사대용 ${meal.length}종은 1회 ${range(meal.map(kcal), "kcal")}입니다. 물에만 타면 열량은 운동용(평균 ${fmt(mean(workout.map(kcal)))}kcal)과 큰 차이가 없습니다.`,
     `평균 단백질 함량은 ${purposeGroups.map((g) => `${g.name} ${fmt(mean(g.list.map(pct)))}%`).join(", ")}입니다.`,
   ],
+  firstProductCardsBeforeTable: true,
   comparisonTitle: "목적별 파우더 수치 범위 (1회 제공량 기준)",
   comparisonColumns: purposeGroups.map((g) => g.name),
   comparisonRows: [
@@ -374,10 +400,17 @@ export const proteinPowderByPurposeConfig: ComparePageConfig = {
     { label: "평균 1회 단백질", values: purposeGroups.map((g) => `${fmt(mean(g.list.map((p) => p.proteinPerServing)))}g`) },
     { label: "평균 단백질 함량", values: purposeGroups.map((g) => `${fmt(mean(g.list.map(pct)))}%`) },
     { label: "평균 1회 탄수화물", values: purposeGroups.map((g) => carbsMean(g.list)) },
+    { label: "100g당 열량(평균)", values: purposeGroups.map((g) => `${mean100(g.list, kcal)}kcal`) },
+    { label: "100g당 탄수화물(평균)", values: purposeGroups.map((g) => `${mean100(g.list, carbsOf)}g`) },
     { label: "당류 표시 제품", values: purposeGroups.map((g) => `${g.list.filter(hasSugar).length}/${g.list.length}종`) },
     { label: "평균 당류", values: purposeGroups.map((g) => sugarMean(g.list)) },
   ],
   productCards: [
+    {
+      title: "목적별로 고른 파우더",
+      caption: "성분표 수치로 목적마다 하나씩 골랐습니다. 고른 기준은 사진 위 표시와 아래 '목적별 추천과 고른 기준'에 있습니다.",
+      items: purposeCards.map(({ item, badge }) => card(item, undefined, [badge])),
+    },
     {
       title: "게이너: 1회 제공량·열량부터 다릅니다",
       caption: `게이너 ${gainer.length}종 전부입니다. 1회 제공량이 큰 순으로 놓았습니다.`,
@@ -402,6 +435,17 @@ export const proteinPowderByPurposeConfig: ComparePageConfig = {
   ],
   sections: [
     {
+      title: "목적별 추천과 고른 기준",
+      items: [
+        { title: "운동 후 단백질만 채우려면: 함량이 가장 높은 제품", body: `${pickLine(purposeWorkout)}. 당류가 표시된 운동용 제품 중 단백질 함량이 가장 높습니다.`, slugs: [purposeWorkout.slug] },
+        { title: "체중을 늘리려면: 당류가 낮은 게이너", body: `${pickLine(purposeGainer)}. 100g당 당류가 ${fmt(sugar100(purposeGainer))}g으로 게이너 ${gainer.length}종 중 가장 낮습니다. 단백질 비율은 ${label(purposeGainerProtein)}(${pctText(purposeGainerProtein)}) 쪽이 가장 높지만 1회 당류가 ${sugarText(purposeGainerProtein)}입니다.`, slugs: [...new Set([purposeGainer.slug, purposeGainerProtein.slug])] },
+        { title: "게이너가 처음이면: 1회 양이 작은 제품", body: `${pickLine(purposeGainerSmall)}. 1회 ${fmt(serving(purposeGainerSmall))}g으로 가장 작습니다. 다만 100g당 당류는 ${fmt(sugar100(purposeGainerSmall))}g입니다. ${fmt(serving(purposeGainer))}g 제품을 절반만 먹으면 ${label(purposeGainer)} 기준 ${fmt(kcal(purposeGainer) / 2)}kcal·단백질 ${fmt(purposeGainer.proteinPerServing / 2)}g·당류 ${fmt((purposeGainer.sugar ?? 0) / 2)}g입니다.`, slugs: [purposeGainerSmall.slug] },
+        { title: "시니어: 단백질이 많고 열량이 낮은 제품", body: `${label(purposeSenior)}(1회 ${fmt(serving(purposeSenior))}g · 단백질 ${fmt(purposeSenior.proteinPerServing)}g · ${kcalText(purposeSenior)}). 1회 단백질이 가장 많은 시니어 제품 ${senior.filter((p) => p.proteinPerServing === purposeSenior.proteinPerServing).length}종 중 열량이 가장 낮습니다. ${hasSugar(purposeSenior) ? "" : "성분표에 당류 줄은 없습니다. "}신장 질환 등으로 단백질을 조절하고 있다면 먼저 의료진과 상의하세요.`, slugs: [purposeSenior.slug] },
+        { title: "식사를 가볍게 대신하려면: 1회 단백질이 많은 제품", body: `${pickLine(purposeMeal)}. 1회 열량이 ${kcalText(purposeMeal)}라 물에만 타면 한 끼로는 적습니다. 우유에 타거나 다른 음식을 곁들여 열량을 맞추세요.`, slugs: [purposeMeal.slug] },
+        { title: "죽·국·요리에 섞으려면: 무맛 제품", body: `${pickLine(purposeUnflavored)}. 등록 파우더 중 무맛은 ${unflavored.length}종(${unflavored.map(label).join(", ")})입니다.`, slugs: [purposeUnflavored.slug] },
+      ],
+    },
+    {
       title: "게이너를 숫자로 보면",
       items: gainerSorted.map((p) => ({
         title: label(p),
@@ -418,16 +462,18 @@ export const proteinPowderByPurposeConfig: ComparePageConfig = {
     },
   ],
   faq: [
+    { question: "게이너와 일반 단백질 보충제는 무엇이 다른가요?", answer: `1회에 먹는 양과 탄수화물이 다릅니다. 100g당 열량은 게이너 평균 ${mean100(gainer, kcal)}kcal, 운동용 평균 ${mean100(workout, kcal)}kcal로 비슷하지만, 100g당 탄수화물은 게이너 ${mean100(gainer, carbsOf)}g, 운동용 ${mean100(workout, carbsOf)}g입니다. 1회 제공량도 게이너는 ${range(gainer.map(serving), "g")}, 운동용은 ${range(workout.map(serving), "g")}입니다.` },
+    { question: "당류가 가장 적은 게이너는 무엇인가요?", answer: `100g 기준으로 ${label(purposeGainer)}(${fmt(sugar100(purposeGainer))}g)입니다. 1회 ${fmt(serving(purposeGainer))}g을 다 먹으면 당류 ${sugarText(purposeGainer)}, 열량 ${kcalText(purposeGainer)}입니다.` },
     { question: "게이너는 1회에 몇 kcal인가요?", answer: `등록 게이너 ${gainer.length}종의 1회 열량은 ${range(gainer.map(kcal), "kcal")}입니다. 1,000kcal를 넘는 제품은 ${gainerOver1000.map((p) => `${label(p)}(${kcalText(p)}, 1회 ${fmt(serving(p))}g)`).join(", ")}입니다.` },
     { question: "시니어 단백질 분말은 왜 당류가 안 나와 있나요?", answer: `건강기능식품 등은 영양·기능정보 표에 당류 줄이 없는 경우가 있습니다. 등록 시니어 ${senior.length}종 중 ${seniorNoSugar.length}종이 그렇고, ProteinLab은 이 값을 0g으로 보지 않고 '표에 없음'으로 표시합니다.` },
     { question: "식사대용 파우더와 일반 단백질 보충제는 무엇이 다른가요?", answer: `등록 데이터 기준 식사대용 ${meal.length}종의 평균 단백질 함량은 ${fmt(mean(meal.map(pct)))}%로, 운동용 ${workout.length}종 평균 ${fmt(mean(workout.map(pct)))}%보다 낮습니다. 1회 제공량에서 단백질 외 성분 비중이 크다는 뜻이며, 평균 1회 탄수화물은 식사대용 ${carbsMean(meal)}, 운동용 ${carbsMean(workout)}입니다.${mealNoSugar.length ? ` ${mealNoSugar.map(label).join(", ")}은 당류가 표에 없습니다.` : ""}` },
-    { question: "어떤 유형을 골라야 하나요?", answer: "이 페이지는 성분표 수치로 유형별 차이를 보여 줄 뿐 개인에게 맞는 제품을 정해 주지 않습니다. 식단이나 건강 상태에 따라 필요한 열량·단백질이 다르니 필요하면 전문가와 상담하세요." },
+    { question: "어떤 유형을 골라야 하나요?", answer: "식사는 충분한데 단백질만 모자라면 운동용, 식사만으로 열량이 모자라 체중이 늘지 않으면 게이너, 칼슘·비타민 등이 함께 든 제품을 찾으면 시니어용부터 봅니다. 필요한 열량·단백질은 식단과 건강 상태에 따라 다르니 질환이 있으면 전문가와 상담하세요." },
   ],
   relatedGuides: [powderListLink, top10Link, scoopLink, sourceLink, seniorCompareLink, sourceTypesLink],
   purchaseLinks: [
-    [...workout].sort(byPctThenSugar)[0],
-    [...senior].sort(byPctThenSugar)[0],
-    [...meal].sort(byPctThenSugar)[0],
+    purposeWorkout,
+    purposeGainer,
+    purposeSenior,
   ]
     .filter((p): p is ProductDetailProps => Boolean(p))
     .map((p) => ({ label: `${label(p)} 보기`, slug: p.slug })),
