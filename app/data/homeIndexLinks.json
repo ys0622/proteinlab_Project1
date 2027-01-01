@@ -1,6 +1,18 @@
 {
  "compare": [
   {
+   "href": "/label/selex-vs-hymune",
+   "label": "셀렉스와 하이뮨, 어느 쪽이 나을까"
+  },
+  {
+   "href": "/label/iso100-vs-elite-whey",
+   "label": "ISO 100과 엘리트 웨이, 무엇이 다를까"
+  },
+  {
+   "href": "/label/newyork-whey-types",
+   "label": "뉴욕웨이, 단백질 비율로 고르기"
+  },
+  {
    "href": "/guides/product-selection-comparison/danbaek-vs-selexs",
    "label": "더단백 vs 셀렉스 프로핏 비교"
   },
@@ -131,9 +143,33 @@
   {
    "href": "/compare/danbaek-vs-takefit",
    "label": "더단백 vs 테이크핏 비교"
+  },
+  {
+   "href": "/compare/maeilbio-greek-yogurt-lineup-comparison",
+   "label": "매일 바이오 그릭요거트 종류별 비교"
   }
  ],
  "pick": [
+  {
+   "href": "/label/zero-sugar-protein-drink",
+   "label": "당류 0g·단백질 20g 이상 음료"
+  },
+  {
+   "href": "/label/high-protein-bar",
+   "label": "단백질이 정말 많은 단백질바만"
+  },
+  {
+   "href": "/label/protein-powder-ratio",
+   "label": "보충제 한 스쿱의 실제 단백질 비율"
+  },
+  {
+   "href": "/label/high-protein-soymilk",
+   "label": "두유로 단백질 채우기, 몇 g짜리를 살까"
+  },
+  {
+   "href": "/label/greek-yogurt-protein",
+   "label": "그릭요거트 단백질, 꾸덕함과 다릅니다"
+  },
   {
    "href": "/guides/product-selection-comparison/diet-protein-bar",
    "label": "다이어트 단백질바 추천"
@@ -297,6 +333,22 @@
   {
    "href": "/guides/product-selection-comparison/isolated-soy-protein-guide",
    "label": "분리대두단백(ISP)이란"
+  },
+  {
+   "href": "/guides/product-selection-comparison/protein-bar-top10",
+   "label": "단백질바 추천 순위 TOP 10"
+  },
+  {
+   "href": "/guides/product-selection-comparison/chicken-breast-top10",
+   "label": "닭가슴살 추천 TOP 10"
+  },
+  {
+   "href": "/guides/product-selection-comparison/protein-snack-top10",
+   "label": "단백질 과자 추천 TOP 10"
+  },
+  {
+   "href": "/guides/product-selection-comparison/wpi-wpc-isp-powder-guide",
+   "label": "WPI·WPC·분리대두 파우더 차이"
   }
  ],
  "intake": [
@@ -403,6 +455,18 @@
   {
    "href": "/guides/intake-strategy-health/protein-drink-with-meals",
    "label": "단백질 음료, 식사와 같이 먹어도 될까"
+  },
+  {
+   "href": "/guides/intake-strategy-health/teen-protein",
+   "label": "청소년 단백질, 하루 얼마나"
+  },
+  {
+   "href": "/guides/intake-strategy-health/kidney-disease-protein",
+   "label": "신장 질환 단백질, 하루 얼마나"
+  },
+  {
+   "href": "/guides/product-selection-comparison/protein-drink-for-diabetes",
+   "label": "당뇨 있을 때 단백질 음료"
   }
  ],
  "brand": [
@@ -453,6 +517,10 @@
   {
    "href": "/brands/danbaek",
    "label": "더단백 성분표"
+  },
+  {
+   "href": "/brands/dymatize",
+   "label": "다이마타이즈 성분표"
   }
  ],
  "etc": [
