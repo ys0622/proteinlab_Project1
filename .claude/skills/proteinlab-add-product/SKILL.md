@@ -1,15 +1,15 @@
 ---
 name: proteinlab-add-product
-description: 프로틴랩 신규 제품 등록(음료·바·쉐이크·요거트·두유). 사장님이 제품 사진·성분표를 보내며 "등록해", 골드박스·쿠팡에서 사이트에 없는 단백질 제품을 발견했을 때 사용한다. 성분표 판독 → 쿠팡 상품 ID 확인 → register.mjs 등록 → 근거 없는 칸 비우기 → 사진 확인 → 배포·검증 → (특가면) 골드박스 등록까지.
+description: 프로틴랩 신규 제품 등록(음료·바·쉐이크·요거트·두유·파우더·닭가슴살·과자). Scott이 성분표나 제품을 알려 주며 "등록해"라고 하거나 docs/new-product-queue.md 대기 제품을 올릴 때 사용한다. 성분표 판독 → 쿠팡 상품 확인 → register.mjs 등록(사진은 없이 먼저) → 근거 없는 칸 비우기 → 배포·검증까지.
 ---
 
 # 신규 제품 등록
 
-수치의 1차 근거는 성분표 이미지다. 링크·원료·제조사를 지어내지 않는다. 사진은 사장님이 보낸 것이거나 사장님이 승인한 것만 쓴다(메모리 feedback_image_approval).
+수치의 1차 근거는 성분표 이미지다. 링크·원료·제조사를 지어내지 않는다. 사진은 없이 먼저 등록하고(이미지 맵은 no-image.webp), 사진이 필요한 제품은 docs/image-needed.md와 운영실 photos 표에 올린다(CLAUDE.md '구조'의 신제품 항목, 2026-11-03).
 
 ## 0. 준비
-- 사장님이 보낸 이미지는 `C:\Users\ys062\AppData\Local\Temp\claude\D--proteinlab\<세션>\images\N.png`에 있다. 어느 것이 제품 사진이고 어느 것이 성분표인지 Read로 열어 확인한다.
-- 사진이 없으면 `scripts/intake/run-intake.mjs`(쿠팡 페이지에서 자동 수집, 메모리 project_intake_pipeline)로 미리보기를 만들고 **승인받은 뒤** 진행한다.
+- Scott이 보낸 이미지는 `C:\Users\ys062\AppData\Local\Temp\claude\D--proteinlab\<세션>\images\N.png`에 있다. 어느 것이 제품 사진이고 어느 것이 성분표인지 Read로 열어 확인한다.
+- 사진이 없어도 진행한다. `register.mjs` 기본값이 no-image.webp다. 자동 사진(`--with-photo`)은 Scott이 그 제품 사진을 승인했을 때만 쓴다.
 - 카테고리 기준을 확인한다. 두유는 250mL 이하 대두 기반이고 1팩 단백질 5g 이상이어야 한다(CLAUDE.md).
 
 ## 1. 성분표 판독

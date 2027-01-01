@@ -101,6 +101,17 @@ proteinlab.kr — 단백질 음료·바·요거트·쉐이크 제품 비교 서�
 - junction이 걸린 폴더를 `git worktree remove`로 지우면 junction 대상 내용이 지워질 수 있다(`node_modules`가 한 번 이렇게 삭제됐다).
 - `.cc-wt`는 비어 있는 임시 폴더다. 사용자가 직접 지운다. 내가 지우지 않는다.
 
+## 일 나누기 (2027-01-02 Scott: Claude 사용을 줄여 가며 Codex·Gemini를 같이 쓴다)
+- Codex 먼저: 고칠 범위와 끝난 상태를 글로 적을 수 있는 코드 수정, 코드 검토, 오류 원인 찾기, 데이터 다시 세기.
+  `python -X utf8 "D:\네이버 블로그 자동화\kdp-tools\codex.py" fix|check|ask "부탁" --dir <지금 작업 폴더>`
+- Gemini 먼저: 웹 조사, 긴 문서 읽기, 글의 두 번째 검토.
+  `python -X utf8 "D:\네이버 블로그 자동화\kdp-tools\gemini.py" research|read|check "부탁" --file <파일>`
+- Claude가 직접: 화면 문구와 글, 디자인 판단, 로그인 브라우저, 숫자·가격·날짜·건강 정보의 최종 확인, 커밋, Scott 승인 뒤 배포. 도구 대여섯 번이면 끝나는 일도 직접 한다.
+- 맡긴 결과는 초안이다. Codex가 고친 것은 `git diff`를 읽고 테스트를 직접 한 번 돌린 뒤 커밋한다. Codex가 고치는 동안 같은 파일을 만지지 않는다. Gemini가 찾은 사실은 공식 출처를 열어 확인한다.
+- 키·개인정보·쿠팡 API·운영 DB가 필요한 일은 맡기지 않는다. 오래 걸리는 일은 백그라운드로 돌린다.
+- 종료 코드 3(한도 부족)이면 다른 쪽에 맡기고, 둘 다 안 되면 Claude가 한다.
+- 하위 에이전트는 15번 넘게 부를 조사·대조나 그림 5장 넘게 볼 일에 쓴다. 범용 에이전트는 전용 에이전트와 위 두 도구가 못 하는 일에만 쓴다.
+
 ## 에이전트
-기본 구성은 메인 작업자(나) 1명과 읽기 전용 에이전트 3명이다(`.claude/agents/`: strategist 전략·로드맵, growth-analyst 유입·AI 인용·동선, auditor 데이터·코드 어긋남·완료 검증; 2026-11-23 7개→5개, 2026-11-24 reality-checker를 auditor 모드 C로 합치고 release는 보관해 3개(Scott 승인), 원본 `.claude/agents-archive/`). 배포는 메인 작업자가 배포 절차대로 직접 한다. 검수자는 기본적으로 읽기 전용이며 파일 수정과 배포는 메인 작업자만 한다. 호출 기준은 `.claude/team-brief.md`에 있다.
+기본 구성은 메인 작업자(나) 1명과 읽기 전용 에이전트 3명이다(`.claude/agents/`: strategist 전략·로드맵, growth-analyst 유입·AI 인용·동선, auditor 데이터·코드 어긋남·완료 검증·모드 D 순위·개수 문장 검산; 2026-11-23 7개→5개, 2026-11-24 reality-checker를 auditor 모드 C로 합치고 release는 보관해 3개(Scott 승인), 원본 `.claude/agents-archive/`). 배포는 메인 작업자가 배포 절차대로 직접 한다. 검수자는 기본적으로 읽기 전용(auditor 모드 D는 지정된 결과 파일 하나만 작성)이며 파일 수정과 배포는 메인 작업자만 한다. 호출 기준은 `.claude/team-brief.md`에 있다.
 프로젝트 스킬(`.claude/skills/`): `proteinlab-add-product`(사진·성분표로 신규 제품 등록→배포→골드박스), `proteinlab-goldbox-fix`(골드박스 확인 필요·잘못 붙은 특가 정정), `proteinlab-exposure-fix`(노출 하락 검색어→출처 페이지 원인 확인→첫 답·수치 보강→배포→1주 뒤 재측정, 2026-12-05). 반복 절차가 생기면 스킬로 묶자고 제안한다. 마케팅 스킬 9개(seo-audit, programmatic-seo, schema, site-architecture, ai-seo, content-strategy, copy-editing, cro, analytics — coreyhaines31/marketingskills, 2026-10-27)는 SaaS·구글 기준이라 `.claude/product-marketing.md`(프로틴랩 규칙)를 먼저 읽고, 충돌하면 그 파일과 이 문서가 우선한다.
