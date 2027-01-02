@@ -175,6 +175,30 @@ const SPEC_ROWS: SpecRow[] = [
   { label: "나트륨", unit: "mg", better: "lower", value: (p) => p.sodium ?? undefined },
 ];
 
+/** 용량이 10% 넘게 다르거나 g과 mL이 섞였는지. 파우더는 용량이 통 크기라(수치는 1회분) 따지지 않는다. */
+function getSizeMix(products: ProductDetailProps[]): { differs: boolean; per100Unit: string | null } {
+  if (products.length < 2 || products.some((p) => p.productType === "powder")) return { differs: false, per100Unit: null };
+  const sizes = products.map((p) => parseSize(p.capacity));
+  if (sizes.some((s) => s === null)) return { differs: false, per100Unit: null };
+  const amounts = sizes.map((s) => s!.amount);
+  const units = new Set(sizes.map((s) => s!.unit));
+  const differs = units.size > 1 || Math.max(...amounts) > Math.min(...amounts) * 1.1;
+  const sameType = products.every((p) => p.productType === products[0].productType);
+  return { differs, per100Unit: differs && sameType ? (units.size > 1 ? "g·mL" : [...units][0]) : null };
+}
+
+function parseSize(capacity: string | undefined): { amount: number; unit: "g" | "mL" } | null {
+  const match = String(capacity ?? "").match(/([\d.]+)\s*(kg|g|ml|l)/i);
+  if (!match) return null;
+  const unit = match[2].toLowerCase();
+  return { amount: Number(match[1]) * (unit === "kg" || unit === "l" ? 1000 : 1), unit: unit.endsWith("l") ? "mL" : "g" };
+}
+
+const per100 = (value: number | undefined, p: ProductDetailProps) => {
+  const size = parseSize(p.capacity);
+  return value === undefined || !size ? undefined : Math.round((value / size.amount) * 1000) / 10;
+};
+
 const fmt = (n: number) => `${Math.round(n * 10) / 10}`;
 
 // 괄호 등 뒤에 붙은 기호는 건너뛰고 마지막 한글 글자의 받침으로 판정한다.
@@ -367,8 +391,22 @@ export default async function CompareLandingPage({ params }: PageProps) {
   const compareHref = `/compare?slugs=${landing.productSlugs.join(",")}`;
   const conversionPlan = priorityConversionPlans[landing.slug];
   const differenceCards = buildDifferenceCards(products);
-  const verdict = landing.verdict ?? buildVerdict(products);
-  const specRows = SPEC_ROWS.filter((row) => products.some((p) => row.value(p) !== undefined));
+  const builtVerdict = buildVerdict(products);
+  const verdict = landing.verdict ?? (builtVerdict && getSizeMix(products).differs ? `1개 기준으로 ${builtVerdict}` : builtVerdict);
+  // 용량이 다르면 1개 기준 수치로는 우열을 가리지 않고 100g·100mL당 줄에서만 강조한다.
+  const sizeMix = getSizeMix(products);
+  const specRows: SpecRow[] = [
+    ...SPEC_ROWS.filter((row) => products.some((p) => row.value(p) !== undefined)).map((row) =>
+      sizeMix.differs ? { ...row, better: null } : row,
+    ),
+    ...(sizeMix.per100Unit
+      ? SPEC_ROWS.slice(0, 3).map((row) => ({
+          ...row,
+          label: `${row.label} (100${sizeMix.per100Unit}당)`,
+          value: (p: ProductDetailProps) => per100(row.value(p), p),
+        }))
+      : []),
+  ];
   // 첫 화면 카드: 두 제품 비교는 두 제품 그대로, 3개 이상은 항목별 1위 제품(없으면 앞의 두 제품).
   const picks = getComparePicks(products);
   const reasonsBySlug = new Map(picks.map((pick) => [pick.product.slug, pick.reasons]));
@@ -450,6 +488,8 @@ export default async function CompareLandingPage({ params }: PageProps) {
             <HeroRankList config={heroRankLists[landing.slug]} contentId={`compare_hero_rank:${landing.slug}`} />
           ) : products.length >= 2 ? (
             <>
+              {/* 수수료 고지는 첫 구매 버튼보다 먼저 보인다. */}
+              <AffiliateDisclosure className="mb-0 mt-2" />
               {/* 비교 랜딩은 제품 사진이 먼저 보여야 한다: 제목 바로 아래 두 제품 사진과 쿠팡 가격 버튼(신규 방문자 대부분이 모바일로 이 페이지에 바로 들어온다). */}
               <div className={`mt-3 grid gap-2 ${heroProducts.length > 2 ? "max-w-[840px] grid-cols-3" : "max-w-[560px] grid-cols-2"}`}>
                 {heroProducts.map((product) => {
@@ -499,7 +539,6 @@ export default async function CompareLandingPage({ params }: PageProps) {
                   );
                 })}
               </div>
-              <AffiliateDisclosure className="mb-0 mt-2" />
             </>
           ) : null}
           {compareAnswer ? (
@@ -595,7 +634,13 @@ export default async function CompareLandingPage({ params }: PageProps) {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs text-[var(--foreground-muted)]">1회(1개) 제공량 기준, 제품 표기 수치입니다. 초록색은 해당 항목에서 더 유리한 쪽입니다.</p>
+            <p className="mt-2 text-xs text-[var(--foreground-muted)]">
+              {!sizeMix.differs
+                ? "1회(1개) 제공량 기준, 제품 표기 수치입니다. 초록색은 해당 항목에서 더 유리한 쪽입니다."
+                : sizeMix.per100Unit
+                  ? `제품마다 용량이 달라 1개 기준 수치는 우열을 표시하지 않았습니다. 초록색은 같은 양(100${sizeMix.per100Unit})으로 환산했을 때 더 유리한 쪽입니다.`
+                  : "1회(1개) 제공량 기준, 제품 표기 수치입니다. 제품마다 종류와 용량이 달라 우열은 표시하지 않았습니다."}
+            </p>
           </section>
         ) : null}
         {sameTypeTop ? (
@@ -660,6 +705,7 @@ export default async function CompareLandingPage({ params }: PageProps) {
               </h2>
               <p className="text-sm leading-6 text-[var(--foreground-muted)]">
                 동일한 숫자 나열보다 선택에 영향을 주는 차이만 먼저 추렸습니다.
+                {sizeMix.differs ? ` 1개 기준 수치이고 용량은 ${products[0].capacity}, ${products[1].capacity}로 다릅니다.` : ""}
               </p>
             </div>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
