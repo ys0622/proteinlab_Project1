@@ -3,6 +3,11 @@
 // 제목·설명은 app/data/feedPageMeta.json에서 가져온다.
 export const RECENT_REVISIONS: { date: string; paths: string[] }[] = [
   {
+    // 뉴케어 41g·25g 비교 글 첫 답에 성분표 수치, 요즘·매일바이오 요거트 비교를 같은 용량끼리로 바꿈
+    date: "2027-01-02",
+    paths: ["/guides/product-selection-comparison/newcare-41g-vs-25g", "/compare/yozm-greek-yogurt-flavor-comparison", "/compare/maeilbio-greek-yogurt-lineup-comparison"],
+  },
+  {
     // 올리브영 글을 단백질바·쿠키·칩·음료 비교표로 다시 씀
     date: "2027-01-01",
     paths: ["/guides/product-selection-comparison/oliveyoung-protein-products-guide"],
